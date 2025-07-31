@@ -37,7 +37,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
     { id: 'content-generation', name: 'إنتاج المحتوى', icon: FileText, path: '/content-generation', color: 'yellow' },
     { id: 'presentation-creator', name: 'إنشاء ��لعروض', icon: FileText, path: '/presentation-creator', color: 'indigo' },
     { id: 'meeting-management', name: 'إدارة الاجتماعات', icon: User, path: '/meeting-management', color: 'cyan' },
-    { id: 'committee-management', name: 'إدارة اللجان', icon: User, path: '/committee-management', color: 'teal' },
+    { id: 'committee-management', name: 'إ��ارة اللجان', icon: User, path: '/committee-management', color: 'teal' },
     { id: 'smart-classification', name: 'التصنيف الذكي', icon: FileText, path: '/smart-classification', color: 'violet' },
     { id: 'entity-recognition', name: 'التعرف على الكيانات', icon: Search, path: '/entity-recognition', color: 'rose' },
     { id: 'digital-assistant', name: 'المساعد الرقمي', icon: User, path: '/digital-assistant', color: 'amber' },
@@ -123,7 +123,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
 
 
 
-  // فلتر�� الخدمات حسب التبويب الن��ط والبحث
+  // فلت���� الخدمات حسب التبويب الن��ط والبحث
   const getFilteredServices = () => {
     let services;
 
@@ -263,7 +263,14 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                 activeTab === tab.id ? 'active' : ''
               }`}
             >
-              <tab.icon className="h-4 w-4 mb-1" />
+              <div className="relative">
+                <tab.icon className="h-4 w-4 mb-1" />
+                {tab.id === 'المفضلة' && favoritesCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-bold">
+                    {favoritesCount > 9 ? '9+' : favoritesCount}
+                  </span>
+                )}
+              </div>
               <span className="arabic-text">{tab.name}</span>
             </button>
           ))}
@@ -435,7 +442,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                     onClick={() => setModalSearchQuery('')}
                     className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm arabic-text"
                   >
-                    مسح البحث وعرض جميع الخدمات
+                    مسح البحث و��رض جميع الخدمات
                   </button>
                   <p className="text-xs arabic-text mt-1">جرب مصطلحات بحث أخر��</p>
                 </div>
