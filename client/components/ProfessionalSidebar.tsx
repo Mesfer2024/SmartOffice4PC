@@ -43,7 +43,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
     { id: 'digital-assistant', name: 'المساعد الرقمي', icon: User, path: '/digital-assistant', color: 'amber' },
     { id: 'analytics', name: 'التحليلات', icon: FileText, path: '/analytics', color: 'lime' },
     { id: 'user-management', name: 'إدارة المستخدمين', icon: User, path: '/user-management', color: 'emerald' },
-    { id: 'reports', name: 'التقارير', icon: FileText, path: '/reports', color: 'orange' },
+    { id: 'reports', name: 'التقار��ر', icon: FileText, path: '/reports', color: 'orange' },
     { id: 'settings', name: 'الإعدادات', icon: FileText, path: '/settings', color: 'purple' }
   ];
 
@@ -291,8 +291,19 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
               ) : activeTab === 'المفضلة' ? (
                 <>
                   <Star className="h-8 w-8 mx-auto mb-2 text-gray-300" />
-                  <p className="text-sm arabic-text">لا توجد خدم���� ��فضلة</p>
-                  <p className="text-xs arabic-text mt-1">انقر على النجمة ����ضافة خدمة للمفضلة</p>
+                  <div className="bg-gradient-to-br from-yellow-50 to-amber-50 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+                    <Star className="h-8 w-8 text-yellow-400" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-gray-800 arabic-text mb-2">لا توجد خدمات مفضلة</h3>
+                  <p className="text-sm text-gray-600 arabic-text text-center leading-relaxed mb-4">
+                    لا توجد خدمات مفضلة حالياً. يمكنك إضافة خدمات إلى المفضلة من خلال الضغط على أيقونة النجمة بجانب الخدمة.
+                  </p>
+                  <button
+                    onClick={() => setActiveTab('الرئيسية')}
+                    className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm arabic-text font-medium"
+                  >
+                    تصفح الخدمات المتاحة
+                  </button>
                 </>
               ) : null}
             </div>
