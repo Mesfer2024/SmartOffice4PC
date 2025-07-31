@@ -1,0 +1,256 @@
+/* Anti-flicker styles to prevent page flashing - STRONG MODE */
+
+/* منع الوميض أثناء التحميل بقوة */
+html {
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: #f8fafc !important;
+  transform: none !important;
+  will-change: auto !important;
+  backface-visibility: visible !important;
+  contain: layout style paint !important;
+}
+
+body {
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: #f8fafc !important;
+  transition: none !important;
+  animation: none !important;
+  transform: none !important;
+  will-change: auto !important;
+  backface-visibility: visible !important;
+  contain: layout style paint !important;
+}
+
+/* منع تماماً جميع الحركات والتحويلات */
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  will-change: auto !important;
+  backface-visibility: visible !important;
+  contain: layout !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+/* استثناءات للعناصر التي تحتاج animations بسيطة */
+button, .btn, .card, .sidebar {
+  transition: background-color 0.2s ease, color 0.2s ease !important;
+  animation: none !important;
+}
+
+/* منع flashing للخط بقوة */
+@font-face {
+  font-display: block !important;
+}
+
+/* إيقاف font loading animations */
+.font-loading {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* منع web font flashing */
+body, html {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+}
+
+/* منع re-layout flashing */
+#root {
+  min-height: 100vh;
+  position: relative;
+  background: #f8fafc !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  will-change: auto !important;
+  contain: layout style paint !important;
+}
+
+/* منع FOUC (Flash of Unstyled Content) */
+.no-js #root {
+  visibility: hidden;
+}
+
+.js #root {
+  visibility: visible;
+}
+
+/* استقرار الـ layout */
+.main-layout {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: auto;
+}
+
+/* منع تحرك العناصر */
+.sidebar-container {
+  position: fixed !important;
+  will-change: auto !important;
+}
+
+.header-container {
+  position: fixed !important;
+  will-change: auto !important;
+}
+
+.main-content {
+  overflow: visible !important;
+  transform: none !important;
+}
+
+/* منع flashing للصور والأيقونات */
+img, svg, .icon {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* منع animation loops */
+@keyframes none {
+  0% { transform: none; }
+  100% { transform: none; }
+}
+
+.animate-pulse,
+.animate-spin,
+.animate-bounce,
+.animate-ping,
+.animate-float,
+.animate-fade-in {
+  animation: none !important;
+}
+
+/* فقط للحالات الضرورية */
+.loading-spinner {
+  animation: spin 1s linear infinite !important;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* منع flicker في الـ transitions */
+.transition-all,
+.transition-colors,
+.transition-opacity {
+  transition: none !important;
+}
+
+/* إصلاح مشكلة الـ GPU layer */
+.gpu-layer,
+.hardware-acceleration {
+  transform: none !important;
+  will-change: auto !important;
+  backface-visibility: visible !important;
+}
+
+/* منع flashing في العناصر المتحركة */
+.card-hover-effect:hover {
+  transform: none !important;
+}
+
+.btn-animated {
+  animation: none !important;
+}
+
+.ripple-effect {
+  overflow: visible !important;
+}
+
+.glass-morphism,
+.glass-card {
+  backdrop-filter: none !important;
+}
+
+/* استقرار النص */
+.text-gradient,
+.gradient-text,
+.animate-text-glow {
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: unset !important;
+  text-shadow: none !important;
+  animation: none !important;
+}
+
+/* منع flashing للـ modals والـ dialogs */
+.modal-overlay,
+.dialog-overlay {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* إزالة التأثيرات البصرية المعقدة */
+.particles-bg::before,
+.hologram-effect::before,
+.energy-field::before {
+  display: none !important;
+}
+
+/* منع infinite animations وجميع الحركات */
+[class*="animate-"],
+[class*="transition-"],
+[class*="transform-"],
+[class*="hover:"],
+[class*="focus:"],
+[class*="active:"],
+.animate-pulse,
+.animate-spin,
+.animate-bounce,
+.animate-ping,
+.animate-float,
+.animate-fade-in,
+.animate-slide,
+.animate-zoom {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+/* منع pseudo-element animations */
+*::before, *::after {
+  content: none !important;
+}
+
+/* منع CSS transforms */
+.transform,
+.translate-x-1,
+.translate-y-1,
+.rotate-180,
+.scale-105 {
+  transform: none !important;
+}
+
+/* استقرار الـ scrollbar */
+::-webkit-scrollbar {
+  width: 8px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1 !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1 !important;
+  border-radius: 4px !important;
+}
+
+/* منع flashing في الـ development mode indicator */
+.dev-indicator {
+  position: fixed !important;
+  z-index: 9999 !important;
+  animation: none !important;
+}
+
+/* إصلاح مشكلة الـ reflow */
+.container,
+.max-w-7xl,
+.mx-auto {
+  contain: layout !important;
+}

@@ -1,0 +1,98 @@
+/* حل جذري لمشكلة التضارب في الـ layouts */
+
+/* منع تراكم الـ containers */
+.main-app + .main-app {
+  display: none !important;
+}
+
+/* تثبيت الهيكل الأساسي */
+html {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #f8fafc !important;
+  overflow-x: hidden;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  background: #f8fafc;
+}
+
+/* دعم كلا الـ layouts */
+.modern-layout, .main-layout {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* منع أي flash أو تحرك */
+.main-app {
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background: #f8fafc;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* تثبيت الـ router */
+.react-router-container {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* منع تضارب الـ sidebars */
+.sidebar {
+  position: fixed !important;
+  z-index: 40;
+}
+
+/* منع تضارب الـ headers */
+.header {
+  position: sticky !important;
+  top: 0;
+  z-index: 30;
+}
+
+/* إزالة أي animations مفرطة */
+* {
+  animation-duration: 0.2s !important;
+  transition-duration: 0.1s !important;
+}
+
+/* منع double scrollbars */
+.overflow-hidden {
+  overflow: hidden !important;
+}
+
+/* تثبيت الـ content area */
+.main-content {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 64px);
+  background: #f8fafc;
+}
+
+/* منع تضارب z-index */
+.toast, .modal, .dropdown {
+  z-index: 9999 !important;
+}
+
+/* منع layout shift */
+.page-container {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  contain: layout;
+}

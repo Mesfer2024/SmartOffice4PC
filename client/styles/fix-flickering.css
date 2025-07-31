@@ -1,0 +1,102 @@
+/* إصلاح مشكلة الترميش والحركة غير المرغوب فيها */
+
+/* تقليل عدد الانيميشن المتزامنة */
+* {
+  animation-iteration-count: 1 !important;
+}
+
+/* تحسين الانتقالات */
+.main-sidebar {
+  transition: width 0.3s ease !important;
+}
+
+.main-content-container {
+  transition: margin 0.3s ease !important;
+}
+
+/* منع الترميش أثناء تحميل الصفحة */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  z-index: 9999;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.loading-overlay.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* تحسين النصوص العربية */
+[dir="rtl"] {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* تحسين الانيميشن للأيقونات فقط */
+.icon-only-animate {
+  transition: transform 0.2s ease;
+}
+
+.icon-only-animate:hover {
+  transform: scale(1.05);
+}
+
+/* منع الترميش في العناصر المتحركة */
+.no-flicker {
+  backface-visibility: hidden;
+  perspective: 1000px;
+  transform: translate3d(0, 0, 0);
+}
+
+/* تحسين الانتقالات بين الحالات */
+.smooth-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* تقليل تأثيرات Animate.css المفرطة */
+.animate-pulse {
+  animation-duration: 2s !important;
+  animation-iteration-count: infinite !important;
+}
+
+/* تحسين أداء الشاشة */
+.main-layout {
+  will-change: auto;
+  transform: translateZ(0);
+}
+
+/* منع إعادة الرسم غير الضروري */
+.sidebar-item {
+  contain: layout style paint;
+}
+
+/* تحسين السكرولنج */
+.smooth-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* تثبيت العناصر المتحركة */
+.stable-element {
+  position: relative;
+  z-index: 1;
+}
+
+/* تحسين الخطوط العرب��ة */
+.arabic-text {
+  font-feature-settings: "kern" 1, "liga" 1;
+  font-variant-ligatures: common-ligatures;
+}
+
+/* منع القفز أثناء التحميل */
+.prevent-layout-shift {
+  min-height: 1px;
+  contain: layout;
+}

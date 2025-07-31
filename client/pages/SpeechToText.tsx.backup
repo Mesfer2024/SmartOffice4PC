@@ -1,0 +1,3570 @@
+import React, { useState, useRef, useCallback, useEffect } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { Progress } from "@/components/ui/progress";
+import { Slider } from "@/components/ui/slider";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { 
+  Mic, Upload, Play, Pause, Square, Download, Copy, FileText,
+  Users, Volume2, Settings, Eye, Bold, Italic,
+  AlignLeft, AlignCenter, AlignRight, Type, Film, Music,
+  Sparkles, Zap, Brain, Loader2, CheckCircle, AlertCircle,
+  HelpCircle, Video, BookOpen, MessageCircle, Globe, Languages,
+  Edit3, Save, RotateCcw, Filter, Headphones, Clock,
+  SkipForward, SkipBack, Maximize2, Minimize2, Split,
+  Palette, Hash, Mic2, Database, Wifi, WifiOff, X
+} from "lucide-react";
+import { AudioWaveform, ProcessingIndicator, SpeakerVisualizer, FloatingParticles } from "@/components/AudioWaveform";
+
+// واجهات البيانات المتقدمة
+
+// نظام إدارة الحالة الشامل للنظام
+type SystemState =
+  | 'idle'           // لا توجد عملية نشطة، كلتا ا��خدمتين متاحتان
+  | 'recording'      // المستخدم يقوم بالتسجيل المباشر
+  | 'uploading'      // عملية رفع الملف جارية
+  | 'processing'     // الخادم يقوم بتحويل الصوت إلى نص
+  | 'error'          // حدث خطأ في العملية النشطة
+  | 'completed';     // عملية التحويل انتهت بنجاح
+
+interface SystemStatus {
+  state: SystemState;
+  activeService: 'none' | 'recording' | 'upload';
+  canStartRecording: boolean;
+  canStartUpload: boolean;
+  statusMessage: string;
+  actionInProgress?: string;
+}
+
+interface Speaker {
+  id: string;
+  name: string;
+  color: string;
+  segments: TranscriptionSegment[];
+  confidence: number;
+  totalDuration: number;
+}
+
+interface TranscriptionSegment {
+  id: string;
+  start: number;
+  end: number;
+  text: string;
+  speaker?: string;
+  confidence: number;
+  words: WordTimestamp[];
+  isEdited?: boolean;
+}
+
+interface WordTimestamp {
+  word: string;
+  start: number;
+  end: number;
+  confidence: number;
+  speaker?: string;
+}
+
+interface ProcessingStage {
+  id: string;
+  name: string;
+  description: string;
+  progress: number;
+  isActive: boolean;
+  isCompleted: boolean;
+}
+
+interface AudioSettings {
+  removeNoise: boolean;
+  removeSilence: boolean;
+  enhanceAudio: boolean;
+  normalizeVolume: boolean;
+  reduceTempo: boolean;
+  amplifyVolume: number;
+}
+
+interface TranscriptionSettings {
+  language: string;
+  dialect: string;
+  autoDetectLanguage: boolean;
+  autoDetectDialect: boolean;
+  speakerDiarization: boolean;
+  speakerCount: string;
+  includeTimestamps: boolean;
+  includeConfidence: boolean;
+  detectEmotions: boolean;
+  profanityFilter: boolean;
+  punctuationMode: 'auto' | 'manual' | 'off';
+}
+
+interface ExportSettings {
+  format: 'txt' | 'pdf' | 'docx' | 'srt' | 'vtt' | 'json';
+  includeTimestamps: boolean;
+  includeSpeakers: boolean;
+  includeConfidence: boolean;
+  wordTimestamps: boolean;
+  customFormatting: boolean;
+}
+
+export default function SpeechToText() {
+  // ✨ نظام إدارة الحالة الشامل الجديد
+  const [systemState, setSystemState] = useState<SystemState>('idle');
+  const [activeService, setActiveService] = useState<'none' | 'recording' | 'upload'>('none');
+
+  // ��لحالات الأساسية
+  const [isRecording, setIsRecording] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [uploadedFile, setUploadedFile] = useState<File | null>(null);
+  const [recordingTime, setRecordingTime] = useState(0);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [processingProgress, setProcessingProgress] = useState(0);
+  const [currentPlayTime, setCurrentPlayTime] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [audioUrl, setAudioUrl] = useState<string>("");
+  const [audioDuration, setAudioDuration] = useState(0);
+  
+  // بيان��ت التحويل المتقدمة
+  const [transcriptionSegments, setTranscriptionSegments] = useState<TranscriptionSegment[]>([]);
+  const [speakers, setSpeakers] = useState<Speaker[]>([]);
+  const [detectedLanguage, setDetectedLanguage] = useState<string>("");
+  const [detectedDialect, setDetectedDialect] = useState<string>("");
+  const [overallConfidence, setOverallConfidence] = useState(0);
+  const [editableText, setEditableText] = useState("");
+  
+  // إعدادات الصوت
+  const [audioSettings, setAudioSettings] = useState<AudioSettings>({
+    removeNoise: true,
+    removeSilence: false,
+    enhanceAudio: true,
+    normalizeVolume: false,
+    reduceTempo: false,
+    amplifyVolume: 100
+  });
+  
+  // إعدادات ا��تحويل
+  const [transcriptionSettings, setTranscriptionSettings] = useState<TranscriptionSettings>({
+    language: "auto",
+    dialect: "auto",
+    autoDetectLanguage: true,
+    autoDetectDialect: true,
+    speakerDiarization: true,
+    speakerCount: "auto",
+    includeTimestamps: true,
+    includeConfidence: true,
+    detectEmotions: false,
+    profanityFilter: false,
+    punctuationMode: 'auto'
+  });
+  
+  // إعدادات التصدير
+  const [exportSettings, setExportSettings] = useState<ExportSettings>({
+    format: 'txt',
+    includeTimestamps: true,
+    includeSpeakers: true,
+    includeConfidence: false,
+    wordTimestamps: false,
+    customFormatting: false
+  });
+  
+  // حالات المعالجة المتقدمة
+  const [processingStages, setProcessingStages] = useState<ProcessingStage[]>([
+    { id: 'upload', name: 'رفع المل��', description: 'تحميل الملف ال��وتي', progress: 0, isActive: false, isCompleted: false },
+    { id: 'preprocessing', name: 'معالجة أولية', description: 'تحسين جودة الصوت', progress: 0, isActive: false, isCompleted: false },
+    { id: 'language_detection', name: 'ك��ف اللغة', description: 'ت��ديد ال��غة وا��لهجة', progress: 0, isActive: false, isCompleted: false },
+    { id: 'speaker_diarization', name: 'تمييز المتحدثين', description: 'فصل وتمييز الأصوات', progress: 0, isActive: false, isCompleted: false },
+    { id: 'transcription', name: 'التحويل إلى نص', description: 'تحويل الصوت لنص', progress: 0, isActive: false, isCompleted: false },
+    { id: 'postprocessing', name: 'معالجة نهائية', description: 'تنظيف وتحسين ال��ص', progress: 0, isActive: false, isCompleted: false }
+  ]);
+  
+  // حالات التحرير
+  const [isEditMode, setIsEditMode] = useState(false);
+  const [selectedSegment, setSelectedSegment] = useState<string | null>(null);
+  const [textFormatting, setTextFormatting] = useState({
+    fontSize: 16,
+    textAlign: 'right' as 'left' | 'center' | 'right',
+    fontWeight: 'normal' as 'normal' | 'bold',
+    fontStyle: 'normal' as 'normal' | 'italic',
+    lineHeight: 1.6
+  });
+  
+  // المراجع
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
+  const recordingIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const audioPlayerRef = useRef<HTMLAudioElement>(null);
+  const dragRef = useRef<HTMLDivElement>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const analyserRef = useRef<AnalyserNode | null>(null);
+  const animationFrameRef = useRef<number | null>(null);
+
+  // ثو��بت التسجيل المحدثة لدعم 30 دقيقة
+  const MAX_RECORDING_DURATION = 1800; // 30 دقيقة للمستخدم
+  const WARNING_TIME = 1740; // 29 دقيقة تحذير
+  const CHUNK_DURATION = 300; // 5 دقائق لكل قطعة للخدمة الخارجية
+  const MAX_FILE_SIZE = 200 * 1024 * 1024; // 200 ميجابايت للملف الكامل
+  const CHUNK_SIZE_LIMIT = 10 * 1024 * 1024; // 10 ميجابايت لكل قطعة
+
+  // ✨ وظائف إدارة حالة النظ��م الشامل
+  const getSystemStatus = useCallback((): SystemStatus => {
+    const canStartRecording = systemState === 'idle';
+    const canStartUpload = systemState === 'idle';
+
+    let statusMessage = '';
+    let actionInProgress = '';
+
+    switch (systemState) {
+      case 'idle':
+        statusMessage = 'جاهز - يمكنك بدء التسجيل أو رفع ملف';
+        break;
+      case 'recording':
+        statusMessage = 'جاري التسجيل المباشر...';
+        actionInProgress = 'التسجيل المباشر';
+        break;
+      case 'uploading':
+        statusMessage = 'جاري رفع الملف...';
+        actionInProgress = 'رفع الم��ف';
+        break;
+      case 'processing':
+        statusMessage = activeService === 'recording'
+          ? 'جاري معالجة التسجيل...'
+          : 'جاري معالجة الملف المرفوع...';
+        actionInProgress = activeService === 'recording' ? 'معالجة التسجيل' : 'معال��ة الملف';
+        break;
+      case 'error':
+        statusMessage = 'حدث خطأ - يمكنك المحاولة مرة أخرى';
+        break;
+      case 'completed':
+        statusMessage = 'تم التحويل بنجاح!';
+        break;
+      default:
+        statusMessage = 'حال�� غير معرو��ة';
+    }
+
+    return {
+      state: systemState,
+      activeService,
+      canStartRecording,
+      canStartUpload,
+      statusMessage,
+      actionInProgress
+    };
+  }, [systemState, activeService]);
+
+  const updateSystemState = useCallback((newState: SystemState, service?: 'recording' | 'upload') => {
+    setSystemState(newState);
+    if (service) {
+      setActiveService(service);
+    } else if (newState === 'idle' || newState === 'completed') {
+      setActiveService('none');
+    }
+  }, []);
+
+  const resetSystem = useCallback(() => {
+    updateSystemState('idle');
+    setIsRecording(false);
+    setIsPaused(false);
+    setRecordingTime(0);
+    setIsProcessing(false);
+    setProcessingProgress(0);
+    setUploadStatus('ready');
+    setUploadProgress(0);
+    setUploadError('');
+    setProcessingStage('idle');
+  }, [updateSystemState]);
+
+  const handleServiceConflict = useCallback((attemptedService: 'recording' | 'upload') => {
+    const status = getSystemStatus();
+    if (!status.canStartRecording && attemptedService === 'recording') {
+      alert(`لا يمكن بدء التسجيل المباشر أثناء ${status.actionInProgress}. يرجى الانتظار حتى اكتمال العملية الحالية أو إلغاؤها.`);
+      return false;
+    }
+    if (!status.canStartUpload && attemptedService === 'upload') {
+      alert(`لا يمكن رفع ملف أثناء ${status.actionInProgress}. يرجى الانتظار حتى اكتمال العملية الحالية أو إلغاؤها.`);
+      return false;
+    }
+    return true;
+  }, [getSystemStatus]);
+
+  // حالات الواجهة
+  const [isDragOver, setIsDragOver] = useState(false);
+  const [showAdvancedSettings, setShowAdvancedSettings] = useState(false);
+  const [isOnlineMode, setIsOnlineMode] = useState(true);
+  const [currentTab, setCurrentTab] = useState("upload");
+  const [showGuidelinesModal, setShowGuidelinesModal] = useState(false);
+
+  // حالات التسجيل المتقدمة
+  const [recordingStatus, setRecordingStatus] = useState<'ready' | 'recording' | 'paused' | 'stopped' | 'processing'>('ready');
+  const [recordedBlob, setRecordedBlob] = useState<Blob | null>(null);
+  const [isNearTimeLimit, setIsNearTimeLimit] = useState(false);
+  const [microphonePermission, setMicrophonePermission] = useState<'unknown' | 'granted' | 'denied'>('unknown');
+  const [audioLevel, setAudioLevel] = useState(0);
+
+  // حالات رفع الملفات المتقدمة
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploadStatus, setUploadStatus] = useState<'ready' | 'uploading' | 'processing' | 'completed' | 'error'>('ready');
+  const [uploadError, setUploadError] = useState<string>('');
+  const [fileInfo, setFileInfo] = useState<{name: string, size: number, type: string, duration?: number} | null>(null);
+  const [convertedText, setConvertedText] = useState<string>('');
+
+  // ح����ات المعالجة المتقدمة للملفات الطويل��
+  const [processingStage, setProcessingStage] = useState<'idle' | 'validating' | 'extracting' | 'chunking' | 'transcribing' | 'assembling'>('idle');
+  const [chunksTotal, setChunksTotal] = useState(0);
+  const [chunksCompleted, setChunksCompleted] = useState(0);
+  const [estimatedTimeRemaining, setEstimatedTimeRemaining] = useState<number>(0);
+  const [jobId, setJobId] = useState<string>('');
+
+  // قوائم البيا��ات
+  const languages = [
+    { value: "auto", label: "الكشف التلقا��ي للغة", flag: "🌐", code: "auto", category: "auto" },
+
+    // اللغات العربية الأكثر استخداماً
+    { value: "ar", label: "العربية (فصحى)", flag: "🇸🇦", code: "ar-SA", category: "arabic" },
+    { value: "ar-eg", label: "العربية المص��ية", flag: "🇪🇬", code: "ar-EG", category: "arabic" },
+    { value: "ar-ae", label: "العربية الإماراتية", flag: "🇦🇪", code: "ar-AE", category: "arabic" },
+    { value: "ar-kw", label: "العربية الكويتية", flag: "🇰🇼", code: "ar-KW", category: "arabic" },
+    { value: "ar-lb", label: "العربية اللبنانية", flag: "🇱🇧", code: "ar-LB", category: "arabic" },
+    { value: "ar-ma", label: "��لعربية المغربية", flag: "🇲🇦", code: "ar-MA", category: "arabic" },
+    { value: "ar-jo", label: "العربية الأردنية", flag: "🇯🇴", code: "ar-JO", category: "arabic" },
+
+    // اللغات العالمية الرئيسية
+    { value: "en", label: "الإنجليزية (أمريكية)", flag: "🇺🇸", code: "en-US", category: "international" },
+    { value: "en-gb", label: "الإنجليزية البريطانية", flag: "🇬🇧", code: "en-GB", category: "international" },
+    { value: "fr", label: "الفرنسية", flag: "🇫🇷", code: "fr-FR", category: "international" },
+    { value: "es", label: "الإسبانية", flag: "🇪🇸", code: "es-ES", category: "international" },
+    { value: "de", label: "��لأل��انية", flag: "🇩🇪", code: "de-DE", category: "international" },
+    { value: "it", label: "الإيطالية", flag: "🇮🇹", code: "it-IT", category: "international" },
+    { value: "pt", label: "البرتغالية", flag: "🇧🇷", code: "pt-BR", category: "international" },
+    { value: "ru", label: "الروسية", flag: "🇷🇺", code: "ru-RU", category: "international" },
+
+    // اللغات الآسيوية
+    { value: "zh", label: "الصينية", flag: "🇨🇳", code: "zh-CN", category: "asian" },
+    { value: "ja", label: "اليابانية", flag: "🇯🇵", code: "ja-JP", category: "asian" },
+    { value: "ko", label: "الكورية", flag: "🇰🇷", code: "ko-KR", category: "asian" },
+    { value: "hi", label: "الهندية", flag: "🇮🇳", code: "hi-IN", category: "asian" },
+    { value: "th", label: "التايلاندية", flag: "🇹🇭", code: "th-TH", category: "asian" },
+    { value: "vi", label: "الفيتنامية", flag: "🇻🇳", code: "vi-VN", category: "asian" },
+
+    // لغات إقليمية أخرى
+    { value: "tr", label: "التركية", flag: "🇹🇷", code: "tr-TR", category: "regional" },
+    { value: "ur", label: "الأردية", flag: "🇵🇰", code: "ur-PK", category: "regional" },
+    { value: "fa", label: "الفارسية", flag: "🇮🇷", code: "fa-IR", category: "regional" },
+    { value: "he", label: "العبرية", flag: "🇮🇱", code: "he-IL", category: "regional" },
+    { value: "id", label: "الإندونيسية", flag: "🇮🇩", code: "id-ID", category: "regional" },
+    { value: "ms", label: "الماليزية", flag: "🇲🇾", code: "ms-MY", category: "regional" }
+  ];
+
+  const arabicDialects = [
+    { value: "auto", label: "كشف اللهجة تلقائياً" },
+    { value: "ar-SA", label: "السعودية (نجد)" },
+    { value: "ar-SA-hejaz", label: "السعودية (ال��جاز)" },
+    { value: "ar-SA-eastern", label: "السعو����ية (الشرقية)" },
+    { value: "ar-EG", label: "��لمصرية" },
+    { value: "ar-AE", label: "��لإماراتية" },
+    { value: "ar-KW", label: "الكويتية" },
+    { value: "ar-QA", label: "الق��رية" },
+    { value: "ar-BH", label: "البحرينية" },
+    { value: "ar-OM", label: "العمانية" },
+    { value: "ar-LB", label: "اللبنا����ية" },
+    { value: "ar-SY", label: "السورية" },
+    { value: "ar-JO", label: "الأردنية" },
+    { value: "ar-PS", label: "الفلسطينية" },
+    { value: "ar-IQ", label: "العراقية" },
+    { value: "ar-MA", label: "المغربية" },
+    { value: "ar-TN", label: "التو��سية" },
+    { value: "ar-DZ", label: "ا��جزائرية" },
+    { value: "ar-LY", label: "اللي��ية" },
+    { value: "ar-SD", label: "السودانية" }
+  ];
+
+  const speakerColors = [
+    "#3B82F6", "#EF4444", "#10B981", "#F59E0B",
+    "#8B5CF6", "#EC4899", "#06B6D4", "#84CC16",
+    "#F97316", "#6366F1", "#14B8A6", "#F59E0B"
+  ];
+
+  // 🌍 وظيفة اكتشاف اللغة الافتراضية بناءً على المتصفح
+  const getDefaultLanguage = useCallback(() => {
+    const browserLang = navigator.language.toLowerCase();
+
+    // تحديد اللغة بناءً على إعدادات المتصفح
+    if (browserLang.startsWith('ar')) {
+      return 'ar'; // العربية
+    } else if (browserLang.startsWith('en')) {
+      return 'en'; // الإنجليزية
+    } else if (browserLang.startsWith('fr')) {
+      return 'fr'; // الفرنسية
+    } else if (browserLang.startsWith('es')) {
+      return 'es'; // الإسبانية
+    } else if (browserLang.startsWith('de')) {
+      return 'de'; // الألمانية
+    } else if (browserLang.startsWith('zh')) {
+      return 'zh'; // الصينية
+    } else if (browserLang.startsWith('ja')) {
+      return 'ja'; // ال��ابانية
+    } else if (browserLang.startsWith('ko')) {
+      return 'ko'; // الكورية
+    }
+
+    // افتراضي: كشف تلقائي
+    return 'auto';
+  }, []);
+
+  // وظيفة التحقق من دعم اللغة
+  const isSupportedLanguage = useCallback((languageCode: string) => {
+    return languages.some(lang => lang.value === languageCode || lang.code === languageCode);
+  }, [languages]);
+
+  // وظيفة تحديث اللغة مع التحقق من الدعم
+  const updateLanguage = useCallback((selectedLanguage: string) => {
+    if (!isSupportedLanguage(selectedLanguage)) {
+      alert(`اللغة "${selectedLanguage}" غير مدعومة حالياً. سيتم استخدام الكشف التلقائي.`);
+      setTranscriptionSettings(prev => ({
+        ...prev,
+        language: 'auto',
+        autoDetectLanguage: true
+      }));
+      return false;
+    }
+
+    setTranscriptionSettings(prev => ({
+      ...prev,
+      language: selectedLanguage,
+      autoDetectLanguage: selectedLanguage === 'auto'
+    }));
+    return true;
+  }, [isSupportedLanguage]);
+
+  // و��ائف معالجة ا��ملفات
+  const handleDragOver = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    // ✨ منع السحب والإفلات إذا لم يكن مسم��حاً
+    if (getSystemStatus().canStartUpload) {
+      setIsDragOver(true);
+    }
+  }, [getSystemStatus]);
+
+  const handleDragLeave = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragOver(false);
+  }, []);
+
+  const handleDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragOver(false);
+
+    // ✨ فحص حالة النظام قبل معالجة الملف المسحوب
+    if (!handleServiceConflict('upload')) {
+      return;
+    }
+
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+      const file = files[0];
+      if (file.type.startsWith('audio/') || file.type.startsWith('video/')) {
+        setUploadedFile(file);
+        setAudioUrl(URL.createObjectURL(file));
+        // تحديث مرحلة الرفع
+        updateProcessingStage('upload', 100, true);
+      } else {
+        alert("يرجى اختيار ملف صوتي أو فيديو صالح");
+      }
+    }
+  }, [handleServiceConflict]);
+
+  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    // ✨ فحص حالة ا��نظام قبل بدء الرفع
+    if (!handleServiceConflict('upload')) {
+      event.target.value = "";
+      return;
+    }
+
+    if (event.target.files && event.target.files.length > 0) {
+      // التحقق من ��جود ��لف واحد فقط
+      if (event.target.files.length > 1) {
+        setUploadError("يُ��مح برف�� ملف واحد فقط في كل مرة.");
+        event.target.value = "";
+        return;
+      }
+
+      const file = event.target.files[0];
+
+      // تحديد الأ��واع المدعومة بدقة حسب المتطلبات
+      const allowedAudioTypes = ['audio/mp3', 'audio/wav', 'audio/flac', 'audio/mpeg'];
+      const allowedVideoTypes = ['video/mp4', 'video/avi', 'video/mov', 'video/quicktime', 'video/x-msvideo'];
+      const allAllowedTypes = [...allowedAudioTypes, ...allowedVideoTypes];
+
+      // التحقق من نوع الملف حسب extension أي��اً
+      const fileExtension = file.name.toLowerCase().split('.').pop();
+      const allowedExtensions = ['mp3', 'wav', 'flac', 'mp4', 'avi', 'mov'];
+
+      if (!allAllowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension || '')) {
+        setUploadError("نوع الملف غير ��دعوم. الأنواع المدعوم���: MP3, WAV, FLAC (للصوت) و MP4, AVI, MOV (للفيديو)");
+        event.target.value = "";
+        return;
+      }
+
+      // التحقق من حجم الملف (200 ��يجابايت للملفات الطويلة)
+      if (file.size > MAX_FILE_SIZE) {
+        setUploadError(`حجم الملف كبير جداً (${(file.size / 1024 / 1024).toFixed(2)} MB). ا��حد ال��قصى المسموح هو ${MAX_FILE_SIZE / 1024 / 1024} م��جابايت.`);
+        event.target.value = "";
+        return;
+      }
+
+      // حف�� معلومات الملف
+      setFileInfo({
+        name: file.name,
+        size: file.size,
+        type: file.type
+      });
+
+      try {
+        // ✨ تحديث حالة النظام لبدء الرفع
+        updateSystemState('uploading', 'upload');
+        setUploadStatus('uploading');
+        setUploadError('');
+        setUploadProgress(0);
+
+        // محاكاة رفع الملف مع مؤشر التقدم
+        await uploadFileWithProgress(file);
+
+      } catch (error: any) {
+        handleUploadError(error);
+        event.target.value = "";
+      }
+    }
+  };
+
+  // وظيفة رفع الملف مع مؤشر التقدم
+  const uploadFileWithProgress = async (file: File): Promise<void> => {
+    return new Promise((resolve, reject) => {
+      const formData = new FormData();
+      formData.append('audioFile', file);
+
+      // 🌍 إضافة معاملات اللغة للخادم
+      const selectedLanguage = languages.find(l => l.value === transcriptionSettings.language);
+      formData.append('language', transcriptionSettings.language);
+      formData.append('languageCode', selectedLanguage?.code || 'auto');
+      formData.append('autoDetect', transcriptionSettings.autoDetectLanguage.toString());
+
+      // إضافة معاملات اللهجة العربية إذا كانت مطلوبة
+      if (transcriptionSettings.language.startsWith('ar') && transcriptionSettings.dialect !== 'auto') {
+        formData.append('dialect', transcriptionSettings.dialect);
+      }
+
+      // إضافة معاملات تحويل إضاف��ة
+      formData.append('includeTimestamps', transcriptionSettings.includeTimestamps.toString());
+      formData.append('speakerDiarization', transcriptionSettings.speakerDiarization.toString());
+      formData.append('detectEmotions', transcriptionSettings.detectEmotions.toString());
+
+      const xhr = new XMLHttpRequest();
+
+      // مراقبة تقدم الرفع
+      xhr.upload.addEventListener('progress', (e) => {
+        if (e.lengthComputable) {
+          const percentComplete = (e.loaded / e.total) * 100;
+          setUploadProgress(percentComplete);
+        }
+      });
+
+      xhr.addEventListener('load', async () => {
+        if (xhr.status === 200) {
+          setUploadProgress(100);
+
+          try {
+            const response = JSON.parse(xhr.responseText);
+
+            if (response.success) {
+              const { data } = response;
+
+              // 🌍 التحقق من دعم اللغة المختارة
+              if (data.languageError) {
+                throw new Error(`اللغة "${transcriptionSettings.language}" غير مدعومة من قبل الخادم. ${data.languageError}`);
+              }
+
+              // تحديث اللغة المكتشفة إذا كانت متوفرة
+              if (data.detectedLanguage) {
+                setDetectedLanguage(data.detectedLanguage);
+              }
+              if (data.detectedDialect) {
+                setDetectedDialect(data.detectedDialect);
+              }
+
+              // تحديث معلومات الملف
+              setFileInfo({
+                name: data.originalFileName,
+                size: data.fileSize,
+                type: data.isVideo ? 'video/mp4' : 'audio/wav',
+                duration: data.duration
+              });
+
+              setUploadedFile(file);
+              setAudioUrl(URL.createObjectURL(file));
+
+              // إذا كان الملف أطول من 5 دق��ئق، ابدأ المعالجة المتقدمة
+              if (data.duration > CHUNK_DURATION) {
+                setJobId(data.jobId);
+                setChunksTotal(data.totalChunks);
+                setUploadStatus('processing');
+
+                // بدء مر��قبة حالة المعالجة
+                await monitorProcessingStatus(data.jobId);
+              } else {
+                // معالجة عادية للملفات القصيرة
+                setConvertedText(data.convertedText);
+                setUploadStatus('completed');
+                updateProcessingStage('upload', 100, true);
+              }
+
+              resolve();
+            } else {
+              reject(new Error(response.error || 'فشل في المعالجة'));
+            }
+          } catch (error) {
+            reject(error);
+          }
+        } else {
+          reject(new Error(`فشل الرفع: ${xhr.status}`));
+        }
+      });
+
+      xhr.addEventListener('error', () => {
+        handleUploadError('فشل في الاتصال بالخاد��');
+        reject(new Error('فشل في الاتصال'));
+      });
+
+      // إرسال الطلب إلى الخادم مع رأس المصادقة
+      xhr.open('POST', '/api/upload-audio');
+
+      // إ��افة رأس المصادقة إذا كان متوفراً
+      const token = localStorage.getItem('authToken');
+      if (token) {
+        xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+      }
+
+      xhr.send(formData);
+    });
+  };
+
+  // مراقبة حالة المعالجة للملفات الطويلة
+  const monitorProcessingStatus = async (jobId: string): Promise<void> => {
+    const startTime = Date.now();
+
+    const checkStatus = async (): Promise<void> => {
+      try {
+        const response = await fetch(`/api/processing-status/${jobId}`, {
+          headers: {
+            'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+          }
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          const { status, stage, chunksCompleted, totalChunks, estimatedRemaining, finalText } = result.data;
+
+          setProcessingStage(stage);
+          setChunksCompleted(chunksCompleted || 0);
+          setChunksTotal(totalChunks || 0);
+
+          // حساب التقدم العام
+          const stageProgress = chunksCompleted && totalChunks ? (chunksCompleted / totalChunks) * 100 : 0;
+          setProcessingProgress(stageProgress);
+
+          // تقدير ��لوقت المتبقي
+          if (estimatedRemaining) {
+            setEstimatedTimeRemaining(estimatedRemaining);
+          } else if (chunksCompleted && totalChunks) {
+            const elapsed = Date.now() - startTime;
+            const remaining = (elapsed / chunksCompleted) * (totalChunks - chunksCompleted);
+            setEstimatedTimeRemaining(Math.round(remaining / 1000));
+          }
+
+          if (status === 'completed') {
+            setConvertedText(finalText || '');
+            setUploadStatus('completed');
+            setProcessingStage('idle');
+            updateProcessingStage('upload', 100, true);
+          } else if (status === 'failed') {
+            throw new Error(result.error || 'فشل في المع���لج��');
+          } else {
+            // استمرار ��لمراقبة ك�� 3 ثوان
+            setTimeout(checkStatus, 3000);
+          }
+        } else {
+          throw new Error(result.error || 'فشل في جلب حالة المعالجة');
+        }
+      } catch (error) {
+        handleUploadError(error);
+      }
+    };
+
+    await checkStatus();
+  };
+
+  // معالجة أخطاء الشبكة والخاد��
+  // تح��يد رسالة مرحلة المعالجة
+  const getProcessingStageMessage = (): string => {
+    switch (processingStage) {
+      case 'validating':
+        return 'جاري التحقق من ��لملف...';
+      case 'extracting':
+        return 'جاري استخراج ��لصوت من الفيديو...';
+      case 'chunking':
+        return 'جاري تقسيم الملف إلى قطع...';
+      case 'transcribing':
+        return `جاري تحويل القطعة ${chunksCompleted + 1} من ${chunksTotal}...`;
+      case 'assembling':
+        return 'جاري تجمي�� النص النهائي...';
+      default:
+        return fileInfo?.type.startsWith('video/') ? 'جاري استخراج الصوت ��تحويله...' : 'جاري تحويل الصوت إلى نص...';
+    }
+  };
+
+  const handleUploadError = (error: any) => {
+    let errorMessage = "��دث خطأ غير متوق��";
+
+    if (error.message) {
+      errorMessage = error.message;
+    } else if (typeof error === 'string') {
+      errorMessage = error;
+    }
+
+    // ✨ تحديث حال�� النظام ع��د حدوث خطأ
+    updateSystemState('error');
+    setUploadError(errorMessage);
+    setUploadStatus('error');
+    setProcessingStage('idle');
+
+    // تنظيف البيانات
+    setFileInfo(null);
+    setConvertedText('');
+    setChunksTotal(0);
+    setChunksCompleted(0);
+    setProcessingProgress(0);
+  };
+
+  // مراقبة مستوى الصوت
+  const monitorAudioLevel = useCallback((stream: MediaStream) => {
+    try {
+      audioContextRef.current = new AudioContext();
+      analyserRef.current = audioContextRef.current.createAnalyser();
+      const source = audioContextRef.current.createMediaStreamSource(stream);
+      source.connect(analyserRef.current);
+
+      analyserRef.current.fftSize = 256;
+      const bufferLength = analyserRef.current.frequencyBinCount;
+      const dataArray = new Uint8Array(bufferLength);
+
+      const updateLevel = () => {
+        if (analyserRef.current && recordingStatus === 'recording') {
+          analyserRef.current.getByteFrequencyData(dataArray);
+          const average = dataArray.reduce((sum, value) => sum + value, 0) / bufferLength;
+          setAudioLevel(average / 255 * 100);
+          animationFrameRef.current = requestAnimationFrame(updateLevel);
+        }
+      };
+
+      updateLevel();
+    } catch (error) {
+      console.error('Audio monitoring error:', error);
+    }
+  }, [recordingStatus]);
+
+  // وظائف التسجيل المتقدمة
+  const startRecording = useCallback(async () => {
+    // ✨ فحص حالة النظام قب�� بدء التسجيل
+    if (!handleServiceConflict('recording')) {
+      return;
+    }
+
+    try {
+      // التحقق من توفر دعم الوسائط المتعددة
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error('MediaDevices API not supported');
+      }
+
+      // التحقق من استخدام HTTPS (مطلوب لمعظم المتصفحات الحديثة)
+      if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
+        console.warn('HTTPS is required for microphone access in most browsers');
+      }
+
+      // التحقق من توفر أجهزة الصوت
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const audioInputDevices = devices.filter(device => device.kind === 'audioinput');
+
+        if (audioInputDevices.length === 0) {
+          throw new Error('No audio input devices found');
+        }
+      } catch (enumError) {
+        console.warn('Could not enumerate devices:', enumError);
+        // نتابع في حالة فش�� تعداد الأجهزة، ربما يكون الميكروفون متاحاً
+      }
+
+      // ✨ تحديث حالة النظام لبدء التسجيل
+      updateSystemState('recording', 'recording');
+
+      // طلب صلاحية الميكروفون مع خيارات احتياطية
+      let stream;
+      try {
+        // محاولة الحصول على الصوت بالإعدادات المتقدمة
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: audioSettings.enhanceAudio,
+            noiseSuppression: audioSettings.removeNoise,
+            autoGainControl: true,
+            sampleRate: 44100,
+            channelCount: 1
+          }
+        });
+      } catch (advancedError) {
+        console.warn('Advanced audio settings failed, trying basic settings:', advancedError);
+        // محاولة احتياطية بإعدادات أساسية
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: true
+        });
+      }
+
+      setMicrophonePermission('granted');
+
+      // إعداد MediaRecorder مع جودة محسنة
+      const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+        ? 'audio/webm;codecs=opus'
+        : MediaRecorder.isTypeSupported('audio/mp4')
+        ? 'audio/mp4'
+        : 'audio/webm';
+
+      mediaRecorderRef.current = new MediaRecorder(stream, {
+        mimeType,
+        audioBitsPerSecond: 128000 // 128 kbps للحصول على ملف أقل م�� 10MB
+      });
+
+      audioChunksRef.current = [];
+
+      mediaRecorderRef.current.ondataavailable = (event) => {
+        if (event.data.size > 0) {
+          audioChunksRef.current.push(event.data);
+        }
+      };
+
+      mediaRecorderRef.current.onstop = () => {
+        const audioBlob = new Blob(audioChunksRef.current, { type: mimeType });
+
+        // التحقق من حجم الملف
+        if (audioBlob.size > MAX_FILE_SIZE) {
+          alert(`حجم الملف كبير جداً (${(audioBlob.size / 1024 / 1024).toFixed(2)} MB). يُرجى تسجيل مقطع أقصر.`);
+          return;
+        }
+
+        setRecordedBlob(audioBlob);
+        setAudioUrl(URL.createObjectURL(audioBlob));
+        setUploadedFile(new File([audioBlob], 'recording.webm', { type: mimeType }));
+        setRecordingStatus('stopped');
+
+        // تن��يف الموارد
+        stream.getTracks().forEach(track => track.stop());
+        if (audioContextRef.current) {
+          audioContextRef.current.close();
+        }
+        if (animationFrameRef.current) {
+          cancelAnimationFrame(animationFrameRef.current);
+        }
+
+        updateProcessingStage('upload', 100, true);
+        alert(`تم الانتهاء من التسجيل بنجاح!\nالمدة: ${formatTime(recordingTime)}\nحجم الملف: ${(audioBlob.size / 1024 / 1024).toFixed(2)} MB`);
+      };
+
+      // بدء التسجيل
+      mediaRecorderRef.current.start(1000);
+      setIsRecording(true);
+      setRecordingStatus('recording');
+      setRecordingTime(0);
+      setIsNearTimeLimit(false);
+
+      // بدء مر��قبة مستوى الصوت
+      monitorAudioLevel(stream);
+
+      // عداد التسجيل مع فح�� الحد الزمني
+      recordingIntervalRef.current = setInterval(() => {
+        setRecordingTime((prev) => {
+          const newTime = prev + 1;
+
+          // تحذير عند الاقتراب من الحد الأقص��
+          if (newTime === WARNING_TIME) {
+            setIsNearTimeLimit(true);
+            alert("تحذ��ر: بقي دقيقة واحدة فقط قبل إيقاف التسجيل ��لقائياً!");
+          }
+
+          // إيقاف التسجيل ت��قائياً عند الوصول للحد الأقصى
+          if (newTime >= MAX_RECORDING_DURATION) {
+            stopRecording();
+            alert("تم إيقاف التسجيل تلقائياً بعد الوصول للحد الأقصى (30 دقيقة).");
+            return MAX_RECORDING_DURATION;
+          }
+
+          return newTime;
+        });
+      }, 1000);
+
+    } catch (error: any) {
+      // ✨ تحديث حالة النظام عند حدوث خطأ
+      updateSystemState('error');
+      setMicrophonePermission('denied');
+
+      console.error('Recording error:', error);
+
+      // معالجة تفصيلية للأخطاء المختلفة
+      if (error.name === 'NotAllowedError') {
+        alert("تم رفض الإذن للوصول إلى الميكروفون. يُرجى السماح بالوصول من إعدادات المتصفح.");
+      } else if (error.name === 'NotFoundError' || error.message === 'No audio input devices found') {
+        alert("لم يتم العثور على ميكروفون. يُرجى:\n• التأكد من توصيل ميكروفون بالجهاز\n• فحص إعدادات الصوت في النظام\n• إعادة تشغيل المتصفح");
+      } else if (error.name === 'NotReadableError') {
+        alert("الميكروفون مستخدم من تطبيق آخر. يُرجى إغلاق التطبيقات الأخرى والمحاولة مرة أخرى.");
+      } else if (error.name === 'OverconstrainedError') {
+        alert("إعدادات الصوت المطلوبة غير مدعومة. سيتم المحاولة بإعدادات أساسية.");
+      } else if (error.message === 'MediaDevices API not supported') {
+        const isHttps = location.protocol === 'https:' || location.hostname === 'localhost';
+        const httpsMessage = !isHttps ? '\n• تأكد من استخدام HTTPS (مطلوب للميكروفون)' : '';
+        alert(`متصفحك لا يدعم تسجيل الصوت أو الموقع غير آمن. يُرجى:${httpsMessage}\n• استخدام متصفح حديث مثل Chrome أو Firefox\n• تحديث المتصفح لأحدث إصدار`);
+      } else if (error.name === 'AbortError') {
+        alert("تم إلغاء طلب الوصول للميكروفون. يُرجى المحاولة مرة أخرى.");
+      } else {
+        alert(`فشل في بدء التسجيل: ${error.message || 'خطأ غير معروف'}\nيُرجى المحاولة مرة أخرى أو التواصل مع الدعم الفني.`);
+      }
+    }
+  }, [audioSettings, recordingTime, monitorAudioLevel]);
+
+  // دالة فحص الأجهزة المتاحة
+  const checkAvailableDevices = useCallback(async () => {
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
+        console.warn('Device enumeration not supported');
+        return [];
+      }
+
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const audioInputDevices = devices.filter(device => device.kind === 'audioinput');
+
+      console.log('Available audio input devices:', audioInputDevices);
+      return audioInputDevices;
+    } catch (error) {
+      console.error('Error enumerating devices:', error);
+      return [];
+    }
+  }, []);
+
+  // دالة اختبار الميكروفون
+  const testMicrophone = useCallback(async () => {
+    try {
+      const devices = await checkAvailableDevices();
+      if (devices.length === 0) {
+        alert("لم يتم العثور على أي ميكروفون متصل بالجهاز.");
+        return;
+      }
+
+      // اختبار سريع للميكروفون
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach(track => track.stop());
+
+      alert(`تم العثور على ${devices.length} ميكروفون متاح.\nالميكروفون يعمل بشكل صحيح!`);
+    } catch (error: any) {
+      console.error('Microphone test failed:', error);
+      if (error.name === 'NotAllowedError') {
+        alert("يُرجى السماح بالوصول للميكروفون لإ��راء الاختبار.");
+      } else if (error.name === 'NotFoundError') {
+        alert("لم يتم العثور على ميكروفون. يُرجى التحقق من توصيله بالجهاز.");
+      } else {
+        alert(`فشل اختبار الميكروفون: ${error.message}`);
+      }
+    }
+  }, [checkAvailableDevices]);
+
+  const pauseRecording = useCallback(() => {
+    if (mediaRecorderRef.current && recordingStatus === 'recording') {
+      mediaRecorderRef.current.pause();
+      setRecordingStatus('paused');
+      if (recordingIntervalRef.current) {
+        clearInterval(recordingIntervalRef.current);
+      }
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
+    }
+  }, [recordingStatus]);
+
+  const resumeRecording = useCallback(() => {
+    if (mediaRecorderRef.current && recordingStatus === 'paused') {
+      mediaRecorderRef.current.resume();
+      setRecordingStatus('recording');
+
+      // استئناف العداد
+      recordingIntervalRef.current = setInterval(() => {
+        setRecordingTime((prev) => {
+          const newTime = prev + 1;
+
+          if (newTime === WARNING_TIME) {
+            setIsNearTimeLimit(true);
+            alert("تحذير: بقي دقيقة واحدة فقط قبل إيقاف ال��سجيل تلقائياً!");
+          }
+
+          if (newTime >= MAX_RECORDING_DURATION) {
+            stopRecording();
+            alert("تم إيقاف التسجيل تلقائياً بعد الوصول للحد الأقصى (30 دقيقة).");
+            return MAX_RECORDING_DURATION;
+          }
+
+          return newTime;
+        });
+      }, 1000);
+    }
+  }, [recordingStatus]);
+
+  const stopRecording = useCallback(() => {
+    if (mediaRecorderRef.current && (recordingStatus === 'recording' || recordingStatus === 'paused')) {
+      // ✨ تح��يث حالة النظام إلى معالجة
+      updateSystemState('processing', 'recording');
+
+      mediaRecorderRef.current.stop();
+      setIsRecording(false);
+      setRecordingStatus('processing');
+
+      if (recordingIntervalRef.current) {
+        clearInterval(recordingIntervalRef.current);
+      }
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
+    }
+  }, [recordingStatus, updateSystemState]);
+
+  const discardRecording = useCallback(() => {
+    if (recordedBlob) {
+      URL.revokeObjectURL(audioUrl);
+    }
+    setRecordedBlob(null);
+    setAudioUrl("");
+    setUploadedFile(null);
+    setRecordingTime(0);
+    setRecordingStatus('ready');
+    setIsNearTimeLimit(false);
+    setAudioLevel(0);
+
+    if (recordingIntervalRef.current) {
+      clearInterval(recordingIntervalRef.current);
+    }
+
+    // ✨ إعادة تعيين حالة النظام
+    updateSystemState('idle');
+  }, [recordedBlob, audioUrl, updateSystemState]);
+
+  // ✨ وظيفة إلغاء ش��ملة للعملية النشطة
+  const cancelActiveProcess = useCallback(() => {
+    const status = getSystemStatus();
+
+    if (status.state === 'recording') {
+      // إيقاف التسجيل
+      if (mediaRecorderRef.current && recordingStatus !== 'stopped') {
+        mediaRecorderRef.current.stop();
+      }
+      discardRecording();
+    } else if (status.state === 'uploading' || status.state === 'processing') {
+      // إلغاء رفع/معالجة الملف
+      setUploadedFile(null);
+      setUploadProgress(0);
+      setUploadStatus('ready');
+      setUploadError('');
+      setFileInfo(null);
+      setConvertedText('');
+      if (audioUrl) {
+        URL.revokeObjectURL(audioUrl);
+        setAudioUrl('');
+      }
+    }
+
+    // إعادة تعيين النظام بالكامل
+    resetSystem();
+
+    alert('تم إلغاء العملية بنجاح');
+  }, [getSystemStatus, recordingStatus, discardRecording, resetSystem, audioUrl]);
+
+  // وظائف مع��لجة ��لتحويل المتقدمة
+  const updateProcessingStage = (stageId: string, progress: number, completed: boolean = false) => {
+    setProcessingStages(prev => prev.map(stage => 
+      stage.id === stageId 
+        ? { ...stage, progress, isActive: !completed, isCompleted: completed }
+        : stage
+    ));
+  };
+
+  const processTranscription = useCallback(async () => {
+    if (!uploadedFile) {
+      alert("يرجى اختيار ملف أو تسجيل مقطع صوتي أولا��.");
+      return;
+    }
+
+    // ✨ تحد��ث حالة النظام للمعالجة
+    updateSystemState('processing', activeService);
+    setIsProcessing(true);
+    setProcessingProgress(0);
+    setTranscriptionSegments([]);
+    setEditableText("");
+    setCurrentTab("processing");
+
+    try {
+      // مرحل�� 1: م��الجة أو��ي��
+      updateProcessingStage('preprocessing', 0, false);
+      await simulateProcessingStage('preprocessing', 2000);
+      updateProcessingStage('preprocessing', 100, true);
+
+      // مرحلة 2: كشف اللغة
+      updateProcessingStage('language_detection', 0, false);
+      await simulateProcessingStage('language_detection', 1500);
+      
+      // محاكاة كشف ��للغة
+      if (transcriptionSettings.autoDetectLanguage) {
+        setDetectedLanguage("ar-SA");
+        if (transcriptionSettings.autoDetectDialect) {
+          setDetectedDialect("ar-SA-najd");
+        }
+      }
+      updateProcessingStage('language_detection', 100, true);
+
+      // مرحلة 3: تمييز المت��دثين
+      if (transcriptionSettings.speakerDiarization) {
+        updateProcessingStage('speaker_diarization', 0, false);
+        await simulateProcessingStage('speaker_diarization', 2500);
+        
+        // ��حاكاة ��مييز المتحدثين
+        const mockSpeakers: Speaker[] = [
+          {
+            id: "speaker1",
+            name: "المتحدث الأول",
+            color: speakerColors[0],
+            confidence: 0.95,
+            totalDuration: 45,
+            segments: []
+          },
+          {
+            id: "speaker2", 
+            name: "المتحدث الثاني",
+            color: speakerColors[1],
+            confidence: 0.88,
+            totalDuration: 30,
+            segments: []
+          }
+        ];
+        setSpeakers(mockSpeakers);
+        updateProcessingStage('speaker_diarization', 100, true);
+      }
+
+      // مرحلة 4: التحويل إلى نص
+      updateProcessingStage('transcription', 0, false);
+      await simulateProcessingStage('transcription', 3000);
+      
+      // محاكاة النت���ئج
+      const mockSegments: TranscriptionSegment[] = [
+        {
+          id: "seg1",
+          start: 0,
+          end: 15,
+          text: "مرحباً بكم في خدمة تحويل الصوت إلى نص ��لمتطورة",
+          speaker: "speaker1",
+          confidence: 0.95,
+          words: [
+            { word: "مرحباً", start: 0, end: 1.2, confidence: 0.98, speaker: "speaker1" },
+            { word: "بكم", start: 1.2, end: 1.8, confidence: 0.94, speaker: "speaker1" }
+          ]
+        },
+        {
+          id: "seg2",
+          start: 15,
+          end: 30,
+          text: "هذه خدمة ذكاء اصطناعي متقدمة تدعم جميع اللغات",
+          speaker: "speaker2",
+          confidence: 0.88,
+          words: []
+        },
+        {
+          id: "seg3", 
+          start: 30,
+          end: 45,
+          text: "النظام يدع�� تحسين جودة ���لصوت وإزالة التشو��ش تلقائ��اً",
+          speaker: "speaker1",
+          confidence: 0.92,
+          words: []
+        }
+      ];
+
+      setTranscriptionSegments(mockSegments);
+      updateProcessingStage('transcription', 100, true);
+
+      // مرحلة 5: معالجة نهائية
+      updateProcessingStage('postprocessing', 0, false);
+      await simulateProcessingStage('postprocessing', 1000);
+      
+      const fullText = mockSegments.map(seg => seg.text).join('\n\n');
+      setEditableText(fullText);
+      setOverallConfidence(92);
+      
+      updateProcessingStage('postprocessing', 100, true);
+      setCurrentTab("results");
+
+      // ✨ تحديث حالة النظام ��لاكتمال
+      updateSystemState('completed');
+      
+    } catch (error) {
+      alert("حدث خ��أ أثناء المعالجة. يرج�� المحاولة مرة أخرى.");
+    } finally {
+      setIsProcessing(false);
+      setTimeout(() => setProcessingProgress(0), 1000);
+    }
+  }, [uploadedFile, transcriptionSettings, audioSettings, updateSystemState, activeService]);
+
+  const simulateProcessingStage = (stageId: string, duration: number) => {
+    return new Promise<void>((resolve) => {
+      const steps = 20;
+      const stepDuration = duration / steps;
+      let currentStep = 0;
+
+      const interval = setInterval(() => {
+        currentStep++;
+        const progress = (currentStep / steps) * 100;
+        updateProcessingStage(stageId, progress);
+        
+        if (currentStep >= steps) {
+          clearInterval(interval);
+          resolve();
+        }
+      }, stepDuration);
+    });
+  };
+
+  // وظائف تشغيل الصو�� مع التزامن
+  const playAudio = useCallback(() => {
+    if (audioPlayerRef.current) {
+      if (isPlaying) {
+        audioPlayerRef.current.pause();
+      } else {
+        audioPlayerRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  }, [isPlaying]);
+
+  const seekToTime = (time: number) => {
+    if (audioPlayerRef.current) {
+      audioPlayerRef.current.currentTime = time;
+      setCurrentPlayTime(time);
+    }
+  };
+
+  const jumpToSegment = (segment: TranscriptionSegment) => {
+    seekToTime(segment.start);
+    setSelectedSegment(segment.id);
+  };
+
+  // وظائف التحرير المتقدم��
+  const editSegment = (segmentId: string, newText: string) => {
+    setTranscriptionSegments(prev => 
+      prev.map(seg => 
+        seg.id === segmentId 
+          ? { ...seg, text: newText, isEdited: true }
+          : seg
+      )
+    );
+    
+    // تحديث ��لنص الكامل
+    const updatedText = transcriptionSegments.map(seg => 
+      seg.id === segmentId ? newText : seg.text
+    ).join('\n\n');
+    setEditableText(updatedText);
+  };
+
+  const resetSegment = (segmentId: string) => {
+    // إعادة تعيين النص الأصلي (يمكن تخزينه في originalText)
+    // هذا مثال بسيط
+    const originalSegments = transcriptionSegments;
+    setTranscriptionSegments(originalSegments);
+  };
+
+  // وظائف الت��دير الم��قدمة
+  const exportTranscription = useCallback((format: string) => {
+    const settings = exportSettings;
+    let content = "";
+    let filename = "";
+    let mimeType = "";
+
+    switch (format) {
+      case 'txt':
+        content = generateTxtExport(settings);
+        filename = 'transcription.txt';
+        mimeType = 'text/plain;charset=utf-8';
+        break;
+      case 'srt':
+        content = generateSrtExport(settings);
+        filename = 'transcription.srt';
+        mimeType = 'text/plain;charset=utf-8';
+        break;
+      case 'vtt':
+        content = generateVttExport(settings);
+        filename = 'transcription.vtt';
+        mimeType = 'text/vtt;charset=utf-8';
+        break;
+      case 'json':
+        content = generateJsonExport(settings);
+        filename = 'transcription.json';
+        mimeType = 'application/json;charset=utf-8';
+        break;
+      default:
+        content = editableText;
+        filename = 'transcription.txt';
+        mimeType = 'text/plain;charset=utf-8';
+    }
+
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [transcriptionSegments, exportSettings, editableText]);
+
+  const generateTxtExport = (settings: ExportSettings) => {
+    let content = "";
+    
+    transcriptionSegments.forEach((segment, index) => {
+      if (settings.includeSpeakers && segment.speaker) {
+        const speaker = speakers.find(s => s.id === segment.speaker);
+        content += `[${speaker?.name || segment.speaker}]: `;
+      }
+      
+      if (settings.includeTimestamps) {
+        content += `[${formatTime(segment.start)} - ${formatTime(segment.end)}] `;
+      }
+      
+      content += segment.text;
+      
+      if (settings.includeConfidence) {
+        content += ` (دقة: ${Math.round(segment.confidence * 100)}%)`;
+      }
+      
+      content += "\n\n";
+    });
+    
+    return content;
+  };
+
+  const generateSrtExport = (settings: ExportSettings) => {
+    let content = "";
+    
+    transcriptionSegments.forEach((segment, index) => {
+      content += `${index + 1}\n`;
+      content += `${formatSrtTime(segment.start)} --> ${formatSrtTime(segment.end)}\n`;
+      
+      if (settings.includeSpeakers && segment.speaker) {
+        const speaker = speakers.find(s => s.id === segment.speaker);
+        content += `<v ${speaker?.name || segment.speaker}>`;
+      }
+      
+      content += segment.text;
+      
+      if (settings.includeSpeakers && segment.speaker) {
+        content += `</v>`;
+      }
+      
+      content += "\n\n";
+    });
+    
+    return content;
+  };
+
+  const generateVttExport = (settings: ExportSettings) => {
+    let content = "WEBVTT\n\n";
+    
+    transcriptionSegments.forEach((segment, index) => {
+      content += `${formatSrtTime(segment.start)} --> ${formatSrtTime(segment.end)}\n`;
+      
+      if (settings.includeSpeakers && segment.speaker) {
+        const speaker = speakers.find(s => s.id === segment.speaker);
+        content += `<v ${speaker?.name || segment.speaker}>`;
+      }
+      
+      content += segment.text;
+      
+      if (settings.includeSpeakers && segment.speaker) {
+        content += `</v>`;
+      }
+      
+      content += "\n\n";
+    });
+    
+    return content;
+  };
+
+  const generateJsonExport = (settings: ExportSettings) => {
+    const data = {
+      metadata: {
+        language: detectedLanguage || transcriptionSettings.language,
+        dialect: detectedDialect || transcriptionSettings.dialect,
+        confidence: overallConfidence,
+        duration: audioDuration,
+        speakers: speakers.length,
+        segments: transcriptionSegments.length,
+        exportSettings: settings,
+        exportDate: new Date().toISOString()
+      },
+      speakers: speakers,
+      segments: transcriptionSegments,
+      fullText: editableText
+    };
+    
+    return JSON.stringify(data, null, 2);
+  };
+
+  // وظائ�� مساعدة
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
+  };
+
+  const formatSrtTime = (seconds: number) => {
+    const hours = Math.floor(seconds / 3600);
+    const mins = Math.floor((seconds % 3600) / 60);
+    const secs = Math.floor(seconds % 60);
+    const ms = Math.floor((seconds % 1) * 1000);
+    return `${hours.toString().padStart(2, "0")}:${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")},${ms.toString().padStart(3, "0")}`;
+  };
+
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text);
+    alert("تم نسخ النص بنجاح!");
+  };
+
+  // تنظيف الذ��كرة
+  useEffect(() => {
+    return () => {
+      if (recordingIntervalRef.current) {
+        clearInterval(recordingIntervalRef.current);
+      }
+      if (audioUrl) {
+        URL.revokeObjectURL(audioUrl);
+      }
+    };
+  }, [audioUrl]);
+
+  // 🌍 تحديث اللغة الافتراضية عند تحميل المكون
+  useEffect(() => {
+    const defaultLang = getDefaultLanguage();
+    if (defaultLang !== 'auto' && transcriptionSettings.language === 'auto') {
+      setTranscriptionSettings(prev => ({
+        ...prev,
+        language: defaultLang,
+        autoDetectLanguage: false
+      }));
+    }
+  }, [getDefaultLanguage]);
+
+  // تحديث مؤشر التشغيل
+  useEffect(() => {
+    if (audioPlayerRef.current) {
+      const audio = audioPlayerRef.current;
+      
+      const updateTime = () => {
+        setCurrentPlayTime(audio.currentTime);
+      };
+      
+      const handleLoadedMetadata = () => {
+        setAudioDuration(audio.duration);
+      };
+      
+      const handleEnded = () => {
+        setIsPlaying(false);
+      };
+      
+      audio.addEventListener('timeupdate', updateTime);
+      audio.addEventListener('loadedmetadata', handleLoadedMetadata);
+      audio.addEventListener('ended', handleEnded);
+      
+      return () => {
+        audio.removeEventListener('timeupdate', updateTime);
+        audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
+        audio.removeEventListener('ended', handleEnded);
+      };
+    }
+  }, [audioUrl]);
+
+  return (
+    <div className="min-h-screen bg-slate-50 p-4">
+      {/* Header متطور */}
+      <div className="text-center mb-8">
+
+        
+        <h1 className="text-4xl font-bold text-blue-600 mb-2">
+          تحويل ا��صوت ��الفيديو إلى نص
+        </h1>
+        <p className="text-gray-600 dark:text-gray-300 text-lg">
+          خدمة ذكاء اصطناعي متطورة مع كشف اللغة، تمييز المتحدثين، والتزامن الصوت��
+        </p>
+
+        {/* ✨ شريط حالة النظام الشامل */}
+        <div className="mt-4 mb-6 max-w-4xl mx-auto">
+          <div className={`p-4 rounded-xl border-2 transition-all duration-300 ${
+            systemState === 'idle'
+              ? 'bg-green-50 border-green-200 dark:bg-green-900/20 dark:border-green-700'
+              : systemState === 'error'
+              ? 'bg-red-50 border-red-200 dark:bg-red-900/20 dark:border-red-700'
+              : systemState === 'completed'
+              ? 'bg-blue-50 border-blue-200 dark:bg-blue-900/20 dark:border-blue-700'
+              : 'bg-yellow-50 border-yellow-200 dark:bg-yellow-900/20 dark:border-yellow-700'
+          }`}>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className={`w-3 h-3 rounded-full animate-pulse ${
+                  systemState === 'idle' ? 'bg-green-500' :
+                  systemState === 'error' ? 'bg-red-500' :
+                  systemState === 'completed' ? 'bg-blue-500' : 'bg-yellow-500'
+                }`}></div>
+                <span className={`font-medium ${
+                  systemState === 'idle' ? 'text-green-800 dark:text-green-200' :
+                  systemState === 'error' ? 'text-red-800 dark:text-red-200' :
+                  systemState === 'completed' ? 'text-blue-800 dark:text-blue-200' :
+                  'text-yellow-800 dark:text-yellow-200'
+                }`}>
+                  {getSystemStatus().statusMessage}
+                </span>
+              </div>
+
+              {/* زر الإلغاء */}
+              {(systemState === 'recording' || systemState === 'uploading' || systemState === 'processing') && (
+                <Button
+                  onClick={cancelActiveProcess}
+                  variant="outline"
+                  size="sm"
+                  className="bg-white/80 hover:bg-white border-gray-300 text-gray-700 hover:text-red-600 hover:border-red-300"
+                >
+                  <X className="h-4 w-4 mr-1" />
+                  إلغاء العملية
+                </Button>
+              )}
+
+              {/* زر إعادة التعيين عند الخطأ */}
+              {systemState === 'error' && (
+                <Button
+                  onClick={resetSystem}
+                  variant="outline"
+                  size="sm"
+                  className="bg-white/80 hover:bg-white border-gray-300 text-gray-700 hover:text-green-600 hover:border-green-300"
+                >
+                  <RotateCcw className="h-4 w-4 mr-1" />
+                  إعادة المحاولة
+                </Button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* 🌍 اختيار اللغة البارز */}
+        <div className="max-w-2xl mx-auto mb-6">
+          <div className="bg-white dark:bg-gray-800 rounded-xl border-2 border-blue-200 dark:border-blue-700 p-4 shadow-lg">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="flex-shrink-0">
+                <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
+                  <Globe className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                </div>
+              </div>
+              <div className="flex-1">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">اختر لغة المحتوى المنطوق</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">حدد اللغة المستخدمة في الملف الصوتي أو التسجيل لضمان أفضل دقة في التحويل</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* اختيار اللغة الرئيسية */}
+              <div className="space-y-2">
+                <Label className="text-sm font-medium text-gray-700 dark:text-gray-300">اللغة ��لرئيسية</Label>
+                <Select
+                  value={transcriptionSettings.language}
+                  onValueChange={(value) =>
+                    setTranscriptionSettings(prev => ({
+                      ...prev,
+                      language: value,
+                      autoDetectLanguage: value === 'auto'
+                    }))
+                  }
+                >
+                  <SelectTrigger className="h-11 border-2 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="max-h-60">
+                    {languages.map((lang) => (
+                      <SelectItem key={lang.value} value={lang.value}>
+                        <div className="flex items-center gap-2">
+                          <span className="text-lg">{lang.flag}</span>
+                          <span className="font-medium">{lang.label}</span>
+                        </div>
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* اختيار اللهجة العربية */}
+              {transcriptionSettings.language.startsWith('ar') && transcriptionSettings.language !== 'auto' && (
+                <div className="space-y-2">
+                  <Label className="text-sm font-medium text-gray-700 dark:text-gray-300">اللهجة العرب��ة</Label>
+                  <Select
+                    value={transcriptionSettings.dialect}
+                    onValueChange={(value) =>
+                      setTranscriptionSettings(prev => ({
+                        ...prev,
+                        dialect: value,
+                        autoDetectDialect: value === 'auto'
+                      }))
+                    }
+                  >
+                    <SelectTrigger className="h-11 border-2 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="max-h-60">
+                      {arabicDialects.map((dialect) => (
+                        <SelectItem key={dialect.value} value={dialect.value}>
+                          {dialect.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+            </div>
+
+            {/* مؤشر اللغة المختارة */}
+            <div className="mt-3 flex items-center gap-2 p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+              <div className="flex items-center gap-1">
+                {transcriptionSettings.language !== 'auto' && (
+                  <span className="text-lg">
+                    {languages.find(l => l.value === transcriptionSettings.language)?.flag}
+                  </span>
+                )}
+                <span className="text-sm font-medium text-blue-700 dark:text-blue-300">
+                  {transcriptionSettings.language === 'auto'
+                    ? 'سيتم الكشف التلقائي عن اللغة'
+                    : `الل��ة المختارة: ${languages.find(l => l.value === transcriptionSettings.language)?.label}`
+                  }
+                </span>
+              </div>
+            </div>
+
+            {/* 🚀 أزرار اللغات السريعة */}
+            <div className="mt-4 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border">
+              <div className="flex items-center gap-2 mb-3">
+                <Zap className="h-4 w-4 text-gray-600 dark:text-gray-400" />
+                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">تغيير سريع للغة:</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { value: 'auto', label: 'كشف تلقائي', flag: '🌐' },
+                  { value: 'ar', label: 'عربي', flag: '🇸🇦' },
+                  { value: 'en', label: 'English', flag: '🇺🇸' },
+                  { value: 'fr', label: 'Français', flag: '🇫🇷' },
+                  { value: 'es', label: 'Español', flag: '🇪🇸' },
+                  { value: 'de', label: 'Deutsch', flag: '🇩🇪' }
+                ].map((lang) => (
+                  <button
+                    key={lang.value}
+                    onClick={() => updateLanguage(lang.value)}
+                    className={`px-3 py-2 text-xs rounded-lg border transition-all flex items-center gap-1 ${
+                      transcriptionSettings.language === lang.value
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-md scale-105'
+                        : 'bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-500 hover:border-blue-400 hover:bg-blue-50 dark:hover:bg-gray-500 hover:scale-105'
+                    }`}
+                  >
+                    <span className="text-sm">{lang.flag}</span>
+                    <span className="font-medium">{lang.label}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+                💡 ي��كنك تغيير اللغة في أي وقت من خلال تبويب "الإعدادات" للمزيد من الخيارات
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* الإرشادات وشروط ��لاستخدام */}
+        <div className="flex justify-center mt-4 mb-4">
+          <div
+            onClick={() => setShowGuidelinesModal(true)}
+            className="bg-white border border-gray-300 rounded-lg px-4 py-2 shadow-sm flex items-center gap-2 hover:bg-gray-50 cursor-pointer transition-colors"
+          >
+            <span className="text-gray-700 text-sm">الإرشادات وشروط الاستخدام</span>
+            <HelpCircle className="h-4 w-4 text-gray-500" />
+          </div>
+        </div>
+        
+
+      </div>
+
+      {/* واجهة التبويبات المتقدمة */}
+      <div className="max-w-7xl mx-auto">
+        <Tabs value={currentTab} onValueChange={setCurrentTab} className="space-y-6">
+          <TabsList className="grid w-full grid-cols-4 lg:grid-cols-6 gap-2 h-auto p-2">
+            <TabsTrigger value="upload" className="flex flex-col gap-1 p-3">
+              <Upload className="h-4 w-4" />
+              <span className="text-xs">ر��ع الملف</span>
+            </TabsTrigger>
+            <TabsTrigger value="settings" className="flex flex-col gap-1 p-3">
+              <Settings className="h-4 w-4" />
+              <span className="text-xs">الإعدادات</span>
+            </TabsTrigger>
+            <TabsTrigger value="processing" className="flex flex-col gap-1 p-3">
+              <Brain className="h-4 w-4" />
+              <span className="text-xs">المعالجة</span>
+            </TabsTrigger>
+            <TabsTrigger value="results" className="flex flex-col gap-1 p-3">
+              <FileText className="h-4 w-4" />
+              <span className="text-xs">الن��ائج</span>
+            </TabsTrigger>
+            <TabsTrigger value="editor" className="flex flex-col gap-1 p-3">
+              <Edit3 className="h-4 w-4" />
+              <span className="text-xs">المحرر</span>
+            </TabsTrigger>
+            <TabsTrigger value="export" className="flex flex-col gap-1 p-3">
+              <Download className="h-4 w-4" />
+              <span className="text-xs">التصدير</span>
+            </TabsTrigger>
+          </TabsList>
+
+          {/* تبويب رف�� الملف */}
+          <TabsContent value="upload" className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* منطقة ��لرفع المتقدمة */}
+              <Card className={`overflow-hidden shadow-xl border-0 backdrop-blur-lg glass-card hologram-effect hardware-acceleration ${
+                !getSystemStatus().canStartUpload
+                  ? 'bg-gray-200/80 dark:bg-gray-700/80 opacity-75'
+                  : 'bg-white/80 dark:bg-gray-800/80'
+              }`}>
+                <CardHeader className={`text-white transition-all duration-300 ${
+                  activeService === 'upload'
+                    ? 'bg-gradient-to-r from-green-500 to-emerald-600'
+                    : !getSystemStatus().canStartUpload
+                    ? 'bg-gradient-to-r from-gray-400 to-gray-500'
+                    : 'bg-gradient-to-r from-blue-500 to-purple-600'
+                }`}>
+                  <CardTitle className="flex items-center gap-3 flex-row-reverse">
+                    <Upload className={`h-6 w-6 ${activeService === 'upload' ? 'animate-bounce' : ''}`} />
+                    رفع الملفات أو السحب والإفلات
+                    {activeService === 'upload' && (
+                      <Badge variant="secondary" className="bg-white/20 text-white">
+                        نشط
+                      </Badge>
+                    )}
+                    {!getSystemStatus().canStartUpload && activeService !== 'upload' && (
+                      <Badge variant="secondary" className="bg-white/20 text-white">
+                        معطل
+                      </Badge>
+                    )}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-8">
+                  {/* عرض ��الة الرفع والمعالجة */}
+                  {uploadStatus === 'uploading' && (
+                    <div className="mb-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-blue-700 dark:text-blue-300 font-medium">جا��ي رفع الملف...</span>
+                        <span className="text-blue-600 font-bold">{Math.round(uploadProgress)}%</span>
+                      </div>
+                      <Progress value={uploadProgress} className="h-2" />
+                      {fileInfo && (
+                        <p className="text-sm text-blue-600 dark:text-blue-400 mt-2">
+                          {fileInfo.name} ({(fileInfo.size / 1024 / 1024).toFixed(2)} MB)
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {uploadStatus === 'processing' && (
+                    <div className="mb-6 p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg border border-purple-200">
+                      <div className="space-y-4">
+                        {/* عنوان المعالجة */}
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <Loader2 className="h-5 w-5 text-purple-600 animate-spin" />
+                            <span className="text-purple-700 dark:text-purple-300 font-medium">
+                              {getProcessingStageMessage()}
+                            </span>
+                          </div>
+                          {estimatedTimeRemaining > 0 && (
+                            <span className="text-sm text-purple-600 bg-purple-100 px-2 py-1 rounded">
+                              متبقي: {formatTime(estimatedTimeRemaining)}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* معلومات الملف */}
+                        {fileInfo && (
+                          <div className="text-sm text-purple-600 dark:text-purple-400">
+                            <div>الملف: {fileInfo.name}</div>
+                            {fileInfo.duration && (
+                              <div>المدة: {formatTime(fileInfo.duration)} | ال��جم: {(fileInfo.size / 1024 / 1024).toFixed(2)} MB</div>
+                            )}
+                          </div>
+                        )}
+
+                        {/* تقدم المعالجة المتقدم */}
+                        {chunksTotal > 1 && (
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm">
+                              <span>قطع مكتم��ة: {chunksCompleted} من {chunksTotal}</span>
+                              <span>{Math.round(processingProgress)}%</span>
+                            </div>
+                            <Progress value={processingProgress} className="h-2" />
+
+                            {/* مراحل ال��عال��ة التفصيلية */}
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-3">
+                              <div className={`text-xs p-2 rounded text-center ${
+                                processingStage === 'validating' ? 'bg-blue-200 text-blue-800' :
+                                ['extracting', 'chunking', 'transcribing', 'assembling'].includes(processingStage) ? 'bg-green-200 text-green-800' :
+                                'bg-gray-200 text-gray-600'
+                              }`}>
+                                ✓ التحقق
+                              </div>
+                              <div className={`text-xs p-2 rounded text-center ${
+                                processingStage === 'extracting' ? 'bg-blue-200 text-blue-800' :
+                                ['chunking', 'transcribing', 'assembling'].includes(processingStage) ? 'bg-green-200 text-green-800' :
+                                processingStage === 'validating' ? 'bg-gray-200 text-gray-600' : 'bg-gray-200 text-gray-600'
+                              }`}>
+                                {processingStage === 'extracting' ? '⟳' :
+                                 ['chunking', 'transcribing', 'assembling'].includes(processingStage) ? '✓' : '○'} استخراج
+                              </div>
+                              <div className={`text-xs p-2 rounded text-center ${
+                                processingStage === 'chunking' ? 'bg-blue-200 text-blue-800' :
+                                ['transcribing', 'assembling'].includes(processingStage) ? 'bg-green-200 text-green-800' :
+                                'bg-gray-200 text-gray-600'
+                              }`}>
+                                {processingStage === 'chunking' ? '⟳' :
+                                 ['transcribing', 'assembling'].includes(processingStage) ? '✓' : '○'} تقسيم
+                              </div>
+                              <div className={`text-xs p-2 rounded text-center ${
+                                processingStage === 'transcribing' ? 'bg-blue-200 text-blue-800' :
+                                processingStage === 'assembling' ? 'bg-green-200 text-green-800' :
+                                'bg-gray-200 text-gray-600'
+                              }`}>
+                                {processingStage === 'transcribing' ? '⟳' :
+                                 processingStage === 'assembling' ? '��' : '○'} ت��ويل
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {uploadStatus === 'completed' && (
+                    <div className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200">
+                      <div className="flex items-center gap-3 mb-2">
+                        <CheckCircle className="h-5 w-5 text-green-600" />
+                        <span className="text-green-700 dark:text-green-300 font-medium">تم ا��تحويل بنجاح!</span>
+                      </div>
+                      {fileInfo && (
+                        <p className="text-sm text-green-600 dark:text-green-400">
+                          {fileInfo.name} - تم المعالجة والت��ويل
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {uploadError && (
+                    <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200">
+                      <div className="flex items-center gap-3 mb-2">
+                        <AlertCircle className="h-5 w-5 text-red-600" />
+                        <span className="text-red-700 dark:text-red-300 font-medium">خطأ في الرفع</span>
+                      </div>
+                      <p className="text-sm text-red-600 dark:text-red-400">{uploadError}</p>
+                    </div>
+                  )}
+
+                  <div
+                    ref={dragRef}
+                    onDragOver={handleDragOver}
+                    onDragLeave={handleDragLeave}
+                    onDrop={handleDrop}
+                    className={`relative border-2 border-dashed rounded-xl p-12 text-center transition-all duration-300 drag-zone ${
+                      !getSystemStatus().canStartUpload
+                        ? 'border-gray-300 bg-gray-100 dark:bg-gray-800 opacity-50 cursor-not-allowed'
+                        : isDragOver
+                        ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 scale-105 drag-over'
+                        : uploadStatus === 'completed'
+                        ? 'border-green-500 bg-green-50 dark:bg-green-900/20'
+                        : 'border-gray-300 dark:border-gray-600 hover:border-blue-400'
+                    } card-hover-effect`}
+                  >
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="audio/*,video/*,.mp3,.wav,.m4a,.mp4,.avi,.mov,.mkv,.flv,.webm,.ogg"
+                      onChange={handleFileChange}
+                      className="hidden"
+                      multiple={false}
+                    />
+                    
+                    <div className="space-y-4">
+                      <div className="flex justify-center gap-4">
+                        <Music className="h-16 w-16 text-blue-500 animate-bounce" />
+                        <Film className="h-16 w-16 text-purple-500 animate-bounce delay-100" />
+                      </div>
+                      
+                      {uploadedFile ? (
+                        <div className="text-green-600 dark:text-green-400">
+                          <CheckCircle className="h-8 w-8 mx-auto mb-2" />
+                          <p className="font-semibold">{uploadedFile.name}</p>
+                          <p className="text-sm">{(uploadedFile.size / 1024 / 1024).toFixed(2)} MB</p>
+                          <div className="mt-2 flex justify-center gap-2">
+                            <Badge variant="outline">
+                              {uploadedFile.type.startsWith('audio/') ? 'ملف صوتي' : 'ملف فيديو'}
+                            </Badge>
+                          </div>
+                        </div>
+                      ) : (
+                        <div>
+                          <p className="text-xl font-semibold mb-2">اسحب ����ملفات هنا أو انقر للاختيار</p>
+                        </div>
+                      )}
+                      
+                      <Button
+                        onClick={() => getSystemStatus().canStartUpload ? fileInputRef.current?.click() : null}
+                        size="lg"
+                        disabled={!getSystemStatus().canStartUpload}
+                        className={`btn-animated ripple-effect ${
+                          getSystemStatus().canStartUpload
+                            ? 'bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700'
+                            : 'bg-gray-400 text-gray-600 cursor-not-allowed opacity-50'
+                        }`}
+                        title={!getSystemStatus().canStartUpload ? `لا يمكن رفع ملف أثناء ${getSystemStatus().actionInProgress}` : ''}
+                      >
+                        <Upload className="mr-2 h-5 w-5" />
+                        {getSystemStatus().canStartUpload ? 'اختيار ملف' : 'الرفع معطل'}
+                      </Button>
+                    </div>
+
+                    {isDragOver && (
+                      <div className="absolute inset-0 bg-blue-500/20 rounded-xl flex items-center justify-center">
+                        <div className="text-blue-600 text-2xl font-bold animate-pulse">
+                          أفلت الملف هنا
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* التسج��ل المباشر المتقدم */}
+              <Card className={`shadow-xl border-0 backdrop-blur-lg glass-card energy-field hardware-acceleration ${
+                !getSystemStatus().canStartRecording
+                  ? 'bg-gray-200/80 dark:bg-gray-700/80 opacity-75'
+                  : 'bg-white/80 dark:bg-gray-800/80'
+              }`}>
+                <CardHeader className={`text-white transition-all duration-300 ${
+                  activeService === 'recording'
+                    ? 'bg-gradient-to-r from-green-500 to-emerald-600'
+                    : !getSystemStatus().canStartRecording
+                    ? 'bg-gradient-to-r from-gray-400 to-gray-500'
+                    : 'bg-gradient-to-r from-red-500 to-pink-600'
+                }`}>
+                  <CardTitle className="flex items-center gap-3 flex-row-reverse">
+                    <Mic className={`h-6 w-6 ${activeService === 'recording' ? 'animate-bounce' : ''}`} />
+                    التسجيل المباشر
+                    {activeService === 'recording' && (
+                      <Badge variant="secondary" className="bg-white/20 text-white">
+                        نشط
+                      </Badge>
+                    )}
+                    {!getSystemStatus().canStartRecording && activeService !== 'recording' && (
+                      <Badge variant="secondary" className="bg-white/20 text-white">
+                        معطل
+                      </Badge>
+                    )}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-8">
+                  {/* إطار التسجيل المتقطع */}
+                  <div className="relative border-2 border-dashed rounded-xl p-8 text-center transition-all duration-300 border-red-300 dark:border-red-600 hover:border-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 card-hover-effect">
+                    {/* عرض حالة المي��روفون */}
+                  {microphonePermission === 'denied' && (
+                    <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200">
+                      <AlertCircle className="h-8 w-8 text-red-500 mx-auto mb-2" />
+                      <p className="text-red-700 dark:text-red-300 font-medium">تم رفض الإذن للوصول إلى الميكروفو��</p>
+                      <p className="text-sm text-red-600 dark:text-red-400 mt-1">يُرجى السماح بالوصول من إعداد��ت المتصفح وإعادة المحا��لة</p>
+                    </div>
+                  )}
+
+                  {/* وا��هة التسجيل النشطة */}
+                  {(recordingStatus === 'recording' || recordingStatus === 'paused') && (
+                    <div className="mb-6 relative">
+                      <FloatingParticles count={8} />
+                      <div className="relative inline-block">
+                        <div className="h-32 w-32 bg-gradient-to-r from-red-500 to-pink-600 rounded-full flex items-center justify-center animate-recording relative z-10">
+                          <Mic className="h-16 w-16 text-white" />
+                        </div>
+                        <div className="absolute -inset-4 border-4 border-red-300 rounded-full animate-ping"></div>
+                        <div className="absolute -inset-8 border-2 border-red-200 rounded-full animate-ping" style={{ animationDelay: '0.5s' }}></div>
+                      </div>
+                      <p className="text-3xl font-bold text-red-600 mt-4 animate-text-glow">{formatTime(recordingTime)}</p>
+                      <div className="flex justify-center mt-6">
+                        <AudioWaveform 
+                          isActive={isRecording} 
+                          color="#ef4444" 
+                          barCount={12} 
+                          height="60px"
+                          className="card-hover-effect"
+                        />
+                      </div>
+                      
+                      {/* معلومات التسجيل */}
+                      <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
+                        <div className="bg-red-50 dark:bg-red-900/20 p-2 rounded">
+                          <div className="font-semibold">الجودة</div>
+                          <div>44.1 kHz</div>
+                        </div>
+                        <div className="bg-red-50 dark:bg-red-900/20 p-2 rounded">
+                          <div className="font-semibold">التحسينات</div>
+                          <div>{audioSettings.removeNoise ? 'مفعل' : 'م��طل'}</div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  
+                  <div className="space-y-4">
+                    {!isRecording ? (
+                      <div className="space-y-3">
+                        <Button
+                          onClick={startRecording}
+                          size="lg"
+                          disabled={!getSystemStatus().canStartRecording}
+                          className={`w-full px-8 py-4 text-lg btn-animated ripple-effect ${
+                            getSystemStatus().canStartRecording
+                              ? 'bg-gradient-to-r from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 text-white animate-pulse-glow'
+                              : 'bg-gray-400 text-gray-600 cursor-not-allowed opacity-50'
+                          }`}
+                          title={!getSystemStatus().canStartRecording ? `لا يمكن بدء التسجيل أثناء ${getSystemStatus().actionInProgress}` : ''}
+                        >
+                          <Mic className={`mr-3 h-6 w-6 ${getSystemStatus().canStartRecording ? 'animate-bounce-gentle' : ''}`} />
+                          {getSystemStatus().canStartRecording ? 'بدء التسجيل' : 'التسجيل معطل'}
+                        </Button>
+
+                        <Button
+                          onClick={testMicrophone}
+                          size="sm"
+                          variant="outline"
+                          disabled={isRecording}
+                          className="w-full text-sm border-blue-300 text-blue-600 hover:bg-blue-50"
+                        >
+                          <HelpCircle className="mr-2 h-4 w-4" />
+                          اختبار الميكروفون
+                        </Button>
+                      </div>
+                    ) : (
+                      <div className="space-y-2">
+                        <Button 
+                          onClick={stopRecording} 
+                          variant="destructive" 
+                          size="lg"
+                          className="px-8 py-4 text-lg"
+                        >
+                          <Square className="mr-3 h-6 w-6" />
+                          إيقاف التسجيل
+                        </Button>
+                      </div>
+                    )}
+                    
+
+                  </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* زر المعالجة الرئيسي */}
+            <div className="text-center">
+              <Button 
+                onClick={processTranscription}
+                disabled={isProcessing || (!uploadedFile && !isRecording)}
+                size="lg"
+                className="bg-gradient-to-r from-green-500 to-teal-600 hover:from-green-600 hover:to-teal-700 text-white px-12 py-4 text-lg font-semibold btn-animated ripple-effect gpu-accelerated"
+              >
+                {isProcessing ? (
+                  <>
+                    <Loader2 className="mr-3 h-6 w-6 animate-processing" />
+                    جاري المعالجة...
+                  </>
+                ) : (
+                  <>
+                    <Brain className="mr-3 h-6 w-6 animate-bounce-gentle" />
+                    بدء التحويل المتقدم
+                  </>
+                )}
+              </Button>
+            </div>
+
+            {/* ع��ض النص المحول */}
+            {convertedText && (
+              <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg">
+                <CardHeader className="bg-gradient-to-r from-green-500 to-emerald-600 text-white">
+                  <CardTitle className="flex items-center gap-3 flex-row-reverse">
+                    <FileText className="h-6 w-6" />
+                    النص المحول من {fileInfo?.type.startsWith('video/') ? 'الفيديو' : 'الملف الصوتي'}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-6">
+                  <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 mb-4">
+                    <div className="flex justify-between items-center mb-3">
+                      <h4 className="font-semibold text-gray-800 dark:text-gray-200">ن��يجة التحويل:</h4>
+                      <div className="flex gap-2">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => navigator.clipboard.writeText(convertedText)}
+                        >
+                          <Copy className="h-4 w-4 mr-1" />
+                          نسخ
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setCurrentTab("editor")}
+                        >
+                          <Edit3 className="h-4 w-4 mr-1" />
+                          تحرير
+                        </Button>
+                      </div>
+                    </div>
+                    <div
+                      className="text-gray-900 dark:text-gray-100 leading-relaxed text-right p-4 bg-white dark:bg-gray-800 rounded border min-h-[150px] max-h-[400px] overflow-y-auto"
+                      dir="rtl"
+                    >
+                      {convertedText}
+                    </div>
+                  </div>
+
+                  {/* معلومات إضافي�� */}
+                  {fileInfo && (
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                      <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded">
+                        <div className="font-semibold text-blue-800 dark:text-blue-200">اسم الملف</div>
+                        <div className="text-blue-600 dark:text-blue-400">{fileInfo.name}</div>
+                      </div>
+                      <div className="bg-purple-50 dark:bg-purple-900/20 p-3 rounded">
+                        <div className="font-semibold text-purple-800 dark:text-purple-200">حجم الملف</div>
+                        <div className="text-purple-600 dark:text-purple-400">{(fileInfo.size / 1024 / 1024).toFixed(2)} MB</div>
+                      </div>
+                      <div className="bg-green-50 dark:bg-green-900/20 p-3 rounded">
+                        <div className="font-semibold text-green-800 dark:text-green-200">نوع الملف</div>
+                        <div className="text-green-600 dark:text-green-400">
+                          {fileInfo.type.startsWith('video/') ? 'فيديو (تم استخراج ��لصوت)' : 'ملف صوتي'}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            )}
+          </TabsContent>
+
+          {/* تبويب الإعدادات المبسط */}
+          <TabsContent value="settings" className="space-y-8 max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* إعدادات ا��لغة واللهجة */}
+              <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg glass-card border-animated hardware-acceleration">
+                <CardHeader className="bg-gradient-to-r from-green-500 to-teal-600 text-white">
+                  <CardTitle className="flex items-center gap-3">
+                    <Globe className="h-6 w-6" />
+                    إعدادات اللغة واللهجة
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-6 space-y-6">
+                  <div className="space-y-6">
+                    {/* معلومات ��ن دعم اللغات */}
+                    <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200">
+                      <h4 className="font-semibold text-blue-800 dark:text-blue-200 mb-2 flex items-center gap-2">
+                        <Globe className="h-4 w-4" />
+                        دعم شامل للغات العالمية
+                      </h4>
+                      <p className="text-sm text-blue-600 dark:text-blue-300">
+                        يدعم النظام أكثر من {languages.length - 1} لغة مختلفة مع تقنية الكشف التلقائي المتطورة
+                      </p>
+                    </div>
+
+                    {/* خيارات الك��ف */}
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <div className="flex items-center space-x-2">
+                          <Checkbox
+                            id="auto-detect-lang"
+                            checked={transcriptionSettings.autoDetectLanguage}
+                            onCheckedChange={(checked) =>
+                              setTranscriptionSettings(prev => ({
+                                ...prev,
+                                autoDetectLanguage: checked as boolean,
+                                language: checked ? 'auto' : getDefaultLanguage()
+                              }))
+                            }
+                          />
+                          <div>
+                            <Label htmlFor="auto-detect-lang" className="font-semibold">الكشف التلقائي للغة</Label>
+                            <p className="text-xs text-gray-600 dark:text-gray-400">سيحدد النظام اللغة تلقائياً</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                          <span className="text-xs text-green-600 dark:text-green-400">مُوصى به</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {!transcriptionSettings.autoDetectLanguage && (
+                      <div className="space-y-4">
+                        <div className="space-y-2">
+                          <Label className="text-sm font-semibold">اختيار اللغة الرئيسية</Label>
+                          <Select
+                            value={transcriptionSettings.language}
+                            onValueChange={updateLanguage}
+                          >
+                            <SelectTrigger className="h-12">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent className="max-h-96">
+                              {/* تجميع اللغات حسب الفئة */}
+                              <div className="space-y-1">
+                                <div className="px-2 py-1 text-xs font-semibold text-gray-500 bg-gray-50">اللغات العربية</div>
+                                {languages.filter(lang => lang.category === 'arabic').map((lang) => (
+                                  <SelectItem key={lang.value} value={lang.value}>
+                                    <div className="flex items-center gap-3">
+                                      <span className="text-lg">{lang.flag}</span>
+                                      <span className="font-medium">{lang.label}</span>
+                                    </div>
+                                  </SelectItem>
+                                ))}
+                              </div>
+
+                              <div className="space-y-1">
+                                <div className="px-2 py-1 text-xs font-semibold text-gray-500 bg-gray-50">اللغات العالمية</div>
+                                {languages.filter(lang => lang.category === 'international').map((lang) => (
+                                  <SelectItem key={lang.value} value={lang.value}>
+                                    <div className="flex items-center gap-3">
+                                      <span className="text-lg">{lang.flag}</span>
+                                      <span className="font-medium">{lang.label}</span>
+                                    </div>
+                                  </SelectItem>
+                                ))}
+                              </div>
+
+                              <div className="space-y-1">
+                                <div className="px-2 py-1 text-xs font-semibold text-gray-500 bg-gray-50">لغات أخرى</div>
+                                {languages.filter(lang => lang.category && !['arabic', 'international'].includes(lang.category)).map((lang) => (
+                                  <SelectItem key={lang.value} value={lang.value}>
+                                    <div className="flex items-center gap-3">
+                                      <span className="text-lg">{lang.flag}</span>
+                                      <span className="font-medium">{lang.label}</span>
+                                    </div>
+                                  </SelectItem>
+                                ))}
+                              </div>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        {/* معلومات اللغة ��لمختارة */}
+                        <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200">
+                          <div className="flex items-center gap-2">
+                            <span className="text-lg">
+                              {languages.find(l => l.value === transcriptionSettings.language)?.flag}
+                            </span>
+                            <span className="font-medium text-green-800 dark:text-green-200">
+                              {languages.find(l => l.value === transcriptionSettings.language)?.label}
+                            </span>
+                          </div>
+                          <p className="text-xs text-green-600 dark:text-green-400 mt-1">
+                            سيتم استخدام هذه اللغة لجميع قطع الملف الصوتي
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                    
+                    <Separator />
+                    
+                    <div className="flex items-center space-x-2">
+                      <Checkbox 
+                        id="auto-detect-dialect" 
+                        checked={transcriptionSettings.autoDetectDialect}
+                        onCheckedChange={(checked) => 
+                          setTranscriptionSettings(prev => ({ ...prev, autoDetectDialect: checked as boolean }))
+                        }
+                      />
+                      <Label htmlFor="auto-detect-dialect" className="font-semibold">كشف اللهجة العربية تلقا����اً</Label>
+                    </div>
+                    
+                    {!transcriptionSettings.autoDetectDialect && transcriptionSettings.language.startsWith('ar') && (
+                      <div className="space-y-2">
+                        <Label className="text-sm font-semibold">ا��تيار اللهجة العربية</Label>
+                        <Select 
+                          value={transcriptionSettings.dialect} 
+                          onValueChange={(value) => 
+                            setTranscriptionSettings(prev => ({ ...prev, dialect: value }))
+                          }
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {arabicDialects.map((dialect) => (
+                              <SelectItem key={dialect.value} value={dialect.value}>
+                                {dialect.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    )}
+                    
+                    {/* قاموس اللهجات */}
+                    <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Database className="h-4 w-4 text-blue-600" />
+                        <span className="font-semibold text-blue-800 dark:text-blue-200">قاموس اللهجات المتقدم</span>
+                      </div>
+                      <p className="text-sm text-blue-600 dark:text-blue-300 mb-3">
+                        يمكن إضافة كلمات وتعبيرات محلية لتحسين دقة ا��تحويل
+                      </p>
+                      <Button variant="outline" size="sm" className="text-blue-600 border-blue-300">
+                        <Settings className="h-3 w-3 mr-1" />
+                        إدارة القاموس
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* إعدا��ات المتحدثين */}
+              <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg glass-card">
+                <CardHeader className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white">
+                  <CardTitle className="flex items-center gap-3">
+                    <Users className="h-6 w-6" />
+                    تمييز ال��تحدثين المتقدم
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-6 space-y-6">
+                  <div className="space-y-4">
+                    <div className="flex items-center space-x-2">
+                      <Checkbox 
+                        id="speaker-diarization" 
+                        checked={transcriptionSettings.speakerDiarization}
+                        onCheckedChange={(checked) => 
+                          setTranscriptionSettings(prev => ({ ...prev, speakerDiarization: checked as boolean }))
+                        }
+                      />
+                      <Label htmlFor="speaker-diarization" className="font-semibold">تمييز المتح��ثين تلقائياً</Label>
+                    </div>
+                    
+                    {transcriptionSettings.speakerDiarization && (
+                      <>
+                        <div className="space-y-2">
+                          <Label className="text-sm font-semibold">عدد المتحدثين</Label>
+                          <Select 
+                            value={transcriptionSettings.speakerCount} 
+                            onValueChange={(value) => 
+                              setTranscriptionSettings(prev => ({ ...prev, speakerCount: value }))
+                            }
+                          >
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="auto">كشف تلقائي</SelectItem>
+                              <SelectItem value="1">متحدث واحد</SelectItem>
+                              <SelectItem value="2">مت��دثان</SelectItem>
+                              <SelectItem value="3">ثلاثة متحدثين</SelectItem>
+                              <SelectItem value="4">��رب��ة متحدثين</SelectItem>
+                              <SelectItem value="5">خمسة متحدثين</SelectItem>
+                              <SelectItem value="6+">ستة أو أكثر</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        
+                        <div className="p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+                          <h4 className="font-semibold mb-3">ألو��ن ا��متحدثين</h4>
+                          <div className="grid grid-cols-6 gap-2">
+                            {speakerColors.map((color, index) => (
+                              <div key={index} className="flex flex-col items-center gap-1">
+                                <div 
+                                  className="w-8 h-8 rounded-full border-2 border-white shadow-md"
+                                  style={{ backgroundColor: color }}
+                                ></div>
+                                <span className="text-xs">م{index + 1}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* إعدادات معالجة الصوت */}
+            <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg glass-card">
+              <CardHeader className="bg-gradient-to-r from-orange-500 to-red-600 text-white">
+                <CardTitle className="flex items-center gap-3">
+                  <Filter className="h-6 w-6" />
+                  إعدادات معالج�� الصوت المتقدمة
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-700 dark:text-gray-300">تحسينات أ��اسية</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-2">
+                        <Checkbox 
+                          id="remove-noise" 
+                          checked={audioSettings.removeNoise}
+                          onCheckedChange={(checked) => 
+                            setAudioSettings(prev => ({ ...prev, removeNoise: checked as boolean }))
+                          }
+                        />
+                        <Label htmlFor="remove-noise">إزالة الضوضاء</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox 
+                          id="remove-silence" 
+                          checked={audioSettings.removeSilence}
+                          onCheckedChange={(checked) => 
+                            setAudioSettings(prev => ({ ...prev, removeSilence: checked as boolean }))
+                          }
+                        />
+                        <Label htmlFor="remove-silence">حذف فترات الصمت</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox 
+                          id="enhance-audio" 
+                          checked={audioSettings.enhanceAudio}
+                          onCheckedChange={(checked) => 
+                            setAudioSettings(prev => ({ ...prev, enhanceAudio: checked as boolean }))
+                          }
+                        />
+                        <Label htmlFor="enhance-audio">تحسين جودة الصوت</Label>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-700 dark:text-gray-300">تحسينات متقدمة</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-2">
+                        <Checkbox 
+                          id="normalize-volume" 
+                          checked={audioSettings.normalizeVolume}
+                          onCheckedChange={(checked) => 
+                            setAudioSettings(prev => ({ ...prev, normalizeVolume: checked as boolean }))
+                          }
+                        />
+                        <Label htmlFor="normalize-volume">توحيد مستوى ا��صوت</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox 
+                          id="reduce-tempo" 
+                          checked={audioSettings.reduceTempo}
+                          onCheckedChange={(checked) => 
+                            setAudioSettings(prev => ({ ...prev, reduceTempo: checked as boolean }))
+                          }
+                        />
+                        <Label htmlFor="reduce-tempo">تقليل سرعة التشغيل</Label>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-700 dark:text-gray-300">مستوى ا��تضخيم</h4>
+                    <div className="space-y-3">
+                      <Label htmlFor="amplify-volume" className="text-sm">
+                        ��لتضخ��م: {audioSettings.amplifyVolume}%
+                      </Label>
+                      <Slider
+                        id="amplify-volume"
+                        min={50}
+                        max={200}
+                        step={10}
+                        value={[audioSettings.amplifyVolume]}
+                        onValueChange={(value) => 
+                          setAudioSettings(prev => ({ ...prev, amplifyVolume: value[0] }))
+                        }
+                        className="w-full"
+                      />
+                      <div className="flex justify-between text-xs text-gray-500">
+                        <span>50%</span>
+                        <span>100%</span>
+                        <span>200%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* إعدادات إضافية */}
+            <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg glass-card">
+              <CardHeader className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white">
+                <CardTitle className="flex items-center gap-3">
+                  <Zap className="h-6 w-6" />
+                  إعدادات ا��تحويل الإضافية
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="space-y-3">
+                    <div className="flex items-center space-x-2">
+                      <Checkbox 
+                        id="include-timestamps" 
+                        checked={transcriptionSettings.includeTimestamps}
+                        onCheckedChange={(checked) => 
+                          setTranscriptionSettings(prev => ({ ...prev, includeTimestamps: checked as boolean }))
+                        }
+                      />
+                      <Label htmlFor="include-timestamps">تضمين الطوابع الزمنية</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Checkbox 
+                        id="include-confidence" 
+                        checked={transcriptionSettings.includeConfidence}
+                        onCheckedChange={(checked) => 
+                          setTranscriptionSettings(prev => ({ ...prev, includeConfidence: checked as boolean }))
+                        }
+                      />
+                      <Label htmlFor="include-confidence">عرض مستوى الثقة</Label>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-3">
+                    <div className="flex items-center space-x-2">
+                      <Checkbox 
+                        id="detect-emotions" 
+                        checked={transcriptionSettings.detectEmotions}
+                        onCheckedChange={(checked) => 
+                          setTranscriptionSettings(prev => ({ ...prev, detectEmotions: checked as boolean }))
+                        }
+                      />
+                      <Label htmlFor="detect-emotions">كشف المشاعر</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Checkbox 
+                        id="profanity-filter" 
+                        checked={transcriptionSettings.profanityFilter}
+                        onCheckedChange={(checked) => 
+                          setTranscriptionSettings(prev => ({ ...prev, profanityFilter: checked as boolean }))
+                        }
+                      />
+                      <Label htmlFor="profanity-filter">فلتر الكلمات غير اللائقة</Label>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-3">
+                    <Label className="text-sm font-semibold">وضع عل��مات ��لترقيم</Label>
+                    <Select 
+                      value={transcriptionSettings.punctuationMode} 
+                      onValueChange={(value: 'auto' | 'manual' | 'off') => 
+                        setTranscriptionSettings(prev => ({ ...prev, punctuationMode: value }))
+                      }
+                    >
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="auto">��ل��ائي</SelectItem>
+                        <SelectItem value="manual">يدوي</SelectItem>
+                        <SelectItem value="off">بدون تر��يم</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* تبويب المعالجة */}
+          <TabsContent value="processing" className="space-y-6">
+            {isProcessing ? (
+              <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg animate-fade-in glass-morphism particles-bg">
+                <CardContent className="p-8 text-center relative">
+                  <div className="space-y-6 stagger-animation">
+                    <ProcessingIndicator 
+                      isProcessing={isProcessing} 
+                      progress={processingProgress}
+                      className="gpu-accelerated"
+                    />
+                    
+                    <div>
+                      <h3 className="text-2xl font-bold mb-2 animate-text-glow">جاري معالجة المل�� بتقنية متقدمة...</h3>
+                      <p className="text-gray-600 dark:text-gray-300">
+                        ��تم ال��ن تحليل الص��ت وتحويله إلى نص بدقة عالي�� مع تمييز المتحدثين
+                      </p>
+                    </div>
+
+                    {/* مراحل المعالجة التفصيل��ة */}
+                    <div className="space-y-3">
+                      {processingStages.map((stage) => (
+                        <div
+                          key={stage.id}
+                          className={`flex items-center gap-3 p-4 rounded-lg transition-all duration-300 ${
+                            stage.isActive
+                              ? 'bg-blue-50 dark:bg-blue-900/20 scale-105 shadow-md border-l-4 border-blue-500'
+                              : stage.isCompleted
+                              ? 'bg-green-50 dark:bg-green-900/20 border-l-4 border-green-500'
+                              : 'bg-gray-50 dark:bg-gray-800'
+                          }`}
+                        >
+                          <div
+                            className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${
+                              stage.isActive
+                                ? 'bg-blue-500 text-white animate-pulse'
+                                : stage.isCompleted
+                                ? 'bg-green-500 text-white'
+                                : 'bg-gray-300 dark:bg-gray-600 text-gray-500'
+                            }`}
+                          >
+                            {stage.isCompleted ? '✓' : stage.isActive ? '⟳' : '○'}
+                          </div>
+                          <div className="flex-1">
+                            <h4
+                              className={`font-semibold transition-colors duration-300 ${
+                                stage.isActive
+                                  ? 'text-blue-700 dark:text-blue-300'
+                                  : stage.isCompleted
+                                  ? 'text-green-700 dark:text-green-300'
+                                  : 'text-gray-500 dark:text-gray-400'
+                              }`}
+                            >
+                              {stage.name}
+                            </h4>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">{stage.description}</p>
+                            {stage.isActive && (
+                              <div className="mt-2">
+                                <Progress value={stage.progress} className="h-2 progress-animated" />
+                              </div>
+                            )}
+                          </div>
+                          {stage.isActive && (
+                            <div className="flex gap-1">
+                              <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" />
+                              <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
+                              <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                    
+                    <div className="mt-6">
+                      <AudioWaveform 
+                        isActive={true} 
+                        color="#8b5cf6" 
+                        barCount={16} 
+                        height="50px"
+                        className="opacity-60"
+                      />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ) : (
+              <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg">
+                <CardContent className="p-12 text-center">
+                  <Brain className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+                  <h3 className="text-xl font-semibold text-gray-600 dark:text-gray-300 mb-2">
+                    ��ا توجد ��مل��ة معالجة نشطة
+                  </h3>
+                  <p className="text-gray-500 dark:text-gray-400">
+                    قم برفع ملف صوتي أو تسجيل مقطع جديد لبدء المعالجة
+                  </p>
+                </CardContent>
+              </Card>
+            )}
+          </TabsContent>
+
+          {/* تبويب النتائ�� */}
+          <TabsContent value="results" className="space-y-6">
+            {transcriptionSegments.length > 0 ? (
+              <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                {/* النت��ئج الرئي��ية */}
+                <div className="xl:col-span-2 space-y-6">
+                  {/* مشغل الصوت مع ا��تزامن */}
+                  {audioUrl && (
+                    <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg">
+                      <CardHeader className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white">
+                        <CardTitle className="flex items-center gap-3">
+                          <Headphones className="h-6 w-6" />
+                          مشغل ا��صوت مع ا��تزامن
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="p-6">
+                        <div className="space-y-4">
+                          <div className="flex items-center gap-4">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={playAudio}
+                            >
+                              {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                            </Button>
+                            <div className="flex-1">
+                              <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400 mb-1">
+                                <span>{formatTime(currentPlayTime)}</span>
+                                <span>{formatTime(audioDuration)}</span>
+                              </div>
+                              <Progress 
+                                value={(currentPlayTime / audioDuration) * 100} 
+                                className="h-2 cursor-pointer"
+                                onClick={(e) => {
+                                  const rect = e.currentTarget.getBoundingClientRect();
+                                  const x = e.clientX - rect.left;
+                                  const width = rect.width;
+                                  const time = (x / width) * audioDuration;
+                                  seekToTime(time);
+                                }}
+                              />
+                            </div>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => seekToTime(currentPlayTime - 10)}
+                            >
+                              <SkipBack className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => seekToTime(currentPlayTime + 10)}
+                            >
+                              <SkipForward className="h-4 w-4" />
+                            </Button>
+                          </div>
+                          
+                          <audio ref={audioPlayerRef} src={audioUrl} className="hidden" />
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+
+                  {/* النص مع التزامن */}
+                  <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg">
+                    <CardHeader className="bg-gradient-to-r from-emerald-500 to-teal-600 text-white">
+                      <CardTitle className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <FileText className="h-6 w-6" />
+                          النص مع التزا��ن ا��صوتي
+                          {overallConfidence && (
+                            <Badge variant="secondary" className="bg-white/20">
+                              دق��: {overallConfidence}%
+                            </Badge>
+                          )}
+                        </div>
+                        <div className="flex gap-2">
+                          <Button variant="secondary" size="sm" onClick={() => copyToClipboard(editableText)}>
+                            <Copy className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-6">
+                      <div className="space-y-4 max-h-96 overflow-y-auto">
+                        {transcriptionSegments.map((segment) => (
+                          <div
+                            key={segment.id}
+                            className={`p-4 rounded-lg border transition-all duration-300 cursor-pointer ${
+                              selectedSegment === segment.id
+                                ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 shadow-md'
+                                : Math.abs(currentPlayTime - segment.start) < 2
+                                ? 'border-green-500 bg-green-50 dark:bg-green-900/20 ring-2 ring-green-200'
+                                : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                            }`}
+                            onClick={() => jumpToSegment(segment)}
+                          >
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center gap-2">
+                                {transcriptionSettings.speakerDiarization && segment.speaker && (
+                                  <div className="flex items-center gap-1">
+                                    <div
+                                      className="w-3 h-3 rounded-full"
+                                      style={{ 
+                                        backgroundColor: speakers.find(s => s.id === segment.speaker)?.color || '#gray' 
+                                      }}
+                                    />
+                                    <span className="text-sm font-medium">
+                                      {speakers.find(s => s.id === segment.speaker)?.name || segment.speaker}
+                                    </span>
+                                  </div>
+                                )}
+                                {transcriptionSettings.includeTimestamps && (
+                                  <div className="flex items-center gap-1 text-xs text-gray-500">
+                                    <Clock className="h-3 w-3" />
+                                    <span>{formatTime(segment.start)} - {formatTime(segment.end)}</span>
+                                  </div>
+                                )}
+                                {transcriptionSettings.includeConfidence && (
+                                  <Badge variant="outline" className="text-xs">
+                                    {Math.round(segment.confidence * 100)}%
+                                  </Badge>
+                                )}
+                              </div>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setSelectedSegment(segment.id);
+                                  setIsEditMode(true);
+                                }}
+                              >
+                                <Edit3 className="h-3 w-3" />
+                              </Button>
+                            </div>
+                            
+                            <p className="text-gray-900 dark:text-white leading-relaxed" dir="rtl">
+                              {segment.text}
+                              {segment.isEdited && (
+                                <Badge variant="secondary" className="mr-2 text-xs">
+                                  محرر
+                                </Badge>
+                              )}
+                            </p>
+                            
+                            {/* كلمات مع توقيت */}
+                            {segment.words.length > 0 && (
+                              <div className="mt-2 pt-2 border-t border-gray-200 dark:border-gray-600">
+                                <div className="flex flex-wrap gap-1">
+                                  {segment.words.map((word, index) => (
+                                    <span
+                                      key={index}
+                                      className={`px-1 py-0.5 rounded text-xs cursor-pointer transition-colors ${
+                                        Math.abs(currentPlayTime - word.start) < 0.5
+                                          ? 'bg-yellow-200 dark:bg-yellow-800 text-yellow-900 dark:text-yellow-100'
+                                          : 'hover:bg-gray-100 dark:hover:bg-gray-700'
+                                      }`}
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        seekToTime(word.start);
+                                      }}
+                                      title={`${formatTime(word.start)} - دقة: ${Math.round(word.confidence * 100)}%`}
+                                    >
+                                      {word.word}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* الشريط الجانبي للمعل����ات */}
+                <div className="space-y-6">
+                  {/* معلومات ����لمتحدثين */}
+                  {speakers.length > 0 && (
+                    <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg">
+                      <CardHeader className="bg-gradient-to-r from-violet-500 to-purple-600 text-white">
+                        <CardTitle className="flex items-center gap-2">
+                          <Users className="h-5 w-5" />
+                          المتحدثون ({speakers.length})
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="p-4">
+                        <div className="space-y-3">
+                          {speakers.map((speaker) => (
+                            <div key={speaker.id} className="flex items-center gap-3 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                              <div
+                                className="w-4 h-4 rounded-full"
+                                style={{ backgroundColor: speaker.color }}
+                              />
+                              <div className="flex-1">
+                                <div className="font-medium text-sm">{speaker.name}</div>
+                                <div className="text-xs text-gray-500">
+                                  {formatTime(speaker.totalDuration)} • دقة: {Math.round(speaker.confidence * 100)}%
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+
+                  {/* إحصائيات التحويل */}
+                  <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg">
+                    <CardHeader className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white">
+                      <CardTitle className="text-sm">إحصائيات التحويل</CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-4 space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm">إجمالي المقاطع</span>
+                        <span className="font-bold text-blue-600">{transcriptionSegments.length}</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm">إجما��ي الكلمات</span>
+                        <span className="font-bold text-green-600">
+                          {transcriptionSegments.reduce((acc, seg) => acc + seg.text.split(' ').length, 0)}
+                        </span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm">المدة الإجمالية</span>
+                        <span className="font-bold text-purple-600">{formatTime(audioDuration)}</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm">مع��ل الدقة</span>
+                        <span className="font-bold text-orange-600">{overallConfidence}%</span>
+                      </div>
+                      {detectedLanguage && (
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm">اللغة المكتشفة</span>
+                          <span className="font-bold text-indigo-600">
+                            {languages.find(l => l.value === detectedLanguage)?.label}
+                          </span>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+
+                  {/* أدوات ��ريعة */}
+                  <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg">
+                    <CardHeader className="bg-gradient-to-r from-amber-500 to-orange-600 text-white">
+                      <CardTitle className="text-sm">أدوات سريعة</CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-4 space-y-2">
+                      <Button 
+                        className="w-full justify-start" 
+                        variant="outline" 
+                        size="sm"
+                        onClick={() => copyToClipboard(editableText)}
+                      >
+                        <Copy className="h-3 w-3 mr-2" />
+                        نسخ النص ال��امل
+                      </Button>
+                      <Button 
+                        className="w-full justify-start" 
+                        variant="outline" 
+                        size="sm"
+                        onClick={() => setCurrentTab("editor")}
+                      >
+                        <Edit3 className="h-3 w-3 mr-2" />
+                        فتح ��لمحرر
+                      </Button>
+                      <Button 
+                        className="w-full justify-start" 
+                        variant="outline" 
+                        size="sm"
+                        onClick={() => setCurrentTab("export")}
+                      >
+                        <Download className="h-3 w-3 mr-2" />
+                        تصدير النتائج
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            ) : (
+              <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg">
+                <CardContent className="p-12 text-center">
+                  <FileText className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+                  <h3 className="text-xl font-semibold text-gray-600 dark:text-gray-300 mb-2">
+                    لا ��وجد نت��ئج متاحة
+                  </h3>
+                  <p className="text-gray-500 dark:text-gray-400">
+                    قم بمعالجة ملف صو��ي أولاً لع��ض النتائج هنا
+                  </p>
+                </CardContent>
+              </Card>
+            )}
+          </TabsContent>
+
+          {/* تبو��ب المح���ر */}
+          <TabsContent value="editor" className="space-y-6">
+            {editableText ? (
+              <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                {/* ��لمحرر الرئي��ي */}
+                <div className="lg:col-span-3">
+                  <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg">
+                    <CardHeader className="bg-gradient-to-r from-emerald-500 to-green-600 text-white">
+                      <CardTitle className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <Edit3 className="h-6 w-6" />
+                          محرر النص الذكي
+                        </div>
+                        <div className="flex gap-2">
+                          <Button variant="secondary" size="sm">
+                            <Save className="h-4 w-4 mr-1" />
+                            حفظ
+                          </Button>
+                          <Button variant="secondary" size="sm">
+                            <RotateCcw className="h-4 w-4 mr-1" />
+                            استرجاع
+                          </Button>
+                        </div>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-6">
+                      {/* شريط أدوات التنسيق */}
+                      <div className="flex flex-wrap gap-2 mb-4 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => setTextFormatting(prev => ({ 
+                            ...prev, 
+                            textAlign: prev.textAlign === 'right' ? 'center' : prev.textAlign === 'center' ? 'left' : 'right' 
+                          }))}
+                        >
+                          {textFormatting.textAlign === 'right' ? <AlignRight className="h-4 w-4" /> : 
+                           textFormatting.textAlign === 'center' ? <AlignCenter className="h-4 w-4" /> : 
+                           <AlignLeft className="h-4 w-4" />}
+                        </Button>
+                        
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => setTextFormatting(prev => ({ 
+                            ...prev, 
+                            fontWeight: prev.fontWeight === 'normal' ? 'bold' : 'normal' 
+                          }))}
+                          className={textFormatting.fontWeight === 'bold' ? 'bg-blue-100 dark:bg-blue-800' : ''}
+                        >
+                          <Bold className="h-4 w-4" />
+                        </Button>
+                        
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => setTextFormatting(prev => ({ 
+                            ...prev, 
+                            fontStyle: prev.fontStyle === 'normal' ? 'italic' : 'normal' 
+                          }))}
+                          className={textFormatting.fontStyle === 'italic' ? 'bg-blue-100 dark:bg-blue-800' : ''}
+                        >
+                          <Italic className="h-4 w-4" />
+                        </Button>
+                        
+                        <Separator orientation="vertical" className="h-6" />
+                        
+                        <Select 
+                          value={textFormatting.fontSize.toString()} 
+                          onValueChange={(value) => setTextFormatting(prev => ({ ...prev, fontSize: Number(value) }))}
+                        >
+                          <SelectTrigger className="w-20">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="12">12</SelectItem>
+                            <SelectItem value="14">14</SelectItem>
+                            <SelectItem value="16">16</SelectItem>
+                            <SelectItem value="18">18</SelectItem>
+                            <SelectItem value="20">20</SelectItem>
+                            <SelectItem value="24">24</SelectItem>
+                            <SelectItem value="28">28</SelectItem>
+                            <SelectItem value="32">32</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        
+                        <Separator orientation="vertical" className="h-6" />
+                        
+                        <Button variant="outline" size="sm">
+                          <Palette className="h-4 w-4" />
+                        </Button>
+                        
+                        <Button variant="outline" size="sm">
+                          <Hash className="h-4 w-4" />
+                        </Button>
+                      </div>
+
+                      {/* منطقة التحرير */}
+                      <Textarea
+                        value={editableText}
+                        onChange={(e) => setEditableText(e.target.value)}
+                        className="min-h-[500px] text-lg leading-relaxed resize-none"
+                        style={{
+                          fontSize: `${textFormatting.fontSize}px`,
+                          textAlign: textFormatting.textAlign as any,
+                          fontWeight: textFormatting.fontWeight,
+                          fontStyle: textFormatting.fontStyle,
+                          lineHeight: textFormatting.lineHeight,
+                          fontFamily: 'Noto Sans Arabic, system-ui, sans-serif'
+                        }}
+                        placeholder="النص المحول سي��ه�� هنا للت��رير..."
+                        dir="rtl"
+                      />
+
+                      {/* معلومات الإحصائيات */}
+                      <div className="mt-4 flex justify-between text-sm text-gray-600 dark:text-gray-400">
+                        <span>الكلمات: {editableText.split(' ').filter(word => word.length > 0).length}</span>
+                        <span>الأحرف: {editableText.length}</span>
+                        <span>الأسطر: {editableText.split('\n').length}</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* الشريط الجانبي للأدوات */}
+                <div className="space-y-6">
+                  {/* أدوات ��لتنسي���� */}
+                  <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg">
+                    <CardHeader className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white">
+                      <CardTitle className="text-sm">أدوات التنسيق</CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-4 space-y-4">
+                      <div>
+                        <Label className="text-sm font-medium">��جم الخط</Label>
+                        <Slider
+                          value={[textFormatting.fontSize]}
+                          onValueChange={(value) => setTextFormatting(prev => ({ ...prev, fontSize: value[0] }))}
+                          max={48}
+                          min={10}
+                          step={2}
+                          className="mt-2"
+                        />
+                      </div>
+                      
+                      <div>
+                        <Label className="text-sm font-medium">تب��عد ��لأسطر</Label>
+                        <Slider
+                          value={[textFormatting.lineHeight]}
+                          onValueChange={(value) => setTextFormatting(prev => ({ ...prev, lineHeight: value[0] }))}
+                          max={3}
+                          min={1}
+                          step={0.1}
+                          className="mt-2"
+                        />
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* مقترحات التصحيح */}
+                  <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg">
+                    <CardHeader className="bg-gradient-to-r from-orange-500 to-red-600 text-white">
+                      <CardTitle className="text-sm">مقترحات التص��يح</CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-4">
+                      <div className="space-y-2 text-sm">
+                        <div className="p-2 bg-yellow-50 dark:bg-yellow-900/20 rounded border-l-4 border-yellow-400">
+                          <p className="font-medium">تصحيح لغوي</p>
+                          <p className="text-xs text-gray-600 dark:text-gray-400">سيتم إضافته قريباً</p>
+                        </div>
+                        <div className="p-2 bg-blue-50 dark:bg-blue-900/20 rounded border-l-4 border-blue-400">
+                          <p className="font-medium">تحسين ا��تنس��ق</p>
+                          <p className="text-xs text-gray-600 dark:text-gray-400">تلقائي مع AI</p>
+                        </div>
+                        <div className="p-2 bg-green-50 dark:bg-green-900/20 rounded border-l-4 border-green-400">
+                          <p className="font-medium">اقتراح��ت ذكية</p>
+                          <p className="text-xs text-gray-600 dark:text-gray-400">قريباً</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* تمييز الم��حدثين */}
+                  {speakers.length > 0 && (
+                    <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg">
+                      <CardHeader className="bg-gradient-to-r from-purple-500 to-violet-600 text-white">
+                        <CardTitle className="text-sm">تمييز المتحدثين</CardTitle>
+                      </CardHeader>
+                      <CardContent className="p-4">
+                        <div className="space-y-2">
+                          {speakers.map((speaker) => (
+                            <div key={speaker.id} className="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-700 rounded">
+                              <div className="flex items-center gap-2">
+                                <div
+                                  className="w-3 h-3 rounded-full"
+                                  style={{ backgroundColor: speaker.color }}
+                                />
+                                <span className="text-sm">{speaker.name}</span>
+                              </div>
+                              <Button variant="ghost" size="sm">
+                                <Edit3 className="h-3 w-3" />
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg">
+                <CardContent className="p-12 text-center">
+                  <Edit3 className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+                  <h3 className="text-xl font-semibold text-gray-600 dark:text-gray-300 mb-2">
+                    لا يوجد ن�� للتحرير
+                  </h3>
+                  <p className="text-gray-500 dark:text-gray-400">
+                    قم بمعا��جة ملف صوتي أولاً للح��ول على نص قابل للتحرير
+                  </p>
+                </CardContent>
+              </Card>
+            )}
+          </TabsContent>
+
+          {/* تبويب التصدير */}
+          <TabsContent value="export" className="space-y-6">
+            {transcriptionSegments.length > 0 ? (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* إعدادات التصدير */}
+                <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg">
+                  <CardHeader className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white">
+                    <CardTitle className="flex items-center gap-3">
+                      <Settings className="h-6 w-6" />
+                      ��عدادات التصدي�� الذكي
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="p-6 space-y-6">
+                    <div className="space-y-4">
+                      <div>
+                        <Label className="text-sm font-semibold">صيغة التصدير</Label>
+                        <Select 
+                          value={exportSettings.format} 
+                          onValueChange={(value: any) => 
+                            setExportSettings(prev => ({ ...prev, format: value }))
+                          }
+                        >
+                          <SelectTrigger className="mt-2">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="txt">نص عادي (TXT)</SelectItem>
+                            <SelectItem value="pdf">مستند PDF</SelectItem>
+                            <SelectItem value="docx">مستند Word (DOCX)</SelectItem>
+                            <SelectItem value="srt">ترجمة SRT</SelectItem>
+                            <SelectItem value="vtt">ترجمة WebVTT</SelectItem>
+                            <SelectItem value="json">بيانات JSON</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <Separator />
+
+                      <div className="space-y-3">
+                        <Label className="text-sm font-semibold">خيا��ات المحتوى</Label>
+                        
+                        <div className="space-y-2">
+                          <div className="flex items-center space-x-2">
+                            <Checkbox 
+                              id="export-timestamps" 
+                              checked={exportSettings.includeTimestamps}
+                              onCheckedChange={(checked) => 
+                                setExportSettings(prev => ({ ...prev, includeTimestamps: checked as boolean }))
+                              }
+                            />
+                            <Label htmlFor="export-timestamps">تضمين التوقيت</Label>
+                          </div>
+                          
+                          <div className="flex items-center space-x-2">
+                            <Checkbox 
+                              id="export-speakers" 
+                              checked={exportSettings.includeSpeakers}
+                              onCheckedChange={(checked) => 
+                                setExportSettings(prev => ({ ...prev, includeSpeakers: checked as boolean }))
+                              }
+                            />
+                            <Label htmlFor="export-speakers">تضمين أسماء المتحدثين</Label>
+                          </div>
+                          
+                          <div className="flex items-center space-x-2">
+                            <Checkbox 
+                              id="export-confidence" 
+                              checked={exportSettings.includeConfidence}
+                              onCheckedChange={(checked) => 
+                                setExportSettings(prev => ({ ...prev, includeConfidence: checked as boolean }))
+                              }
+                            />
+                            <Label htmlFor="export-confidence">تضمين مستوى الثقة</Label>
+                          </div>
+                          
+                          <div className="flex items-center space-x-2">
+                            <Checkbox 
+                              id="export-word-timestamps" 
+                              checked={exportSettings.wordTimestamps}
+                              onCheckedChange={(checked) => 
+                                setExportSettings(prev => ({ ...prev, wordTimestamps: checked as boolean }))
+                              }
+                            />
+                            <Label htmlFor="export-word-timestamps">توقيت الكلمات الفردية</Label>
+                          </div>
+                          
+                          <div className="flex items-center space-x-2">
+                            <Checkbox 
+                              id="export-custom-formatting" 
+                              checked={exportSettings.customFormatting}
+                              onCheckedChange={(checked) => 
+                                setExportSettings(prev => ({ ...prev, customFormatting: checked as boolean }))
+                              }
+                            />
+                            <Label htmlFor="export-custom-formatting">تنسيق مخصص</Label>
+                          </div>
+                        </div>
+                      </div>
+
+                      <Separator />
+
+                      {/* معاينة التصدي�� */}
+                      <div className="space-y-2">
+                        <Label className="text-sm font-semibold">معاينة التصدير</Label>
+                        <div className="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg text-xs font-mono max-h-32 overflow-y-auto" dir="rtl">
+                          {exportSettings.format === 'txt' && generateTxtExport(exportSettings).substring(0, 200) + '...'}
+                          {exportSettings.format === 'srt' && generateSrtExport(exportSettings).substring(0, 200) + '...'}
+                          {exportSettings.format === 'vtt' && generateVttExport(exportSettings).substring(0, 200) + '...'}
+                          {exportSettings.format === 'json' && generateJsonExport(exportSettings).substring(0, 200) + '...'}
+                          {['pdf', 'docx'].includes(exportSettings.format) && 'معاينة غي�� متاحة له��ه الصيغة'}
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* ��زرار التصدير */}
+                <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg">
+                  <CardHeader className="bg-gradient-to-r from-emerald-500 to-teal-600 text-white">
+                    <CardTitle className="flex items-center gap-3">
+                      <Download className="h-6 w-6" />
+                      تصدير النتائج
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="p-6">
+                    <div className="grid grid-cols-1 gap-4">
+                      {/* تصدير سريع */}
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-gray-700 dark:text-gray-300">تصد��ر سريع</h4>
+                        <div className="grid grid-cols-2 gap-3">
+                          <Button 
+                            onClick={() => exportTranscription('txt')}
+                            className="justify-start"
+                            variant="outline"
+                          >
+                            <FileText className="h-4 w-4 mr-2" />
+                            TXT
+                          </Button>
+                          <Button 
+                            onClick={() => exportTranscription('srt')}
+                            className="justify-start"
+                            variant="outline"
+                          >
+                            <Film className="h-4 w-4 mr-2" />
+                            SRT
+                          </Button>
+                          <Button 
+                            onClick={() => exportTranscription('vtt')}
+                            className="justify-start"
+                            variant="outline"
+                          >
+                            <Video className="h-4 w-4 mr-2" />
+                            VTT
+                          </Button>
+                          <Button 
+                            onClick={() => exportTranscription('json')}
+                            className="justify-start"
+                            variant="outline"
+                          >
+                            <Database className="h-4 w-4 mr-2" />
+                            JSON
+                          </Button>
+                        </div>
+                      </div>
+
+                      <Separator />
+
+                      {/* تصدير متقدم */}
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-gray-700 dark:text-gray-300">تصدير متقدم</h4>
+                        <Button 
+                          onClick={() => exportTranscription(exportSettings.format)}
+                          className="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white"
+                          size="lg"
+                        >
+                          <Download className="h-5 w-5 mr-2" />
+                          تصدير حسب ��لإعدادات ({exportSettings.format.toUpperCase()})
+                        </Button>
+                      </div>
+
+                      <Separator />
+
+                      {/* أدوات إضافية */}
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-gray-700 dark:text-gray-300">أدوات إضافية</h4>
+                        <div className="space-y-2">
+                          <Button 
+                            onClick={() => copyToClipboard(editableText)}
+                            className="w-full justify-start"
+                            variant="outline"
+                          >
+                            <Copy className="h-4 w-4 mr-2" />
+                            نسخ النص الكامل
+                          </Button>
+                          <Button 
+                            onClick={() => copyToClipboard(generateJsonExport(exportSettings))}
+                            className="w-full justify-start"
+                            variant="outline"
+                          >
+                            <Database className="h-4 w-4 mr-2" />
+                            نسخ البي��نات JSON
+                          </Button>
+                          <Button 
+                            className="w-full justify-start"
+                            variant="outline"
+                          >
+                            <Split className="h-4 w-4 mr-2" />
+                            تقسيم حسب المتحدثين
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            ) : (
+              <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg">
+                <CardContent className="p-12 text-center">
+                  <Download className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+                  <h3 className="text-xl font-semibold text-gray-600 dark:text-gray-300 mb-2">
+                    لا توجد نتائج للتصدير
+                  </h3>
+                  <p className="text-gray-500 dark:text-gray-400">
+                    قم بمعالجة ملف صوتي أولاً لل���صول على نتائج قابلة للتصدير
+                  </p>
+                </CardContent>
+              </Card>
+            )}
+          </TabsContent>
+        </Tabs>
+      </div>
+
+      {/* مودال الإرشادات وشروط الاستخدام */}
+      {showGuidelinesModal && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+            {/* هيدر المودال */}
+            <div className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white p-6 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <HelpCircle className="h-6 w-6" />
+                <h2 className="text-xl font-bold">الإرشادات وشروط ا����ستخدام - تحويل الصوت وا��فيديو إلى نص</h2>
+              </div>
+              <button
+                onClick={() => setShowGuidelinesModal(false)}
+                className="text-white hover:bg-white/20 rounded-lg p-2 transition-colors"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {/* محت��ى المودال */}
+            <div className="p-6 overflow-y-auto max-h-[calc(90vh-120px)]">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                {/* إرشادات الاستخدام الأمثل */}
+                <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-6">
+                  <div className="flex items-center gap-2 mb-4">
+                    <HelpCircle className="h-5 w-5 text-blue-600" />
+                    <h3 className="text-lg font-bold text-blue-800 dark:text-blue-200">إرشادات ال��ستخدام الأمثل</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="font-semibold text-blue-700 dark:text-blue-300 mb-2">نصائح لتحسين دقة التحويل:</h4>
+                      <ul className="space-y-2 text-sm text-blue-600 dark:text-blue-300">
+                        <li>• تأكد من وضوح النطق وجودة التسج��ل</li>
+                        <li>• استخدم جودة عالية للحص����ل على أفضل النتائج</li>
+                        <li>• تجنب الضوضاء الخلفية والأصوات المتداخلة</li>
+                        <li>• اختر ال��غ�� واللهجة المناسبة للمحت��ى</li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h4 className="font-semibold text-blue-700 dark:text-blue-300 mb-2">متطلبات الملفات:</h4>
+                      <ul className="space-y-2 text-sm text-blue-600 dark:text-blue-300">
+                        <li>• الحد الأقصى: 2 جيجابايت</li>
+                        <li>• ��لمد�� القصوى: 6 ساعات</li>
+                        <li>• دعم متعدد اللغات</li>
+                        <li>• جودة عالية مفضلة</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                {/* شروط الاس��خدام والسياسات */}
+                <div className="bg-red-50 dark:bg-red-900/20 rounded-lg p-6">
+                  <div className="flex items-center gap-2 mb-4">
+                    <AlertCircle className="h-5 w-5 text-red-600" />
+                    <h3 className="text-lg font-bold text-red-800 dark:text-red-200">شروط الاس����خدام والسياسات</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="font-semibold text-red-700 dark:text-red-300 mb-2">المت��لبات التقنية:</h4>
+                      <ul className="space-y-2 text-sm text-red-600 dark:text-red-300">
+                        <li>�� الحد الأقصى لحجم ال��لف: 2 جيجابايت</li>
+                        <li>• الصيغ المدعومة: MP3, WAV, M4A, MP4, AVI, MOV, MKV, FLV, WebM, OGG</li>
+                        <li>• الحد الأقصى ل��تسجيل المباشر: 30 دقيقة</li>
+                        <li>• الحد الأقصى للم����الجة: 6 ساعات</li>
+                        <li>• يُفضل استخدام جودة عالية للحصول على أفضل النتائج</li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h4 className="font-semibold text-red-700 dark:text-red-300 mb-2">سياسة الخصوصية:</h4>
+                      <ul className="space-y-2 text-sm text-red-600 dark:text-red-300">
+                        <li>• يتم حذف المستن��ات تلقائياً بعد التحويل</li>
+                        <li>• لا يتم حفظ محتوى المستندات</li>
+                        <li>• جميع العمليات مح��ية بت��فير SSL</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* تنبيهات مهمة */}
+              <div className="mt-6 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg p-4">
+                <div className="flex items-center gap-2 mb-2">
+                  <AlertCircle className="h-5 w-5 text-yellow-600" />
+                  <h4 className="font-semibold text-yellow-800 dark:text-yellow-200">تنبيهات مهمة</h4>
+                </div>
+                <ul className="space-y-1 text-sm text-yellow-700 dark:text-yellow-300">
+                  <li>• تحقق من دقة التحوي�� قبل اتخاذ قرارات مهمة</li>
+                  <li>• النظ��م في مرحلة التطوير وقد تحد�� أخطاء</li>
+                  <li>• تأكد من مراجعة النصوص ا��محولة قبل الاستخدام الرسمي</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* فوتر المودال */}
+            <div className="border-t border-gray-200 dark:border-gray-700 p-4 flex justify-end gap-3">
+              <Button
+                variant="outline"
+                onClick={() => setShowGuidelinesModal(false)}
+              >
+                إغلاق
+              </Button>
+              <Button
+                onClick={() => setShowGuidelinesModal(false)}
+                className="bg-purple-600 hover:bg-purple-700 text-white"
+              >
+                فهمت وأوافق
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

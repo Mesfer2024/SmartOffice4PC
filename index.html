@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+    <!-- منع الوميض الأساسي -->
+    <style>
+      html, body {
+        visibility: visible;
+        margin: 0;
+        padding: 0;
+        background: #f8fafc;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+
+      #root {
+        min-height: 100vh;
+        background: #f8fafc;
+      }
+
+      /* منع FOUC */
+      .no-js #root { visibility: hidden; }
+      .js #root { visibility: visible; }
+    </style>
+    
+    <title>المكتب الذكي - Smart Office System</title>
+    <meta
+      name="description"
+      content="نظام المكتب الذكي - منصة شاملة للخدمات الذكية والمساعدين الرقميين"
+    />
+    <meta
+      name="keywords"
+      content="المكتب الذكي، الذكاء الاصطناعي، الترجمة، التلخيص"
+    />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- iOS PWA support -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="المكتب الذكي" />
+    <link rel="apple-touch-icon" href="/icon-192x192.png" />
+
+    <!-- Windows PWA support -->
+    <meta name="msapplication-TileColor" content="#3b82f6" />
+    <meta name="msapplication-TileImage" content="/icon-144x144.png" />
+
+    <!-- Theme colors -->
+    <meta name="theme-color" content="#3b82f6" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/icon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icon-16x16.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+  </head>
+
+  <body>
+    <!-- منع الوميض الأساسي -->
+    <script>
+      document.documentElement.classList.add('js');
+      document.documentElement.classList.remove('no-js');
+    </script>
+
+    <div id="root"></div>
+
+    <script type="module" src="/client/App.tsx"></script>
+  </body>
+</html>

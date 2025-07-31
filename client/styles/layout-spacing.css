@@ -1,0 +1,159 @@
+/**
+ * نظام المسافات الموحدة للتخطيط
+ * Unified Layout Spacing System
+ */
+
+/* === متغيرات CSS للمسافات === */
+:root {
+  /* مسافات الشريط الجانبي */
+  --sidebar-width-expanded: 288px; /* 72 في Tailwind = 18rem = 288px */
+  --sidebar-width-collapsed: 64px; /* 16 في Tailwind = 4rem = 64px */
+
+  /* مسافات المحتوى الرئيسي */
+  --content-padding-x: 32px; /* 8 في Tailwind = 2rem = 32px */
+  --content-padding-y: 32px; /* 8 في Tailwind = 2rem = 32px */
+  --content-spacing-from-sidebar: 40px; /* 10 في Tailwind = 2.5rem = 40px */
+
+  /* مسافات responsive */
+  --content-padding-mobile: 16px; /* 4 في Tailwind = 1rem = 16px */
+  --content-padding-tablet: 24px; /* 6 في Tailwind = 1.5rem = 24px */
+  --content-padding-desktop: 32px; /* 8 في Tailwind = 2rem = 32px */
+}
+
+/* === قواعد الشريط الجانبي === */
+.main-sidebar {
+  width: var(--sidebar-width-expanded);
+  flex-shrink: 0;
+  transition: width 0.3s ease-in-out;
+}
+
+.main-sidebar.collapsed {
+  width: var(--sidebar-width-collapsed);
+}
+
+/* === قواعد المحتوى الرئيسي === */
+.main-content-container {
+  flex: 1;
+  min-height: calc(100vh - 80px); /* تقليل ارتفاع الهيدر */
+  transition: padding 0.3s ease-in-out;
+}
+
+/* المسافات عند فتح الشريط الجانبي */
+.main-content-container.sidebar-expanded {
+  padding-right: var(--content-spacing-from-sidebar);
+  padding-left: var(--content-padding-x);
+  padding-top: var(--content-padding-y);
+  padding-bottom: var(--content-padding-y);
+}
+
+/* المسافات عند إغلاق الشريط الجانبي */
+.main-content-container.sidebar-collapsed {
+  padding-right: calc(var(--content-spacing-from-sidebar) / 2);
+  padding-left: var(--content-padding-x);
+  padding-top: var(--content-padding-y);
+  padding-bottom: var(--content-padding-y);
+}
+
+/* === قواعد RTL === */
+[dir="rtl"] .main-content-container.sidebar-expanded {
+  padding-left: var(--content-spacing-from-sidebar);
+  padding-right: var(--content-padding-x);
+}
+
+[dir="rtl"] .main-content-container.sidebar-collapsed {
+  padding-left: calc(var(--content-spacing-from-sidebar) / 2);
+  padding-right: var(--content-padding-x);
+}
+
+/* === قواعد responsive === */
+@media (max-width: 640px) {
+  .main-content-container {
+    padding: var(--content-padding-mobile) !important;
+  }
+
+  .main-sidebar {
+    position: fixed;
+    left: 0;
+    top: 80px;
+    height: calc(100vh - 80px);
+    z-index: 40;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .main-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  [dir="rtl"] .main-sidebar {
+    left: auto;
+    right: 0;
+    transform: translateX(100%);
+  }
+
+  [dir="rtl"] .main-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .main-content-container.sidebar-expanded {
+    padding-right: calc(var(--content-spacing-from-sidebar) * 0.75);
+    padding-left: var(--content-padding-tablet);
+    padding-top: var(--content-padding-tablet);
+    padding-bottom: var(--content-padding-tablet);
+  }
+
+  [dir="rtl"] .main-content-container.sidebar-expanded {
+    padding-left: calc(var(--content-spacing-from-sidebar) * 0.75);
+    padding-right: var(--content-padding-tablet);
+  }
+}
+
+/* === تحسينات إضافية === */
+.page-content-wrapper {
+  max-width: 100%;
+  margin: 0 auto;
+  transition: all 0.3s ease-in-out;
+}
+
+/* مسافة إضافية للصفحات ذات المحتوى الكثيف */
+.page-content-wrapper.dense-content {
+  padding: var(--content-padding-desktop);
+  max-width: 1400px;
+}
+
+/* مسافة مقللة للصفحات البسيطة */
+.page-content-wrapper.minimal-content {
+  padding: calc(var(--content-padding-desktop) / 2);
+  max-width: 1200px;
+}
+
+/* === تحسين الظلال والحدود === */
+.main-sidebar {
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+[dir="rtl"] .main-sidebar {
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+  border-right: none;
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* === حالات خاصة للأجهزة الكبيرة === */
+@media (min-width: 1920px) {
+  .main-content-container.sidebar-expanded {
+    padding-right: calc(var(--content-spacing-from-sidebar) * 1.25);
+    padding-left: calc(var(--content-padding-x) * 1.25);
+  }
+
+  [dir="rtl"] .main-content-container.sidebar-expanded {
+    padding-left: calc(var(--content-spacing-from-sidebar) * 1.25);
+    padding-right: calc(var(--content-padding-x) * 1.25);
+  }
+
+  .page-content-wrapper {
+    max-width: 1600px;
+  }
+}

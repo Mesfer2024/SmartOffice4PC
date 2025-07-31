@@ -1,0 +1,90 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// ==================================
+// Enums
+// ==================================
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum TaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum NotificationType {
+  INFO
+  WARNING
+  ERROR
+}
+
+// ==================================
+// Models
+// ==================================
+
+model User {
+  id            Int            @id @default(autoincrement())
+  employeeId    String         @unique
+  name          String
+  password      String
+  role          Role           @default(USER)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  
+  // Relations
+  usageStats    UsageStats?
+  notifications Notification[]
+  tasks         Task[]
+}
+
+model Session {
+  sid    String   @id
+  sess   String
+  expire DateTime
+
+  @@index([expire])
+}
+
+model UsageStats {
+  id       Int   @id @default(autoincrement())
+  userId   Int   @unique
+  requests Int   @default(0)
+  
+  // Relation
+  user     User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id      Int              @id @default(autoincrement())
+  userId  Int
+  message String
+  type    NotificationType
+  read    Boolean          @default(false)
+  
+  // Relation
+  user    User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Task {
+  id          Int        @id @default(autoincrement())
+  title       String
+  description String?
+  status      TaskStatus @default(PENDING)
+  userId      Int
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  
+  // Relation
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

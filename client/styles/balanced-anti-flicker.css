@@ -1,0 +1,324 @@
+/* حل متوازن لمنع الوميض دون إيقاف الوظائف */
+
+/* منع FOUC فقط */
+html {
+  visibility: visible !important;
+  background: #f8fafc !important;
+  overflow-x: hidden;
+}
+
+body {
+  visibility: visible !important;
+  background: #f8fafc !important;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* منع تضارب الـ layouts */
+.layout-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+/* منع double rendering */
+.main-app {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+/* إزالة أي fade-in مبدئي */
+* {
+  animation-delay: 0s !important;
+  transition-delay: 0s !important;
+}
+
+#root {
+  min-height: 100vh;
+  background: #f8fafc;
+  position: relative;
+  width: 100%;
+}
+
+/* منع تحرك الـ layout */
+.main-layout {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* استقرار الـ navigation */
+.sidebar {
+  position: fixed !important;
+  left: 0;
+  top: 0;
+  z-index: 50;
+}
+
+/* استقرار الهيدر */
+.header {
+  position: sticky !important;
+  top: 0;
+  z-index: 40;
+}
+
+/* تقليل سرعة animations المفرطة */
+.animate-pulse {
+  animation-duration: 0.8s !important;
+}
+
+.animate-spin {
+  animation-duration: 1.5s !important;
+}
+
+.animate-bounce {
+  animation-duration: 0.6s !important;
+}
+
+.animate-ping {
+  animation-duration: 1.2s !important;
+}
+
+/* منع GPU flashing فقط للعناصر المشكلة */
+.gpu-layer {
+  will-change: auto;
+  backface-visibility: visible;
+}
+
+/* تقليل transition duration للعناصر السريعة */
+.transition-all {
+  transition-duration: 0.15s !important;
+}
+
+.transition-colors {
+  transition-duration: 0.1s !important;
+}
+
+/* منع font flashing */
+@font-face {
+  font-display: swap;
+}
+
+/* منع backdrop-filter issues */
+.backdrop-blur {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* تحسين scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+/* منع infinite loops فقط */
+.infinite-animation {
+  animation-iteration-count: 3 !important;
+}
+
+/* تحسين rendering */
+.container {
+  contain: layout;
+}
+
+/* منع text rendering flashing */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* منع flashing عند التبديل بين الصفحات */
+.page-transition {
+  animation: none !important;
+}
+
+/* منع الوميض عند فتح النوافذ */
+.popup-prevention {
+  transition: opacity 0.1s ease;
+}
+
+.popup-opening {
+  opacity: 0.95;
+}
+
+/* استقرار البطاقات والعناصر */
+.card {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* منع layout shift */
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* منع skeleton flashing */
+.skeleton {
+  animation-duration: 1.5s !important;
+}
+
+/* منع modal flashing */
+.modal-enter {
+  animation-duration: 0.2s !important;
+}
+
+/* منع sidebar flashing */
+.sidebar-transition {
+  transition-duration: 0.2s !important;
+}
+
+/* استقرار الـ responsive design */
+@media (max-width: 768px) {
+  .responsive-hide {
+    display: none !important;
+  }
+}
+
+/* منع flash عند التحميل */
+.loading-state {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* منع infinite scroll flashing */
+.infinite-scroll {
+  contain: layout style;
+}
+
+/* وضع مراجعة التصميم */
+.design-review-mode {
+  position: relative;
+}
+
+.design-review-mode::before {
+  content: "🎨 وضع مراجعة التصميم مفعل";
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  animation: fadeInDown 0.3s ease-out;
+}
+
+.design-review-mode * {
+  outline: 1px dashed rgba(102, 126, 234, 0.3) !important;
+  outline-offset: 2px !important;
+  transition: outline 0.1s ease !important;
+}
+
+.design-review-mode .card:hover,
+.design-review-mode .button:hover,
+.design-review-mode .input:hover,
+.design-review-mode div:hover {
+  outline: 2px solid #667eea !important;
+  outline-offset: 4px !important;
+  background-color: rgba(102, 126, 234, 0.05) !important;
+  transition: all 0.2s ease !important;
+}
+
+/* منع تضارب الـ layouts */
+.main-app {
+  isolation: isolate;
+  contain: layout style;
+}
+
+/* منع double loading */
+.layout-container > * {
+  will-change: auto;
+  backface-visibility: hidden;
+}
+
+/* منع الوميض في النوافذ الجديدة */
+.new-window-loading {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.new-window-loaded {
+  opacity: 1;
+}
+
+/* تحسين الـ animations */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* منع الوميض عند فتح النوافذ الجديدة */
+body.window-opening {
+  pointer-events: none;
+}
+
+body.window-opening * {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
+/* تحسين استقرار العناصر */
+.stable-element {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  will-change: auto;
+}
+
+/* منع layout shift أثناء التحميل */
+.content-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}

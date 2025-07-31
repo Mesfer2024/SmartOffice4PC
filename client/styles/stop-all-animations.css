@@ -1,0 +1,185 @@
+/* إيقاف تام لجميع الحركات والتحويلات */
+
+/* GLOBAL ANIMATION KILLER */
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  will-change: auto !important;
+  backface-visibility: visible !important;
+  perspective: none !important;
+  transform-style: flat !important;
+}
+
+/* منع GPU acceleration flashing */
+.gpu-accelerated,
+.hardware-acceleration,
+.transform-gpu,
+.will-change-transform {
+  transform: none !important;
+  will-change: auto !important;
+  backface-visibility: visible !important;
+}
+
+/* منع Tailwind animations */
+.animate-pulse,
+.animate-spin,
+.animate-bounce,
+.animate-ping {
+  animation: none !important;
+}
+
+/* منع transition classes */
+.transition,
+.transition-all,
+.transition-colors,
+.transition-opacity,
+.transition-shadow,
+.transition-transform {
+  transition: none !important;
+}
+
+/* منع transform classes */
+.transform,
+.scale-105,
+.scale-110,
+.rotate-180,
+.translate-x-1,
+.translate-y-1,
+.-translate-x-1,
+.-translate-y-1 {
+  transform: none !important;
+}
+
+/* منع hover effects */
+.hover\:scale-105:hover,
+.hover\:scale-110:hover,
+.hover\:shadow-lg:hover,
+.hover\:shadow-xl:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* منع backdrop filters */
+.backdrop-blur,
+.backdrop-filter {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* منع CSS filters */
+.filter,
+.blur-sm,
+.brightness-110 {
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+/* منع gradient animations */
+.bg-gradient-to-r,
+.bg-gradient-to-l,
+.bg-gradient-to-t,
+.bg-gradient-to-b {
+  background: #f8fafc !important;
+}
+
+/* منع text effects */
+.text-gradient,
+.bg-clip-text {
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: unset !important;
+  color: inherit !important;
+}
+
+/* منع parallax effects */
+.parallax,
+.scroll-smooth {
+  scroll-behavior: auto !important;
+  transform: none !important;
+}
+
+/* منع loading effects */
+.loading-skeleton,
+.shimmer-effect {
+  animation: none !important;
+  background: #f3f4f6 !important;
+}
+
+/* منع modal animations */
+.modal-enter,
+.modal-leave,
+.dialog-enter,
+.dialog-leave {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* منع scroll animations */
+.scroll-reveal,
+.fade-in-on-scroll {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* إيقاف keyframes */
+@keyframes fadeIn,
+@keyframes slideIn,
+@keyframes zoomIn,
+@keyframes rotateIn,
+@keyframes bounceIn {
+  0%, 100% { 
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* منع CSS custom properties animations */
+[style*="--tw-"] {
+  --tw-translate-x: 0 !important;
+  --tw-translate-y: 0 !important;
+  --tw-rotate: 0 !important;
+  --tw-skew-x: 0 !important;
+  --tw-skew-y: 0 !important;
+  --tw-scale-x: 1 !important;
+  --tw-scale-y: 1 !important;
+}
+
+/* منع SVG animations */
+svg [class*="animate-"],
+svg [class*="transition-"] {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* منع web component animations */
+:host {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+/* تأكيد الاستقرار */
+.stable-layout {
+  contain: layout style paint !important;
+  transform: none !important;
+  will-change: auto !important;
+}
+
+/* منع React transition groups */
+.enter,
+.enter-active,
+.exit,
+.exit-active {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+/* إيقاف JavaScript animations */
+[data-animate],
+[data-transition] {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
