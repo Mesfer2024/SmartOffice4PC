@@ -410,8 +410,15 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
               {getFilteredAllServices().length === 0 ? (
                 <div className="text-center py-8 text-gray-500">
                   <Search className="h-8 w-8 mx-auto mb-2 text-gray-300" />
-                  <p className="text-sm arabic-text">لم يتم العثور على خدما��</p>
-                  <p className="text-xs arabic-text mt-1">جرب مصطلحات بحث أخرى</p>
+                  <h3 className="text-lg font-medium text-gray-900 arabic-text mb-2">لم يتم العثور على خدمات</h3>
+                  <p className="text-sm arabic-text mb-4">تأكد من كتابة النص بشكل صحيح أو جرب مصطلحات بحث أخرى</p>
+                  <button
+                    onClick={() => setModalSearchQuery('')}
+                    className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm arabic-text"
+                  >
+                    مسح البحث وعرض جميع الخدمات
+                  </button>
+                  <p className="text-xs arabic-text mt-1">جرب مصطلحات بحث أخر��</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
