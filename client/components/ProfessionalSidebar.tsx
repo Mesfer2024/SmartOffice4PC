@@ -303,7 +303,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
         <div className="p-4">
           {searchQuery.trim() && (
             <h3 className="text-sm font-semibold text-gray-700 mb-4 arabic-text">
-              نتائج ا��بحث ({getFilteredServices().length} خدمة)
+              نتائج البحث ({getFilteredServices().length} خدمة)
             </h3>
           )}
 
@@ -457,7 +457,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
               {getFilteredAllServices().length === 0 ? (
                 <div className="text-center py-8 text-gray-500">
                   <Search className="h-8 w-8 mx-auto mb-2 text-gray-300" />
-                  <h3 className="text-lg font-medium text-gray-900 arabic-text mb-2">لم يتم العثور على خدمات</h3>
+                  <h3 className="text-lg font-medium text-gray-900 arabic-text mb-2">لم يتم ا��عثور على خدمات</h3>
                   <p className="text-sm arabic-text mb-4">تأكد م�� كتابة النص بشكل صحيح أ�� جرب مصطلحات بحث أخرى</p>
                   <button
                     onClick={() => setModalSearchQuery('')}
