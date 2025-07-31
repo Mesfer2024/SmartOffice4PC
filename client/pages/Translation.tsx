@@ -26,7 +26,7 @@ const languages = [
   
   // ا��لغات الع��بية والشرق أوسطية
   { code: "ar", name: "العربية (فصحى)", flag: "🇸🇦", category: "arabic" },
-  { code: "ar-eg", name: "العربية المصر���ة", flag: "🇪🇬", category: "arabic" },
+  { code: "ar-eg", name: "العربية المصر��ة", flag: "🇪🇬", category: "arabic" },
   { code: "ar-ae", name: "ال��ربية الإماراتية", flag: "🇦🇪", category: "arabic" },
   { code: "ar-kw", name: "العر��ية الكويتية", flag: "🇰🇼", category: "arabic" },
   { code: "ar-sa", name: "العربية السعودية", flag: "🇸🇦", category: "arabic" },
@@ -228,7 +228,7 @@ export default function Translation() {
         return;
       }
       
-      // التحقق من ��جم الملف (100 جيجابايت)
+      // التحقق من حجم الملف (100 جيجابايت)
       if (file.size > 100 * 1024 * 1024 * 1024) {
         setUploadError("حجم الملف كبير جداً. ا��حد الأقصى 100 جيجابا��ت");
         return;
@@ -538,7 +538,7 @@ export default function Translation() {
       </html>
     `;
 
-    // إنشاء iframe مخفي للطباعة
+    // إنشاء iframe م��في للطباعة
     const iframe = document.createElement('iframe');
     iframe.style.position = 'absolute';
     iframe.style.top = '-9999px';
@@ -633,6 +633,8 @@ export default function Translation() {
                 <Settings className="h-4 w-4 text-blue-500" />
                 <span className="text-blue-700 text-xs">الإعدادات</span>
               </div>
+
+              <InlineFavoriteButton />
             </div>
           </div>
 
@@ -695,7 +697,7 @@ export default function Translation() {
 
                     {/* ال��ص المترجم */}
                     <div className="space-y-2">
-                      <Label>النص ��لمترجم</Label>
+                      <Label>النص المترجم</Label>
                       <Textarea
                         value={isEditMode ? editableTranslation : translatedText}
                         onChange={(e) => setEditableTranslation(e.target.value)}
@@ -756,7 +758,7 @@ export default function Translation() {
                           {isEditMode ? (
                             <>
                               <Save className="h-4 w-4 ml-2" />
-                              ح��ظ
+                              حفظ
                             </>
                           ) : (
                             <>
@@ -854,7 +856,7 @@ export default function Translation() {
                     <div className="mb-6 p-4 bg-green-50 rounded-lg border border-green-200">
                       <div className="flex items-center gap-3">
                         <CheckCircle className="h-5 w-5 text-green-600" />
-                        <span className="text-green-700 font-medium">تم ترجمة المست��د بنجاح!</span>
+                        <span className="text-green-700 font-medium">��م ترجمة المست��د بنجاح!</span>
                       </div>
                     </div>
                   )}
@@ -1066,7 +1068,7 @@ export default function Translation() {
           </TabsContent>
         </Tabs>
 
-        {/* مودال الإرشادات */}
+        {/* مودا�� الإرشادات */}
         {showGuidelinesModal && (
           <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
