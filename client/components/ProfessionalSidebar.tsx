@@ -137,7 +137,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
     } else {
       // ب��ون بحث، استخدم الخدمات الأساسية
       switch (activeTab) {
-        case 'المفضلة':
+        case 'ال��فضلة':
           // عرض جميع الخدمات المفضلة من جميع الخدمات المتوفرة
           services = allSystemServices.filter(service => favoriteServices.includes(service.id));
           break;
@@ -163,7 +163,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
         .replace(/[ًٌٍَُِّْ]/g, '') // إزالة التشكيل
         .replace(/[أإآا]/g, 'ا') // توحيد الألف
         .replace(/[ة]/g, 'ه') // توحيد التاء المربوطة
-        .replace(/[ي]/g, 'ى') // ��وحيد الياء
+        .replace(/[ي]/g, 'ى') // توحيد الياء
         .trim();
     };
 
@@ -384,13 +384,14 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
 
               {/* حقل البحث في الم��دال */}
               <div className="relative">
-                <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
                 <input
                   type="text"
-                  placeholder="البحث في جميع الخدمات..."
+                  placeholder="البحث في جميع الخدمات... (يمكنك البحث بالعربية أو الإنجليزية)"
                   value={modalSearchQuery}
                   onChange={(e) => setModalSearchQuery(e.target.value)}
-                  className="w-full pr-10 pl-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 arabic-text"
+                  className="w-full pr-12 pl-10 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 arabic-text text-sm bg-gray-50 focus:bg-white transition-colors"
+                  autoFocus
                 />
                 {modalSearchQuery && (
                   <button
