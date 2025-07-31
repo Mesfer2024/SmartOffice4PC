@@ -301,6 +301,30 @@
   text-align: right;
 }
 
+/* Modal improvements */
+.service-card {
+  transition: all 0.2s ease-in-out;
+}
+
+.service-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+  .fixed.inset-0 > div {
+    margin: 1rem;
+    max-height: 95vh;
+  }
+}
+
+/* Search input enhancements */
+input[type="text"]:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  border-color: #3b82f6;
+}
+
 /* Accessibility improvements */
 .focus-visible {
   outline: 2px solid #3b82f6;
