@@ -163,7 +163,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
       // ب��ون بحث، استخدم الخدمات الأساسية
       switch (activeTab) {
         case 'المفضلة':
-          // عرض جميع الخ��مات المفضلة من جميع الخدمات المتوفرة
+          // عرض جميع الخدمات المفضلة من جميع الخدمات المتوفرة
           services = allSystemServices.filter(service => favoriteServices.includes(service.id));
           break;
         default:
@@ -265,7 +265,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
             <button
               onClick={() => setSearchQuery('')}
               className="absolute left-3 top-1/2 transform -translate-y-1/2 p-1 rounded-full hover:bg-gray-200 transition-colors"
-              title="إل��اء البحث"
+              title="إلغاء البحث"
             >
               <X className="h-3 w-3 text-gray-500" />
             </button>
