@@ -4,6 +4,10 @@ interface FavoritesContextType {
   favoriteServices: string[];
   toggleFavorite: (serviceId: string) => void;
   isFavorite: (serviceId: string) => boolean;
+  addServiceToFavorites: (serviceId: string) => void;
+  removeServiceFromFavorites: (serviceId: string) => void;
+  clearAllFavorites: () => void;
+  favoritesCount: number;
 }
 
 const FavoritesContext = createContext<FavoritesContextType | undefined>(undefined);
