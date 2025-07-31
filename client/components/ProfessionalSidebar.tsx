@@ -18,7 +18,11 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
   const [searchQuery, setSearchQuery] = useState('');
   const [showAllServices, setShowAllServices] = useState(false);
   const [modalSearchQuery, setModalSearchQuery] = useState('');
-  const { favoriteServices, toggleFavorite } = useFavorites();
+  const { favoriteServices, toggleFavorite, isFavorite } = useFavorites();
+
+  // إحصائيات المفضلة
+  const favoritesCount = favoriteServices.length;
+  const hasFavorites = favoritesCount > 0;
 
   // جميع الخدمات المتوفرة في ال����ظام
   const allSystemServices = [
