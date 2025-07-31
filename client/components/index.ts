@@ -30,7 +30,6 @@ export type {
 } from "./PageLayout";
 
 // Feature Components
-export { FloatingFavoriteButton } from "./FloatingFavoriteButton";
 export { InlineFavoriteButton } from "./InlineFavoriteButton";
 
 // UI Components (if needed for convenience)
