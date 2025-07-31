@@ -123,7 +123,7 @@ export default function ContentGeneration() {
       description: "كتابة مقال صحفي شامل ومفصل",
       category: "صحافة",
       icon: Newspaper,
-      prompt: "اكتب مقالاً صحفياً عن ______ يتضمن المعلومات الأساسية والتحليل والآراء",
+      prompt: "اكتب مقالاً صحفي��ً عن ______ يتضمن المعلومات الأساسية والتحليل والآراء",
       fields: [
         { name: "topic", label: "موضوع المقال", type: "text", required: true },
         {
@@ -198,7 +198,7 @@ export default function ContentGeneration() {
       id: "email_marketing",
       name: "بريد إلكتروني تسويقي",
       description: "كتابة رسالة بريد إلكتروني تسويقية",
-      category: "تسويق",
+      category: "تسوي��",
       icon: Mail,
       prompt: "اكتب بريداً إلكترونياً تسويقياً عن ______ للجمهور المستهدف بهدف البيع",
       fields: [
@@ -442,6 +442,8 @@ ${
                 <Settings className="h-4 w-4 text-blue-500" />
                 <span className="text-blue-700 text-xs">الإعدادات</span>
               </div>
+
+              <InlineFavoriteButton />
             </div>
           </div>
 
@@ -894,7 +896,7 @@ ${
                       {type.id === "social" && "محتوى مناسب لوسائل التواصل"}
                       {type.id === "email" && "رسائل بريدية تسويقية واحترافية"}
                       {type.id === "ad" && "إعلانات جذابة ومؤثرة"}
-                      {type.id === "story" && "قصص ومحتوى سردي"}
+                      {type.id === "story" && "قصص ومح��وى سردي"}
                       {type.id === "script" && "نصوص برمجية وتقنية"}
                       {type.id === "proposal" && "مقترحات أعمال ومشاريع"}
                     </p>
