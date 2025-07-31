@@ -18,6 +18,7 @@ import {
   Trash2, FileCheck, Zap, Info, Book, MessageCircle,
   Volume2, Play, Pause, Printer, FileDown
 } from "lucide-react";
+import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
 
 // تعريفات اللغات المتقدمة
 const languages = [
@@ -25,7 +26,7 @@ const languages = [
   
   // ا��لغات الع��بية والشرق أوسطية
   { code: "ar", name: "العربية (فصحى)", flag: "🇸🇦", category: "arabic" },
-  { code: "ar-eg", name: "العربية المصر��ة", flag: "🇪🇬", category: "arabic" },
+  { code: "ar-eg", name: "العربية المصر���ة", flag: "🇪🇬", category: "arabic" },
   { code: "ar-ae", name: "ال��ربية الإماراتية", flag: "🇦🇪", category: "arabic" },
   { code: "ar-kw", name: "العر��ية الكويتية", flag: "🇰🇼", category: "arabic" },
   { code: "ar-sa", name: "العربية السعودية", flag: "🇸🇦", category: "arabic" },
@@ -227,7 +228,7 @@ export default function Translation() {
         return;
       }
       
-      // التحقق من حجم الملف (100 جيجابايت)
+      // التحقق من ��جم الملف (100 جيجابايت)
       if (file.size > 100 * 1024 * 1024 * 1024) {
         setUploadError("حجم الملف كبير جداً. ا��حد الأقصى 100 جيجابا��ت");
         return;
@@ -694,7 +695,7 @@ export default function Translation() {
 
                     {/* ال��ص المترجم */}
                     <div className="space-y-2">
-                      <Label>النص المترجم</Label>
+                      <Label>النص ��لمترجم</Label>
                       <Textarea
                         value={isEditMode ? editableTranslation : translatedText}
                         onChange={(e) => setEditableTranslation(e.target.value)}
@@ -755,7 +756,7 @@ export default function Translation() {
                           {isEditMode ? (
                             <>
                               <Save className="h-4 w-4 ml-2" />
-                              حفظ
+                              ح��ظ
                             </>
                           ) : (
                             <>
