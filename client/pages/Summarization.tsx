@@ -16,13 +16,14 @@ import {
   Type, MessageCircle, FileCheck, Zap, Brain, BookOpen,
   Printer, FileDown, Trash2, Book
 } from "lucide-react";
+import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
 
 // أنواع التلخيص
 const summaryTypes = [
   { id: 'extractive', name: 'استخلاصي', description: 'يختار أهم الجمل من النص الأصلي' },
   { id: 'abstractive', name: 'تجريدي', description: 'يعيد صياغة المحتوى بكلمات جديدة' },
   { id: 'hybrid', name: 'مختلط', description: 'يجمع بين الطريقتين للحصول على أفضل نتيجة' },
-  { id: 'keyword', name: 'نقاط رئيسية', description: 'يركز على المفاهيم والكلمات المفتاحية' },
+  { id: 'keyword', name: 'نقاط رئيسية', description: 'ير��ز على المفاهيم والكلمات المفتاحية' },
   { id: 'structured', name: 'منظم', description: 'يقسم الملخص إلى عناوين وفقرات' }
 ];
 
@@ -246,7 +247,7 @@ export default function Summarization() {
     });
   };
 
-  // دالة النسخ للحافظة
+  // دالة النسخ ��لحافظة
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
     alert("تم نسخ الملخص بنجاح!");
@@ -938,7 +939,7 @@ export default function Summarization() {
                     </div>
                     <div>
                       <h2 className="text-2xl font-bold">إرشادات استخدام خدمة التلخيص</h2>
-                      <p className="text-blue-100 mt-1">دليل شامل للاستخدام الأمثل لخدمة التلخيص</p>
+                      <p className="text-blue-100 mt-1">دليل شامل للاس��خدام الأمثل لخدمة التلخيص</p>
                     </div>
                   </div>
                   <button
@@ -1097,7 +1098,7 @@ export default function Summarization() {
         {showSettingsModal && (
           <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
-              {/* رأس المودال */}
+              {/* رأس المودا�� */}
               <div className="relative bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-700 text-white p-8">
                 <div className="absolute inset-0 bg-black/10"></div>
                 <div className="relative flex items-center justify-between">
