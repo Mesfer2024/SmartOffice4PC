@@ -1,4 +1,15 @@
-import { languages, arabicDialects } from '../../client/pages/SpeechToText';
+// Using inline language configuration to avoid importing from client in server
+const languages = {
+  'ar-SA': { name: 'العربية (السعودية)', nativeName: 'العربية (السعودية)', code: 'ar-SA' },
+  'en-US': { name: 'English (US)', nativeName: 'English (US)', code: 'en-US' },
+  'fr-FR': { name: 'French (France)', nativeName: 'Français (France)', code: 'fr-FR' }
+};
+
+const arabicDialects = [
+  { code: 'ar-SA', name: 'السعودية', flag: '🇸🇦' },
+  { code: 'ar-EG', name: 'مصر', flag: '🇪🇬' },
+  { code: 'ar-AE', name: 'الإمارات', flag: '🇦🇪' }
+];
 
 export interface LanguageSettings {
   language: string;
@@ -59,7 +70,7 @@ export class LanguageService {
     if (!supportedLanguages.includes(languageCode)) {
       return {
         isSupported: false,
-        error: `اللغة "${languageCode}" غير مدعومة حالياً من خدمة التحويل الخارجية`
+        error: `اللغة "${languageCode}" غير مدعومة حال��اً من خدمة التحويل الخارجية`
       };
     }
 
@@ -167,7 +178,7 @@ export class LanguageService {
     const chunks: Buffer[] = [];
     const languageSettings: LanguageSettings[] = [];
     
-    // تقسيم الملف إلى قطع مع الحفاظ على إعدادات اللغة الموحدة
+    // تقسيم الملف إلى قطع مع الحفاظ على إعدادات اللغة ��لموحدة
     const chunkCount = Math.ceil(audioBuffer.length / (maxChunkDuration * 1000)); // تقريبي
     
     for (let i = 0; i < chunkCount; i++) {
