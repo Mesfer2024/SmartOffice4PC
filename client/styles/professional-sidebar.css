@@ -323,6 +323,16 @@
   .fixed.inset-0 > div {
     margin: 1rem;
     max-height: 95vh;
+    max-width: 95vw;
+  }
+
+  .service-card {
+    min-height: 70px;
+  }
+
+  .service-card .text-xs {
+    font-size: 10px;
+    line-height: 1.2;
   }
 }
 
