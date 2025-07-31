@@ -325,6 +325,10 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                         e.preventDefault();
                         e.stopPropagation();
                         toggleFavorite(service.id);
+                        // التبديل إلى تيويب المفضلة عند إضافة خدمة للمفضلة
+                        if (!favoriteServices.includes(service.id)) {
+                          setActiveTab('المفضلة');
+                        }
                       }}
                       className="p-1 hover:bg-gray-100 rounded-sm"
                     >
