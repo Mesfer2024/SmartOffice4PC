@@ -60,7 +60,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
     { id: 'meeting-management', name: 'إدارة الاجتماعات', icon: User, path: '/meeting-management', color: 'cyan' },
     { id: 'committee-management', name: 'إدارة اللجان', icon: User, path: '/committee-management', color: 'teal' },
     { id: 'smart-classification', name: 'التصنيف الذكي', icon: FileText, path: '/smart-classification', color: 'violet' },
-    { id: 'entity-recognition', name: 'التعرف على الكيانات', icon: Search, path: '/entity-recognition', color: 'rose' },
+    { id: 'entity-recognition', name: 'التعرف على ا��كيانات', icon: Search, path: '/entity-recognition', color: 'rose' },
     { id: 'digital-assistant', name: 'المساعد الرقمي', icon: User, path: '/digital-assistant', color: 'amber' },
     { id: 'analytics', name: 'التحليلات', icon: FileText, path: '/analytics', color: 'lime' },
     { id: 'user-management', name: 'إدارة المستخدمين', icon: User, path: '/user-management', color: 'emerald' },
@@ -185,7 +185,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
     const normalizeArabicText = (text: string) => {
       return text
         .toLowerCase()
-        .replace(/[ًٌٍَُِّْ]/g, '') // إزالة التشكيل
+        .replace(/[ًٌٍَُِّْ]/g, '') // إزالة التشك��ل
         .replace(/[أإآا]/g, 'ا') // توحيد الألف
         .replace(/[ة]/g, 'ه') // توحيد التاء المربوطة
         .replace(/[ي]/g, 'ى') // توحيد الياء
@@ -301,11 +301,15 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
       {/* Most Used Services Section */}
       <div className="flex-1 overflow-y-auto">
         <div className="p-4">
-          {searchQuery.trim() && (
+          {searchQuery.trim() ? (
             <h3 className="text-sm font-semibold text-gray-700 mb-4 arabic-text">
               نتائج البحث ({getFilteredServices().length} خدمة)
             </h3>
-          )}
+          ) : activeTab === 'المفضلة' && hasFavorites ? (
+            <h3 className="text-sm font-semibold text-gray-700 mb-4 arabic-text">
+              خدماتي المفضلة ({getFilteredServices().length} خدمة)
+            </h3>
+          ) : null}
 
           <div className="space-y-2">
             {getFilteredServices().length === 0 ? (
@@ -457,7 +461,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
               {getFilteredAllServices().length === 0 ? (
                 <div className="text-center py-8 text-gray-500">
                   <Search className="h-8 w-8 mx-auto mb-2 text-gray-300" />
-                  <h3 className="text-lg font-medium text-gray-900 arabic-text mb-2">لم يتم ا��عثور على خدمات</h3>
+                  <h3 className="text-lg font-medium text-gray-900 arabic-text mb-2">لم يتم العثور على خدمات</h3>
                   <p className="text-sm arabic-text mb-4">تأكد م�� كتابة النص بشكل صحيح أ�� جرب مصطلحات بحث أخرى</p>
                   <button
                     onClick={() => setModalSearchQuery('')}
