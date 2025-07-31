@@ -363,7 +363,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
       {/* Modal لعرض جميع الخدمات */}
       {showAllServices && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-6xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[80vh] overflow-hidden shadow-2xl">
             <div className="p-6 border-b border-gray-200">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-xl font-bold text-gray-900 arabic-text">
@@ -406,7 +406,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
               </div>
             </div>
 
-            <div className="p-6 overflow-y-auto" style={{maxHeight: 'calc(90vh - 140px)'}}>
+            <div className="p-4 overflow-y-auto" style={{maxHeight: 'calc(90vh - 140px)'}}>
               {getFilteredAllServices().length === 0 ? (
                 <div className="text-center py-8 text-gray-500">
                   <Search className="h-8 w-8 mx-auto mb-2 text-gray-300" />
@@ -421,38 +421,44 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                   <p className="text-xs arabic-text mt-1">جرب مصطلحات بحث أخر��</p>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <div className="grid grid-cols-4 gap-3">
                   {getFilteredAllServices().map((service) => (
-                  <a
-                    key={service.id}
-                    href={service.path}
-                    onClick={() => setShowAllServices(false)}
-                    className="service-card block p-4 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-all duration-200 hover:shadow-md"
-                  >
-                    <div className="flex items-center space-x-3 space-x-reverse">
-                      <div className={`service-icon ${service.color} w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0`}>
-                        <service.icon className="icon h-5 w-5" />
-                      </div>
-                      <div className="flex-1">
-                        <span className="text-sm font-medium text-gray-900 arabic-text block leading-5">
+                    <a
+                      key={service.id}
+                      href={service.path}
+                      onClick={() => setShowAllServices(false)}
+                      className="service-card group block bg-white border border-gray-200 rounded-xl p-3 hover:border-blue-300 hover:shadow-sm transition-all duration-200 relative"
+                    >
+                      <div className="flex flex-col items-center text-center space-y-2">
+                        {/* Service Icon */}
+                        <div className={`service-icon ${service.color} w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0`}>
+                          <service.icon className="icon h-6 w-6" />
+                        </div>
+
+                        {/* Service Name */}
+                        <span className="text-xs font-medium text-gray-900 arabic-text leading-tight">
                           {service.name}
                         </span>
+
+                        {/* Favorite Star */}
+                        <button
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            toggleFavorite(service.id);
+                          }}
+                          className="absolute top-1 left-1 p-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                        >
+                          <Star
+                            className={`h-3 w-3 ${
+                              favoriteServices.includes(service.id)
+                                ? 'text-yellow-400 fill-current'
+                                : 'text-gray-300'
+                            }`}
+                          />
+                        </button>
                       </div>
-                      <button
-                        onClick={(e) => {
-                          e.preventDefault();
-                          toggleFavorite(service.id);
-                        }}
-                        className="p-1 hover:bg-gray-100 rounded-sm"
-                      >
-                        <Star
-                          className={`star-rating h-4 w-4 ${
-                            favoriteServices.includes(service.id) ? 'gold' : 'silver'
-                          } ${favoriteServices.includes(service.id) ? 'fill-current' : ''}`}
-                        />
-                      </button>
-                    </div>
-                  </a>
+                    </a>
                   ))}
                 </div>
               )}
