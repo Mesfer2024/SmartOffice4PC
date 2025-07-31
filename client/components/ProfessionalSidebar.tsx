@@ -29,7 +29,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
     { id: 'service-evaluation', name: 'تقييم الخدمات', icon: Star, path: '/service-evaluation', color: 'yellow' },
     { id: 'ocr', name: 'تحويل الصور إلى نص', icon: FileText, path: '/ocr', color: 'green' },
 
-    { id: 'grammar-check', name: 'المدقق اللغوي والنحوي', icon: FileText, path: '/grammar-check', color: 'red' },
+    { id: 'grammar-check', name: 'ا��مدقق اللغوي والنحوي', icon: FileText, path: '/grammar-check', color: 'red' },
     { id: 'content-generation', name: 'إنتاج المحتوى', icon: FileText, path: '/content-generation', color: 'yellow' },
     { id: 'presentation-creator', name: 'إنشاء ��لعروض', icon: FileText, path: '/presentation-creator', color: 'indigo' },
     { id: 'meeting-management', name: 'إدارة الاجتماعات', icon: User, path: '/meeting-management', color: 'cyan' },
@@ -137,7 +137,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
     } else {
       // ب��ون بحث، استخدم الخدمات الأساسية
       switch (activeTab) {
-        case 'ال��فضلة':
+        case 'ال��فضل��':
           // عرض جميع الخدمات المفضلة من جميع الخدمات المتوفرة
           services = allSystemServices.filter(service => favoriteServices.includes(service.id));
           break;
@@ -282,7 +282,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                 <>
                   <Search className="h-8 w-8 mx-auto mb-2 text-gray-300" />
                   <p className="text-sm arabic-text">لم يتم العثور على خدمات</p>
-                  <p className="text-xs arabic-text mt-1">جرب مصطلحات بحث أخرى</p>
+
                 </>
               ) : activeTab === 'المفضلة' ? (
                 <>
