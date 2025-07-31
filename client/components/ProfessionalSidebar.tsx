@@ -87,7 +87,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
     },
     {
       id: 'content-generation',
-      name: 'إنتاج المحتوى',
+      name: 'إ��تاج المحتوى',
       usage: 68,
       icon: FileText,
       path: '/content-generation',
@@ -269,7 +269,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
               ) : activeTab === 'المفضلة' ? (
                 <>
                   <Star className="h-8 w-8 mx-auto mb-2 text-gray-300" />
-                  <p className="text-sm arabic-text">لا توجد خدم��ت ��فضلة</p>
+                  <p className="text-sm arabic-text">لا توجد خدم���� ��فضلة</p>
                   <p className="text-xs arabic-text mt-1">انقر على النجمة ����ضافة خدمة للمفضلة</p>
                 </>
               ) : null}
@@ -345,7 +345,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
       {/* Modal لعرض جميع الخدمات */}
       {showAllServices && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-4xl w-full max-h-[80vh] overflow-hidden">
+          <div className="bg-white rounded-xl max-w-6xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
             <div className="p-6 border-b border-gray-200">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-xl font-bold text-gray-900 arabic-text">
@@ -387,7 +387,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
               </div>
             </div>
 
-            <div className="p-6 overflow-y-auto max-h-[60vh]">
+            <div className="p-6 overflow-y-auto" style={{maxHeight: 'calc(90vh - 140px)'}}>
               {getFilteredAllServices().length === 0 ? (
                 <div className="text-center py-8 text-gray-500">
                   <Search className="h-8 w-8 mx-auto mb-2 text-gray-300" />
@@ -395,20 +395,20 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                   <p className="text-xs arabic-text mt-1">جرب مصطلحات بحث أخرى</p>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                   {getFilteredAllServices().map((service) => (
                   <a
                     key={service.id}
                     href={service.path}
                     onClick={() => setShowAllServices(false)}
-                    className="service-card block p-2 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors"
+                    className="service-card block p-4 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-all duration-200 hover:shadow-md"
                   >
-                    <div className="flex items-center space-x-2 space-x-reverse">
-                      <div className={`service-icon ${service.color} w-8 h-8 rounded-lg flex items-center justify-center`}>
-                        <service.icon className="icon h-4 w-4" />
+                    <div className="flex items-center space-x-3 space-x-reverse">
+                      <div className={`service-icon ${service.color} w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0`}>
+                        <service.icon className="icon h-5 w-5" />
                       </div>
                       <div className="flex-1">
-                        <span className="text-sm font-medium text-gray-900 arabic-text block">
+                        <span className="text-sm font-medium text-gray-900 arabic-text block leading-5">
                           {service.name}
                         </span>
                       </div>
