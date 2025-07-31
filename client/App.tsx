@@ -151,7 +151,6 @@ const AppContent = () => {
             <Route path="*" element={<NotFound />} />
           </Routes>
           <ChatBot />
-          <FloatingFavoriteButton />
         </MainLayout>
       </LanguageProvider>
     </FavoritesProvider>
