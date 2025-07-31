@@ -59,6 +59,7 @@ import {
   HelpCircle,
   AlertTriangle,
 } from "lucide-react";
+import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
 
 interface ContentTemplate {
   id: string;
@@ -328,7 +329,7 @@ export default function ContentGeneration() {
   const generateMockContent = () => {
     const baseContent = `# العنوان الرئيسي
 
-## مقدمة
+## مق��مة
 هذا محتوى تجريبي تم إنشاؤه بواسطة الذكاء الاصطناعي بناءً على الطلب المحدد. يتميز المحتوى بالوضوح والترتيب المنطقي.
 
 ## النقاط الرئيسية
