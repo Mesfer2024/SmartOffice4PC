@@ -138,7 +138,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
       // ب��ون بحث، استخدم الخدمات الأساسية
       switch (activeTab) {
         case 'ال��فضل��':
-          // عرض جميع الخدمات المفضلة من جميع الخدمات المتوفرة
+          // عرض جميع الخ��مات المفضلة من جميع الخدمات المتوفرة
           services = allSystemServices.filter(service => favoriteServices.includes(service.id));
           break;
         default:
@@ -411,7 +411,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                 <div className="text-center py-8 text-gray-500">
                   <Search className="h-8 w-8 mx-auto mb-2 text-gray-300" />
                   <h3 className="text-lg font-medium text-gray-900 arabic-text mb-2">لم يتم العثور على خدمات</h3>
-                  <p className="text-sm arabic-text mb-4">تأكد من كتابة النص بشكل صحيح أو جرب مصطلحات بحث أخرى</p>
+                  <p className="text-sm arabic-text mb-4">تأكد من كتابة النص بشكل صحيح أ�� جرب مصطلحات بحث أخرى</p>
                   <button
                     onClick={() => setModalSearchQuery('')}
                     className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm arabic-text"
@@ -446,6 +446,10 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                             e.preventDefault();
                             e.stopPropagation();
                             toggleFavorite(service.id);
+                            // التبديل إلى تيويب المفضلة عند إضافة خدمة للمفضلة
+                            if (!favoriteServices.includes(service.id)) {
+                              setActiveTab('المفضلة');
+                            }
                           }}
                           className="absolute top-1 left-1 p-1 opacity-0 group-hover:opacity-100 transition-opacity"
                         >
