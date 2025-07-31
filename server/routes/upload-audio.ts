@@ -82,7 +82,7 @@ const extractAudioFromVideo = (videoPath: string, outputPath: string): Promise<v
 // وظيفة التحقق من مدة الملف
 const getFileDuration = (filePath: string): Promise<number> => {
   return new Promise((resolve, reject) => {
-    ffmpeg.ffprobe(filePath, (err, metadata) => {
+    ffmpeg.ffprobe(filePath, (err: any, metadata: any) => {
       if (err) {
         reject(err);
       } else {
@@ -98,7 +98,7 @@ const splitAudioIntoChunks = (audioPath: string, outputDir: string, chunkDuratio
   return new Promise((resolve, reject) => {
     const chunkPaths: string[] = [];
 
-    ffmpeg.ffprobe(audioPath, (err, metadata) => {
+    ffmpeg.ffprobe(audioPath, (err: any, metadata: any) => {
       if (err) {
         reject(err);
         return;
