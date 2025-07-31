@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   Search, User, Mic, Languages, FileText, Copy,
@@ -56,7 +56,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
 
     { id: 'grammar-check', name: 'ا��مدقق اللغوي والنحوي', icon: FileText, path: '/grammar-check', color: 'red' },
     { id: 'content-generation', name: 'إنتاج المحتوى', icon: FileText, path: '/content-generation', color: 'yellow' },
-    { id: 'presentation-creator', name: 'إنشاء ����عروض', icon: FileText, path: '/presentation-creator', color: 'indigo' },
+    { id: 'presentation-creator', name: 'إنشاء ��لعروض', icon: FileText, path: '/presentation-creator', color: 'indigo' },
     { id: 'meeting-management', name: 'إدارة الاجتماعات', icon: User, path: '/meeting-management', color: 'cyan' },
     { id: 'committee-management', name: 'إدارة اللجان', icon: User, path: '/committee-management', color: 'teal' },
     { id: 'smart-classification', name: 'التصنيف الذكي', icon: FileText, path: '/smart-classification', color: 'violet' },
@@ -324,7 +324,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                   </div>
                   <h3 className="text-lg font-semibold text-gray-800 arabic-text mb-2">لا توجد خدمات مفضلة</h3>
                   <p className="text-sm text-gray-600 arabic-text text-center leading-relaxed mb-4">
-                    لا توجد خدمات مفضلة حالياً. يمكنك إضافة خدمات إلى المفضلة من خلال الضغط على أيقونة النجمة بجانب الخدمة.
+                    لا توجد خدمات مفضلة حالياً. يمكنك إضافة خدمات إلى المفض��ة من خلال الضغط على أيقونة النجمة بجانب الخدمة.
                   </p>
                   <button
                     onClick={() => setActiveTab('الرئيسية')}
@@ -458,7 +458,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                 <div className="text-center py-8 text-gray-500">
                   <Search className="h-8 w-8 mx-auto mb-2 text-gray-300" />
                   <h3 className="text-lg font-medium text-gray-900 arabic-text mb-2">لم يتم العثور على خدمات</h3>
-                  <p className="text-sm arabic-text mb-4">تأكد من كتابة النص بشكل صحيح أ�� جرب مصطلحات بحث أخرى</p>
+                  <p className="text-sm arabic-text mb-4">تأكد م�� كتابة النص بشكل صحيح أ�� جرب مصطلحات بحث أخرى</p>
                   <button
                     onClick={() => setModalSearchQuery('')}
                     className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm arabic-text"
