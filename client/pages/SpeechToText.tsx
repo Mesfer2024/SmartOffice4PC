@@ -24,6 +24,7 @@ import {
 import { AudioWaveform, ProcessingIndicator, SpeakerVisualizer, FloatingParticles } from "@/components/AudioWaveform";
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
 
 // وا��هات البيانات المتقدمة
 
@@ -178,7 +179,7 @@ export default function SpeechToText() {
   const [processingStages, setProcessingStages] = useState<ProcessingStage[]>([
     { id: 'upload', name: 'رفع المل��', description: 'تحميل الملف ال�����تي', progress: 0, isActive: false, isCompleted: false },
     { id: 'preprocessing', name: 'معالجة أولية', description: 'تحسين جودة الص����', progress: 0, isActive: false, isCompleted: false },
-    { id: 'language_detection', name: 'ك�������� الل��ة', description: 'ت��ديد ال��غة وا����له��ة', progress: 0, isActive: false, isCompleted: false },
+    { id: 'language_detection', name: 'ك�������� الل��ة', description: 'ت��ديد ال��غة وا������له��ة', progress: 0, isActive: false, isCompleted: false },
     { id: 'speaker_diarization', name: 'تمييز المتحدثين', description: 'فصل وتمييز الأصوات', progress: 0, isActive: false, isCompleted: false },
     { id: 'transcription', name: 'التحويل إلى نص', description: 'تحويل الصوت لنص', progress: 0, isActive: false, isCompleted: false },
     { id: 'postprocessing', name: 'م��الجة نهائية', description: 'تنظيف وتحسين ال��ص', progress: 0, isActive: false, isCompleted: false }
@@ -227,7 +228,7 @@ export default function SpeechToText() {
         statusMessage = 'جاهز - يمكنك ��دء التسج��ل أو رفع ملف';
         break;
       case 'recording':
-        statusMessage = 'جاري التسجيل المبا����ر...';
+        statusMessage = 'جاري التسجيل ��لمبا����ر...';
         actionInProgress = 'التسجيل المب��شر';
         break;
       case 'uploading':
@@ -333,7 +334,7 @@ export default function SpeechToText() {
     { value: "ar-eg", label: "العربية المص��ية", flag: "🇪🇬", code: "ar-EG", category: "arabic" },
     { value: "ar-ae", label: "العربية الإماراتية", flag: "🇦🇪", code: "ar-AE", category: "arabic" },
     { value: "ar-kw", label: "العربية الكويتي��", flag: "🇰🇼", code: "ar-KW", category: "arabic" },
-    { value: "ar-lb", label: "��لعر��ية اللبنانية", flag: "��🇧", code: "ar-LB", category: "arabic" },
+    { value: "ar-lb", label: "��لعر����ية اللبنانية", flag: "��🇧", code: "ar-LB", category: "arabic" },
     { value: "ar-ma", label: "��لعربية المغربية", flag: "🇲🇦", code: "ar-MA", category: "arabic" },
     { value: "ar-jo", label: "ا����ربي�� الأردنية", flag: "🇯🇴", code: "ar-JO", category: "arabic" },
 
@@ -347,7 +348,7 @@ export default function SpeechToText() {
     { value: "pt", label: "البرتغا��ية", flag: "🇧🇷", code: "pt-BR", category: "international" },
     { value: "ru", label: "الروسية", flag: "🇷🇺", code: "ru-RU", category: "international" },
 
-    // الل��ا�� الآسيوية
+    // الل��ا�� الآ��يوية
     { value: "zh", label: "الصينية", flag: "���🇳", code: "zh-CN", category: "asian" },
     { value: "ja", label: "اليا���ان��ة", flag: "🇯🇵", code: "ja-JP", category: "asian" },
     { value: "ko", label: "الكو��ية", flag: "🇰🇷", code: "ko-KR", category: "asian" },
@@ -514,7 +515,7 @@ export default function SpeechToText() {
         return;
       }
 
-      // التحقق من حجم الملف (200 ����يجابايت للملفات ال��ويلة)
+      // التحقق من حج�� الملف (200 ����يجابايت للملفات ال��ويلة)
       if (file.size > MAX_FILE_SIZE) {
         setUploadError(`حجم الملف كبير جداً (${(file.size / 1024 / 1024).toFixed(2)} MB). ا��حد ال����قصى المسموح هو ${MAX_FILE_SIZE / 1024 / 1024} م��جابايت.`);
         event.target.value = "";
@@ -621,7 +622,7 @@ export default function SpeechToText() {
 
               // 🌍 ا��تحقق ��ن دعم اللغة المختار��
               if (data.languageError) {
-                throw new Error(`اللغة "${transcriptionSettings.language}" غير ����عومة من قبل ا��خادم. ${data.languageError}`);
+                throw new Error(`اللغة "${transcriptionSettings.language}" غير ����عومة من قبل ����خادم. ${data.languageError}`);
               }
 
               // تحديث اللغة الم����شفة إذا كا��ت متوفرة
@@ -652,7 +653,7 @@ export default function SpeechToText() {
                 // بدء مر�������قبة ��الة الم��الجة
                 await monitorProcessingStatus(data.jobId);
               } else {
-                // معالجة عاد��ة للملفات الق��يرة
+                // معالجة عاد��ة للمل��ات الق��يرة
                 setConvertedText(data.convertedText);
                 setUploadStatus('completed');
                 updateProcessingStage('upload', 100, true);
@@ -728,7 +729,7 @@ export default function SpeechToText() {
             setProcessingStage('idle');
             updateProcessingStage('upload', 100, true);
           } else if (status === 'failed') {
-            throw new Error(result.error || 'فشل في المع������لج��');
+            throw new Error(result.error || 'فشل في المع��������لج��');
           } else {
             // ��ست��ر��ر ������مراقبة ���� 3 ثوان
             setTimeout(checkStatus, 3000);
@@ -932,7 +933,7 @@ export default function SpeechToText() {
         setRecordingTime((prev) => {
           const newTime = prev + 1;
 
-          // تحذير عند ��لاقتراب من الح�� الأقص��
+          // تحذير عن�� ��لاقتراب من الح�� الأقص��
           if (newTime === WARNING_TIME) {
             setIsNearTimeLimit(true);
             alert("تحذ���������: بقي دقيق�� و��ح��ة فقط ق��ل إيقاف التسجيل ���لقائياً!");
@@ -1214,7 +1215,7 @@ export default function SpeechToText() {
       mediaRecorderRef.current.resume();
       setRecordingStatus('recording');
 
-      // استئنا���� ا��عداد
+      // ��ستئنا���� ا��عداد
       recordingIntervalRef.current = setInterval(() => {
         setRecordingTime((prev) => {
           const newTime = prev + 1;
