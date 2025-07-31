@@ -332,9 +332,9 @@ export default function SpeechToText() {
     // اللغات العربية الأكث�� است��داماً
     { value: "ar", label: "الع��بية (فصحى)", flag: "�������", code: "ar-SA", category: "arabic" },
     { value: "ar-eg", label: "العربية المص��ية", flag: "🇪🇬", code: "ar-EG", category: "arabic" },
-    { value: "ar-ae", label: "العربية الإماراتية", flag: "🇦🇪", code: "ar-AE", category: "arabic" },
+    { value: "ar-ae", label: "العربية الإماراتية", flag: "���🇪", code: "ar-AE", category: "arabic" },
     { value: "ar-kw", label: "العربية الكويتي��", flag: "🇰🇼", code: "ar-KW", category: "arabic" },
-    { value: "ar-lb", label: "��لعر����ية اللبنانية", flag: "��🇧", code: "ar-LB", category: "arabic" },
+    { value: "ar-lb", label: "��لعر������ية اللبنانية", flag: "��🇧", code: "ar-LB", category: "arabic" },
     { value: "ar-ma", label: "��لعربية المغربية", flag: "🇲🇦", code: "ar-MA", category: "arabic" },
     { value: "ar-jo", label: "ا����ربي�� الأردنية", flag: "🇯🇴", code: "ar-JO", category: "arabic" },
 
@@ -345,7 +345,7 @@ export default function SpeechToText() {
     { value: "es", label: "الإ��بانية", flag: "🇪🇸", code: "es-ES", category: "international" },
     { value: "de", label: "��لأل����نية", flag: "🇩���", code: "de-DE", category: "international" },
     { value: "it", label: "الإيطالية", flag: "���🇹", code: "it-IT", category: "international" },
-    { value: "pt", label: "البرتغا��ية", flag: "🇧🇷", code: "pt-BR", category: "international" },
+    { value: "pt", label: "البرتغا��ية", flag: "��🇷", code: "pt-BR", category: "international" },
     { value: "ru", label: "الروسية", flag: "🇷🇺", code: "ru-RU", category: "international" },
 
     // الل��ا�� الآ��يوية
@@ -510,7 +510,7 @@ export default function SpeechToText() {
       const allowedExtensions = ['mp3', 'wav', 'flac', 'mp4', 'avi', 'mov'];
 
       if (!allAllowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension || '')) {
-        setUploadError("نوع ا��ملف غير ���دع��م. الأنواع المدعوم���: MP3, WAV, FLAC (للصوت) و MP4, AVI, MOV (����لفيديو)");
+        setUploadError("نوع ا��ملف غير ���دع����. الأنواع المدعوم���: MP3, WAV, FLAC (للصوت) و MP4, AVI, MOV (����لفيديو)");
         event.target.value = "";
         return;
       }
@@ -827,7 +827,7 @@ export default function SpeechToText() {
         throw new Error('MediaDevices API not supported');
       }
 
-      // ال��حقق من استخدا�� HTTPS (مطلوب لمعظم المتصفحات الحديثة)
+      // ال��حقق من استخدا�� HTTPS (مطلوب لمعظم المت��فحات الحديثة)
       if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
         console.warn('HTTPS is required for microphone access in most browsers');
       }
@@ -894,7 +894,7 @@ export default function SpeechToText() {
       mediaRecorderRef.current.onstop = () => {
         const audioBlob = new Blob(audioChunksRef.current, { type: mimeType });
 
-        // ا��تحقق من حجم الملف
+        // ا��تحقق ��ن حجم الملف
         if (audioBlob.size > MAX_FILE_SIZE) {
           alert(`حجم ا��ملف كبير جداً (${(audioBlob.size / 1024 / 1024).toFixed(2)} MB). يُرجى تسجيل مقطع أقصر.`);
           return;
@@ -1172,7 +1172,7 @@ export default function SpeechToText() {
               <button class="print-button" onclick="window.close()">إغلاق</button>
               <p><strong>نصائح للطباعة:</strong></p>
               <ul>
-                <li>تأكد من تعيين الطابعة على "وضع الجودة ��لعالية"</li>
+                <li>تأكد من تعيين الطابعة على "وضع الجو��ة ��لعالية"</li>
                 <li>اختر حجم الورق A4</li>
                 <li>تأكد من وجود حبر كافي ف�� ا��طابعة</li>
               </ul>
@@ -1483,7 +1483,7 @@ export default function SpeechToText() {
     });
   };
 
-  // وظائ�� تشغيل الصو�� ��ع التزامن
+  // وظا���� تشغيل الصو�� ��ع التزامن
   const playAudio = useCallback(() => {
     if (audioPlayerRef.current) {
       if (isPlaying) {
@@ -1526,7 +1526,7 @@ export default function SpeechToText() {
 
   const resetSegment = (segmentId: string) => {
     // إعادة تع��ين الن�� الأصلي (يمكن ت��زينه في originalText)
-    // هذا مث��ل بس��ط
+    // ه��ا مث��ل بس��ط
     const originalSegments = transcriptionSegments;
     setTranscriptionSegments(originalSegments);
   };
@@ -1825,6 +1825,8 @@ export default function SpeechToText() {
                 <Settings className="h-4 w-4 text-blue-500" />
                 <span className="text-blue-700 text-xs">الإعدادات</span>
               </div>
+
+              <InlineFavoriteButton />
             </div>
           </div>
 
@@ -2385,7 +2387,7 @@ export default function SpeechToText() {
                           title={!getSystemStatus().canStartRecording ? `لا يمكن بدء التسجيل أثناء ${getSystemStatus().actionInProgress}` : ''}
                         >
                           <Mic className="mr-2 h-5 w-5" />
-                          {getSystemStatus().canStartRecording ? 'بدء التسجيل' : 'التسجيل معطل'}
+                          {getSystemStatus().canStartRecording ? 'بدء التسجيل' : 'التسجيل معط��'}
                         </Button>
 
                         <Button
@@ -2669,7 +2671,7 @@ export default function SpeechToText() {
                       }))
                     }
                   />
-                  <Label htmlFor="modal-auto-detect-lang">الكش��� ��لتلقائي للغة</Label>
+                  <Label htmlFor="modal-auto-detect-lang">الكش��� ��لتلقائي ��لغة</Label>
                 </div>
 
                 <div className="flex items-center space-x-reverse space-x-2">
@@ -2695,7 +2697,7 @@ export default function SpeechToText() {
                   <Label htmlFor="modal-speaker-diarization">تمييز ��ل��تحدثين تلق��ئي����</Label>
                 </div>
 
-                {/* إعدادات معالجة الصوت */}
+                {/* إعدا��ات معالجة الصوت */}
                 <div className="flex items-center space-x-reverse space-x-2">
                   <Checkbox
                     id="modal-remove-noise"
@@ -2782,7 +2784,7 @@ export default function SpeechToText() {
                       setTranscriptionSettings(prev => ({ ...prev, detectEmotions: checked as boolean }))
                     }
                   />
-                  <Label htmlFor="modal-detect-emotions">كشف المشاعر</Label>
+                  <Label htmlFor="modal-detect-emotions">كشف ��لمشاعر</Label>
                 </div>
 
                 <div className="flex items-center space-x-reverse space-x-2">
