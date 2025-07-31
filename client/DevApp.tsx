@@ -107,7 +107,6 @@ export const DevApp: React.FC = () => {
               <Route path="*" element={<NotFound />} />
             </Routes>
             <ChatBot />
-            <FloatingFavoriteButton />
           </ModernLayout>
         </LanguageProvider>
       </FavoritesProvider>
