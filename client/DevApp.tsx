@@ -4,7 +4,7 @@ import { LanguageProvider } from "./contexts/LanguageContext";
 import { FavoritesProvider } from "./contexts/FavoritesContext";
 import { ModernLayout } from "./components/ModernLayout";
 import { ChatBot } from "./components/ChatBot";
-import { FloatingFavoriteButton } from "./components/FloatingFavoriteButton";
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
