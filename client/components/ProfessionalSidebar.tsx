@@ -24,6 +24,27 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
   const favoritesCount = favoriteServices.length;
   const hasFavorites = favoritesCount > 0;
 
+  // مستمعي الأحداث للمفضلة
+  useEffect(() => {
+    const handleServiceFavorited = (event: CustomEvent) => {
+      // يمكن إضافة منطق إضافي هنا عند إضافة خدمة للمفضلة
+      console.log('Service favorited:', event.detail.serviceId);
+    };
+
+    const handleServiceUnfavorited = (event: CustomEvent) => {
+      // يمكن إضافة منطق إضافي هنا عند حذف خدمة من المفضلة
+      console.log('Service unfavorited:', event.detail.serviceId);
+    };
+
+    window.addEventListener('SERVICE_FAVORITED', handleServiceFavorited as EventListener);
+    window.addEventListener('SERVICE_UNFAVORITED', handleServiceUnfavorited as EventListener);
+
+    return () => {
+      window.removeEventListener('SERVICE_FAVORITED', handleServiceFavorited as EventListener);
+      window.removeEventListener('SERVICE_UNFAVORITED', handleServiceUnfavorited as EventListener);
+    };
+  }, []);
+
   // جميع الخدمات المتوفرة في ال����ظام
   const allSystemServices = [
     { id: 'speech-to-text', name: 'تحويل الصوت إلى نص', icon: Mic, path: '/speech-to-text', color: 'emerald' },
@@ -35,9 +56,9 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
 
     { id: 'grammar-check', name: 'ا��مدقق اللغوي والنحوي', icon: FileText, path: '/grammar-check', color: 'red' },
     { id: 'content-generation', name: 'إنتاج المحتوى', icon: FileText, path: '/content-generation', color: 'yellow' },
-    { id: 'presentation-creator', name: 'إنشاء ��لعروض', icon: FileText, path: '/presentation-creator', color: 'indigo' },
+    { id: 'presentation-creator', name: 'إنشاء ����عروض', icon: FileText, path: '/presentation-creator', color: 'indigo' },
     { id: 'meeting-management', name: 'إدارة الاجتماعات', icon: User, path: '/meeting-management', color: 'cyan' },
-    { id: 'committee-management', name: 'إ��ارة اللجان', icon: User, path: '/committee-management', color: 'teal' },
+    { id: 'committee-management', name: 'إدارة اللجان', icon: User, path: '/committee-management', color: 'teal' },
     { id: 'smart-classification', name: 'التصنيف الذكي', icon: FileText, path: '/smart-classification', color: 'violet' },
     { id: 'entity-recognition', name: 'التعرف على الكيانات', icon: Search, path: '/entity-recognition', color: 'rose' },
     { id: 'digital-assistant', name: 'المساعد الرقمي', icon: User, path: '/digital-assistant', color: 'amber' },
@@ -123,7 +144,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
 
 
 
-  // فلت���� الخدمات حسب التبويب الن��ط والبحث
+  // فلتر�� الخدمات حسب التبويب الن��ط والبحث
   const getFilteredServices = () => {
     let services;
 
@@ -442,7 +463,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                     onClick={() => setModalSearchQuery('')}
                     className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm arabic-text"
                   >
-                    مسح البحث و��رض جميع الخدمات
+                    مسح البحث وعرض جميع الخدمات
                   </button>
                   <p className="text-xs arabic-text mt-1">جرب مصطلحات بحث أخر��</p>
                 </div>
