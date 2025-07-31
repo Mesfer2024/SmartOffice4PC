@@ -1,4 +1,4 @@
-import { languages, arabicDialects } from '../../client/pages/SpeechToText';
+import { languagesList } from '../../shared/languageConstants';
 
 export interface LanguageSettings {
   language: string;
@@ -29,9 +29,9 @@ export interface ProcessingResponse {
 
 export class LanguageService {
   private static instance: LanguageService;
-  
+
   private constructor() {}
-  
+
   public static getInstance(): LanguageService {
     if (!LanguageService.instance) {
       LanguageService.instance = new LanguageService();
@@ -124,7 +124,7 @@ export class LanguageService {
     };
   } {
     const languageEntry = this.findLanguageByCode(languageInfo.language);
-    
+
     return {
       text,
       metadata: {
@@ -140,22 +140,16 @@ export class LanguageService {
    * البحث عن لغة بالكود
    */
   private findLanguageByCode(code: string): { value: string; label: string; flag: string; code: string } | undefined {
-    // في التطبيق الحقيقي، يجب استيراد قائمة اللغات من مكان مشترك
-    const mockLanguages = [
-      { value: "ar", label: "العربية (فصحى)", flag: "🇸🇦", code: "ar-SA" },
-      { value: "en", label: "الإنجليزية (أمريكية)", flag: "🇺🇸", code: "en-US" },
-      { value: "fr", label: "الفرنسية", flag: "🇫🇷", code: "fr-FR" }
-      // ... باقي اللغات
-    ];
+    const allLanguages = languagesList; // استخدام القائمة المستوردة
 
-    return mockLanguages.find(lang => lang.code === code || lang.value === code);
+    return allLanguages.find(lang => lang.code === code || lang.value === code);
   }
 
   /**
    * تقسيم الملف مع الحفاظ على إعدادات اللغة
    */
   public async processFileWithLanguageConsistency(
-    audioBuffer: Buffer, 
+    audioBuffer: Buffer,
     settings: LanguageSettings,
     maxChunkDuration: number = 300 // 5 دقائق
   ): Promise<{
@@ -166,14 +160,14 @@ export class LanguageService {
     // محاكاة تقسيم الملف
     const chunks: Buffer[] = [];
     const languageSettings: LanguageSettings[] = [];
-    
+
     // تقسيم الملف إلى قطع مع الحفاظ على إعدادات اللغة الموحدة
     const chunkCount = Math.ceil(audioBuffer.length / (maxChunkDuration * 1000)); // تقريبي
-    
+
     for (let i = 0; i < chunkCount; i++) {
       const start = i * maxChunkDuration * 1000;
       const end = Math.min(start + maxChunkDuration * 1000, audioBuffer.length);
-      
+
       chunks.push(audioBuffer.slice(start, end));
       languageSettings.push({ ...settings }); // نفس الإعدادات لكل قطعة
     }
@@ -202,7 +196,7 @@ export class LanguageService {
     };
   } {
     const finalText = results.map(result => result.text).join(' ');
-    
+
     // تحليل تناسق اللغة عبر القطع
     const languages = results.map(r => r.language);
     const dominantLanguage = this.getMostFrequent(languages);

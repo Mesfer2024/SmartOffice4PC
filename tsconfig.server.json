@@ -4,11 +4,19 @@
     "moduleResolution": "node",
     "target": "ES2020",
     "outDir": "dist",
-    "rootDir": "server",
+    "rootDir": "./",             // <--- قم بتغيير هذا السطر
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "skipLibCheck": true,
     "strict": true
   },
-  "include": ["server/**/*"]
+  "include": [
+    "server/**/*",               // <--- حافظ على هذا السطر
+    "shared/**/*"                // <--- أضف هذا السطر
+  ],
+  "exclude": [                   // <--- أضف هذا القسم (مهم جداً)
+    "node_modules",
+    "client",
+    "dist"
+  ]
 }
