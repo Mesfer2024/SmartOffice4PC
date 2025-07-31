@@ -29,6 +29,10 @@ export type {
   GridLayoutProps,
 } from "./PageLayout";
 
+// Feature Components
+export { FloatingFavoriteButton } from "./FloatingFavoriteButton";
+export { InlineFavoriteButton } from "./InlineFavoriteButton";
+
 // UI Components (if needed for convenience)
 export { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 export { Button } from "./ui/button";
