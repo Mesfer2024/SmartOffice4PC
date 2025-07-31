@@ -20,7 +20,7 @@ import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
 
 // أنواع التلخيص
 const summaryTypes = [
-  { id: 'extractive', name: 'استخلاصي', description: 'يختار أهم الجمل من النص الأصلي' },
+  { id: 'extractive', name: 'استخلاصي', description: 'يختار أهم الجمل من النص الأصل��' },
   { id: 'abstractive', name: 'تجريدي', description: 'يعيد صياغة المحتوى بكلمات جديدة' },
   { id: 'hybrid', name: 'مختلط', description: 'يجمع بين الطريقتين للحصول على أفضل نتيجة' },
   { id: 'keyword', name: 'نقاط رئيسية', description: 'ير��ز على المفاهيم والكلمات المفتاحية' },
@@ -233,7 +233,7 @@ export default function Summarization() {
       });
       
       xhr.addEventListener('error', () => {
-        reject(new Error('فشل في الاتصال بالخادم'));
+        reject(new Error('فشل في الات��ال بالخادم'));
       });
       
       xhr.open('POST', '/api/summarize-document');
@@ -471,6 +471,8 @@ export default function Summarization() {
                 <Settings className="h-4 w-4 text-blue-500" />
                 <span className="text-blue-700 text-xs">الإعدادات</span>
               </div>
+
+              <InlineFavoriteButton />
             </div>
           </div>
 
