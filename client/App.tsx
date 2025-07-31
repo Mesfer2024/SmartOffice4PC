@@ -54,7 +54,7 @@ import NotFound from "./pages/NotFound";
 import Settings from "./pages/Settings";
 import { ChatBot } from "@/components/ChatBot";
 import { DevelopmentModeIndicator } from "@/components/DevelopmentModeIndicator";
-import { FloatingFavoriteButton } from "./components/FloatingFavoriteButton";
+
 import { DevApp } from "./DevApp";
 import { EmergencyApp } from "./EmergencyApp";
 
