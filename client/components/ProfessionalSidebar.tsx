@@ -150,16 +150,34 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
     return services;
   };
 
-  // فلترة خدمات ا��مودال حسب البحث
+  // فلترة خدمات المودال حسب البحث مع تحسين النص العربي
   const getFilteredAllServices = () => {
     if (!modalSearchQuery.trim()) {
       return allSystemServices;
     }
 
-    return allSystemServices.filter(service =>
-      service.name.toLowerCase().includes(modalSearchQuery.toLowerCase()) ||
-      service.id.toLowerCase().includes(modalSearchQuery.toLowerCase())
-    );
+    // تنظيف النص العربي من التشكيل والرموز الخاصة
+    const normalizeArabicText = (text: string) => {
+      return text
+        .toLowerCase()
+        .replace(/[ًٌٍَُِّْ]/g, '') // إزالة التشكيل
+        .replace(/[أإآا]/g, 'ا') // توحيد الألف
+        .replace(/[ة]/g, 'ه') // توحيد التاء المربوطة
+        .replace(/[ي]/g, 'ى') // ��وحيد الياء
+        .trim();
+    };
+
+    const normalizedQuery = normalizeArabicText(modalSearchQuery);
+
+    return allSystemServices.filter(service => {
+      const normalizedName = normalizeArabicText(service.name);
+      const normalizedId = normalizeArabicText(service.id);
+
+      return normalizedName.includes(normalizedQuery) ||
+             normalizedId.includes(normalizedQuery) ||
+             service.name.toLowerCase().includes(modalSearchQuery.toLowerCase()) ||
+             service.id.toLowerCase().includes(modalSearchQuery.toLowerCase());
+    });
   };
 
   const getUsageColor = (usage: number) => {
