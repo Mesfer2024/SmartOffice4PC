@@ -68,8 +68,42 @@ export const FavoritesProvider: React.FC<FavoritesProviderProps> = ({ children }
     return favoriteServices.includes(serviceId);
   };
 
+  const addServiceToFavorites = (serviceId: string) => {
+    if (!favoriteServices.includes(serviceId)) {
+      setFavoriteServices(prev => [...prev, serviceId]);
+
+      // إرسال حدث المفضلة
+      window.dispatchEvent(new CustomEvent('SERVICE_FAVORITED', {
+        detail: { serviceId }
+      }));
+    }
+  };
+
+  const removeServiceFromFavorites = (serviceId: string) => {
+    setFavoriteServices(prev => prev.filter(id => id !== serviceId));
+
+    // إرسال حدث إزالة المفضلة
+    window.dispatchEvent(new CustomEvent('SERVICE_UNFAVORITED', {
+      detail: { serviceId }
+    }));
+  };
+
+  const clearAllFavorites = () => {
+    setFavoriteServices([]);
+  };
+
+  const favoritesCount = favoriteServices.length;
+
   return (
-    <FavoritesContext.Provider value={{ favoriteServices, toggleFavorite, isFavorite }}>
+    <FavoritesContext.Provider value={{
+      favoriteServices,
+      toggleFavorite,
+      isFavorite,
+      addServiceToFavorites,
+      removeServiceFromFavorites,
+      clearAllFavorites,
+      favoritesCount
+    }}>
       {children}
     </FavoritesContext.Provider>
   );
