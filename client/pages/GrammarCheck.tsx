@@ -631,7 +631,7 @@ export default function GrammarCheck() {
                           <div className="p-2 bg-green-500 rounded-full shadow-md">
                             <Loader2 className="h-6 w-6 text-white animate-spin" />
                           </div>
-                          <span className="text-green-800 font-semibold text-lg">جاري المعالجة والتدقيق بالذكاء الاصطناعي...</span>
+                          <span className="text-green-800 font-semibold text-lg">جاري المعالجة والتدقيق بالذكاء الاص��ناعي...</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-green-700 font-bold text-2xl">{Math.round(checkingProgress)}%</span>
@@ -735,33 +735,74 @@ export default function GrammarCheck() {
                       )}
                     </Button>
 
+                    {(sourceText || correctedText) && (
+                      <Button
+                        onClick={() => {
+                          setSourceText('');
+                          setCorrectedText('');
+                          setEditableText('');
+                          setErrors([]);
+                          setIsEditMode(false);
+                          setCheckingProgress(0);
+                        }}
+                        variant="outline"
+                        size="lg"
+                        className="border-2 border-red-300 hover:bg-red-50 text-red-700 px-6 py-4 shadow-lg"
+                      >
+                        <X className="h-5 w-5 ml-2" />
+                        مسح الكل
+                      </Button>
+                    )}
+
                     {correctedText && (
                       <>
                         <Button
                           onClick={() => copyToClipboard(isEditMode ? editableText : correctedText)}
                           variant="outline"
                           size="lg"
+                          className="border-2 border-blue-300 hover:bg-blue-50 text-blue-700 px-6 py-4 shadow-lg"
                         >
-                          <Copy className="h-4 w-4 ml-2" />
-                          نسخ
+                          <Copy className="h-5 w-5 ml-2" />
+                          نسخ النص
                         </Button>
 
                         <Button
                           onClick={() => setIsEditMode(!isEditMode)}
                           variant="outline"
                           size="lg"
+                          className="border-2 border-purple-300 hover:bg-purple-50 text-purple-700 px-6 py-4 shadow-lg"
                         >
                           {isEditMode ? (
                             <>
-                              <Save className="h-4 w-4 ml-2" />
-                              حفظ
+                              <Save className="h-5 w-5 ml-2" />
+                              حفظ التعديلات
                             </>
                           ) : (
                             <>
-                              <Edit3 className="h-4 w-4 ml-2" />
-                              تحرير
+                              <Edit3 className="h-5 w-5 ml-2" />
+                              تحرير النص
                             </>
                           )}
+                        </Button>
+
+                        <Button
+                          onClick={exportToPDF}
+                          variant="outline"
+                          size="lg"
+                          className="border-2 border-orange-300 hover:bg-orange-50 text-orange-700 px-6 py-4 shadow-lg"
+                        >
+                          <FileDown className="h-5 w-5 ml-2" />
+                          تصدير PDF
+                        </Button>
+
+                        <Button
+                          onClick={printText}
+                          variant="outline"
+                          size="lg"
+                          className="border-2 border-green-300 hover:bg-green-50 text-green-700 px-6 py-4 shadow-lg"
+                        >
+                          <Printer className="h-5 w-5 ml-2" />
+                          طباعة
                         </Button>
 
                         <Button
