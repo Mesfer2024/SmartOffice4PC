@@ -100,7 +100,7 @@ export const DevApp: React.FC = () => {
               <Route path="/interface-customization" element={<InterfaceCustomization />} />
               <Route path="/faq" element={<FAQ />} />
               <Route path="/user-guide" element={<UserGuide />} />
-              <Route path="/digital-assistant" element={<DigitalAssistant />} />
+              <Route path="/digital-assistant" element={<ModernDigitalAssistant />} />
               <Route path="/digital-assistant/hr" element={<HRAssistant />} />
               <Route path="/digital-assistant/cybersecurity" element={<CybersecurityAssistant />} />
               <Route path="/digital-assistant/regulations" element={<RegulationsAssistant />} />
