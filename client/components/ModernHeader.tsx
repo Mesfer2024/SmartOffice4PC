@@ -62,6 +62,7 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
 
   const handleDarkModeToggle = () => {
     setIsDarkMode(!isDarkMode);
+    console.log('تم تغيير النمط إلى:', !isDarkMode ? 'غامق' : 'فاتح');
   };
 
   const clearAllNotifications = () => {
