@@ -144,7 +144,7 @@ export default function EntityRecognition() {
       alert('تم حفظ الإعدادات بنجاح!');
       setShowSettingsModal(false);
     } catch (error) {
-      console.error('خطأ في حفظ الإعدا��ات:', error);
+      console.error('خطأ في حفظ الإعدادات:', error);
       alert('حدث خطأ أثناء حفظ الإعدادات');
     }
   };
@@ -233,7 +233,7 @@ ${entityResults.entities.map(entity =>
       </head>
       <body>
         <div class="header">
-          <h1>تق��ير تصنيف الكيانات</h1>
+          <h1>تقرير تصنيف الكيانات</h1>
           <p>تم إنشاؤه في: ${new Date().toLocaleDateString('ar-SA')}</p>
         </div>
         <div class="content">
@@ -576,7 +576,7 @@ ${entityResults.entities.map(entity =>
     }
   };
 
-  // تصفية الكيانات حسب النوع المحدد
+  // تصفية الكيانات حسب النوع المحد��
   const filteredEntities = entityResults?.entities.filter(entity => 
     selectedEntityType === 'all' || entity.type === selectedEntityType
   ) || [];
@@ -714,6 +714,43 @@ ${entityResults.entities.map(entity =>
                           </Badge>
                         </div>
                       )}
+                      <div className="absolute top-3 right-3 flex flex-col gap-2">
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => {
+                            navigator.clipboard.readText().then((text) => {
+                              setSourceText(text);
+                            });
+                          }}
+                          className="h-8 w-8 p-0 hover:bg-blue-100 text-blue-600"
+                          title="لصق نص"
+                        >
+                          <Clipboard className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => {
+                            if (sourceText.trim()) {
+                              navigator.clipboard.writeText(sourceText);
+                            }
+                          }}
+                          className="h-8 w-8 p-0 hover:bg-green-100 text-green-600"
+                          title="نسخ النص"
+                        >
+                          <Copy className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => setSourceText("")}
+                          className="h-8 w-8 p-0 hover:bg-red-100 text-red-600"
+                          title="مسح النص"
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
+                      </div>
                     </div>
                     
                     <div className="bg-gray-50 p-4 rounded-xl border border-gray-200">
@@ -1242,7 +1279,7 @@ ${entityResults.entities.map(entity =>
                 <div className="text-center p-6 bg-gradient-to-r from-gray-50 to-cyan-50 rounded-2xl border border-gray-200">
                   <div className="flex items-center justify-center gap-2 mb-2">
                     <CheckCircle className="h-5 w-5 text-green-600" />
-                    <span className="font-semibold text-gray-800">بقراءة هذه الإرشادات، أنت تؤكد فهمك لشروط الاستخدام</span>
+                    <span className="font-semibold text-gray-800">بقراءة هذه ��لإرشادات، أنت تؤكد فهمك لشروط الاستخدام</span>
                   </div>
                   <p className="text-sm text-gray-600">استخدم الخدمة بدقة ومسؤولية</p>
                 </div>
@@ -1382,7 +1419,7 @@ ${entityResults.entities.map(entity =>
                             />
                             <Label htmlFor="includePositions" className="text-base font-medium cursor-pointer flex-1 flex items-center gap-2">
                               <MapPin className="h-4 w-4 text-blue-600" />
-                              تضمين المواضع
+                              تضمين ��لمواضع
                             </Label>
                           </div>
                           
