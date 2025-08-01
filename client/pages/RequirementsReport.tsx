@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 
 export default function RequirementsReport() {
+  console.log('🚀 RequirementsReport component loaded');
+
   const downloadReport = () => {
     const content = `# تقرير تتبع المتطلبات
 ## واجهة تحويل الصوت إلى نص
@@ -29,7 +31,7 @@ export default function RequirementsReport() {
 ## 1. وظائف رفع الملفات
 
 ### RT-001: دعم رفع ملفات متعددة الأشكال
-- **الوصف:** يدعم رفع ملفات الصوت (MP3, WAV, FLAC) والفيديو (MP4, AVI, MOV) لتحويل الكلام إلى نص.
+- **الوص��:** يدعم رفع ملفات الصوت (MP3, WAV, FLAC) والفيديو (MP4, AVI, MOV) لتحويل الكلام إلى نص.
 - **المكونات المشاركة:** 
   - \`input[type="file"]\` مع \`fileInputRef\`
   - منطق التحقق من الملفات في \`handleFileSelect\`
@@ -46,7 +48,7 @@ export default function RequirementsReport() {
 - **القيود:** حد أقصى لحجم الملف 2GB، قيود ترميز محددة للملفات المرئية
 
 ### RT-002: واجهة السحب والإفلات للملفات
-- **الوصف:** تمكن رفع الملفات بالسحب والإفلات بطريقة بديهية مع ت��ذية راجعة بصرية والتحقق.
+- **الوصف:** تمكن رفع ��لملفات بالسحب والإفلات بطريقة بديهية مع ت��ذية راجعة بصرية والتحقق.
 - **المكونات المشاركة:**
   - \`dragRef\` لحاوية منطقة الإفلات
   - معالجات أحداث \`onDrop\`, \`onDragOver\`, \`onDragLeave\`
@@ -85,7 +87,7 @@ export default function RequirementsReport() {
 ## 2. وظائف التسجيل المباشر
 
 ### RT-005: الوصول للميكروفون وإدارة الأذونات
-- **الوصف:** يتعامل مع أذونات الوصول للميكروفون مع معالجة أخطاء سهلة الاستخدام وطلبات الأذونات.
+- **الوصف:** يتعامل مع أذونات الوصول للميكروفون مع معالجة أخطاء سهلة الاستخدا�� وطلبات الأذونات.
 - **المكونات المشاركة:**
   - \`navigator.mediaDevices.getUserMedia()\` API
   - إدارة حالة \`microphonePermission\`
@@ -108,7 +110,7 @@ export default function RequirementsReport() {
 - **القيود:** توافق المتصفح، متطلب HTTPS، توفر الأجهزة
 
 ### RT-006: تسجيل صوتي في الوقت الفعلي مع التحكمات
-- **الوصف:** يوفر تسجيل صوتي عالي الجودة مع تحكمات البدء والإيقاف المؤقت والاستئناف والتوقف.
+- **الوصف:** يوفر تسجيل صوتي عالي الجودة مع تحكمات البدء وال��يقاف المؤقت والاستئناف والتوقف.
 - **المكونات المشاركة:**
   - \`MediaRecorder\` API مع \`mediaRecorderRef\`
   - إدارة حالة التسجيل (\`isRecording\`, \`isPaused\`)
@@ -236,7 +238,7 @@ export default function RequirementsReport() {
       description: "يوفر تغذية راجعة مفصلة للتقدم أثناء رفع الملف مع إمكانية الإلغاء",
       category: "رفع الملفات",
       status: "مكتمل",
-      priority: "متوسطة"
+      priority: "متو��طة"
     },
     {
       id: "RT-004",
@@ -495,7 +497,7 @@ export default function RequirementsReport() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Play className="h-5 w-5 text-green-600" />
-                الميزات المتقدمة
+                الميزات المتقدم��
               </CardTitle>
             </CardHeader>
             <CardContent>
