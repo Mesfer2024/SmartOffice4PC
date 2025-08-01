@@ -160,7 +160,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
         services = services.filter(service => favoriteServices.includes(service.id));
       }
     } else {
-      // ب��ون بحث، استخدم الخدمات الأساسية
+      // ب��ون بحث، است��دم الخدمات الأساسية
       switch (activeTab) {
         case 'المفضلة':
           // عرض جميع الخدمات المفضلة من جميع الخدمات المتوفرة
@@ -474,11 +474,17 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
               ) : (
                 <div className="grid grid-cols-4 gap-3">
                   {getFilteredAllServices().map((service) => (
-                    <a
+                    <div
                       key={service.id}
-                      href={service.path}
-                      onClick={() => setShowAllServices(false)}
-                      className="service-card group block bg-white border border-gray-200 rounded-xl p-3 hover:border-blue-300 hover:shadow-sm transition-all duration-200 relative"
+                      className="service-card group block bg-white border border-gray-200 rounded-xl p-3 hover:border-blue-300 hover:shadow-sm transition-all duration-200 relative cursor-pointer"
+                      onClick={(e) => {
+                        // تجنب فتح الرابط إذا كان النقر على زر المفضلة
+                        if (e.target.closest('.favorite-button')) {
+                          return;
+                        }
+                        setShowAllServices(false);
+                        window.location.href = service.path;
+                      }}
                     >
                       <div className="flex flex-col items-center text-center space-y-2">
                         {/* Service Icon */}
@@ -493,6 +499,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
 
                         {/* Favorite Star */}
                         <button
+                          className="favorite-button absolute top-1 left-1 p-1 opacity-0 group-hover:opacity-100 transition-opacity"
                           onClick={(e) => {
                             e.preventDefault();
                             e.stopPropagation();
@@ -502,7 +509,6 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                               setActiveTab('المفضلة');
                             }
                           }}
-                          className="absolute top-1 left-1 p-1 opacity-0 group-hover:opacity-100 transition-opacity"
                         >
                           <Star
                             className={`h-3 w-3 ${
@@ -513,7 +519,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                           />
                         </button>
                       </div>
-                    </a>
+                    </div>
                   ))}
                 </div>
               )}
