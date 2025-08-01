@@ -58,7 +58,6 @@ import NotFound from "./pages/NotFound";
 // Development app with original MainLayout and all functionality
 export const DevApp: React.FC = () => {
   console.log('🚀 DevApp rendering with original MainLayout');
-  console.log('📄 RequirementsReportSimple component imported:', RequirementsReportSimple);
 
   return (
     <QueryClientProvider client={queryClient}>
