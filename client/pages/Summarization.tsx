@@ -111,12 +111,12 @@ export default function Summarization() {
       
       const response = await fetch('/api/summarize', {
         method: "POST",
-        headers: { 
-          "Content-Type": "application/json",
-          'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+        headers: {
+          "Content-Type": "application/json"
         },
-        body: JSON.stringify({ 
-          text: sourceText, 
+        credentials: 'include', // إرسال cookies للمصادقة
+        body: JSON.stringify({
+          text: sourceText,
           settings: summarySettings
         }),
       });
@@ -221,7 +221,7 @@ export default function Summarization() {
               setEditableSummary(response.summary);
               setUploadStatus('completed');
 
-              alert("تم تلخيص المستند بنجاح! يمكنك مراجعة النتيجة أدناه.");
+              alert("تم تلخيص المستند بنجاح! يمكنك مراجع�� النتيجة أدناه.");
             } else {
               throw new Error(response.error || 'لم يتم العثور على تلخيص في الاستجابة');
             }
@@ -408,7 +408,7 @@ export default function Summarization() {
       <div className="text-center mb-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
-            خدمة التلخيص الذكي للنصوص والمستندات بتقنية الذكاء الاصطناعي المتطورة
+            خد��ة التلخيص الذكي للنصوص والمستندات بتقنية الذكاء الاصطناعي المتطورة
           </h2>
         </div>
       </div>
@@ -667,7 +667,7 @@ export default function Summarization() {
                             className="border-2 border-red-300 hover:bg-red-50 text-red-700 px-6 py-4 shadow-lg"
                           >
                             <FileDown className="h-5 w-5 ml-2" />
-                            تصدير PDF
+                            تص��ير PDF
                           </Button>
 
                           <Button
@@ -1164,7 +1164,7 @@ export default function Summarization() {
                 </div>
               </div>
 
-              {/* محتوى المودال */}
+              {/* محتوى المود��ل */}
               <div className="p-8 overflow-y-auto max-h-[calc(90vh-200px)] text-right" dir="rtl">
                 
                 {/* شبكة الإعدادات الرئيسية */}
