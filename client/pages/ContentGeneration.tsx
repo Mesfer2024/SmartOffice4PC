@@ -440,7 +440,7 @@ ${generationSettings.includeConclusion ? `
     }
   };
 
-  // ��الة بدء إنتاج محتوى للمستند
+  // دالة بدء إنتاج محتوى للمستند
   const startDocumentGeneration = async () => {
     if (!uploadedFile) {
       setUploadError("يرجى رفع ملف أولاً");
@@ -550,7 +550,7 @@ ${generationSettings.includeConclusion ? `
       <div className="text-center mb-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
-            خدمة إنتاج المحتوى الذكي والإبداعي بتقنية الذكاء الاصطناعي المتطورة
+            خدمة إنتاج المحتوى الذكي والإبداعي بتقنية الذكاء الاصطناعي ال��تطورة
           </h2>
         </div>
       </div>
@@ -599,7 +599,7 @@ ${generationSettings.includeConclusion ? `
               <div
                 onClick={() => setShowGuidelinesModal(true)}
                 className="bg-white border border-purple-300 rounded-lg px-3 py-2 shadow-sm flex items-center gap-2 hover:bg-purple-50 cursor-pointer transition-colors"
-                title="الإرشادات ��شروط الاستخدام"
+                title="الإرشادات وشروط الاستخدام"
               >
                 <HelpCircle className="h-4 w-4 text-purple-500" />
                 <span className="text-purple-700 text-xs">الإرشادات</span>
@@ -621,7 +621,7 @@ ${generationSettings.includeConclusion ? `
           {/* تبويب إنتاج النصوص */}
           <TabsContent value="text-generation" className="space-y-6">
             <div className="grid grid-cols-1 gap-6">
-              {/* منطقة إنتاج المحتوى الرئيسية */}
+              {/* منطقة إنتاج الم��توى الرئيسية */}
               <Card className="overflow-hidden shadow-2xl border-0 bg-white/90 backdrop-blur-xl">
                 <CardHeader className="bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 border-b border-gray-100/50 p-8">
                   <div className="flex items-center justify-between">
@@ -748,6 +748,37 @@ ${generationSettings.includeConclusion ? `
                             <Badge variant="secondary" className="bg-orange-100 text-orange-700">
                               {isEditMode ? 'تحرير' : 'مُنتج'}
                             </Badge>
+                          </div>
+                        )}
+                        {generatedContent && (
+                          <div className="absolute top-3 right-3 flex flex-col gap-2">
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => {
+                                const content = isEditMode ? editableContent : generatedContent;
+                                if (content.trim()) {
+                                  navigator.clipboard.writeText(content);
+                                }
+                              }}
+                              className="h-8 w-8 p-0 hover:bg-green-100 text-green-600"
+                              title="نسخ المحتوى"
+                            >
+                              <Copy className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => {
+                                setGeneratedContent("");
+                                setEditableContent("");
+                                setIsEditMode(false);
+                              }}
+                              className="h-8 w-8 p-0 hover:bg-red-100 text-red-600"
+                              title="مسح المحتوى"
+                            >
+                              <X className="h-4 w-4" />
+                            </Button>
                           </div>
                         )}
                       </div>
