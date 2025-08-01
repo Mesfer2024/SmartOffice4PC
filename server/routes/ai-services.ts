@@ -24,14 +24,14 @@ function getMockTranslation(text: string, targetLanguage: string): string {
     'zh': `[模拟中文翻译]\n\n这是您阿拉伯语文本的开发模式翻译：\n\n"${text}"\n\n[这是一个模拟翻译，在生产环境中将被真正的AI翻译所替代]`,
     'ja': `[日本語模擬翻訳]\n\nこれはあなたのアラビア語テキストの開発モード翻訳です：\n\n"${text}"\n\n[これは模擬翻訳であり、本番環境では実際のAI翻訳に置き換えられます]`,
     'ko': `[한국어 모의 번역]\n\n이것은 귀하의 아랍어 텍스트의 개발 모드 번역입니다:\n\n"${text}"\n\n[이것은 프로덕션에서 실제 AI 번역으로 대체될 모의 번역입니다]`,
-    'hi': `[हिंदी में मॉक अनुवाद]\n\nयह आपके अरबी पाठ का विकास मोड अनुवाद है:\n\n"${text}"\n\n[यह एक मॉक अनुवाद है जो उत्पादन में वास्तविक AI अनुवाद से बदल दिया जाएगा]`,
+    'hi': `[हिंदी में मॉक अनुवाद]\n\nयह आपके अरबी पाठ का विकास मोड अनुवाद है:\n\n"${text}"\n\n[यह एक मॉक अनुवाद है जो उत्पादन में ���ास्तविक AI अनुवाद से बदल दिया जाएगा]`,
     'tr': `[Türkçe Sahte Çeviri]\n\nBu, Arapça metninizin geliştirme modu çevirisidir:\n\n"${text}"\n\n[Bu, üretimde gerçek AI çevirisi ile değiştirilecek sahte bir çeviridir]`,
     'fa': `[ترجمه آزمایشی به فارسی]\n\nاین ترجمه حالت توسعه متن عربی شماست:\n\n"${text}"\n\n[این یک ترجمه آزمایشی است که در تولید با ترجمه واقعی هوش مصنوعی جایگزین می‌شود]`,
     'ur': `[اردو میں نقلی ترجمہ]\n\nیہ آپ کے عربی متن کا ڈیولپمنٹ موڈ ترجمہ ہے:\n\n"${text}"\n\n[یہ ایک نقلی ترجمہ ہے جو پروڈکشن میں حقیقی AI ترجمے سے بدل دیا جائے گا]`,
     'he': `[תרגום דמה לעברית]\n\nזהו תרגום במצב פיתוח של הטקסט הערבי שלכם:\n\n"${text}"\n\n[זהו תרגום דמה שיוחלף בתרגום AI אמיתי בייצור]`
   };
 
-  // אם اللغة غير موجودة، ��ستخدم الإنجليزية كافتراضي
+  // אם اللغة غير موجودة، استخدم الإنجليزية كافتراضي
   return translations[targetLanguage] || translations['en'] || `[Mock Translation to ${targetLanguage}]\n\n${text}\n\n[Development mode mock translation]`;
 }
 
@@ -151,7 +151,10 @@ export async function handleTranslate(req: Request, res: Response) {
     if (isDevelopment) {
       // ترجمة وهمية في وضع التطوير
       console.log("🔄 Development mode: Using mock text translation");
+      console.log("Target Language:", targetLanguage);
+      console.log("Source text:", text.substring(0, 50) + "...");
       translatedText = getMockTranslation(text, targetLanguage);
+      console.log("Mock translation result:", translatedText.substring(0, 100) + "...");
     } else {
       const ollamaEndpoint = process.env.LLM_API_ENDPOINT;
       if (!ollamaEndpoint) {
@@ -171,7 +174,7 @@ export async function handleTranslate(req: Request, res: Response) {
 
 
 // =================================================================
-// =========== المعالج الخ��ص بخدمة ال��دقيق اللغوي ===================
+// =========== المعالج الخاص بخدمة ال��دقيق اللغوي ===================
 // =================================================================
 export async function handleGrammarCheck(req: Request, res: Response) {
   try {
@@ -194,7 +197,7 @@ export async function handleGrammarCheck(req: Request, res: Response) {
 }
 
 // =================================================================
-// =========== المعالج الخاص بخدمة تو��يد المحتوى ====================
+// =========== المعالج الخاص بخدمة توليد المحتوى ====================
 // =================================================================
 export async function handleContentGeneration(req: Request, res: Response) {
   try {
@@ -293,7 +296,7 @@ export async function handleChat(req: Request, res: Response) {
          systemPrompt = "أنت خبير أمن سيبراني ومعلومات متخصص. قدم نصائح وإرشادات دقيقة حول أمن المعلومات، الحماية ��ن الفيروسات، الممارسات الآمنة، حماية البيانات، والأمن الرقمي. أجب فقط على الأسئل�� المتعلقة بالأمن السيبراني باللغة العربية.";
          break;
        case "tech-support":
-         systemPrompt = "أنت مساعد دعم فني متخصص و��بير. ساعد المستخدمين في حل مشاكلهم التقنية المتعلقة بالبرامج، الأجهزة، الشبكات، أنظمة التشغيل، والتطبيقات. قدم حلول عملية وخطوات واضحة باللغة العربية.";
+         systemPrompt = "أنت مساعد دعم فني متخصص وخبير. ساعد المستخدمين في حل مشاكلهم التقنية المتعلقة بالبرامج، الأجهزة، الشبكات، أنظمة التشغيل، والتطبيقات. قدم حلول عملية وخطوات واضحة باللغة العربية.";
          break;
        case "regulations":
          systemPrompt = "أنت مساعد ق��نوني ولوائح متخصص. ساعد في الاستفسارات المتعلقة بالقوانين، اللوائح، الأنظمة الحكومية، والإجراءات القانونية. قدم معلومات دقيقة ومفصلة باللغة العربية مع التأكيد على ضرورة استشارة محامي مختص للحالات المعقدة.";
@@ -434,7 +437,7 @@ export async function handleEntityRecognition(req: Request, res: Response) {
 - "text": النص الفعلي للكيان.
 - "type": نوع الكيان (PERSON, ORGANIZATION, LOCATION, DATE, MONEY, ...).
 
-م���ال للرد:
+م��ال للرد:
 {
   "entities": [
     { "text": "أحمد محمد", "type": "PERSON" },
@@ -538,7 +541,7 @@ export async function handleSentimentAnalysis(req: Request, res: Response) {
       throw new Error("متغير LLM_API_ENDPOINT غير محدد");
     }
 
-    const systemPrompt = `أنت محلل مشاعر خبير. قم بتحليل المشاعر في النص التالي وأعط النتيجة بصيغة JSON ��قط:
+    const systemPrompt = `أنت محلل مشاعر خبير. قم بتحليل المشاعر في ا��نص التالي وأعط النتيجة بصيغة JSON ��قط:
 {
   "sentiment": "إيجابية" أو "س��بية" أو "محايدة",
   "confidence": 0.0,
