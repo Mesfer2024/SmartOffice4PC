@@ -72,7 +72,7 @@ export async function handleTranslateDocument(req: Request, res: Response) {
     if (isDevelopment) {
       // في وضع التطوير، استخ��م ترجمة وهمية
       console.log("🔄 Development mode: Using mock translation");
-      translatedText = `[ترجمة تجريبية إلى ${targetLanguage}]\n\n${text}\n\n[تم إنشاء هذا النص في وضع التطوير - سيتم استبداله بترجمة حقيقية في الإنتاج]`;
+      translatedText = getMockTranslation(text, targetLanguage);
     } else {
       // في الإنتاج، استخدم Ollama
       const ollamaEndpoint = process.env.LLM_API_ENDPOINT;
@@ -119,7 +119,7 @@ export async function handleTranslate(req: Request, res: Response) {
     if (isDevelopment) {
       // ترجمة وهمية في وضع التطوير
       console.log("🔄 Development mode: Using mock text translation");
-      translatedText = `[ترجمة تجريبية إلى ${targetLanguage}]\n\n${text}\n\n[هذا نص تجريبي في وضع التطوير]`;
+      translatedText = getMockTranslation(text, targetLanguage);
     } else {
       const ollamaEndpoint = process.env.LLM_API_ENDPOINT;
       if (!ollamaEndpoint) {
@@ -264,7 +264,7 @@ export async function handleChat(req: Request, res: Response) {
          systemPrompt = "أنت مساعد دعم فني متخصص وخبير. ساعد المستخدمين في حل مشاكلهم التقنية المتعلقة بالبرامج، الأجهزة، الشبكات، أنظمة التشغيل، والتطبيقات. قدم حلول عملية وخطوات واضحة باللغة العربية.";
          break;
        case "regulations":
-         systemPrompt = "أنت مساعد قانوني ولوائح متخصص. ساعد في الاستفسارات المتعلقة بالقوانين، اللوائح، الأنظمة الحكومية، والإجراءات القانونية. قدم معلومات دقيقة ومفصلة باللغة العربية مع التأكيد على ضرورة استشارة محامي مختص للحالات المعقدة.";
+         systemPrompt = "أنت مساعد ق��نوني ولوائح متخصص. ساعد في الاستفسارات المتعلقة بالقوانين، اللوائح، الأنظمة الحكومية، والإجراءات القانونية. قدم معلومات دقيقة ومفصلة باللغة العربية مع التأكيد على ضرورة استشارة محامي مختص للحالات المعقدة.";
          break;
        case "strategic-planning":
          systemPrompt = "أنت مستشار تخطيط استراتيجي وإداري خبير. ساعد في وضع الخطط الاستراتيجية، تحليل البيانات، اتخاذ القرارات، إدارة المشاريع، والتطوير المؤسسي. قدم نصائح عم��ية ومنهجية باللغة العربية.";
