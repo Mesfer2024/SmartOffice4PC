@@ -1,3 +1,4 @@
+// تم مسح الذاكرة المؤقتة: ${new Date().toISOString()}
 import React, { useState } from 'react';
 import {
   Settings2, User, Shield, Database, Save, X, RefreshCw, 
@@ -56,7 +57,7 @@ export default function Settings() {
     },
     {
       id: 'backup',
-      title: 'النسخ الاحتياطي',
+      title: 'ا��نسخ الاحتياطي',
       icon: Database,
       color: 'purple'
     }
@@ -75,7 +76,7 @@ export default function Settings() {
   };
 
   const handleCancel = () => {
-    // إعاد�� تحميل الإعدادات
+    // إعادة تحميل الإعدادات
     setHasChanges(false);
     alert('تم إلغاء التغييرات');
   };
@@ -230,7 +231,7 @@ export default function Settings() {
                         <div className="flex items-center gap-3">
                           <Monitor className="h-5 w-5 text-gray-600" />
                           <div>
-                            <h4 className="font-medium text-gray-900">الحفظ التلقائي</h4>
+                            <h4 className="font-medium text-gray-900">ا��حفظ التلقائي</h4>
                             <p className="text-sm text-gray-600">حفظ التغييرات تلقائياً</p>
                           </div>
                         </div>
