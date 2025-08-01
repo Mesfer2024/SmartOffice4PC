@@ -373,25 +373,61 @@ ${entityResults.entities.map(entity =>
       
       const data = await response.json();
       
-      // إنشاء نتائج محاكية متطورة
+      // إنشاء نتائج محاكية متطورة ومحسنة
       const words = sourceText.split(/\s+/).filter(word => word.length > 0);
       const mockEntities: Entity[] = [];
-      
-      // توليد كيانات محاكية
+
+      console.log('تحليل النص:', {
+        النص_الأصلي: sourceText.substring(0, 100) + '...',
+        عدد_الكل��ات: words.length,
+        أنواع_الكيانات_المطلوبة: recognitionSettings.entityTypes,
+        حد_الثقة: recognitionSettings.confidenceThreshold
+      });
+
+      // قوائم كيانات واقعية لأغراض التجريب
+      const demoEntities = {
+        person: ['محمد', 'أحمد', 'فاطمة', 'علي', 'سارة', 'خالد', 'نور', 'عبدالله', 'مريم', 'يوسف', 'ناديلا', 'سميث'],
+        location: ['الرياض', 'جدة', 'مكة', 'المدينة', 'الدمام', 'الكويت', 'دبي', 'القاهرة', 'سياتل', 'لندن', 'نيويورك'],
+        organization: ['أرامكو', 'سابك', 'مايكروسوفت', 'أبل', 'جوجل', 'جامعة الملك سعود', 'وزارة الخارجية'],
+        date: ['2024', '2023', 'مارس', 'أبريل', 'الأحد', 'الاثنين', '15', '2025'],
+        money: ['مليار', 'مليون', 'دولار', 'ريال', 'درهم'],
+        email: ['info@', '.com', '@example', '@gmail'],
+        phone: ['+966', '11-', '12345', '967']
+      };
+
+      // توليد كيانات محاكية أكثر ذكاءً
       words.forEach((word, index) => {
-        const randomType = recognitionSettings.entityTypes[Math.floor(Math.random() * recognitionSettings.entityTypes.length)];
-        const confidence = 70 + Math.random() * 30; // ثقة بين 70-100%
-        
-        if (confidence >= recognitionSettings.confidenceThreshold && Math.random() > 0.7) {
+        let entityType = null;
+        let confidence = 70 + Math.random() * 30;
+
+        // البحث عن كيانات محددة في النص
+        for (const [type, examples] of Object.entries(demoEntities)) {
+          if (recognitionSettings.entityTypes.includes(type)) {
+            if (examples.some(example => word.includes(example) || example.includes(word))) {
+              entityType = type;
+              confidence = 85 + Math.random() * 15; // ثقة أعلى للكيانات المطابقة
+              break;
+            }
+          }
+        }
+
+        // إضافة كيانات عشوائية إضافية
+        if (!entityType && confidence >= recognitionSettings.confidenceThreshold && Math.random() > 0.8) {
+          entityType = recognitionSettings.entityTypes[Math.floor(Math.random() * recognitionSettings.entityTypes.length)];
+        }
+
+        if (entityType) {
           mockEntities.push({
             text: word,
-            type: randomType,
+            type: entityType,
             confidence: Math.round(confidence),
-            startIndex: index * 10,
-            endIndex: index * 10 + word.length,
+            startIndex: sourceText.indexOf(word),
+            endIndex: sourceText.indexOf(word) + word.length,
             metadata: {
               length: word.length,
-              position: index
+              position: index,
+              contextWords: words.slice(Math.max(0, index-1), index+2),
+              detectionMethod: entityType in demoEntities ? 'pattern_match' : 'ai_prediction'
             }
           });
         }
@@ -429,7 +465,7 @@ ${entityResults.entities.map(entity =>
       setEntityResults(finalResults);
 
       // التأكد من تطبيق الإعدادات على النتائج
-      console.log('إعدادات التصنيف المطبقة:', recognitionSettings);
+      console.log('إعدادات الت��نيف المطبقة:', recognitionSettings);
       console.log('نتائج تصنيف الكيانات:', finalResults);
       
     } catch (error: any) {
@@ -538,7 +574,7 @@ ${entityResults.entities.map(entity =>
       });
       
       xhr.addEventListener('error', () => {
-        reject(new Error('فشل في الاتصال بالخادم'));
+        reject(new Error('فشل في الاتصال با��خادم'));
       });
       
       xhr.open('POST', '/api/entity-recognition-document');
@@ -625,7 +661,7 @@ ${entityResults.entities.map(entity =>
                     تصنيف المستندات
                   </div>
                   <div className="text-sm opacity-80">
-                    تحليل ملفات المستندات
+                    تحليل ملف��ت المستندات
                   </div>
                 </div>
               </TabsTrigger>
@@ -658,7 +694,7 @@ ${entityResults.entities.map(entity =>
           {/* تبويب تصنيف النصوص */}
           <TabsContent value="text-recognition" className="space-y-6">
             <div className="grid grid-cols-1 gap-6">
-              {/* منطقة تصنيف الكيانات الرئيسية */}
+              {/* منطق�� تصنيف الكيانات الرئيسية */}
               <Card className="overflow-hidden shadow-2xl border-0 bg-white/90 backdrop-blur-xl">
                 <CardHeader className="bg-gradient-to-br from-cyan-50 via-teal-50 to-blue-50 border-b border-gray-100/50 p-8">
                   <div className="flex items-center justify-between">
@@ -798,7 +834,7 @@ ${entityResults.entities.map(entity =>
                           <Button
                             size="sm"
                             variant="outline"
-                            onClick={() => setSourceText("للتواصل مع خدمة العملاء، يرجى الاتصال على ��لرقم +966-11-1234567 أو إرسال بريد إلكتروني إلى info@example.com. مقر الشركة الرئيسي يقع في شارع الملك فهد، جدة، المملكة العربية السعودية.")}
+                            onClick={() => setSourceText("للتواصل مع خدمة العملاء، يرجى الاتصال على الرقم +966-11-1234567 أو إرسال بريد إلكتروني إلى info@example.com. مقر الشركة الرئيسي يقع في شارع الملك فهد، جدة، المملكة العربية السعودية.")}
                             className="text-xs border-blue-300 text-blue-700 hover:bg-blue-100"
                           >
                             معلومات اتصال
@@ -1144,7 +1180,7 @@ ${entityResults.entities.map(entity =>
                       <Card className="bg-gradient-to-br from-teal-50 to-cyan-50 border-2 border-teal-200">
                         <CardContent className="p-6">
                           <div className="space-y-4">
-                            {/* إحصائيات مختصرة */}
+                            {/* إح��ائيات مختصرة */}
                             <div className="bg-white p-4 rounded-xl shadow-sm">
                               <div className="grid grid-cols-3 gap-4 text-center">
                                 <div>
@@ -1280,7 +1316,7 @@ ${entityResults.entities.map(entity =>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">راجع ��لنتائج وصفيها حسب الحاجة</span>
+                          <span className="text-sm text-gray-700">راجع النتائج وصفيها حسب الحاجة</span>
                         </div>
                       </div>
                     </div>
