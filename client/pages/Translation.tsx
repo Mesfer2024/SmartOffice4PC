@@ -229,7 +229,7 @@ export default function Translation() {
       // التحقق من نوع الملف
       const allowedTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
       if (!allowedTypes.includes(file.type)) {
-        setUploadError("نوع الملف غير مدعوم. الأنواع المدعومة: PDF, DOCX, TXT");
+        setUploadError("نوع الملف غير مدع��م. الأنواع المدعومة: PDF, DOCX, TXT");
         return;
       }
       
@@ -708,7 +708,20 @@ export default function Translation() {
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     {/* النص المصدر */}
                     <div className="space-y-2">
-                      <Label>النص المراد ترجمته</Label>
+                      <div className="flex items-center justify-between">
+                        <Label>النص المراد ترجمته</Label>
+                        {sourceText && (
+                          <Button
+                            onClick={() => setSourceText('')}
+                            variant="ghost"
+                            size="sm"
+                            className="h-8 px-2 text-red-500 hover:text-red-700 hover:bg-red-50"
+                            title="مسح النص"
+                          >
+                            <X className="h-4 w-4" />
+                          </Button>
+                        )}
+                      </div>
                       <Textarea
                         placeholder="اكتب أو الصق النص هنا..."
                         value={sourceText}
