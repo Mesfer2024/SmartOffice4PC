@@ -261,7 +261,7 @@ ${entityResults.entities.map(entity =>
     const content = `
 تق��ير تصنيف الكيانات
 
-ع��د ��لكيانات: ${entityResults.summary.totalEntities}
+ع��د الكيانات: ${entityResults.summary.totalEntities}
 متوسط الثقة: ${entityResults.summary.averageConfidence.toFixed(1)}%
 
 الكيانات المكتشفة:
@@ -384,10 +384,10 @@ ${entityResults.entities.map(entity =>
         حد_الثقة: recognitionSettings.confidenceThreshold
       });
 
-      // ق��ائم كيانات واقعية لأغراض التجريب
+      // قوائم كيانات واقعية لأغراض التجريب
       const demoEntities = {
         person: ['محمد', 'أحمد', 'فاطمة', 'علي', 'سارة', 'خالد', 'نور', 'عبدالله', 'مريم', 'يوسف', 'ناديلا', 'سميث'],
-        location: ['الرياض', 'جدة', 'مكة', 'المدينة', 'الدمام', 'الكويت', 'دبي', 'القاهرة', 'سياتل', 'لندن', 'نيويورك'],
+        location: ['الرياض', 'جدة', 'مكة', 'المدينة', 'الدمام', 'الكويت', 'دبي', '��لقاهرة', 'سياتل', 'لندن', 'نيويورك'],
         organization: ['أرامكو', 'سابك', 'مايكروسوفت', 'أبل', 'جوجل', 'جامعة الملك سعود', 'وزارة الخارجية'],
         date: ['2024', '2023', 'مارس', 'أبريل', 'الأحد', 'الاثنين', '15', '2025'],
         money: ['مليار', 'مليون', 'دولار', 'ريال', 'درهم'],
@@ -469,7 +469,7 @@ ${entityResults.entities.map(entity =>
       console.log('نتائج تصنيف الكيانات:', finalResults);
       
     } catch (error: any) {
-      console.error("فشل طلب ت��نيف الكيانات:", error);
+      console.error("فشل طلب تصنيف الكيانات:", error);
       alert(`عذراً، حدث خطأ أثناء تصنيف الكيانات: ${error.message}`);
     } finally {
       setIsProcessing(false);
@@ -499,7 +499,7 @@ ${entityResults.entities.map(entity =>
 
       // التحقق من حجم الملف (100 ميجابايت)
       if (file.size > 100 * 1024 * 1024) {
-        setUploadError("حجم الملف ك��ير جداً. الحد الأقصى 100 ميجابايت");
+        setUploadError("حجم الملف كبير جداً. الحد الأقصى 100 ميجابايت");
         return;
       }
       
@@ -620,6 +620,13 @@ ${entityResults.entities.map(entity =>
   return (
     <div className="min-h-screen bg-slate-50 p-4">
       {/* وصف الخدمة */}
+      {/* مؤشر بيئة التطوير */}
+      {process.env.NODE_ENV === 'development' && (
+        <div className="fixed top-4 left-4 z-50 bg-gradient-to-r from-cyan-500 to-teal-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg animate-pulse">
+          🔬 بيئة التطوير - بيانات تجريبية
+        </div>
+      )}
+
       <div className="text-center mb-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
@@ -842,7 +849,7 @@ ${entityResults.entities.map(entity =>
                           <Button
                             size="sm"
                             variant="outline"
-                            onClick={() => setSourceText("ولد أحمد محمد عبدالله في الكويت عام 1985، وتخرج من جامعة الملك سعود في الرياض. عمل في شركة سابك لمدة 10 سنوات قب�� أن ينتقل للعمل في أرامكو السعودية في الظهران.")}
+                            onClick={() => setSourceText("ولد أحمد محمد عبدالله في الكويت عام 1985، وتخرج من جامعة الملك سعود في الرياض. عمل في شركة سابك لمدة 10 سنوات قبل أن ينتقل للعمل في أرامكو السعودية في الظهران.")}
                             className="text-xs border-blue-300 text-blue-700 hover:bg-blue-100"
                           >
                             نص شخصي
@@ -1102,7 +1109,7 @@ ${entityResults.entities.map(entity =>
                     <div className="mb-6 p-4 bg-green-50 rounded-lg border border-green-200">
                       <div className="flex items-center gap-3">
                         <CheckCircle className="h-5 w-5 text-green-600" />
-                        <span className="text-green-700 font-medium">تم تصنيف كيانات المستند بنجاح!</span>
+                        <span className="text-green-700 font-medium">تم تص��يف كيانات المستند بنجاح!</span>
                       </div>
                     </div>
                   )}
@@ -1379,7 +1386,7 @@ ${entityResults.entities.map(entity =>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Building className="h-4 w-4 text-teal-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">المؤسسات والشركات</span>
+                          <span className="text-sm text-gray-700">ا��مؤسسات والشركات</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Calendar className="h-4 w-4 text-teal-600 mt-0.5 flex-shrink-0" />
@@ -1445,7 +1452,7 @@ ${entityResults.entities.map(entity =>
                 {/* شبكة الإعدادات الرئيسية */}
                 <div className="space-y-6">
                   
-                  {/* اختيار أنواع الكيان��ت */}
+                  {/* اختيار أنواع الكيانات */}
                   <div>
                     <div className="bg-gradient-to-br from-cyan-50 to-teal-50 p-6 rounded-2xl border border-cyan-200 shadow-sm">
                       <div className="flex items-center gap-3 mb-4">
