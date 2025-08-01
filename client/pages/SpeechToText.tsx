@@ -345,7 +345,7 @@ export default function SpeechToText() {
   // ثوابت التسجيل المحدثة لدعم 30 دقيقة
   const MAX_RECORDING_DURATION = 1800; // 30 دقيقة للمستخدم
   const WARNING_TIME = 1740; // 29 دقيقة تحذير
-  const CHUNK_DURATION = 300; // 5 دقائق لكل قطعة للخ��مة الخارجية
+  const CHUNK_DURATION = 300; // 5 دقائق لكل قطعة للخدمة الخارجية
   const MAX_FILE_SIZE = 100 * 1024 * 1024 * 1024; // 200 ميجابايت ل��ملف الكامل
   const CHUNK_SIZE_LIMIT = 1 * 1024 * 1024 * 1024; // 1 جيجابايت لكل قطعة
 
@@ -468,7 +468,7 @@ export default function SpeechToText() {
     switch (systemState) {
       case 'idle':
         if (uploadedFile || recordedBlob) {
-          statusMessage = 'جا��ز - يمكنك بدء التحويل';
+          statusMessage = 'جا��ز - يمكنك بدء ال��حويل';
         } else {
           statusMessage = 'جاه�� - يمكنك بدء التسجيل أو رفع ملف';
         }
@@ -689,11 +689,11 @@ export default function SpeechToText() {
     // إعادة تعيين النظام
     updateSystemState('idle');
 
-    // العودة ل��بويبة الرفع
+    // العودة لتبويبة الرفع
     setCurrentTab('upload');
 
     // رسالة تأكيد للمستخدم
-    alert('تم بدء عملية تحويل جديدة بنجاح! ✨\nجميع البيانات السابقة تم مسحها.');
+    alert('تم بدء عملية تحويل جديدة بنجاح! ✨\nجميع الب��انات السابقة تم مسحها.');
   }, [audioUrl, updateSystemState]);
 
   const handleServiceConflict = useCallback((attemptedService: 'recording' | 'upload') => {
@@ -1054,7 +1054,7 @@ export default function SpeechToText() {
                     size="sm"
                     onClick={() => {
                       setEditableText(convertedText || '');
-                      alert('تم إعادة تعيين النص إلى النسخة الأصلية! 🔄');
+                      alert('تم إعادة تعيين النص إلى النسخة الأصلية! ����');
                     }}
                     variant="outline"
                     className="border-amber-300 text-amber-600 hover:bg-amber-50"
@@ -1535,7 +1535,7 @@ export default function SpeechToText() {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
 
-    alert(`تم تصدير الملف بصيغة ${format.toUpperCase()} بنجاح! 📄`);
+    alert(`تم تصدير ا��ملف بصيغة ${format.toUpperCase()} بنجاح! 📄`);
     setShowShareModal(false);
   };
 
@@ -1911,25 +1911,11 @@ export default function SpeechToText() {
                     إعادة معالجة
                   </Button>
                   <Button
-                    onClick={() => {
-                      setEditableText('');
-                      setConvertedText('');
-                      setUploadedFile(null);
-                      setRecordedBlob(null);
-                      setFileInfo(null);
-                      if (audioUrl) {
-                        URL.revokeObjectURL(audioUrl);
-                        setAudioUrl('');
-                      }
-                      if (fileInputRef.current) {
-                        fileInputRef.current.value = '';
-                      }
-                      updateSystemState('idle');
-                      setCurrentTab('upload');
-                    }}
+                    onClick={startNewConversion}
                     size="sm"
                     variant="outline"
                     className="text-orange-600 border-orange-300 hover:bg-orange-50"
+                    title="بدء عملية تحويل جديدة ومسح جميع البيانات السابقة"
                   >
                     <RotateCcw className="h-4 w-4 mr-1" />
                     جديد
@@ -2518,7 +2504,7 @@ export default function SpeechToText() {
             <CardContent className="space-y-6">
               <div className="text-center">
                 <Sparkles className="h-16 w-16 text-blue-500 mx-auto mb-4" />
-                <h3 className="text-xl font-bold">م��حباً بك في نظام التحويل الذكي</h3>
+                <h3 className="text-xl font-bold">م��حباً بك ��ي نظام التحويل الذكي</h3>
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -2531,7 +2517,7 @@ export default function SpeechToText() {
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
-                      استخدم جودة عالية للحص��ل على أفضل النتائج
+                      استخدم جودة عالية للحصول على أفضل النتائج
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
@@ -2567,7 +2553,7 @@ export default function SpeechToText() {
               
               <div className="flex justify-center pt-4">
                 <Button onClick={() => setShowGuidelinesModal(false)}>
-                  فهمت، ابدأ الاستخدام
+                  فهمت، ابدأ ��لاستخدام
                 </Button>
               </div>
             </CardContent>
