@@ -412,7 +412,7 @@ export default function SpeechToText() {
 
     // اللغات الآسيوية
     { value: "zh", label: "الصينية", flag: "🇨🇳", code: "zh-CN", category: "asian" },
-    { value: "ja", label: "اليابانية", flag: "🇯🇵", code: "ja-JP", category: "asian" },
+    { value: "ja", label: "اليابانية", flag: "����🇵", code: "ja-JP", category: "asian" },
     { value: "ko", label: "الكورية", flag: "���🇷", code: "ko-KR", category: "asian" },
     { value: "hi", label: "الهندية", flag: "🇮🇳", code: "hi-IN", category: "asian" },
     { value: "th", label: "التايلاندية", flag: "🇹🇭", code: "th-TH", category: "asian" },
@@ -428,7 +428,7 @@ export default function SpeechToText() {
   ];
 
   const arabicDialects = [
-    { value: "auto", label: "كشف اللهجة تلقائياً" },
+    { value: "auto", label: "كشف اللهجة تلقائ��اً" },
     { value: "ar-SA", label: "السعودية (نجد)" },
     { value: "ar-SA-hejaz", label: "ال��عودية (الحجاز)" },
     { value: "ar-SA-eastern", label: "السعودي�� (الشرقية)" },
@@ -708,7 +708,7 @@ export default function SpeechToText() {
     }
     if (!status.canStartUpload && attemptedService === 'upload') {
       handleError(
-        `لا يم��ن رفع ��لف أثناء ${status.actionInProgress}. يرجى الانتظار حتى اكتمال العملية الحالية أو إلغاؤها.`,
+        `لا يم��ن رفع ��لف أثنا�� ${status.actionInProgress}. يرجى الانتظار حتى اكتمال العملية الحالية أو إلغاؤها.`,
         'SERVICE_CONFLICT',
         true
       );
@@ -982,7 +982,7 @@ export default function SpeechToText() {
               className="flex items-center gap-2 border-orange-300 text-orange-600 hover:bg-orange-50"
             >
               <Edit3 className="h-4 w-4" />
-              {isEditMode ? 'إنهاء التحرير' : 'تحرير النص'}
+              {isEditMode ? 'إنهاء التح��ير' : 'تحرير النص'}
             </Button>
 
             <Button
@@ -1985,7 +1985,7 @@ export default function SpeechToText() {
                 <Mic className="h-8 w-8" />
                 <div className="text-right">
                   <div className="text-lg font-bold">التسجيل المباشر</div>
-                  <div className="text-sm opacity-80">تسجيل مباشر من الميكروفون</div>
+                  <div className="text-sm opacity-80">تسجيل مب��شر من الميكروفون</div>
                 </div>
               </TabsTrigger>
 
@@ -2088,7 +2088,7 @@ export default function SpeechToText() {
                     onChange={handleFileChange}
                     className="hidden"
                     multiple={false}
-                    aria-label="اختيار ملف للرفع"
+                    aria-label="اخ��يار ملف للرفع"
                   />
                   
                   <div className="space-y-4">
@@ -2139,7 +2139,7 @@ export default function SpeechToText() {
                           اسحب وأفلت الملف هنا أو انقر للاختيار
                         </h3>
                         <p className="text-gray-600 dark:text-gray-400">
-                          يدعم النظام جميع صيغ الصوت والفيديو الشائعة: MP3*, WAV*, FLAC*, AAC*, M4A*, OGG, WMA, AIFF, AMR (صوت) و MP4*, AVI*, MOV*, MKV*, WMV, FLV, WebM, MPEG (فيديو)
+                          يدعم النظام جميع صيغ الملفات الصوتية والمرئية الشائعة
                         </p>
                         <Button
                           onClick={() => getSystemStatus().canStartUpload ? fileInputRef.current?.click() : null}
