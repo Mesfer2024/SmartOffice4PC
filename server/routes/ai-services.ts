@@ -6,6 +6,35 @@ import { exec } from "child_process";
 import path from "path";
 import mammoth from 'mammoth'; // <<< أضف هذا الاستيراد في الأعلى
 import pdf from 'pdf-parse'; // <<< وأضف هذا أيضاً
+
+// =================================================================
+// ============== دالة الترجمة ��لوهمية لوضع التطوير ================
+// =================================================================
+function getMockTranslation(text: string, targetLanguage: string): string {
+  // ترجمات وهمية بناءً على اللغة المستهدفة
+  const translations: { [key: string]: string } = {
+    'en': `[Mock Translation to English]\n\nThis is a development mode translation of your Arabic text:\n\n"${text}"\n\n[This is a mock translation that will be replaced with real AI translation in production]`,
+    'en-gb': `[Mock Translation to British English]\n\nThis is a development mode translation of your Arabic text:\n\n"${text}"\n\n[This is a mock translation that will be replaced with real AI translation in production]`,
+    'fr': `[Traduction Fictive en Français]\n\nCeci est une traduction en mode développement de votre texte arabe:\n\n"${text}"\n\n[Ceci est une traduction fictive qui sera remplacée par une vraie traduction IA en production]`,
+    'es': `[Traducción Simulada al Español]\n\nEsta es una traducción en modo desarrollo de su texto árabe:\n\n"${text}"\n\n[Esta es una traducción simulada que será reemplazada por traducción IA real en producción]`,
+    'de': `[Mock-Übersetzung ins Deutsche]\n\nDies ist eine Entwicklungsmodus-Übersetzung Ihres arabischen Textes:\n\n"${text}"\n\n[Dies ist eine Mock-Übersetzung, die in der Produktion durch echte KI-Übersetzung ersetzt wird]`,
+    'it': `[Traduzione Simulata in Italiano]\n\nQuesta è una traduzione in modalità sviluppo del vostro testo arabo:\n\n"${text}"\n\n[Questa è una traduzione simulata che sarà sostituita da vera traduzione IA in produzione]`,
+    'pt': `[Tradução Simulada para Português]\n\nEsta é uma tradução em modo de desenvolvimento do seu texto árabe:\n\n"${text}"\n\n[Esta é uma tradução simulada que será substituída por tradução IA real em produção]`,
+    'ru': `[Макет Перевода на Русский]\n\nЭто перевод в режиме разработки вашего арабского текста:\n\n"${text}"\n\n[Это макет перевода, который будет заменен настоящим ИИ переводом в продакшене]`,
+    'zh': `[模拟中文翻译]\n\n这是您阿拉伯语文本的开发模式翻译：\n\n"${text}"\n\n[这是一个模拟翻译，在生产环境中将被真正的AI翻译所替代]`,
+    'ja': `[日本語模擬翻訳]\n\nこれはあなたのアラビア語テキストの開発モード翻訳です：\n\n"${text}"\n\n[これは模擬翻訳であり、本番環境では実際のAI翻訳に置き換えられます]`,
+    'ko': `[한국어 모의 번역]\n\n이것은 귀하의 아랍어 텍스트의 개발 모드 번역입니다:\n\n"${text}"\n\n[이것은 프로덕션에서 실제 AI 번역으로 대체될 모의 번역입니다]`,
+    'hi': `[हिंदी में मॉक अनुवाद]\n\nयह आपके अरबी पाठ का विकास मोड अनुवाद है:\n\n"${text}"\n\n[यह एक मॉक अनुवाद है जो उत्पादन में वास्तविक AI अनुवाद से बदल दिया जाएगा]`,
+    'tr': `[Türkçe Sahte Çeviri]\n\nBu, Arapça metninizin geliştirme modu çevirisidir:\n\n"${text}"\n\n[Bu, üretimde gerçek AI çevirisi ile değiştirilecek sahte bir çeviridir]`,
+    'fa': `[ترجمه آزمایشی به فارسی]\n\nاین ترجمه حالت توسعه متن عربی شماست:\n\n"${text}"\n\n[این یک ترجمه آزمایشی است که در تولید با ترجمه واقعی هوش مصنوعی جایگزین می‌شود]`,
+    'ur': `[اردو میں نقلی ترجمہ]\n\nیہ آپ کے عربی متن کا ڈیولپمنٹ موڈ ترجمہ ہے:\n\n"${text}"\n\n[یہ ایک نقلی ترجمہ ہے جو پروڈکشن میں حقیقی AI ترجمے سے بدل دیا جائے گا]`,
+    'he': `[תרגום דמה לעברית]\n\nזהו תרגום במצב פיתוח של הטקסט הערבי שלכם:\n\n"${text}"\n\n[זהו תרגום דמה שיוחלף בתרגום AI אמיתי בייצור]`
+  };
+
+  // אם اللغة غير موجودة، استخدم الإنجليزية كافتراضي
+  return translations[targetLanguage] || translations['en'] || `[Mock Translation to ${targetLanguage}]\n\n${text}\n\n[Development mode mock translation]`;
+}
+
 // =================================================================
 // ============== المعالج الخاص بخدمة التلخيص ======================
 // =================================================================
@@ -81,7 +110,7 @@ export async function handleTranslateDocument(req: Request, res: Response) {
       const payload = {
         model: "qwen2:7b",
         messages: [
-          { role: "system", content: "أنت مترجم فوري محترف. قم بترجمة النص التالي بدقة واحترافية." },
+          { role: "system", content: "أنت مترجم ��وري محترف. قم بترجمة النص التالي بدقة واحترافية." },
           { role: "user", content: `ترجم النص التالي إلى اللغة "${targetLanguage}":\n\n${text}` }
         ],
         stream: false
@@ -139,7 +168,7 @@ export async function handleTranslate(req: Request, res: Response) {
 
 
 // =================================================================
-// =========== المعالج الخاص بخدمة التدقيق اللغوي ===================
+// =========== المعالج الخاص بخدمة ال��دقيق اللغوي ===================
 // =================================================================
 export async function handleGrammarCheck(req: Request, res: Response) {
   try {
@@ -258,7 +287,7 @@ export async function handleChat(req: Request, res: Response) {
          systemPrompt = "أنت مساعد موارد بشرية خبير ومتخصص. أجب فقط على الأسئلة المتعلقة بسياسات الموارد البشرية، الإجازات، الرواتب، التوظيف، التدريب، والشؤون الإدارية بشكل احترافي ودقيق. استخدم اللغة العربية الفصحى وكن مفيداً ومفصلاً في إجاباتك.";
          break;
        case "cybersecurity":
-         systemPrompt = "أنت خبير أمن سيبراني ومعلومات متخصص. قدم نصائح وإرشادات دقيقة حول أمن المعلومات، الحماية ��ن الفيروسات، الممارسات الآمنة، حماية البيانات، والأمن الرقمي. أجب فقط على الأسئلة المتعلقة بالأمن السيبراني باللغة العربية.";
+         systemPrompt = "أنت خبير أمن سيبراني ومعلومات متخصص. قدم نصائح وإرشادات دقيقة حول أمن المعلومات، الحماية ��ن الفيروسات، الممارسات الآمنة، حماية البيانات، والأمن الرقمي. أجب فقط على الأسئل�� المتعلقة بالأمن السيبراني باللغة العربية.";
          break;
        case "tech-support":
          systemPrompt = "أنت مساعد دعم فني متخصص وخبير. ساعد المستخدمين في حل مشاكلهم التقنية المتعلقة بالبرامج، الأجهزة، الشبكات، أنظمة التشغيل، والتطبيقات. قدم حلول عملية وخطوات واضحة باللغة العربية.";
@@ -267,7 +296,7 @@ export async function handleChat(req: Request, res: Response) {
          systemPrompt = "أنت مساعد ق��نوني ولوائح متخصص. ساعد في الاستفسارات المتعلقة بالقوانين، اللوائح، الأنظمة الحكومية، والإجراءات القانونية. قدم معلومات دقيقة ومفصلة باللغة العربية مع التأكيد على ضرورة استشارة محامي مختص للحالات المعقدة.";
          break;
        case "strategic-planning":
-         systemPrompt = "أنت مستشار تخطيط استراتيجي وإداري خبير. ساعد في وضع الخطط الاستراتيجية، تحليل البيانات، اتخاذ القرارات، إدارة المشاريع، والتطوير المؤسسي. قدم نصائح عم��ية ومنهجية باللغة العربية.";
+         systemPrompt = "أنت مستشار تخطيط استراتيجي وإداري خبير. ساعد في وضع الخطط الاستراتيجية، تحليل البيانات، اتخاذ القرارات، إدارة المشاريع، والتطوير المؤسسي. قدم نصائح عم��ية ومنه��ية باللغة العربية.";
          break;
      }
      const payload = {
@@ -398,7 +427,7 @@ export async function handleEntityRecognition(req: Request, res: Response) {
     const systemPrompt = `مهمتك هي استخراج الكيانات المسماة من النص التالي.
 أرجع قائمة بالكيانات بصيغة JSON فقط.
 يجب أن يحتوي الـ JSON على مفتاح "entities".
-كل كائن في مصفوفة "entities" يجب أن يحتوي على مفتاحين فقط:
+كل كائن في مصفوفة "entities" ��جب أن يحتوي على مفتاحين فقط:
 - "text": النص الفعلي للكيان.
 - "type": نوع الكيان (PERSON, ORGANIZATION, LOCATION, DATE, MONEY, ...).
 
@@ -508,7 +537,7 @@ export async function handleSentimentAnalysis(req: Request, res: Response) {
 
     const systemPrompt = `أنت محلل مشاعر خبير. قم بتحليل المشاعر في النص التالي وأعط النتيجة بصيغة JSON ��قط:
 {
-  "sentiment": "إيجابية" أو "سلبية" أو "محايدة",
+  "sentiment": "إيجابية" أو "س��بية" أو "محايدة",
   "confidence": 0.0,
   "emotions": [],
   "intensity": "متوسطة",
