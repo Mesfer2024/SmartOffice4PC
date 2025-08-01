@@ -106,7 +106,7 @@ export const DevApp: React.FC = () => {
               <Route path="/digital-assistant/regulations" element={<RegulationsAssistant />} />
               <Route path="/digital-assistant/tech-support" element={<TechSupportAssistant />} />
               <Route path="/digital-assistant/strategic-planning" element={<StrategicPlanningAssistant />} />
-              <Route path="/requirements-report" element={<RequirementsReport />} />
+              <Route path="/requirements-report" element={<RequirementsReportSimple />} />
               <Route path="/test-report" element={<div style={{ padding: '20px', direction: 'rtl' }}>
                 <h1>تجربة المسار</h1>
                 <p>هذا مسار تجريبي للتأكد من عمل الروتر</p>
