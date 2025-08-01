@@ -284,8 +284,8 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
       
       {/* Mobile Title (when sidebar is visible) */}
       <div className="md:hidden text-center py-2 border-t border-gray-100">
-        <h2 className="text-lg font-bold text-gray-900">المكتب الذكي</h2>
-        <p className="text-xs text-gray-600">نظام ��لخدمات الذكية</p>
+        <h2 className="text-lg font-bold text-gray-900">المكتب الذكي ✅</h2>
+        <p className="text-xs text-gray-600">نظام الخدمات الذكية</p>
       </div>
 
       {/* Overlay for mobile menus */}
