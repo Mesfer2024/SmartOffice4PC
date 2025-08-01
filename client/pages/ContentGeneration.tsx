@@ -331,7 +331,7 @@ export default function ContentGeneration() {
       
       if (!response.ok) {
         if (response.status === 401) {
-          throw new Error('انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.');
+          throw new Error('انتهت صلاحي�� الجلسة. يرجى تسجيل الدخول مرة أخرى.');
         }
         const errorData = await response.json().catch(() => ({ error: 'خطأ غير معروف' }));
         throw new Error(errorData.error || `خطأ في الخادم (${response.status})`);
@@ -556,6 +556,13 @@ ${generationSettings.includeConclusion ? `
   return (
     <div className="min-h-screen bg-slate-50 p-4">
       {/* وصف ال��دمة */}
+      {/* مؤشر بيئة التطوير */}
+      {process.env.NODE_ENV === 'development' && (
+        <div className="fixed top-4 left-4 z-50 bg-gradient-to-r from-orange-500 to-red-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg animate-pulse">
+          🚧 بيئة التطوير - بيانات تجريبية
+        </div>
+      )}
+
       <div className="text-center mb-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
@@ -1562,7 +1569,7 @@ ${generationSettings.includeConclusion ? `
                             />
                             <Label htmlFor="includeIntro" className="text-base font-medium cursor-pointer flex-1 flex items-center gap-2">
                               <BookOpen className="h-4 w-4 text-purple-600" />
-                              تضمين مقدمة
+                              تضمين مقد��ة
                             </Label>
                           </div>
                           
