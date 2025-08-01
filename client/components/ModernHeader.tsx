@@ -1,4 +1,4 @@
-// تم التحديث في ${new Date().toLocaleTimeString('ar-SA')}
+// تم التحديث والتأكيد: ${new Date().toLocaleTimeString('ar-SA')}
 import React, { useState, useEffect } from 'react';
 import { Bell, Search, Globe, User, Settings, LogOut, Menu, Brain, Eye, Palette, Lightbulb, X, Trash2 } from 'lucide-react';
 
