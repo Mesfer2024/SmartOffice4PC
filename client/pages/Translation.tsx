@@ -288,8 +288,10 @@ export default function Translation() {
           
           try {
             const response = JSON.parse(xhr.responseText);
+            console.log("Document translation response received:", response);
             // التحقق من وجود الترجمة في response.translation
             if (response.translation) {
+              console.log("Translation result:", response.translation.substring(0, 100) + "...");
               setTranslatedText(response.translation);
               setEditableTranslation(response.translation);
               setUploadStatus('completed');
@@ -325,7 +327,7 @@ export default function Translation() {
               const errorResponse = JSON.parse(xhr.responseText);
               errorMsg = errorResponse.error || errorMsg;
             } catch (e) {
-              // إذا فشل parsing فاستخدم الرسالة الافتراضية
+              // إ��ا فشل parsing فاستخدم الرسالة الافتراضية
             }
           }
 
@@ -502,7 +504,7 @@ export default function Translation() {
       printWindow.document.write(printContent);
       printWindow.document.close();
 
-      // انتظار تحميل المحتوى ثم فتح حوار الطباعة
+      // انتظار تحميل المحتوى ثم فتح ح��ار الطباعة
       printWindow.onload = () => {
         setTimeout(() => {
           printWindow.print();
@@ -668,7 +670,7 @@ export default function Translation() {
             </div>
           </div>
 
-          {/* تبويب ترجمة النصوص */}
+          {/* تبويب ت��جمة النصوص */}
           <TabsContent value="text-translation" className="space-y-6">
             <div className="grid grid-cols-1 gap-6">
               {/* منطقة الترجمة الرئيسية */}
@@ -882,7 +884,7 @@ export default function Translation() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="p-6">
-                  {/* حالة الرفع والمعالجة */}
+                  {/* حالة الرفع والمعال��ة */}
                   {uploadStatus === 'uploading' && (
                     <div className="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
                       <div className="flex items-center justify-between mb-2">
@@ -1161,7 +1163,7 @@ export default function Translation() {
                     </div>
                     <div>
                       <h2 className="text-2xl font-bold">إرشادات ��ستخدام خدمة الترجمة</h2>
-                      <p className="text-blue-100 mt-1">دليل شامل للاستخدام الأمثل لخدمة الترجمة</p>
+                      <p className="text-blue-100 mt-1">دليل شامل للاستخدام الأمثل لخدمة الت��جمة</p>
                     </div>
                   </div>
                   <button
@@ -1296,7 +1298,7 @@ export default function Translation() {
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Edit3 className="h-4 w-4 text-yellow-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">استخدم خاصية التحرير لتحسين النتائج</span>
+                          <span className="text-sm text-gray-700">استخدم خاص��ة التحرير لتحسين النتائج</span>
                         </div>
                       </div>
                     </div>
@@ -1525,7 +1527,7 @@ export default function Translation() {
                             />
                             <Label htmlFor="includeAlternatives" className="text-base font-medium cursor-pointer flex-1 flex items-center gap-2">
                               <MessageCircle className="h-4 w-4 text-blue-600" />
-                              إظهار بدائل الترجمة
+                              ��ظهار بدائل الترجمة
                             </Label>
                           </div>
 
