@@ -109,13 +109,27 @@ export async function handleTranslate(req: Request, res: Response) {
     if (!text || !targetLanguage) {
       return res.status(400).json({ error: "النص واللغة الهدف مطلوبان" });
     }
-    const ollamaEndpoint = process.env.LLM_API_ENDPOINT;
-    if (!ollamaEndpoint) {
-      throw new Error("متغير LLM_API_ENDPOINT غير محدد");
+    // التحقق من وضع التطوير
+    const isDevelopment = process.env.NODE_ENV === 'development' ||
+                         process.env.DEV_MODE === 'true' ||
+                         !process.env.LLM_API_ENDPOINT;
+
+    let translatedText = "";
+
+    if (isDevelopment) {
+      // ترجمة وهمية في وضع التطوير
+      console.log("🔄 Development mode: Using mock text translation");
+      translatedText = `[ترجمة تجريبية إلى ${targetLanguage}]\n\n${text}\n\n[هذا نص تجريبي في وضع التطوير]`;
+    } else {
+      const ollamaEndpoint = process.env.LLM_API_ENDPOINT;
+      if (!ollamaEndpoint) {
+        throw new Error("متغير LLM_API_ENDPOINT غير محدد");
+      }
+      const payload = { model: "qwen2:7b", messages: [{ role: "system", content: "أنت مترجم فوري محترف. قم بترجمة النص التالي بدقة واحترافية." },{ role: "user", content: `ترجم النص التالي إلى اللغة "${targetLanguage}":\n\n${text}` }], stream: false };
+      const response = await axios.post(`${ollamaEndpoint}/chat/completions`, payload);
+      translatedText = response.data.choices[0]?.message?.content || "";
     }
-    const payload = { model: "qwen2:7b", messages: [{ role: "system", content: "أنت مترجم فوري محترف. قم بترجمة النص التالي بدقة واحترافية." },{ role: "user", content: `ترجم النص التالي إلى اللغة "${targetLanguage}":\n\n${text}` }], stream: false };
-    const response = await axios.post(`${ollamaEndpoint}/chat/completions`, payload);
-    const translatedText = response.data.choices[0]?.message?.content || "";
+
     res.json({ translation: translatedText });
   } catch (error: any) {
     console.error("[AI-SERVICE-TRANSLATE]", error.message);
