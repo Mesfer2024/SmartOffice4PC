@@ -87,7 +87,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
     { id: 'translation', name: 'الترجمة', icon: Languages, path: '/translation', color: 'orange' },
     { id: 'summarization', name: 'التلخيص', icon: Copy, path: '/summarization', color: 'purple' },
     { id: 'service-evaluation', name: 'تقييم الخدمات', icon: Star, path: '/service-evaluation', color: 'yellow' },
-    { id: 'ocr', name: 'تحويل الصور إلى ن��', icon: FileText, path: '/ocr', color: 'green' },
+    { id: 'ocr', name: 'تحويل الصور إلى نص', icon: FileText, path: '/ocr', color: 'green' },
     { id: 'grammar-check', name: 'المدقق اللغوي والنحوي', icon: FileText, path: '/grammar-check', color: 'red' },
     { id: 'content-generation', name: 'إنتاج المحتوى', icon: FileText, path: '/content-generation', color: 'yellow' },
     { id: 'presentation-creator', name: 'إنشاء العروض', icon: FileText, path: '/presentation-creator', color: 'indigo' },
@@ -425,7 +425,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h2 className="text-2xl font-bold arabic-text">
-                    الخدمات المتوفرة
+                    🎯 الخدمات المتوفرة - تحديث جديد 🎯
                   </h2>
                   <p className="text-blue-100 mt-1 arabic-text">
                     ({getFilteredAllServices().length} من {allSystemServices.filter(s => !pinnedServices.includes(s.id) && !favoriteServices.includes(s.id)).length} خدمة متوفرة)
