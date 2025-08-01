@@ -366,7 +366,7 @@ export default function SpeechToText() {
   const [processingQuality, setProcessingQuality] = useState<'fast' | 'balanced' | 'accurate'>('balanced');
   const [currentConversionId, setCurrentConversionId] = useState<string>('');
 
-  // حالات التسجيل المتقدمة
+  // حالات التسج��ل المتقدمة
   const [recordingStatus, setRecordingStatus] = useState<'ready' | 'recording' | 'paused' | 'stopped' | 'processing'>('ready');
   const [recordedBlob, setRecordedBlob] = useState<Blob | null>(null);
   const [isNearTimeLimit, setIsNearTimeLimit] = useState(false);
@@ -389,7 +389,7 @@ export default function SpeechToText() {
 
   // قوائم البيانات
   const languages = [
-    { value: "auto", label: "الكشف التلقائي للغة", flag: "🌐", code: "auto", category: "auto" },
+    { value: "auto", label: "الكشف التلقائ�� للغة", flag: "🌐", code: "auto", category: "auto" },
 
     // اللغا�� العربية الأكثر استخداماً
     { value: "ar", label: "العربية (فصحى)", flag: "🇸🇦", code: "ar-SA", category: "arabic" },
@@ -402,7 +402,7 @@ export default function SpeechToText() {
 
     // اللغات العالمية الرئيسية
     { value: "en", label: "الإنجليزية (أمريكية)", flag: "🇺🇸", code: "en-US", category: "international" },
-    { value: "en-gb", label: "الإنجليزية البريطانية", flag: "🇬🇧", code: "en-GB", category: "international" },
+    { value: "en-gb", label: "الإنجليزية البريطانية", flag: "��🇧", code: "en-GB", category: "international" },
     { value: "fr", label: "الفرنسية", flag: "🇫🇷", code: "fr-FR", category: "international" },
     { value: "es", label: "الإسبانية", flag: "🇪🇸", code: "es-ES", category: "international" },
     { value: "de", label: "الألمان��ة", flag: "🇩🇪", code: "de-DE", category: "international" },
@@ -1247,7 +1247,7 @@ export default function SpeechToText() {
       })));
 
       // Set mock result
-      const mockText = "مرحباً بكم في خدمة تحويل الصوت إلى نص المتطورة. هذا النظام يستخدم تقنيات الذكاء الاصطناعي المتقدمة لتحويل المحتوى الصوتي والمرئي إلى نصوص دقيقة وواضحة. يدعم النظام أكثر من 26 لغة ولهجة مختلفة، ويوفر ميزات متقدمة مثل تمييز المتحدثين وإزالة الضوضاء وتحسين جودة الصوت تلقائياً.";
+      const mockText = "مرحباً بكم في خدمة تحويل الصوت إلى نص المتطورة. هذا النظام يستخدم تقنيات الذكاء الاصطناعي المتقدمة لتحويل المحتوى الصوتي والمرئي إلى نصو�� دقيقة وواضحة. يدعم النظام أكثر من 26 لغة ولهجة مختلفة، ويوفر ميزات متقدمة مثل تمييز المتحدثين وإزالة الضوضاء وتحسين جودة الصوت تلقائياً.";
       
       setEditableText(mockText);
       setConvertedText(mockText);
@@ -1862,7 +1862,7 @@ export default function SpeechToText() {
             🎤 خدمة تحويل الصوت إلى نص المتطورة
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300">
-            تحويل التسجيلات الصوتية أ�� مقاطع الفيديو إلى نصوص مكتوبة بدقة عالية باستخدام الذكاء الاصطناعي
+            تحويل التسجيلات الصوتية أ�� مقاطع الفيديو إلى نصوص مكتوبة بدقة عالية باستخدام الذكاء الاص��ناعي
           </p>
         </div>
 
@@ -2315,26 +2315,11 @@ export default function SpeechToText() {
                   {(uploadedFile || recordedBlob || editableText || convertedText) && (
                     <div className="flex items-center gap-2">
                       <Button
-                        onClick={() => {
-                          setEditableText('');
-                          setConvertedText('');
-                          setUploadedFile(null);
-                          setRecordedBlob(null);
-                          setFileInfo(null);
-                          if (audioUrl) {
-                            URL.revokeObjectURL(audioUrl);
-                            setAudioUrl('');
-                          }
-                          if (fileInputRef.current) {
-                            fileInputRef.current.value = '';
-                          }
-                          updateSystemState('idle');
-                          setCurrentTab('upload');
-                        }}
+                        onClick={startNewConversion}
                         variant="outline"
                         size="sm"
                         className="text-orange-600 border-orange-300 hover:bg-orange-50"
-                        title="بدء عملية جديدة"
+                        title="بدء عملية تحويل جديدة ومسح جميع البيانات السابقة"
                       >
                         <RotateCcw className="h-4 w-4 mr-1" />
                         جديد
@@ -2543,7 +2528,7 @@ export default function SpeechToText() {
                     <div className="bg-purple-50 p-3 rounded space-y-2">
                       <strong>ملفات فيديو:</strong>
                       <div className="text-xs space-y-1">
-                        <div><strong>أولوية قصوى (*):</strong> MP4, AVI, MOV, MKV</div>
+                        <div><strong>أولو��ة قصوى (*):</strong> MP4, AVI, MOV, MKV</div>
                         <div><strong>مدعومة:</strong> WMV, FLV, WebM, MPEG, 3GP, TS, VOB</div>
                       </div>
                     </div>
