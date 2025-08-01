@@ -143,10 +143,15 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
     return services;
   };
 
-  // فلترة خدمات المودال حسب البحث مع تحسين النص العربي
+  // فلترة خدمات المودال حسب البحث مع استبعاد الخدمات المثبتة والمفضلة
   const getFilteredAllServices = () => {
+    // استبعاد الخدمات الموجودة في التبويب الرئيسي أو المفضلة
+    const availableServices = allSystemServices.filter(service =>
+      !pinnedServices.includes(service.id) && !favoriteServices.includes(service.id)
+    );
+
     if (!modalSearchQuery.trim()) {
-      return allSystemServices;
+      return availableServices;
     }
 
     // تنظيف النص العربي من التشكيل والرموز الخاصة
@@ -162,7 +167,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
 
     const normalizedQuery = normalizeArabicText(modalSearchQuery);
 
-    return allSystemServices.filter(service => {
+    return availableServices.filter(service => {
       const normalizedName = normalizeArabicText(service.name);
       const normalizedId = normalizeArabicText(service.id);
 
@@ -173,9 +178,9 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
     });
   };
 
-  // الحصول على الخدمات التي ليست رئيسية أو مفضلة
+  // الحصول على الخدمات التي ليست رئيسية أو مفضلة (للاستخدام في المستقبل)
   const getOtherServices = () => {
-    return allSystemServices.filter(service => 
+    return allSystemServices.filter(service =>
       !pinnedServices.includes(service.id) && !favoriteServices.includes(service.id)
     );
   };
@@ -402,7 +407,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
         >
           <Grid3X3 className="h-4 w-4 text-gray-600 group-hover:text-blue-600 ml-2" />
           <span className="text-sm font-medium text-gray-700 group-hover:text-blue-700 arabic-text">
-            عرض جميع الخدمات
+            عرض بقية الخدمات
           </span>
           <span className="bg-blue-100 text-blue-600 text-xs font-semibold px-2 py-1 rounded-full mr-2">
             {getOtherServices().length}
@@ -410,19 +415,19 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
         </button>
       </div>
 
-      {/* Modal لعرض جميع الخدمات - تصميم جديد محسن */}
+      {/* Modal لعرض الخدمات المتوفرة - تصميم جديد مع قائمة أفقية */}
       {showAllServices && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-5xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
+          <div className="bg-white rounded-2xl max-w-6xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
             {/* Header */}
             <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-6">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h2 className="text-2xl font-bold arabic-text">
-                    جميع الخدمات المتوفرة
+                    الخدمات المتوفرة
                   </h2>
                   <p className="text-blue-100 mt-1 arabic-text">
-                    ({getFilteredAllServices().length} من {allSystemServices.length} خدمة)
+                    ({getFilteredAllServices().length} من {allSystemServices.filter(s => !pinnedServices.includes(s.id) && !favoriteServices.includes(s.id)).length} خدمة متوفرة)
                   </p>
                 </div>
                 <button
@@ -441,7 +446,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                 <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-blue-200" />
                 <input
                   type="text"
-                  placeholder="البحث في جميع الخدمات... (يمكنك البحث بالعربية أو الإنجليزية)"
+                  placeholder="البحث في الخدمات المتوفرة... (يمكنك البحث بالعربية أو الإنجليزية)"
                   value={modalSearchQuery}
                   onChange={(e) => setModalSearchQuery(e.target.value)}
                   className="w-full pr-12 pl-10 py-3 border-0 rounded-lg focus:ring-2 focus:ring-white/30 arabic-text text-sm bg-white/10 placeholder-blue-200 text-white"
@@ -459,98 +464,87 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
               </div>
             </div>
 
-            {/* Content */}
+            {/* Content - قائمة أفقية للخدمات */}
             <div className="p-6 overflow-y-auto" style={{maxHeight: 'calc(90vh - 200px)'}}>
               {getFilteredAllServices().length === 0 ? (
                 <div className="text-center py-12 text-gray-500">
                   <div className="bg-gray-50 rounded-full w-24 h-24 flex items-center justify-center mb-6 mx-auto">
                     <Search className="h-12 w-12 text-gray-300" />
                   </div>
-                  <h3 className="text-xl font-semibold text-gray-800 arabic-text mb-3">لم يتم العثور على خدمات</h3>
+                  <h3 className="text-xl font-semibold text-gray-800 arabic-text mb-3">
+                    {modalSearchQuery ? 'لم يتم العثور على خدمات' : 'جميع الخدمات محفوظة في المفضلة أو الرئيسية'}
+                  </h3>
                   <p className="text-gray-600 arabic-text mb-6 max-w-md mx-auto">
-                    تأكد من كتابة النص بشكل صحيح أو جرب مصطلحات بحث أخرى
+                    {modalSearchQuery
+                      ? 'تأكد من كتابة النص بشكل صحيح أو جرب مصطلحات بحث أخرى'
+                      : 'جميع الخدمات متوفرة في التبويب الرئيسي أو قسم المفضلة'
+                    }
                   </p>
-                  <button
-                    onClick={() => setModalSearchQuery('')}
-                    className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors arabic-text font-medium"
-                  >
-                    مسح البحث وعرض جميع الخدمات
-                  </button>
+                  {modalSearchQuery && (
+                    <button
+                      onClick={() => setModalSearchQuery('')}
+                      className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors arabic-text font-medium"
+                    >
+                      مسح البحث وعرض الخدمات المتوفرة
+                    </button>
+                  )}
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <div className="space-y-2">
                   {getFilteredAllServices().map((service) => (
                     <div
                       key={service.id}
-                      className="group bg-white border-2 border-gray-100 rounded-xl p-6 hover:border-blue-300 hover:shadow-lg transition-all duration-300 cursor-pointer relative"
-                      onClick={(e) => {
-                        // تجنب فتح الرابط إذا كان النقر على أزرار التحكم
-                        if (e.target.closest('.control-button')) {
-                          return;
-                        }
+                      className="group bg-white border border-gray-200 rounded-lg hover:border-blue-300 hover:shadow-md transition-all duration-200 cursor-pointer"
+                      onClick={() => {
                         setShowAllServices(false);
                         window.location.href = service.path;
                       }}
                     >
-                      {/* Service Icon */}
-                      <div className={`service-icon ${service.color} w-16 h-16 rounded-xl flex items-center justify-center mb-4 mx-auto group-hover:scale-110 transition-transform duration-200`}>
-                        <service.icon className="icon h-8 w-8" />
-                      </div>
+                      <div className="flex items-center justify-between p-4">
+                        {/* اليسار: معلومات الخدمة */}
+                        <div className="flex items-center gap-4 flex-1">
+                          {/* أيقونة الخدمة */}
+                          <div className={`service-icon ${service.color} w-12 h-12 rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform duration-200 flex-shrink-0`}>
+                            <service.icon className="icon h-6 w-6" />
+                          </div>
 
-                      {/* Service Name */}
-                      <h3 className="text-sm font-semibold text-gray-900 arabic-text text-center mb-4 leading-tight">
-                        {service.name}
-                      </h3>
+                          {/* اسم الخدمة */}
+                          <div className="flex-1 min-w-0">
+                            <h3 className="text-base font-semibold text-gray-900 arabic-text truncate group-hover:text-blue-700 transition-colors">
+                              {service.name}
+                            </h3>
+                            <p className="text-sm text-gray-500 arabic-text mt-1">
+                              انقر للانتقال إلى الخدمة
+                            </p>
+                          </div>
+                        </div>
 
-                      {/* Status Indicators */}
-                      <div className="flex justify-center gap-2 mb-3">
-                        {favoriteServices.includes(service.id) && (
-                          <span className="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full font-medium">
-                            مفضلة
-                          </span>
-                        )}
-                        {pinnedServices.includes(service.id) && (
-                          <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-medium">
-                            رئيسية
-                          </span>
-                        )}
-                      </div>
+                        {/* اليمين: أزرار التحكم */}
+                        <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                          <button
+                            className="control-button p-2 bg-gray-100 hover:bg-blue-100 rounded-lg transition-colors"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              togglePinService(service.id);
+                            }}
+                            title="تثبيت كخدمة رئيسية"
+                          >
+                            <Pin className="h-4 w-4 text-gray-600" />
+                          </button>
 
-                      {/* Control Buttons */}
-                      <div className="flex justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                        <button
-                          className="control-button p-2 bg-gray-100 hover:bg-blue-100 rounded-lg transition-colors"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            togglePinService(service.id);
-                          }}
-                          title={pinnedServices.includes(service.id) ? 'إلغاء التثبيت' : 'تثبيت كخدمة رئيسية'}
-                        >
-                          <Pin
-                            className={`h-4 w-4 ${
-                              pinnedServices.includes(service.id) ? 'text-blue-600 fill-current' : 'text-gray-600'
-                            }`}
-                          />
-                        </button>
-                        
-                        <button
-                          className="control-button p-2 bg-gray-100 hover:bg-yellow-100 rounded-lg transition-colors"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            toggleFavorite(service.id);
-                          }}
-                          title={favoriteServices.includes(service.id) ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
-                        >
-                          <Star
-                            className={`h-4 w-4 ${
-                              favoriteServices.includes(service.id)
-                                ? 'text-yellow-500 fill-current'
-                                : 'text-gray-600'
-                            }`}
-                          />
-                        </button>
+                          <button
+                            className="control-button p-2 bg-gray-100 hover:bg-yellow-100 rounded-lg transition-colors"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              toggleFavorite(service.id);
+                            }}
+                            title="إضافة للمفضلة"
+                          >
+                            <Star className="h-4 w-4 text-gray-600" />
+                          </button>
+                        </div>
                       </div>
                     </div>
                   ))}
