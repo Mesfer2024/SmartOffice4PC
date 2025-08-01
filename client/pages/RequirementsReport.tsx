@@ -3,9 +3,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { 
-  FileText, Download, CheckCircle, Clock, Users, 
-  Settings, Upload, Mic, Play, Copy, Eye 
+import {
+  FileText, Download, CheckCircle, Clock, Users,
+  Settings, Upload, Mic, Play, Copy, Eye, Code
 } from "lucide-react";
 
 export default function RequirementsReport() {
@@ -46,7 +46,7 @@ export default function RequirementsReport() {
 - **القيود:** حد أقصى لحجم الملف 2GB، قيود ترميز محددة للملفات المرئية
 
 ### RT-002: واجهة السحب والإفلات للملفات
-- **الوصف:** تمكن رفع الملفات بالسحب والإفلات بطريقة بديهية مع تغذية راجعة بصرية والتحقق.
+- **الوصف:** تمكن رفع الملفات بالسحب والإفلات بطريقة بديهية مع ت��ذية راجعة بصرية والتحقق.
 - **المكونات المشاركة:**
   - \`dragRef\` لحاوية منطقة الإفلات
   - معالجات أحداث \`onDrop\`, \`onDragOver\`, \`onDragLeave\`
@@ -63,7 +63,7 @@ export default function RequirementsReport() {
 - **القيود:** ملف واحد فقط، متطلبات توافق المتصفح
 
 ### RT-003: تتبع تقدم الرفع في الوقت الفعلي
-- **الوصف:** يوفر تغذية راجعة مفصلة للتقدم أثناء رفع الملف مع إمكانية الإلغاء.
+- **الوصف:** يوفر تغذية راجعة مفصلة للتقدم أثناء رفع الملف مع إمكانية الإلغا��.
 - **المكونات المشاركة:**
   - \`XMLHttpRequest\` مع \`uploadXhrRef\`
   - مكون \`Progress\` للمؤشر البصري
