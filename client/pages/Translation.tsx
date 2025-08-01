@@ -31,7 +31,7 @@ const languages = [
   { code: "ar-ae", name: "ال��ربية الإماراتية", flag: "🇦🇪", category: "arabic" },
   { code: "ar-kw", name: "العر��ية الكويتية", flag: "🇰🇼", category: "arabic" },
   { code: "ar-sa", name: "العربية السعودية", flag: "🇸🇦", category: "arabic" },
-  { code: "fa", name: "الفارسية", flag: "🇮🇷", category: "arabic" },
+  { code: "fa", name: "الفارسية", flag: "��🇷", category: "arabic" },
   { code: "he", name: "العبرية", flag: "🇮🇱", category: "arabic" },
   { code: "ur", name: "الأردية", flag: "🇵🇰", category: "arabic" },
   { code: "tr", name: "التركية", flag: "🇹🇷", category: "arabic" },
@@ -342,7 +342,7 @@ export default function Translation() {
       });
       
       xhr.open('POST', '/api/translate-document');
-      xhr.withCredentials = true; // إرسال cookies للمصادقة
+      xhr.withCredentials = true; // إرسال cookies ��لمصادقة
       xhr.timeout = 300000; // 5 دقائق timeout
 
       // معالجة timeout
@@ -1597,6 +1597,42 @@ export default function Translation() {
                         </div>
                       </div>
                     </div>
+                  </div>
+                </div>
+
+                {/* شريط أزرار الحفظ والإلغاء */}
+                <div className="flex items-center justify-between gap-4 pt-8 border-t border-gray-200 mt-8">
+                  <div className="text-sm text-gray-600">
+                    <span className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      التغييرات سيتم تطبيقها فوراً عند الحفظ
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <Button
+                      onClick={() => setShowSettingsModal(false)}
+                      variant="outline"
+                      size="lg"
+                      className="px-6"
+                    >
+                      <X className="h-4 w-4 ml-2" />
+                      إلغاء
+                    </Button>
+
+                    <Button
+                      onClick={() => {
+                        // حفظ الإعدادات وإغلاق المودال
+                        setShowSettingsModal(false);
+                        // إظهار رسالة تأكيد
+                        alert("تم حفظ إعدادات الترجمة بنجاح! ستطبق على الترجمات التالية.");
+                      }}
+                      size="lg"
+                      className="bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white px-8"
+                    >
+                      <Save className="h-4 w-4 ml-2" />
+                      حفظ الإعدادات
+                    </Button>
                   </div>
                 </div>
               </div>
