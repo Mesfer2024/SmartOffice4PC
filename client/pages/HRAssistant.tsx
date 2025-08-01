@@ -15,6 +15,10 @@ import {
   User,
   Sparkles,
   Clock,
+  Upload,
+  FileText,
+  FolderOpen,
+  CheckCircle,
 } from "lucide-react";
 
 interface Message {
@@ -28,7 +32,7 @@ export default function HRAssistant() {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "welcome",
-      content: "أهلاً وسهلاً بك في مساعد الموارد البشرية الذكي. أنا هنا ل��ساعدتك في جميع شؤون الموظفين والإجراءات الإدارية.",
+      content: "أهلاً وسهلاً بك في مساعد الموارد البشرية الذكي. أنا هنا لمساعدتك في جميع شؤون الموظفين والإجراءات الإدارية.",
       sender: "assistant",
       timestamp: new Date(),
     },
