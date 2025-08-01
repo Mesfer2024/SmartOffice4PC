@@ -22,10 +22,10 @@ import {
 } from "lucide-react";
 import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
 
-// أنواع ال��يانات
+// أنواع الكيانات
 const entityTypes = [
   { id: 'person', name: 'الأشخاص', description: 'أسماء الأشخاص والشخصيات', icon: User, color: 'bg-blue-100 text-blue-800 border-blue-300' },
-  { id: 'location', name: 'الأماكن', description: 'المدن والدول والمواقع', icon: MapPin, color: 'bg-green-100 text-green-800 border-green-300' },
+  { id: 'location', name: 'ا��أماكن', description: 'المدن والدول والمواقع', icon: MapPin, color: 'bg-green-100 text-green-800 border-green-300' },
   { id: 'organization', name: 'المؤسسات', description: 'الشركات والمنظمات', icon: Building, color: 'bg-purple-100 text-purple-800 border-purple-300' },
   { id: 'date', name: 'التواريخ', description: 'التواريخ ��الأوقات', icon: Calendar, color: 'bg-orange-100 text-orange-800 border-orange-300' },
   { id: 'money', name: 'الأموال', description: 'المبالغ المالية والعملات', icon: DollarSign, color: 'bg-yellow-100 text-yellow-800 border-yellow-300' },
@@ -149,7 +149,7 @@ export default function EntityRecognition() {
     }
   };
 
-  // ��الة مسح النص والنتائج في تبويب النصوص
+  // دالة مسح النص والنتائج في تبويب النصوص
   const clearTextTab = () => {
     setSourceText('');
     setEntityResults(null);
@@ -157,7 +157,7 @@ export default function EntityRecognition() {
     setProcessingProgress(0);
   };
 
-  // دالة مسح كل شيء في تبويب المستندات
+  // ��الة مسح كل شيء في تبويب المستندات
   const clearDocumentTab = () => {
     setUploadedFile(null);
     setUploadStatus('ready');
@@ -337,7 +337,7 @@ ${entityResults.entities.map(entity =>
     setEntityResults(null);
     
     try {
-      // محاكاة تقدم المعالجة
+      // محاكاة تقدم ��لمعالجة
       const progressInterval = setInterval(() => {
         setProcessingProgress(prev => {
           if (prev >= 90) {
@@ -368,7 +368,7 @@ ${entityResults.entities.map(entity =>
           throw new Error('انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.');
         }
         const errorData = await response.json().catch(() => ({ error: 'خطأ غير معروف' }));
-        throw new Error(errorData.error || `خطأ في ا��خادم (${response.status})`);
+        throw new Error(errorData.error || `خطأ في الخادم (${response.status})`);
       }
       
       const data = await response.json();
@@ -441,7 +441,7 @@ ${entityResults.entities.map(entity =>
     }
   }, [sourceText, recognitionSettings]);
 
-  // دالة ��فع المستندات
+  // دالة رفع المستندات
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
       const file = event.target.files[0];
@@ -664,7 +664,7 @@ ${entityResults.entities.map(entity =>
                   <div className="flex items-center justify-between">
                     <CardTitle className="flex items-center gap-3">
                       <Tag className="h-6 w-6 text-cyan-600" />
-                      <span>التعرف على الكيانات الذكي</span>
+                      <span>التعرف ع��ى الكيانات الذكي</span>
                     </CardTitle>
                   </div>
                 </CardHeader>
@@ -970,7 +970,7 @@ ${entityResults.entities.map(entity =>
                     <input
                       ref={fileInputRef}
                       type="file"
-                      accept=".pdf,.docx,.txt"
+                      accept=".pdf,.docx,.txt,.doc"
                       onChange={handleFileChange}
                       className="hidden"
                     />
@@ -994,7 +994,7 @@ ${entityResults.entities.map(entity =>
                               className="w-full bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-semibold"
                             >
                               <Tag className="h-5 w-5 ml-2" />
-                              صنف كيانات المستند
+                              صنف كيانات المستن��
                             </Button>
 
                             {/* أزرار إضافية */}
@@ -1121,7 +1121,7 @@ ${entityResults.entities.map(entity =>
                                 className="bg-white hover:bg-green-50 border-green-200 text-green-600"
                               >
                                 <Printer className="h-4 w-4 ml-2" />
-                                طباعة
+                                ��باعة
                               </Button>
                             </div>
                           </div>
@@ -1188,7 +1188,7 @@ ${entityResults.entities.map(entity =>
                       <div className="space-y-4">
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">استخدم نصوص واضحة ومنظمة</span>
+                          <span className="text-sm text-gray-700">استخدم نصوص ��اضحة ومنظمة</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
