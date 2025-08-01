@@ -144,7 +144,7 @@ export default function Translation() {
   // دالة ترجمة النصوص المتقدمة
   const handleTranslate = useCallback(async () => {
     if (!sourceText.trim()) {
-      alert("يرجى إدخال النص المراد ترجمته");
+      alert("يرجى إدخال النص الم��اد ترجمته");
       return;
     }
     
@@ -265,9 +265,7 @@ export default function Translation() {
     return new Promise((resolve, reject) => {
       const formData = new FormData();
       formData.append('documentFile', file);
-      formData.append('sourceLang', sourceLang);
-      formData.append('targetLang', targetLang);
-      formData.append('settings', JSON.stringify(translationSettings));
+      formData.append('targetLanguage', targetLang); // تطابق مع API
       
       const xhr = new XMLHttpRequest();
       uploadXhrRef.current = xhr;
@@ -572,7 +570,7 @@ export default function Translation() {
         </div>
       </div>
 
-      {/* واجهة الت��ويبات المتقدمة */}
+      {/* واجهة التبويبات المتقدمة */}
       <div className="max-w-7xl mx-auto">
         <Tabs value={currentTab} onValueChange={setCurrentTab} className="space-y-6" dir="rtl">
           <div className="flex items-start gap-4">
@@ -589,7 +587,7 @@ export default function Translation() {
                     ترجمة النصوص
                   </div>
                   <div className="text-sm opacity-80">
-                    ت��جمة مباشرة وسريعة
+                    ترجمة مباشرة وسريعة
                   </div>
                 </div>
               </TabsTrigger>
@@ -658,7 +656,7 @@ export default function Translation() {
                           <div className="p-2 bg-blue-500 rounded-full shadow-md">
                             <Loader2 className="h-6 w-6 text-white animate-spin" />
                           </div>
-                          <span className="text-blue-800 font-semibold text-lg">جاري المعالجة والترجمة بالذكاء الاصطناعي...</span>
+                          <span className="text-blue-800 font-semibold text-lg">جاري المعالجة والترجمة ب��لذكاء الاصطناعي...</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-blue-700 font-bold text-2xl">{Math.round(translationProgress)}%</span>
@@ -807,7 +805,7 @@ export default function Translation() {
             </div>
           </TabsContent>
 
-          {/* تبويب ��رجمة المستندات */}
+          {/* تبويب ترجمة المستندات */}
           <TabsContent value="document-translation" className="space-y-6">
             <div className="grid grid-cols-1 gap-6">
               <Card className="overflow-hidden shadow-xl border-0 backdrop-blur-lg glass-card">
