@@ -224,7 +224,7 @@ export default function UserManagement() {
         <div className="bg-white rounded-xl shadow-sm p-6 mb-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">إدارة المستخدمين</h1>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">👥 إدارة المستخدمين - محدث 👥</h1>
               <p className="text-gray-600">إدارة المستخدمين والصلاحيات والوحدات الإدارية</p>
             </div>
             <div className="flex items-center gap-3">
@@ -381,7 +381,7 @@ export default function UserManagement() {
                     {showPermissions === user.id && (
                       <div className="mt-4 pt-4 border-t border-gray-200">
                         <div className="flex items-center justify-between mb-4">
-                          <h4 className="font-semibold text-gray-900">إدا��ة الصلاحيات - {user.name}</h4>
+                          <h4 className="font-semibold text-gray-900">إدارة الصلاحيات - {user.name}</h4>
                           <div className="flex gap-2">
                             <button
                               onClick={() => {
@@ -456,7 +456,7 @@ export default function UserManagement() {
                       <div className="flex gap-2">
                         <button
                           onClick={() => {
-                            // منح جميع الصلاح��ات للوحدة
+                            // منح جميع الصلاحيات للوحدة
                             handleDepartmentPermissionToggle(dept.id, 'all');
                           }}
                           className="px-3 py-1 bg-green-100 text-green-700 rounded text-sm font-medium hover:bg-green-200"
