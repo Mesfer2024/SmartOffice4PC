@@ -356,7 +356,7 @@ export default function ContentGeneration() {
 تناول هذا الموضوع من خلال النقاط التالية:
 
 • النقطة الأولى: تحليل شامل للموضوع المطروح
-• النقطة الثانية: استعراض الجوانب المختلفة والمتنوعة
+• النقطة الثانية: استعراض الجوانب المختلفة ��المتنوعة
 • النقطة الثالثة: تقديم رؤى عملية وقابلة للتطبيق
 
 ## التفاصيل المهمة
@@ -559,7 +559,7 @@ ${generationSettings.includeConclusion ? `
       <div className="max-w-7xl mx-auto">
         <Tabs value={currentTab} onValueChange={setCurrentTab} className="space-y-6" dir="rtl">
           <div className="flex items-start gap-4">
-            {/* التبويبات */}
+            {/* التبوي��ات */}
             <TabsList className="grid w-full grid-cols-2 gap-4 h-auto p-4 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-2xl shadow-lg">
               <TabsTrigger
                 value="text-generation"
@@ -806,6 +806,49 @@ ${generationSettings.includeConclusion ? `
 
                   {/* أزرار التحكم */}
                   <div className="bg-gradient-to-r from-gray-50 to-purple-50 p-6 rounded-2xl border border-gray-200">
+                    {/* أزرار البيانات التجريبية - بيئة التطوير */}
+                    {process.env.NODE_ENV === 'development' && (
+                      <div className="mb-4 p-4 bg-yellow-50 border border-yellow-200 rounded-xl">
+                        <h4 className="text-sm font-semibold text-yellow-800 mb-3 flex items-center gap-2">
+                          <Zap className="h-4 w-4" />
+                          بيانات تجريبية - بيئة التطوير
+                        </h4>
+                        <div className="flex flex-wrap gap-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setPromptText("اكتب مقال شامل حول فوائد الذكاء الاصطناعي في التعليم")}
+                            className="text-xs border-yellow-300 text-yellow-700 hover:bg-yellow-100"
+                          >
+                            مقال تعليمي
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setPromptText("اكتب رسالة بريد إلكتروني مهنية لطلب اجتماع مع العميل")}
+                            className="text-xs border-yellow-300 text-yellow-700 hover:bg-yellow-100"
+                          >
+                            بريد مهني
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setPromptText("أنشئ منشور جذاب لوسائل التواصل الاجتماعي حول منتج جديد")}
+                            className="text-xs border-yellow-300 text-yellow-700 hover:bg-yellow-100"
+                          >
+                            منشور اجتماعي
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setPromptText("اكتب تقرير تحليلي مفصل حول اتجاهات السوق في عام 2024")}
+                            className="text-xs border-yellow-300 text-yellow-700 hover:bg-yellow-100"
+                          >
+                            تقرير تحليلي
+                          </Button>
+                        </div>
+                      </div>
+                    )}
                     <div className="flex flex-wrap items-center justify-center gap-4">
                       <Button
                         onClick={handleGenerate}
