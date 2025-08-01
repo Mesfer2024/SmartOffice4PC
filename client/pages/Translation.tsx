@@ -88,7 +88,7 @@ interface TextFormatting {
 }
 
 export default function Translation() {
-  // التحقق من المصاد��ة
+  // التحقق من المصادقة - تحديث لإضافة أزرار المسح
   const { isAuthenticated, isLoading } = useAuth();
 
   // الحالات الأساسية
@@ -635,7 +635,7 @@ export default function Translation() {
                 <FileText className="h-8 w-8" />
                 <div className="text-right">
                   <div className="text-lg font-bold">
-                    ترجمة المستندات
+                    ترجمة المستن��ات
                   </div>
                   <div className="text-sm opacity-80">
                     رفع وترجمة الملفات
@@ -1181,7 +1181,7 @@ export default function Translation() {
                     <Languages className="h-10 w-10 text-white" />
                   </div>
                   <h3 className="text-xl font-bold text-gray-800 mb-2">مرحباً بك في نظام الترجمة الذكي</h3>
-                  <p className="text-gray-600">اتبع هذه الإرشا��ات للحصول على أفضل تجربة ترجمة</p>
+                  <p className="text-gray-600">اتبع هذه الإرشا��ات للحصول على أفضل تجرب�� ترجمة</p>
                 </div>
 
                 {/* الأقسام الرئيسية */}
@@ -1292,7 +1292,7 @@ export default function Translation() {
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Eye className="h-4 w-4 text-yellow-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">راجع النتائج قبل الاستخدام النهائي</span>
+                          <span className="text-sm text-gray-700">ر��جع النتائج قبل الاستخدام النهائي</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Edit3 className="h-4 w-4 text-yellow-600 mt-0.5 flex-shrink-0" />
