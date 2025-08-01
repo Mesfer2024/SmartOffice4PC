@@ -49,7 +49,7 @@ import CybersecurityAssistant from "./pages/CybersecurityAssistant";
 import RegulationsAssistant from "./pages/RegulationsAssistant";
 import TechSupportAssistant from "./pages/TechSupportAssistant";
 import StrategicPlanningAssistant from "./pages/StrategicPlanningAssistant";
-import RequirementsReportSimple from "./pages/RequirementsReportSimple";
+import TranslationRequirementsReport from "./pages/TranslationRequirementsReport";
 import MyStatistics from "./pages/MyStatistics";
 import NotFound from "./pages/NotFound";
 import Settings from "./pages/Settings";
