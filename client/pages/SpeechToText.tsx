@@ -165,7 +165,7 @@ interface ErrorInfo {
 }
 
 export default function SpeechToText() {
-  // ✨ نظام إدارة الحالة الشامل الجديد
+  // ✨ نظام إدارة الحالة الشام�� الجديد
   const [systemState, setSystemState] = useState<SystemState>('idle');
   const [activeService, setActiveService] = useState<'none' | 'recording' | 'upload'>('none');
 
@@ -199,7 +199,7 @@ export default function SpeechToText() {
     amplifyVolume: 100
   });
   
-  // إعدادات التحويل
+  // إعدادات التحويل المحسنة
   const [transcriptionSettings, setTranscriptionSettings] = useState<TranscriptionSettings>({
     language: "auto",
     dialect: "auto",
@@ -211,8 +211,32 @@ export default function SpeechToText() {
     includeConfidence: true,
     detectEmotions: false,
     profanityFilter: false,
-    punctuationMode: 'auto'
+    punctuationMode: 'auto',
+    customVocabulary: [],
+    aiModel: 'balanced',
+    textFormatting: {
+      addPunctuation: true,
+      divideParagraphs: true,
+      capitalizeNames: true,
+      formatNumbers: true
+    }
   });
+
+  // إعدادات المستخدم المحفوظة
+  const [userPreferences, setUserPreferences] = useState<UserPreferences>({
+    defaultLanguage: 'ar',
+    defaultAIModel: 'balanced',
+    autoSave: true,
+    defaultExportFormat: 'txt',
+    emailNotifications: false,
+    customVocabulary: [],
+    favoriteSettings: transcriptionSettings
+  });
+
+  // سجل التحويلات
+  const [conversionHistory, setConversionHistory] = useState<ConversionHistory[]>([]);
+  const [historyFilter, setHistoryFilter] = useState<'all' | 'pending' | 'processing' | 'completed' | 'error'>('all');
+  const [showHistory, setShowHistory] = useState(false);
   
   // إعدادات التصدير
   const [exportSettings, setExportSettings] = useState<ExportSettings>({
@@ -239,7 +263,7 @@ export default function SpeechToText() {
     { 
       id: 'preprocessing', 
       name: 'معالجة أولية', 
-      description: 'تحسين ��ودة الصوت', 
+      description: 'تحسين جودة الصوت', 
       progress: 0, 
       isActive: false, 
       isCompleted: false,
@@ -512,7 +536,7 @@ export default function SpeechToText() {
       case 'PROCESSING_FAILED':
         return 'فشل في معالجة الملف. يرجى المحاولة مع ملف آخر أو التواصل مع الدعم.';
       default:
-        return 'يرجى المحاولة مرة أخرى أو التواصل مع الدعم الفني إذا استمرت المشكلة.';
+        return 'يرجى المحاولة مرة أخرى أو التواصل مع الدعم الف��ي إذا استمرت المشكلة.';
     }
   };
 
@@ -994,7 +1018,7 @@ export default function SpeechToText() {
                   onClick={clearError}
                   className="bg-red-600 text-white hover:bg-red-700"
                 >
-                  محاو��ة مرة أخرى
+                  محاولة مرة أخرى
                 </Button>
                 {currentError.recoverable && (
                   <Button
@@ -1080,7 +1104,7 @@ export default function SpeechToText() {
       })));
 
       // Set mock result
-      const mockText = "مرحباً بكم في خدمة تحويل الصوت إلى نص المتطورة. هذا النظام يستخدم تقنيات الذكاء الاصطناعي المتقدمة لتحويل المحتوى الصوتي والمرئي إلى نصوص دقيقة وواضحة. يدعم النظام أكثر من 26 لغة ولهجة مختلفة، ويوفر ميزات متقدمة مثل تمييز المتحدثين وإزالة الضوضاء وتحسين جودة الصوت تلقائياً.";
+      const mockText = "مرحباً بكم في خدمة تحويل الصوت إلى نص المتطورة. هذا النظام يستخدم تقنيات الذكاء الاصطناعي المتقدمة لتحويل المح��وى الصوتي والمرئي إلى نصوص دقيقة وواضحة. يدعم النظام أكثر من 26 لغة ولهجة مختلفة، ويوفر ميزات متقدمة مثل تمييز المتحدثين وإزالة الضوضاء وتحسين جودة الصوت تلقائياً.";
       
       setEditableText(mockText);
       setConvertedText(mockText);
@@ -1477,7 +1501,7 @@ export default function SpeechToText() {
             🎤 خدمة تحويل الصوت إلى نص المتطورة
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300">
-            تحويل التسجيلات الصوتية أ�� مقاطع الفيديو إلى نصوص مكتوبة بدقة ع��لية باستخدام الذكاء الاصطناعي
+            تحويل التسجيلات الصوتية أ�� مقاطع الفيديو إلى نصوص مكتوبة بدقة عالية باستخدام الذكاء الاصطناعي
           </p>
         </div>
 
@@ -2131,7 +2155,7 @@ export default function SpeechToText() {
           <Card className="max-w-4xl w-full max-h-[80vh] overflow-y-auto">
             <CardHeader>
               <CardTitle className="flex items-center justify-between">
-                <span>الإرشادات وش��وط الاستخدام</span>
+                <span>الإرشادات وشروط الاستخدام</span>
                 <Button
                   size="sm"
                   variant="ghost"
