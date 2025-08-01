@@ -60,7 +60,7 @@ const languages = [
 // أنواع ال��رجم��
 const translationTypes = [
   { id: 'standard', name: 'ترجمة عادية', description: 'ترجمة سريعة ود��يقة للاستخدام العام' },
-  { id: 'formal', name: 'ترجمة رسمية', description: 'مناس��ة لل��ثائق الرسمي�� والمراسلات' },
+  { id: 'formal', name: 'ترجمة رسمية', description: 'مناس��ة لل��ثائق الرسمي���� والمراسلات' },
   { id: 'technical', name: 'ترجمة تقنية', description: 'للمصطلحات التقني�� والعلمية' },
   { id: 'literary', name: 'ترجمة أدب��ة', description: 'تحافظ على الأسلوب وال��عنى الأدبي' },
   { id: 'business', name: 'ترجمة تجارية', description: 'للمراسلات والوثائق التجارية' }
@@ -229,7 +229,7 @@ export default function Translation() {
       // التحقق من نوع الملف
       const allowedTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
       if (!allowedTypes.includes(file.type)) {
-        setUploadError("نوع الملف غير مدع��م. الأنواع المدعومة: PDF, DOCX, TXT");
+        setUploadError("نوع الملف غير مدعوم. الأنواع المدعومة: PDF, DOCX, TXT");
         return;
       }
       
@@ -649,7 +649,7 @@ export default function Translation() {
               <div
                 onClick={() => setShowGuidelinesModal(true)}
                 className="bg-white border border-blue-300 rounded-lg px-3 py-2 shadow-sm flex items-center gap-2 hover:bg-blue-50 cursor-pointer transition-colors"
-                title="الإرشادات وشروط الاستخدام"
+                title="الإرشادا�� وشروط الاستخدام"
               >
                 <HelpCircle className="h-4 w-4 text-blue-500" />
                 <span className="text-blue-700 text-xs">الإرشادات</span>
@@ -740,7 +740,25 @@ export default function Translation() {
 
                     {/* ال��ص المترجم */}
                     <div className="space-y-2">
-                      <Label>النص المترجم</Label>
+                      <div className="flex items-center justify-between">
+                        <Label>النص المترجم</Label>
+                        {(translatedText || editableTranslation) && (
+                          <Button
+                            onClick={() => {
+                              setTranslatedText('');
+                              setEditableTranslation('');
+                              setTranslationAlternatives([]);
+                              setTranslationConfidence(0);
+                            }}
+                            variant="ghost"
+                            size="sm"
+                            className="h-8 px-2 text-red-500 hover:text-red-700 hover:bg-red-50"
+                            title="مسح الترجمة"
+                          >
+                            <X className="h-4 w-4" />
+                          </Button>
+                        )}
+                      </div>
                       <Textarea
                         value={isEditMode ? editableTranslation : translatedText}
                         onChange={(e) => setEditableTranslation(e.target.value)}
@@ -823,7 +841,7 @@ export default function Translation() {
                     )}
                   </div>
 
-                  {/* بدائل الترجمة */}
+                  {/* بدائل ��لترجمة */}
                   {translationAlternatives.length > 0 && (
                     <div className="space-y-3">
                       <Label>بدائل الترجمة</Label>
