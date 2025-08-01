@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Bell, Search, Globe, User, Settings, LogOut, Menu, Brain, Lightbulb, X, Trash2 } from 'lucide-react';
+import {
+  Bell, Search, Globe, User, Settings, LogOut, Menu, Brain,
+  Lightbulb, X, Trash2
+} from 'lucide-react';
 
 interface ModernHeaderProps {
   onMenuToggle: () => void;
@@ -96,7 +99,7 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
         {/* Center Section - Smart Office Title & Dates */}
         <div className="flex-1 max-w-2xl mx-8">
           <div className="text-center">
-            <h2 className="text-lg font-bold text-gray-900 mb-1">المكتب الذكي</h2>
+            <h2 className="text-lg font-bold text-gray-900 mb-1">ال��كتب الذكي</h2>
             <div className="text-sm text-gray-700">
               <span>{currentDate.toLocaleDateString('ar-SA-u-ca-islamic', {
                 day: 'numeric',
