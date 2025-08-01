@@ -30,7 +30,7 @@ import SpeechToTextModals from '@/components/SpeechToTextModals';
 
 // واجهات البيانات المتقدمة
 type SystemState =
-  | 'idle'           // لا توج�� عملية نشطة، كلتا الخدمتين متاحتان
+  | 'idle'           // لا توجد عملية نشطة، كلتا الخدمتين متاحتان
   | 'recording'      // المستخدم يقوم بالتسجيل المباشر
   | 'uploading'      // عملية رفع الملف جارية
   | 'processing'     // الخادم يقوم بتحويل الصوت إلى نص
@@ -396,7 +396,7 @@ export default function SpeechToText() {
     { value: "ar-eg", label: "ال��ربية المصرية", flag: "🇪🇬", code: "ar-EG", category: "arabic" },
     { value: "ar-ae", label: "العربية الإماراتية", flag: "🇦🇪", code: "ar-AE", category: "arabic" },
     { value: "ar-kw", label: "العربية الكويتية", flag: "🇰🇼", code: "ar-KW", category: "arabic" },
-    { value: "ar-lb", label: "العربية اللبنانية", flag: "��🇧", code: "ar-LB", category: "arabic" },
+    { value: "ar-lb", label: "العربية اللبنانية", flag: "🇱🇧", code: "ar-LB", category: "arabic" },
     { value: "ar-ma", label: "العربية المغربية", flag: "🇲🇦", code: "ar-MA", category: "arabic" },
     { value: "ar-jo", label: "العربية ا��أردنية", flag: "🇯🇴", code: "ar-JO", category: "arabic" },
 
@@ -412,7 +412,7 @@ export default function SpeechToText() {
 
     // اللغات الآسيوية
     { value: "zh", label: "الصينية", flag: "🇨🇳", code: "zh-CN", category: "asian" },
-    { value: "ja", label: "اليابانية", flag: "🇯🇵", code: "ja-JP", category: "asian" },
+    { value: "ja", label: "اليابانية", flag: "🇯���", code: "ja-JP", category: "asian" },
     { value: "ko", label: "الكورية", flag: "���🇷", code: "ko-KR", category: "asian" },
     { value: "hi", label: "الهندية", flag: "🇮🇳", code: "hi-IN", category: "asian" },
     { value: "th", label: "التايلاندية", flag: "🇹🇭", code: "th-TH", category: "asian" },
@@ -485,7 +485,7 @@ export default function SpeechToText() {
         statusMessage = activeService === 'recording'
           ? 'جاري معالجة التسجيل...'
           : 'جاري معالجة الملف المرفوع...';
-        actionInProgress = activeService === 'recording' ? 'معالجة التسجيل' : 'معالجة الملف';
+        actionInProgress = activeService === 'recording' ? 'معالجة التسجيل' : 'مع��لجة الملف';
         break;
       case 'error':
         statusMessage = 'حدث خطأ - يمكنك ��لمحاولة مرة أخرى';
@@ -779,7 +779,7 @@ export default function SpeechToText() {
       }
 
       return {
-        text: 'يرجى رفع ملف أو إجراء تسجيل أولاً',
+        text: 'يرجى رفع ملف أو ��جراء تسجيل أولاً',
         icon: <AlertTriangle className="h-6 w-6" />,
         disabled: true,
         className: 'bg-gray-400 cursor-not-allowed'
@@ -874,7 +874,7 @@ export default function SpeechToText() {
                 key={format}
                 variant="outline"
                 size="sm"
-                onClick={() => exportTranscription(format)}
+                onClick={() => enhancedExportTranscription(format)}
                 className="flex flex-col items-center gap-2 h-auto py-4 px-3 border-emerald-200 hover:bg-emerald-50 hover:border-emerald-300 transition-all duration-200"
                 title={`تصدير كـ ${description}`}
               >
@@ -1176,7 +1176,7 @@ export default function SpeechToText() {
       })));
 
       // Set mock result
-      const mockText = "مرحباً بكم في خدمة تحويل الصوت إلى نص المتطورة. هذا النظام يستخدم تقنيات الذكاء الاصطناعي المتقدمة لتحويل المحتوى الصوتي والمرئي إلى نصوص دقيقة وواضحة. يدعم النظام أكثر من 26 لغة ولهجة مختلفة، ويوفر ميزات متقدمة مثل تمييز المتحدثين وإزالة الضوضاء وتحسين جودة الصوت تل��ائياً.";
+      const mockText = "مرحباً بكم في خدمة تحويل الصوت إلى نص المتطورة. هذا النظام يستخدم تقنيات الذكاء الاصطناعي المتقدمة لتحويل المحتوى الصوتي والمرئي إلى نصوص دقيقة وواضحة. يدعم النظام أكثر من 26 لغة ولهجة مختلفة، ويوفر ميزات متقدمة مثل تمييز المتحدثين وإزالة الضوضاء وتحسين جودة الصوت تلقائياً.";
       
       setEditableText(mockText);
       setConvertedText(mockText);
@@ -1377,7 +1377,7 @@ export default function SpeechToText() {
         if (navigator.share) {
           try {
             await navigator.share({
-              title: 'نتيجة تحويل الصوت إلى نص',
+              title: 'نتيجة ت��ويل الصوت إلى نص',
               text: textToShare
             });
           } catch (error) {
@@ -2547,7 +2547,7 @@ export default function SpeechToText() {
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
-                      تجنب الضوضاء والأصوات الخلفية
+                      تجنب الضوضاء والأص��ات الخلفية
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
