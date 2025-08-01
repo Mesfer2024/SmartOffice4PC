@@ -684,6 +684,25 @@ export default function Translation() {
                       <span>ترجمة النصوص</span>
                     </CardTitle>
 
+                    {/* مؤشر الإعدادات الحالية */}
+                    <div className="flex items-center gap-2">
+                      <div className="text-xs text-gray-500">
+                        جودة: {translationSettings.qualityLevel === 'fast' ? 'سريع' : translationSettings.qualityLevel === 'balanced' ? 'متوازن' : 'عالي'}
+                      </div>
+                      <div className="h-4 w-px bg-gray-300"></div>
+                      <div className="text-xs text-gray-500">
+                        نوع: {translationTypes.find(t => t.id === translationSettings.translationType)?.name}
+                      </div>
+                      <div className="h-4 w-px bg-gray-300"></div>
+                      <div className="flex items-center gap-1 text-xs text-gray-500">
+                        <Settings className="h-3 w-3" />
+                        {(translationSettings.includeAlternatives ? 1 : 0) +
+                         (translationSettings.contextAware ? 1 : 0) +
+                         (translationSettings.showConfidence ? 1 : 0) +
+                         (translationSettings.preserveFormatting ? 1 : 0) +
+                         (translationSettings.culturalAdaptation ? 1 : 0)}/5 خصائص
+                      </div>
+                    </div>
                   </div>
                 </CardHeader>
                 <CardContent className="p-8 space-y-8">
@@ -875,7 +894,7 @@ export default function Translation() {
             </div>
           </TabsContent>
 
-          {/* تبويب ترجمة المستندات */}
+          {/* تبويب ترجمة ��لمستندات */}
           <TabsContent value="document-translation" className="space-y-6">
             <div className="grid grid-cols-1 gap-6">
               <Card className="overflow-hidden shadow-xl border-0 backdrop-blur-lg glass-card">
@@ -1476,7 +1495,7 @@ export default function Translation() {
                     </div>
                   </div>
 
-                  {/* نوع الترجمة */}
+                  {/* نوع الترج��ة */}
                   <div>
                     <div className="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-2xl border border-purple-200 shadow-sm">
                       <div className="flex items-center gap-3 mb-4">
@@ -1605,7 +1624,7 @@ export default function Translation() {
                   <div className="text-sm text-gray-600">
                     <span className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      التغييرات سيتم تطبيقها فوراً عند الحفظ
+                      ��لتغييرات سيتم تطبيقها فوراً عند الحفظ
                     </span>
                   </div>
 
