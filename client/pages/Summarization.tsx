@@ -557,7 +557,7 @@ export default function Summarization() {
                 </CardHeader>
 
                 <CardContent className="p-8 space-y-8">
-                  {/* شريط التقدم أثناء المعالجة */}
+                  {/* شر��ط التقدم أثناء المعالجة */}
                   {isProcessing && (
                     <div className="bg-gradient-to-r from-blue-50 via-purple-50 to-indigo-50 p-6 rounded-2xl border-l-4 border-blue-500 shadow-lg">
                       <div className="flex items-center justify-between mb-4">
@@ -694,6 +694,18 @@ export default function Summarization() {
                           </>
                         )}
                       </Button>
+
+                      {(sourceText || summaryResult) && (
+                        <Button
+                          onClick={clearTextTab}
+                          variant="outline"
+                          size="lg"
+                          className="border-2 border-red-300 hover:bg-red-50 text-red-700 px-6 py-4 shadow-lg"
+                        >
+                          <X className="h-5 w-5 ml-2" />
+                          مسح الكل
+                        </Button>
+                      )}
 
                       {summaryResult && (
                         <>
@@ -892,7 +904,7 @@ export default function Summarization() {
                     </div>
                   </div>
 
-                  {/* منطقة عرض النتائج الملخصة */}
+                  {/* ��نطقة عرض النتائج الملخصة */}
                   {uploadStatus === 'completed' && summaryResult && (
                     <div className="mt-8 space-y-4">
                       <Separator />
@@ -1111,7 +1123,7 @@ export default function Summarization() {
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Hash className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">50,000 كلمة للتلخيص المباشر</span>
+                          <span className="text-sm text-gray-700">50,000 كلمة للتلخ��ص المباشر</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <X className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" />
@@ -1138,7 +1150,7 @@ export default function Summarization() {
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Eye className="h-4 w-4 text-yellow-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">راجع النتا��ج قبل الاستخدام النهائي</span>
+                          <span className="text-sm text-gray-700">راجع النتائج قبل الاستخدام النهائي</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Edit3 className="h-4 w-4 text-yellow-600 mt-0.5 flex-shrink-0" />
@@ -1162,7 +1174,7 @@ export default function Summarization() {
           </div>
         )}
 
-        {/* مود��ل الإعداد��ت */}
+        {/* مود��ل الإعدادات */}
         {showSettingsModal && (
           <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
@@ -1311,7 +1323,7 @@ export default function Summarization() {
                         <div className="p-2 bg-gradient-to-r from-yellow-500 to-orange-600 rounded-xl shadow-lg">
                           <Settings className="h-6 w-6 text-white" />
                         </div>
-                        <h3 className="text-xl font-bold text-gray-800">ال��يارات المتقدمة</h3>
+                        <h3 className="text-xl font-bold text-gray-800">الخيارات المتقدمة</h3>
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
