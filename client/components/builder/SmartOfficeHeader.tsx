@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from "react";
-import { 
-  Bell, Search, User, Settings, HelpCircle, Globe, LogOut, Brain, ChevronDown
+import {
+  Bell, Search, User, Settings, HelpCircle, Globe, LogOut, Brain, ChevronDown,
+  Lightbulb, X, Trash2
 } from "lucide-react";
 
 interface SmartOfficeHeaderProps {
@@ -30,6 +31,16 @@ export const SmartOfficeHeader: React.FC<SmartOfficeHeaderProps> = ({
   const [user, setUser] = useState<UserData | null>(null);
   const [language, setLanguage] = useState('ar');
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const saved = localStorage.getItem('darkMode');
+    return saved ? JSON.parse(saved) : false;
+  });
+  const [notificationsList, setNotificationsList] = useState([
+    { id: 1, text: 'تم إكمال تحليل النص بنجاح', time: 'منذ 5 دقائق', type: 'success' },
+    { id: 2, text: 'تحديث جديد متاح للنظام', time: 'منذ ساعة', type: 'info' },
+    { id: 3, text: 'انتهاء صلاحية الجلسة قريباً', time: 'منذ ساعتين', type: 'warning' }
+  ]);
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -76,6 +87,39 @@ export const SmartOfficeHeader: React.FC<SmartOfficeHeaderProps> = ({
     } catch (error) {
       console.error('Logout failed:', error);
     }
+  };
+
+  const handleProfileClick = () => {
+    setUserMenuOpen(false);
+    console.log('تم النقر على الملف الشخصي');
+    alert('تم تفعيل الملف الشخصي!');
+  };
+
+  const handleSettingsClick = () => {
+    setUserMenuOpen(false);
+    console.log('تم النقر على الإعدادات');
+    alert('تم تفعيل الإعدادات!');
+  };
+
+  const handleLanguageToggle = () => {
+    setLanguage(language === "ar" ? "en" : "ar");
+    console.log('تم النقر على تبديل اللغة');
+    alert('تم تفعيل تبديل اللغة!');
+  };
+
+  const handleDarkModeToggle = () => {
+    const newMode = !isDarkMode;
+    setIsDarkMode(newMode);
+    localStorage.setItem('darkMode', JSON.stringify(newMode));
+    console.log('تم تغيير النمط إلى:', newMode ? 'غامق' : 'فاتح');
+  };
+
+  const clearAllNotifications = () => {
+    setNotificationsList([]);
+  };
+
+  const removeNotification = (id: number) => {
+    setNotificationsList(prev => prev.filter(notification => notification.id !== id));
   };
 
   const getDateString = () => {
@@ -164,20 +208,103 @@ export const SmartOfficeHeader: React.FC<SmartOfficeHeaderProps> = ({
           )}
 
           <button
-            onClick={() => setLanguage(language === "ar" ? "en" : "ar")}
+            onClick={handleLanguageToggle}
             className={`p-3 rounded-lg ${theme === "dark" ? "hover:bg-gray-700 text-white" : "hover:bg-gray-100 text-gray-700"} transition-colors duration-200`}
             title="تبديل اللغة"
           >
             <Globe className="h-5 w-5" />
           </button>
 
+          {/* Dark Mode Toggle */}
           <button
-            className={`p-3 rounded-lg ${theme === "dark" ? "hover:bg-gray-700 text-white" : "hover:bg-gray-100 text-gray-700"} transition-colors duration-200 relative`}
-            title="الإشعارات"
+            onClick={handleDarkModeToggle}
+            className={`p-3 rounded-lg ${theme === "dark" ? "hover:bg-gray-700 text-white" : "hover:bg-gray-100 text-gray-700"} transition-colors duration-200`}
+            title={isDarkMode ? 'التبديل للنمط الفاتح' : 'التبديل للنمط الغامق'}
           >
-            <Bell className="h-5 w-5" />
-            <div className="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></div>
+            <Lightbulb className={`h-5 w-5 transition-colors ${
+              isDarkMode ? 'text-yellow-500' : 'text-current'
+            }`} />
           </button>
+
+          {/* Notifications */}
+          <div className="relative">
+            <button
+              onClick={() => setNotificationsOpen(!notificationsOpen)}
+              className={`p-3 rounded-lg ${theme === "dark" ? "hover:bg-gray-700 text-white" : "hover:bg-gray-100 text-gray-700"} transition-colors duration-200 relative`}
+              title="الإشعارات"
+            >
+              <Bell className="h-5 w-5" />
+              {notificationsList.length > 0 && (
+                <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
+                  <span className="text-xs text-white font-bold">{notificationsList.length}</span>
+                </div>
+              )}
+            </button>
+
+            {notificationsOpen && (
+              <div className={`absolute left-0 mt-2 w-80 ${theme === "dark" ? "bg-gray-800 border-gray-700" : "bg-white border-gray-200"} border rounded-xl shadow-2xl z-50`}>
+                <div className={`p-4 border-b ${theme === "dark" ? "border-gray-700" : "border-gray-200"} flex items-center justify-between`}>
+                  <h3 className={`font-semibold ${theme === "dark" ? "text-white" : "text-gray-900"}`}>الإشعارات</h3>
+                  <div className="flex items-center space-x-2 space-x-reverse">
+                    {notificationsList.length > 0 && (
+                      <button
+                        onClick={clearAllNotifications}
+                        className={`p-1 rounded-lg ${theme === "dark" ? "hover:bg-gray-700" : "hover:bg-gray-100"} transition-colors`}
+                        title="مسح جميع الإشعارات"
+                      >
+                        <Trash2 className={`h-4 w-4 ${theme === "dark" ? "text-gray-400" : "text-gray-500"}`} />
+                      </button>
+                    )}
+                    <button
+                      onClick={() => setNotificationsOpen(false)}
+                      className={`p-1 rounded-lg ${theme === "dark" ? "hover:bg-gray-700" : "hover:bg-gray-100"} transition-colors`}
+                      title="إغلاق"
+                    >
+                      <X className={`h-4 w-4 ${theme === "dark" ? "text-gray-400" : "text-gray-500"}`} />
+                    </button>
+                  </div>
+                </div>
+                <div className="max-h-80 overflow-y-auto">
+                  {notificationsList.length === 0 ? (
+                    <div className="p-8 text-center">
+                      <Bell className={`h-12 w-12 ${theme === "dark" ? "text-gray-500" : "text-gray-300"} mx-auto mb-4`} />
+                      <p className={`${theme === "dark" ? "text-gray-400" : "text-gray-500"}`}>لا توجد إشعارات</p>
+                    </div>
+                  ) : (
+                    notificationsList.map(notification => (
+                      <div key={notification.id} className={`p-4 ${theme === "dark" ? "hover:bg-gray-700 border-gray-700" : "hover:bg-gray-50 border-gray-200"} border-b last:border-0 group`}>
+                        <div className="flex items-start space-x-3 space-x-reverse">
+                          <div className={`w-2 h-2 rounded-full mt-2 ${
+                            notification.type === 'success' ? 'bg-green-500' :
+                            notification.type === 'warning' ? 'bg-yellow-500' :
+                            'bg-blue-500'
+                          }`} />
+                          <div className="flex-1">
+                            <p className={`text-sm ${theme === "dark" ? "text-gray-200" : "text-gray-900"}`}>{notification.text}</p>
+                            <p className={`text-xs ${theme === "dark" ? "text-gray-400" : "text-gray-500"} mt-1`}>{notification.time}</p>
+                          </div>
+                          <button
+                            onClick={() => removeNotification(notification.id)}
+                            className={`p-1 rounded-lg ${theme === "dark" ? "hover:bg-gray-600" : "hover:bg-gray-200"} transition-colors opacity-0 group-hover:opacity-100`}
+                            title="حذف الإشعار"
+                          >
+                            <X className={`h-3 w-3 ${theme === "dark" ? "text-gray-400" : "text-gray-500"}`} />
+                          </button>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+                {notificationsList.length > 0 && (
+                  <div className={`p-4 border-t ${theme === "dark" ? "border-gray-700" : "border-gray-200"}`}>
+                    <button className={`w-full text-center text-sm ${theme === "dark" ? "text-blue-400 hover:text-blue-300" : "text-blue-600 hover:text-blue-700"} font-medium`}>
+                      عرض جميع الإشعارات
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
 
           <button
             className={`p-3 rounded-lg ${theme === "dark" ? "hover:bg-gray-700 text-white" : "hover:bg-gray-100 text-gray-700"} transition-colors duration-200`}
@@ -202,7 +329,7 @@ export const SmartOfficeHeader: React.FC<SmartOfficeHeaderProps> = ({
                       <p className="text-xs opacity-75">{user.role === 'ADMIN' ? 'مدير النظام' : 'مستخدم'}</p>
                     </>
                   ) : (
-                    <p className="text-sm">جاري التحميل...</p>
+                    <p className="text-sm">جاري التح��يل...</p>
                   )}
                 </div>
                 <ChevronDown className="h-4 w-4" />
@@ -217,6 +344,14 @@ export const SmartOfficeHeader: React.FC<SmartOfficeHeaderProps> = ({
                       </p>
                     </div>
                     <button
+                      onClick={handleProfileClick}
+                      className={`flex items-center space-x-3 space-x-reverse rtl:space-x-reverse px-4 py-2 text-sm w-full ${theme === "dark" ? "text-gray-300 hover:bg-gray-700" : "text-gray-700 hover:bg-gray-100"} transition-colors duration-200`}
+                    >
+                      <User className="h-4 w-4" />
+                      <span>الملف الشخصي</span>
+                    </button>
+                    <button
+                      onClick={handleSettingsClick}
                       className={`flex items-center space-x-3 space-x-reverse rtl:space-x-reverse px-4 py-2 text-sm w-full ${theme === "dark" ? "text-gray-300 hover:bg-gray-700" : "text-gray-700 hover:bg-gray-100"} transition-colors duration-200`}
                     >
                       <Settings className="h-4 w-4" />
@@ -237,10 +372,13 @@ export const SmartOfficeHeader: React.FC<SmartOfficeHeaderProps> = ({
         </div>
       </div>
 
-      {userMenuOpen && (
+      {(userMenuOpen || notificationsOpen) && (
         <div
           className="fixed inset-0 z-40"
-          onClick={() => setUserMenuOpen(false)}
+          onClick={() => {
+            setUserMenuOpen(false);
+            setNotificationsOpen(false);
+          }}
         />
       )}
     </header>
