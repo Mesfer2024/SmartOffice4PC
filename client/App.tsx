@@ -113,7 +113,7 @@ const AppContent = () => {
         <LanguageProvider>
           <MainLayout>
             <Routes>
-            <Route path="/" element={<Dashboard />} />
+            <Route path="/" element={<Homepage />} />
             <Route path="/homepage" element={<Homepage />} />
             <Route path="/my-statistics" element={<MyStatistics />} />
             <Route path="/dashboard" element={<Dashboard />} />
