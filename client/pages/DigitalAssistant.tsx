@@ -28,7 +28,7 @@ interface DigitalAssistant {
 }
 
 export default function DigitalAssistant() {
-  console.log('🚀 UPDATED DigitalAssistant with modern design loaded');
+  console.log('🔥 NEW DESIGN - DigitalAssistant loaded successfully');
   
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -91,83 +91,83 @@ export default function DigitalAssistant() {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 p-6" dir="rtl">
-      <div className="max-w-6xl mx-auto">
+    <div className="min-h-screen bg-gradient-to-br from-violet-50 via-pink-50 to-cyan-50 p-6" dir="rtl">
+      <div className="max-w-7xl mx-auto">
         
-        {/* Modern Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl mb-6 shadow-xl">
-            <Bot className="h-10 w-10 text-white" />
-            <div className="absolute ml-12 mb-12">
-              <div className="w-6 h-6 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full flex items-center justify-center shadow-lg">
-                <Sparkles className="h-3 w-3 text-white" />
+        {/* Header with special new design marker */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 rounded-full mb-8 shadow-2xl">
+            <Bot className="h-12 w-12 text-white" />
+            <div className="absolute ml-16 mb-16">
+              <div className="w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full flex items-center justify-center shadow-xl animate-pulse">
+                <Sparkles className="h-4 w-4 text-white" />
               </div>
             </div>
           </div>
           
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            اختر مساعدك الرقمي - التصميم الجديد
+          <h1 className="text-5xl font-black text-gray-900 mb-6 bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent">
+            🚀 التصميم الجديد الكامل 2024
           </h1>
           
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            احصل على المساعدة الفورية من خبراء متخصصين في مختلف المجالات
+          <p className="text-2xl text-gray-700 max-w-3xl mx-auto font-medium">
+            اختر مساعدك الرقمي المتخصص واحصل على المساعدة الفورية
           </p>
         </div>
 
-        {/* Search Bar */}
-        <div className="max-w-md mx-auto mb-12">
+        {/* Enhanced Search Bar */}
+        <div className="max-w-lg mx-auto mb-16">
           <div className="relative">
-            <Search className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
+            <Search className="absolute right-5 top-1/2 transform -translate-y-1/2 text-gray-500 h-6 w-6" />
             <Input
-              placeholder="ابحث عن مساعد..."
+              placeholder="ابحث عن المساعد المناسب..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pr-12 h-14 text-lg rounded-2xl border-0 bg-white/80 backdrop-blur-sm shadow-lg placeholder:text-gray-400"
+              className="pr-14 h-16 text-xl rounded-3xl border-2 border-gray-200 bg-white/90 backdrop-blur-md shadow-xl placeholder:text-gray-500 focus:border-violet-500 focus:ring-4 focus:ring-violet-200"
             />
           </div>
         </div>
 
-        {/* Assistants Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Modern Assistants Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10">
           {filteredAssistants.map((assistant) => (
             <Card
               key={assistant.id}
-              className="group relative overflow-hidden border-0 bg-white/60 backdrop-blur-sm hover:bg-white/80 hover:shadow-2xl hover:scale-105 transition-all duration-500 rounded-3xl"
+              className="group relative overflow-hidden border-0 bg-white/70 backdrop-blur-xl hover:bg-white/90 hover:shadow-3xl hover:scale-110 transition-all duration-700 rounded-3xl shadow-xl hover:-translate-y-2"
             >
-              <CardContent className="p-8">
+              <CardContent className="p-10">
                 
-                {/* Icon */}
-                <div className="relative mb-6">
-                  <div className={`w-16 h-16 bg-gradient-to-r ${assistant.gradient} rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300`}>
-                    <assistant.icon className="h-8 w-8 text-white" />
+                {/* Enhanced Icon */}
+                <div className="relative mb-8">
+                  <div className={`w-20 h-20 bg-gradient-to-r ${assistant.gradient} rounded-3xl flex items-center justify-center shadow-2xl group-hover:shadow-3xl group-hover:scale-110 transition-all duration-500`}>
+                    <assistant.icon className="h-10 w-10 text-white" />
                   </div>
                   
                   {assistant.available && (
-                    <div className="absolute -top-1 -right-1 w-5 h-5 bg-green-500 rounded-full border-2 border-white shadow-sm">
+                    <div className="absolute -top-2 -right-2 w-6 h-6 bg-green-500 rounded-full border-3 border-white shadow-xl animate-pulse">
                     </div>
                   )}
                 </div>
 
-                {/* Content */}
-                <div className="space-y-4">
-                  <h3 className="text-xl font-bold text-gray-900 group-hover:text-gray-700 transition-colors">
+                {/* Enhanced Content */}
+                <div className="space-y-6">
+                  <h3 className="text-2xl font-bold text-gray-900 group-hover:text-gray-700 transition-colors leading-tight">
                     {assistant.name}
                   </h3>
                   
-                  <p className="text-gray-600 text-sm leading-relaxed">
+                  <p className="text-gray-600 text-base leading-relaxed">
                     {assistant.description}
                   </p>
                 </div>
 
-                {/* Action Button */}
-                <div className="mt-8">
+                {/* Enhanced Action Button */}
+                <div className="mt-10">
                   <Link to={assistant.path}>
                     <Button
-                      className={`w-full h-12 bg-gradient-to-r ${assistant.gradient} hover:shadow-lg hover:shadow-blue-500/25 border-0 rounded-xl transition-all duration-300 text-white font-medium`}
+                      className={`w-full h-14 bg-gradient-to-r ${assistant.gradient} hover:shadow-2xl hover:shadow-purple-500/40 border-0 rounded-2xl transition-all duration-500 text-white font-bold text-lg group-hover:scale-105`}
                     >
-                      <MessageCircle className="h-5 w-5 ml-2" />
-                      ابدأ المحادثة
-                      <ArrowRight className="h-4 w-4 mr-2 group-hover:translate-x-1 transition-transform duration-300" />
+                      <MessageCircle className="h-6 w-6 ml-3" />
+                      ابدأ المحادثة الآن
+                      <ArrowRight className="h-5 w-5 mr-3 group-hover:translate-x-2 transition-transform duration-500" />
                     </Button>
                   </Link>
                 </div>
@@ -176,47 +176,47 @@ export default function DigitalAssistant() {
           ))}
         </div>
 
-        {/* No Results */}
+        {/* Enhanced No Results */}
         {filteredAssistants.length === 0 && (
-          <div className="text-center py-16">
-            <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Bot className="h-12 w-12 text-gray-400" />
+          <div className="text-center py-20">
+            <div className="w-32 h-32 bg-gradient-to-r from-gray-100 to-gray-200 rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl">
+              <Bot className="h-16 w-16 text-gray-400" />
             </div>
-            <h3 className="text-2xl font-semibold text-gray-700 mb-4">
-              لا توجد نتائج
+            <h3 className="text-3xl font-bold text-gray-700 mb-6">
+              لا توجد نتائج مطابقة
             </h3>
-            <p className="text-gray-500 mb-6">
-              جرب البحث بكلمات مختلفة
+            <p className="text-gray-500 mb-8 text-lg">
+              جرب البحث بكلمات مختلفة أو تصفح جميع المساعدين
             </p>
             <Button
               variant="outline"
               onClick={() => setSearchTerm("")}
-              className="rounded-xl px-8"
+              className="rounded-2xl px-10 h-12 text-lg font-medium"
             >
-              إعادة تعيين
+              مسح البحث
             </Button>
           </div>
         )}
 
-        {/* Quick Stats */}
-        <div className="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto">
-          <div className="text-center">
-            <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2">
-              5
+        {/* Enhanced Stats */}
+        <div className="mt-20 grid grid-cols-3 gap-12 max-w-4xl mx-auto">
+          <div className="text-center p-8 bg-white/60 backdrop-blur-xl rounded-3xl shadow-xl">
+            <div className="text-4xl font-black bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
+              5+
             </div>
-            <div className="text-sm text-gray-600">مساعدين متخصصين</div>
+            <div className="text-lg font-medium text-gray-700">مساعدين متخصصين</div>
           </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent mb-2">
+          <div className="text-center p-8 bg-white/60 backdrop-blur-xl rounded-3xl shadow-xl">
+            <div className="text-4xl font-black bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent mb-4">
               24/7
             </div>
-            <div className="text-sm text-gray-600">متاح دائماً</div>
+            <div className="text-lg font-medium text-gray-700">متاح دائماً</div>
           </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent mb-2">
-              &lt;5s
+          <div className="text-center p-8 bg-white/60 backdrop-blur-xl rounded-3xl shadow-xl">
+            <div className="text-4xl font-black bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent mb-4">
+              &lt;3s
             </div>
-            <div className="text-sm text-gray-600">زمن الاستجابة</div>
+            <div className="text-lg font-medium text-gray-700">زمن الاستجابة</div>
           </div>
         </div>
 
