@@ -49,7 +49,7 @@ const languages = [
   // اللغات الآسيوية
   { code: "zh", name: "الصينية", flag: "🇨🇳", category: "asian" },
   { code: "ja", name: "اليابانية", flag: "🇯🇵", category: "asian" },
-  { code: "ko", name: "ال��ورية", flag: "🇰🇷", category: "asian" },
+  { code: "ko", name: "الكورية", flag: "🇰🇷", category: "asian" },
   { code: "hi", name: "الهندية", flag: "���🇳", category: "asian" },
   { code: "th", name: "التايلاندي��", flag: "🇹🇭", category: "asian" },
   { code: "vi", name: "الفيتنامية", flag: "🇻🇳", category: "asian" },
@@ -104,7 +104,7 @@ export default function Translation() {
   const [detectedLanguage, setDetectedLanguage] = useState("");
   const [translationConfidence, setTranslationConfidence] = useState(0);
   
-  // ��عدادات الترجمة مع حفظ في localStorage
+  // إعدادات الترجمة مع حفظ في localStorage
   const [translationSettings, setTranslationSettings] = useState<TranslationSettings>(() => {
     try {
       const saved = localStorage.getItem('translationSettings');
@@ -312,12 +312,24 @@ export default function Translation() {
           try {
             const response = JSON.parse(xhr.responseText);
             console.log("Document translation response received:", response);
+            console.log("Target language was:", targetLang);
             // التحقق من وجود الترجمة في response.translation
             if (response.translation) {
-              console.log("Translation result:", response.translation.substring(0, 100) + "...");
-              setTranslatedText(response.translation);
-              setEditableTranslation(response.translation);
-              setUploadStatus('completed');
+              console.log("Translation result length:", response.translation.length);
+              console.log("Translation result preview:", response.translation.substring(0, 200));
+              console.log("Original content:", "Text content from uploaded file");
+
+              // أزل أي نص سابق أولاً
+              setTranslatedText('');
+              setEditableTranslation('');
+
+              // ثم اضبط النص الجديد
+              setTimeout(() => {
+                setTranslatedText(response.translation);
+                setEditableTranslation(response.translation);
+                setUploadStatus('completed');
+                console.log("Translation text set successfully");
+              }, 100);
 
               // إشعار المستخدم بنجاح الترجمة
               alert("تم ترجمة المستند بنجاح! يم��نك مراجعة النتيجة أدناه.");
@@ -610,7 +622,7 @@ export default function Translation() {
       iframe.onload = () => {
         setTimeout(() => {
           iframe.contentWindow?.print();
-          // إزالة iframe بعد الطباعة
+          // إ��الة iframe بعد الطباعة
           setTimeout(() => {
             document.body.removeChild(iframe);
           }, 1000);
@@ -686,7 +698,7 @@ export default function Translation() {
                 title="الإعدادا��"
               >
                 <Settings className="h-4 w-4 text-blue-500" />
-                <span className="text-blue-700 text-xs">ال��عدادات</span>
+                <span className="text-blue-700 text-xs">الإعدادات</span>
               </div>
 
               <InlineFavoriteButton />
@@ -1092,7 +1104,7 @@ export default function Translation() {
                         <CardContent className="p-6">
                           <div className="space-y-4">
                             <div className="flex items-center justify-between">
-                              <Label className="text-base font-medium">النص المترجم</Label>
+                              <Label className="text-base font-medium">النص ��لمترجم</Label>
                               {(translatedText || editableTranslation) && (
                                 <Button
                                   onClick={() => {
@@ -1277,13 +1289,13 @@ export default function Translation() {
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">راجع الترجمة وعدلها حسب الحاجة</span>
+                          <span className="text-sm text-gray-700">راج�� الترجمة وعدلها حسب الحاجة</span>
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* أ��واع الترجمة المدعومة */}
+                  {/* أنواع الترجمة المدعومة */}
                   <div className="group">
                     <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 border border-purple-200 hover:shadow-lg transition-all duration-300">
                       <div className="flex items-center gap-3 mb-6">
@@ -1300,7 +1312,7 @@ export default function Translation() {
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <FileText className="h-4 w-4 text-purple-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">ترجمة المستندات (PDF, DOCX, TXT)</span>
+                          <span className="text-sm text-gray-700">ترجمة الم��تندات (PDF, DOCX, TXT)</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Settings className="h-4 w-4 text-purple-600 mt-0.5 flex-shrink-0" />
@@ -1375,7 +1387,7 @@ export default function Translation() {
                     <CheckCircle className="h-5 w-5 text-green-600" />
                     <span className="font-semibold text-gray-800">بقراءة هذه الإرشادات، أنت تؤكد فهمك لشروط الاستخدام</span>
                   </div>
-                  <p className="text-sm text-gray-600">استخدم الخدمة بحكمة ومسؤولية</p>
+                  <p className="text-sm text-gray-600">استخدم الخدمة بحكمة ��مسؤولية</p>
                 </div>
               </div>
             </div>
