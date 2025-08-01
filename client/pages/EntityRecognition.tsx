@@ -18,7 +18,7 @@ import {
   Users, CheckCircle, AlertTriangle, Info, Zap, Activity, TrendingUp,
   Database, Network, Shield, Award, Layers, Gauge, HelpCircle, X,
   Save, RotateCcw, Printer, FileDown, Trash2, Loader2, AlertCircle,
-  Edit3
+  Edit3, Clipboard
 } from "lucide-react";
 import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
 
@@ -27,7 +27,7 @@ const entityTypes = [
   { id: 'person', name: 'الأشخاص', description: 'أسماء الأشخاص والشخصيات', icon: User, color: 'bg-blue-100 text-blue-800 border-blue-300' },
   { id: 'location', name: 'الأماكن', description: 'المدن والدول والمواقع', icon: MapPin, color: 'bg-green-100 text-green-800 border-green-300' },
   { id: 'organization', name: 'المؤسسات', description: 'الشركات والمنظمات', icon: Building, color: 'bg-purple-100 text-purple-800 border-purple-300' },
-  { id: 'date', name: 'التواريخ', description: 'التواريخ ��الأوقات', icon: Calendar, color: 'bg-orange-100 text-orange-800 border-orange-300' },
+  { id: 'date', name: 'التواري��', description: 'التواريخ ��الأوقات', icon: Calendar, color: 'bg-orange-100 text-orange-800 border-orange-300' },
   { id: 'money', name: 'الأموال', description: 'المبالغ المالية والعملات', icon: DollarSign, color: 'bg-yellow-100 text-yellow-800 border-yellow-300' },
   { id: 'email', name: 'البريد الإلكتروني', description: 'عناوين البريد الإلكتروني', icon: Mail, color: 'bg-red-100 text-red-800 border-red-300' },
   { id: 'phone', name: 'أرقام الهاتف', description: 'أرقام الهواتف والفاكس', icon: Phone, color: 'bg-indigo-100 text-indigo-800 border-indigo-300' }
@@ -259,7 +259,7 @@ ${entityResults.entities.map(entity =>
     }
 
     const content = `
-تقرير تصنيف الكيانات
+تق��ير تصنيف الكيانات
 
 ع��د الكيانات: ${entityResults.summary.totalEntities}
 متوسط الثقة: ${entityResults.summary.averageConfidence.toFixed(1)}%
@@ -576,7 +576,7 @@ ${entityResults.entities.map(entity =>
     }
   };
 
-  // تصفية الكيانات حسب النوع المحد��
+  // تصفية الكيانات حسب النوع المحدد
   const filteredEntities = entityResults?.entities.filter(entity => 
     selectedEntityType === 'all' || entity.type === selectedEntityType
   ) || [];
@@ -1243,7 +1243,7 @@ ${entityResults.entities.map(entity =>
                     </div>
                   </div>
 
-                  {/* أنواع الكيانات المدعومة */}
+                  {/* أنواع الكيانات المدعو��ة */}
                   <div className="group">
                     <div className="bg-gradient-to-br from-teal-50 to-blue-50 rounded-2xl p-6 border border-teal-200 hover:shadow-lg transition-all duration-300">
                       <div className="flex items-center gap-3 mb-6">
@@ -1279,7 +1279,7 @@ ${entityResults.entities.map(entity =>
                 <div className="text-center p-6 bg-gradient-to-r from-gray-50 to-cyan-50 rounded-2xl border border-gray-200">
                   <div className="flex items-center justify-center gap-2 mb-2">
                     <CheckCircle className="h-5 w-5 text-green-600" />
-                    <span className="font-semibold text-gray-800">بقراءة هذه ��لإرشادات، أنت تؤكد فهمك لشروط الاستخدام</span>
+                    <span className="font-semibold text-gray-800">بقراءة هذه الإرشادات، أنت تؤكد فهمك لشروط الاستخدام</span>
                   </div>
                   <p className="text-sm text-gray-600">استخدم الخدمة بدقة ومسؤولية</p>
                 </div>
@@ -1419,7 +1419,7 @@ ${entityResults.entities.map(entity =>
                             />
                             <Label htmlFor="includePositions" className="text-base font-medium cursor-pointer flex-1 flex items-center gap-2">
                               <MapPin className="h-4 w-4 text-blue-600" />
-                              تضمين ��لمواضع
+                              تضمين المواضع
                             </Label>
                           </div>
                           
