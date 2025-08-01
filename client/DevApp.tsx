@@ -70,7 +70,7 @@ export const DevApp: React.FC = () => {
           <LanguageProvider>
             <ModernLayout>
               <Routes>
-              <Route path="/" element={<Index />} />
+              <Route path="/" element={<Dashboard />} />
               <Route path="/homepage" element={<Homepage />} />
               <Route path="/my-statistics" element={<MyStatistics />} />
               <Route path="/dashboard" element={<Dashboard />} />
