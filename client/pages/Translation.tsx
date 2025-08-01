@@ -49,7 +49,7 @@ const languages = [
   // اللغات الآسيوية
   { code: "zh", name: "الصينية", flag: "🇨🇳", category: "asian" },
   { code: "ja", name: "اليابانية", flag: "🇯🇵", category: "asian" },
-  { code: "ko", name: "الكورية", flag: "🇰🇷", category: "asian" },
+  { code: "ko", name: "ال��ورية", flag: "🇰🇷", category: "asian" },
   { code: "hi", name: "الهندية", flag: "���🇳", category: "asian" },
   { code: "th", name: "التايلاندي��", flag: "🇹🇭", category: "asian" },
   { code: "vi", name: "الفيتنامية", flag: "🇻🇳", category: "asian" },
@@ -88,7 +88,7 @@ interface TextFormatting {
 }
 
 export default function Translation() {
-  // التحقق من المصادقة - تحديث لإضافة أزرار المسح
+  // التحقق من المصادقة - تحديث لإضافة أزرار المسح - v2.0
   const { isAuthenticated, isLoading } = useAuth();
 
   // الحالات الأساسية
@@ -104,7 +104,7 @@ export default function Translation() {
   const [detectedLanguage, setDetectedLanguage] = useState("");
   const [translationConfidence, setTranslationConfidence] = useState(0);
   
-  // إعدادات الترجمة مع حفظ في localStorage
+  // ��عدادات الترجمة مع حفظ في localStorage
   const [translationSettings, setTranslationSettings] = useState<TranslationSettings>(() => {
     try {
       const saved = localStorage.getItem('translationSettings');
@@ -686,7 +686,7 @@ export default function Translation() {
                 title="الإعدادا��"
               >
                 <Settings className="h-4 w-4 text-blue-500" />
-                <span className="text-blue-700 text-xs">الإعدادات</span>
+                <span className="text-blue-700 text-xs">ال��عدادات</span>
               </div>
 
               <InlineFavoriteButton />
@@ -1283,7 +1283,7 @@ export default function Translation() {
                     </div>
                   </div>
 
-                  {/* أنواع الترجمة المدعومة */}
+                  {/* أ��واع الترجمة المدعومة */}
                   <div className="group">
                     <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 border border-purple-200 hover:shadow-lg transition-all duration-300">
                       <div className="flex items-center gap-3 mb-6">
