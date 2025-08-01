@@ -356,11 +356,11 @@ export default function ContentGeneration() {
 تناول هذا الموضوع من خلال النقاط التالية:
 
 • النقطة الأولى: تحليل شامل للموضوع المطروح
-• النقطة الثانية: است��راض الجوانب المختلفة والمتنوعة
+• النقطة الثانية: استعراض الجوانب المختلفة والمتنوعة
 • النقطة الثالثة: تقديم رؤى عملية وقابلة للتطبيق
 
 ## التفاصيل المهمة
-يركز المحتو�� على تقديم معلومات دقيقة ومفيدة تخدم احتياجات القارئ. تم مراعاة النبرة ${writingTones.find(t => t.id === generationSettings.writingTone)?.name} في الكتابة.
+يركز المحتوى على تقديم معلومات دقيقة ومفيدة تخدم احتياجات القارئ. تم مراعاة النبرة ${writingTones.find(t => t.id === generationSettings.writingTone)?.name} في الكتابة.
 
 ## الخاتمة
 في الختام، نؤكد على أهمية الموضوع وتأثيره الإيجابي. تم إنتاج هذا المحتوى بعناية فائقة ليحقق أفضل النتائج.
@@ -380,7 +380,7 @@ ${generationSettings.includeIntro ? `مقدمة:
 ✓ جودة عالية في التعبير
 ✓ مراعاة النبرة ${writingTones.find(t => t.id === generationSettings.writingTone)?.name}
 ✓ طول مناسب (${lengthInfo?.description})
-✓ محتوى منظم ومتر��بط
+✓ محتوى منظم ومترابط
 
 ${generationSettings.includeConclusion ? `
 الخاتمة:
@@ -440,7 +440,7 @@ ${generationSettings.includeConclusion ? `
     }
   };
 
-  // دالة بدء إنتاج محتوى للمستند
+  // ��الة بدء إنتاج محتوى للمستند
   const startDocumentGeneration = async () => {
     if (!uploadedFile) {
       setUploadError("يرجى رفع ملف أولاً");
@@ -599,7 +599,7 @@ ${generationSettings.includeConclusion ? `
               <div
                 onClick={() => setShowGuidelinesModal(true)}
                 className="bg-white border border-purple-300 rounded-lg px-3 py-2 shadow-sm flex items-center gap-2 hover:bg-purple-50 cursor-pointer transition-colors"
-                title="الإرشادات وشروط الاستخدام"
+                title="الإرشادات ��شروط الاستخدام"
               >
                 <HelpCircle className="h-4 w-4 text-purple-500" />
                 <span className="text-purple-700 text-xs">الإرشادات</span>
@@ -735,9 +735,9 @@ ${generationSettings.includeConclusion ? `
                           value={isEditMode ? editableContent : generatedContent}
                           onChange={(e) => setEditableContent(e.target.value)}
                           readOnly={!isEditMode}
-                          className={`min-h-[280px] text-lg resize-none border-2 transition-all duration-200 rounded-2xl p-6 ${
-                            !isEditMode 
-                              ? 'bg-gradient-to-br from-orange-50 to-pink-50 border-orange-200' 
+                          className={`min-h-[280px] text-lg resize-none border-2 transition-all duration-200 rounded-2xl p-6 pr-16 ${
+                            !isEditMode
+                              ? 'bg-gradient-to-br from-orange-50 to-pink-50 border-orange-200'
                               : 'bg-white border-orange-400 hover:border-orange-500'
                           }`}
                           placeholder="سيظهر المحتوى المُن��ج هنا بعد الضغط على زر الإنتاج..."
@@ -995,7 +995,7 @@ ${generationSettings.includeConclusion ? `
                       ) : (
                         <div>
                           <h3 className="text-lg font-semibold text-gray-700 mb-2">
-                            قم برفع مست��دك لإنتاج محتوى جديد منه
+                            قم برفع مستندك لإنتاج محتوى جديد منه
                           </h3>
                         </div>
                       )}
@@ -1270,7 +1270,7 @@ ${generationSettings.includeConclusion ? `
               {/* محتوى المودال */}
               <div className="p-8 overflow-y-auto max-h-[calc(90vh-200px)] text-right" dir="rtl">
                 
-                {/* شبكة الإع��ادات الرئيسية */}
+                {/* شبكة الإعدادات الرئيسية */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
                   
                   {/* نوع المحتوى */}
