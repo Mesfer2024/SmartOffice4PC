@@ -166,7 +166,7 @@ interface ErrorInfo {
 }
 
 export default function SpeechToText() {
-  // ✨ نظام إدارة الحالة ال��امل الجديد
+  // ✨ نظام إدارة الحالة ال����مل الجديد
   const [systemState, setSystemState] = useState<SystemState>('idle');
   const [activeService, setActiveService] = useState<'none' | 'recording' | 'upload'>('none');
 
@@ -418,7 +418,7 @@ export default function SpeechToText() {
     { value: "th", label: "التايلاندية", flag: "🇹🇭", code: "th-TH", category: "asian" },
     { value: "vi", label: "الفيتنامية", flag: "🇻🇳", code: "vi-VN", category: "asian" },
 
-    // لغات إقليمية أخرى
+    // لغات إقليمية أخر��
     { value: "tr", label: "التركية", flag: "🇹🇷", code: "tr-TR", category: "regional" },
     { value: "ur", label: "الأردية", flag: "🇵🇰", code: "ur-PK", category: "regional" },
     { value: "fa", label: "الفارسية", flag: "🇮🇷", code: "fa-IR", category: "regional" },
@@ -437,7 +437,7 @@ export default function SpeechToText() {
     { value: "ar-KW", label: "الكويتية" },
     { value: "ar-QA", label: "القطرية" },
     { value: "ar-BH", label: "البحرينية" },
-    { value: "ar-OM", label: "العمانية" },
+    { value: "ar-OM", label: "ال��مانية" },
     { value: "ar-LB", label: "اللبنانية" },
     { value: "ar-SY", label: "السورية" },
     { value: "ar-JO", label: "الأردنية" },
@@ -468,7 +468,7 @@ export default function SpeechToText() {
     switch (systemState) {
       case 'idle':
         if (uploadedFile || recordedBlob) {
-          statusMessage = 'جاهز - يمكنك بدء التحويل';
+          statusMessage = 'جا��ز - يمكنك بدء التحويل';
         } else {
           statusMessage = 'جاه�� - يمكنك بدء التسجيل أو رفع ملف';
         }
@@ -1891,15 +1891,7 @@ export default function SpeechToText() {
               </div>
               {systemState === 'completed' ? (
                 <div className="flex items-center gap-2">
-                  <Button
-                    onClick={() => setShowShareModal(true)}
-                    size="sm"
-                    variant="outline"
-                    className="text-green-600 border-green-300 hover:bg-green-50"
-                  >
-                    <Share2 className="h-4 w-4 mr-1" />
-                    مشاركة
-                  </Button>
+
                   <Button
                     onClick={() => {
                       if (uploadedFile || recordedBlob) {
@@ -2227,7 +2219,7 @@ export default function SpeechToText() {
                       </div>
 
                       <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-2">
-                        ابدأ التسجيل المباشر
+                        ابدأ التسجيل المب��شر
                       </h3>
                       <p className="text-gray-600 dark:text-gray-400 mb-4">
                         يمكنك التسجيل لمدة تصل إلى 30 دقيقة بجودة عالية
