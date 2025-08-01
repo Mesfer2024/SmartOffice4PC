@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ModernHeader } from './ModernHeader';
-import { ProfessionalSidebar } from './ProfessionalSidebar';
+import { ProfessionalSidebarV2 } from './ProfessionalSidebarV2';
 import '../styles/professional-sidebar.css';
 
 interface ModernLayoutProps {
