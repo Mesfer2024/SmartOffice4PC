@@ -204,7 +204,7 @@ export default function Translation() {
       ];
       
       setTranslatedText(data.translation || 'فشل في الحصول على الترجمة');
-      setEditableTranslation(data.translation || 'فشل في الحصول على الترجمة');
+      setEditableTranslation(data.translation || 'فشل في ال��صول على الترجمة');
       setDetectedLanguage(sourceLang);
       setTranslationConfidence(data.confidence || 95);
       
@@ -288,15 +288,16 @@ export default function Translation() {
           
           try {
             const response = JSON.parse(xhr.responseText);
-            if (response.success) {
-              setTranslatedText(response.translatedText);
-              setEditableTranslation(response.translatedText);
+            // التحقق من وجود الترجمة في response.translation
+            if (response.translation) {
+              setTranslatedText(response.translation);
+              setEditableTranslation(response.translation);
               setUploadStatus('completed');
 
               // إشعار المستخدم بنجاح الترجمة
-              alert("تم ترجمة المستند بنجاح! يمكنك مراجعة النت��جة أدناه.");
+              alert("تم ترجمة المستند بنجاح! يمكنك مراجعة النتيجة أدناه.");
             } else {
-              throw new Error(response.error || 'فشل في المعالجة');
+              throw new Error(response.error || 'لم يتم العثور على ترجمة في الاستجابة');
             }
           } catch (error) {
             reject(error);
@@ -315,7 +316,13 @@ export default function Translation() {
       
       xhr.open('POST', '/api/translate-document');
       xhr.withCredentials = true; // إرسال cookies للمصادقة
-      
+      xhr.timeout = 300000; // 5 دقائق timeout
+
+      // معالجة timeout
+      xhr.addEventListener('timeout', () => {
+        reject(new Error('انتهت مهلة الطلب. يرجى المحاولة مع ملف أصغر أو التحقق من الاتصال.'));
+      });
+
       xhr.send(formData);
     });
   };
@@ -718,7 +725,7 @@ export default function Translation() {
                     </div>
                   </div>
 
-                  {/* أزرار التحكم */}
+                  {/* ��زرار التحكم */}
                   <div className="flex flex-wrap items-center justify-center gap-4">
                     <Button
                       onClick={handleTranslate}
@@ -1145,7 +1152,7 @@ export default function Translation() {
                         <div className="w-10 h-10 bg-purple-600 rounded-xl flex items-center justify-center">
                           <Globe className="h-5 w-5 text-white" />
                         </div>
-                        <h4 className="text-xl font-bold text-purple-800">أنواع الترجمة المدعومة</h4>
+                        <h4 className="text-xl font-bold text-purple-800">أنواع الترج��ة المدعومة</h4>
                       </div>
 
                       <div className="space-y-4">
@@ -1344,7 +1351,7 @@ export default function Translation() {
                         <div className="space-y-3">
                           <Label className="text-base font-semibold text-gray-700 flex items-center gap-2">
                             <Target className="h-4 w-4 text-blue-600" />
-                            اللغة الهدف
+                            اللغة ا��هدف
                           </Label>
                           <Select value={targetLang} onValueChange={setTargetLang}>
                             <SelectTrigger className="h-12 text-base border-2 border-gray-300 hover:border-blue-400 focus:border-blue-500 transition-all bg-white shadow-sm">
@@ -1387,7 +1394,7 @@ export default function Translation() {
                         <SelectContent>
                           <SelectItem value="fast">⚡ سريع (أقل دقة)</SelectItem>
                           <SelectItem value="balanced">⚖️ متوازن (موصى به)</SelectItem>
-                          <SelectItem value="high">💎 عالي الجودة (أبطأ)</SelectItem>
+                          <SelectItem value="high">💎 ع��لي الجودة (أبطأ)</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
