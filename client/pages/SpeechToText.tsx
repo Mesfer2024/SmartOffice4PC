@@ -1007,7 +1007,7 @@ export default function SpeechToText() {
   // Simplified processing function for demo purposes
   const processTranscription = useCallback(async () => {
     if (!uploadedFile && !recordedBlob) {
-      handleError("يرجى اختيار ملف أو تسجيل مقطع صوتي أولاً.", "NO_INPUT", true);
+      handleError("يرج�� اختيار ملف أو تسجيل مقطع صوتي أولاً.", "NO_INPUT", true);
       return;
     }
 
@@ -1513,7 +1513,33 @@ export default function SpeechToText() {
                   {getSystemStatus().statusMessage}
                 </span>
               </div>
-              {systemState !== 'idle' && systemState !== 'completed' && systemState !== 'error' && (
+              {systemState === 'completed' ? (
+                <div className="flex items-center gap-2">
+                  <Button
+                    onClick={() => {
+                      if (uploadedFile || recordedBlob) {
+                        processTranscription();
+                      }
+                    }}
+                    size="sm"
+                    variant="outline"
+                    className="text-blue-600 border-blue-300 hover:bg-blue-50"
+                    disabled={!uploadedFile && !recordedBlob}
+                  >
+                    <Wand2 className="h-4 w-4 mr-1" />
+                    إعادة معالجة
+                  </Button>
+                  <Button
+                    onClick={resetSystem}
+                    size="sm"
+                    variant="outline"
+                    className="text-orange-600 border-orange-300 hover:bg-orange-50"
+                  >
+                    <RotateCcw className="h-4 w-4 mr-1" />
+                    بدء جديد
+                  </Button>
+                </div>
+              ) : systemState !== 'idle' && systemState !== 'error' && (
                 <Button
                   size="sm"
                   variant="outline"
@@ -2008,7 +2034,7 @@ export default function SpeechToText() {
                       }))
                     }
                   />
-                  <Label htmlFor="auto-detect">الكشف التلقائي للغة</Label>
+                  <Label htmlFor="auto-detect">الكشف التلقا��ي للغة</Label>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Checkbox
