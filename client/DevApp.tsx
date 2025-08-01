@@ -91,7 +91,7 @@ export const DevApp: React.FC = () => {
               <Route path="/committee-management" element={<CommitteeManagement />} />
               <Route path="/smart-classification" element={<SmartClassification />} />
               <Route path="/entity-recognition" element={<EntityRecognition />} />
-              <Route path="/user-management" element={<UserManagement />} />
+              <Route path="/user-management" element={<UserManagementUpdated />} />
               <Route path="/reports" element={<Reports />} />
               <Route path="/support" element={<Support />} />
               <Route path="/settings" element={<SettingsUpdated />} />
