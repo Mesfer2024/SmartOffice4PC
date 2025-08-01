@@ -23,7 +23,7 @@ import Dashboard from "./pages/Dashboard";
 import Translation from "./pages/Translation";
 
 
-import Analytics from "./pages/Analytics";
+import AnalyticsUpdated from "./pages/AnalyticsUpdated";
 import SpeechToText from "./pages/SpeechToText";
 import Summarization from "./pages/Summarization";
 import ServiceEvaluation from "./pages/ServiceEvaluation";
