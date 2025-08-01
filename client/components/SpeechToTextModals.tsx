@@ -1,0 +1,731 @@
+import React, { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { 
+  X, Settings, BookOpen, Share2, Copy, Clock, Users, 
+  Download, Filter, Eye, Brain, Wand2, FileText,
+  Star, History, Trash2, CheckCircle, AlertCircle, Info
+} from "lucide-react";
+
+// Enhanced interfaces
+interface EnhancedTranscriptionSettings {
+  language: string;
+  dialect: string;
+  autoDetectLanguage: boolean;
+  autoDetectDialect: boolean;
+  speakerDiarization: boolean;
+  speakerCount: string;
+  includeTimestamps: boolean;
+  includeConfidence: boolean;
+  detectEmotions: boolean;
+  profanityFilter: boolean;
+  punctuationMode: 'auto' | 'manual' | 'off';
+  customVocabulary: string[];
+  aiModel: 'fast' | 'accurate' | 'balanced';
+  textFormatting: {
+    addPunctuation: boolean;
+    divideParagraphs: boolean;
+    capitalizeNames: boolean;
+    formatNumbers: boolean;
+  };
+}
+
+interface ConversionHistoryItem {
+  id: string;
+  fileName: string;
+  fileType: string;
+  fileSize: number;
+  timestamp: Date;
+  status: 'pending' | 'processing' | 'completed' | 'error';
+  duration?: number;
+  language: string;
+  confidence: number;
+  textLength: number;
+  originalText?: string;
+  settings: EnhancedTranscriptionSettings;
+}
+
+interface UserPreferences {
+  defaultLanguage: string;
+  defaultAIModel: 'fast' | 'accurate' | 'balanced';
+  autoSave: boolean;
+  defaultExportFormat: string;
+  emailNotifications: boolean;
+  customVocabulary: string[];
+  favoriteSettings: EnhancedTranscriptionSettings;
+}
+
+interface ExportSettings {
+  format: string;
+  includeTimestamps: boolean;
+  includeSpeakers: boolean;
+  includeConfidence: boolean;
+  wordTimestamps: boolean;
+  customFormatting: boolean;
+}
+
+interface SpeechToTextModalsProps {
+  // Settings Modal
+  showSettingsModal: boolean;
+  setShowSettingsModal: (show: boolean) => void;
+  transcriptionSettings: EnhancedTranscriptionSettings;
+  setTranscriptionSettings: (settings: EnhancedTranscriptionSettings) => void;
+  userPreferences: UserPreferences;
+  setUserPreferences: (prefs: UserPreferences) => void;
+  exportSettings: ExportSettings;
+  setExportSettings: (settings: ExportSettings) => void;
+  
+  // Vocabulary Modal
+  showVocabularyModal: boolean;
+  setShowVocabularyModal: (show: boolean) => void;
+  
+  // Share Modal
+  showShareModal: boolean;
+  setShowShareModal: (show: boolean) => void;
+  
+  // History Modal
+  showHistory: boolean;
+  setShowHistory: (show: boolean) => void;
+  conversionHistory: ConversionHistoryItem[];
+  historyFilter: 'all' | 'pending' | 'processing' | 'completed' | 'error';
+  setHistoryFilter: (filter: 'all' | 'pending' | 'processing' | 'completed' | 'error') => void;
+  
+  // Current text for sharing/export
+  currentText: string;
+  
+  // Callback functions
+  onSaveSettings: () => void;
+  onExportText: (format: string) => void;
+  onShareText: (method: string) => void;
+  onDeleteHistoryItem: (id: string) => void;
+  onRestoreFromHistory: (item: ConversionHistoryItem) => void;
+}
+
+export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
+  showSettingsModal,
+  setShowSettingsModal,
+  transcriptionSettings,
+  setTranscriptionSettings,
+  userPreferences,
+  setUserPreferences,
+  exportSettings,
+  setExportSettings,
+  showVocabularyModal,
+  setShowVocabularyModal,
+  showShareModal,
+  setShowShareModal,
+  showHistory,
+  setShowHistory,
+  conversionHistory,
+  historyFilter,
+  setHistoryFilter,
+  currentText,
+  onSaveSettings,
+  onExportText,
+  onShareText,
+  onDeleteHistoryItem,
+  onRestoreFromHistory
+}) => {
+  const [newVocabularyWord, setNewVocabularyWord] = useState('');
+
+  // Add word to custom vocabulary
+  const addVocabularyWord = () => {
+    if (newVocabularyWord.trim() && !transcriptionSettings.customVocabulary.includes(newVocabularyWord.trim())) {
+      setTranscriptionSettings({
+        ...transcriptionSettings,
+        customVocabulary: [...transcriptionSettings.customVocabulary, newVocabularyWord.trim()]
+      });
+      setNewVocabularyWord('');
+    }
+  };
+
+  // Remove word from custom vocabulary
+  const removeVocabularyWord = (word: string) => {
+    setTranscriptionSettings({
+      ...transcriptionSettings,
+      customVocabulary: transcriptionSettings.customVocabulary.filter(w => w !== word)
+    });
+  };
+
+  // Filter history based on current filter
+  const filteredHistory = conversionHistory.filter(item => 
+    historyFilter === 'all' || item.status === historyFilter
+  );
+
+  // Get status color and icon
+  const getStatusDisplay = (status: string) => {
+    switch (status) {
+      case 'completed':
+        return { color: 'text-green-600', icon: CheckCircle, bg: 'bg-green-50' };
+      case 'processing':
+        return { color: 'text-blue-600', icon: Clock, bg: 'bg-blue-50' };
+      case 'error':
+        return { color: 'text-red-600', icon: AlertCircle, bg: 'bg-red-50' };
+      default:
+        return { color: 'text-gray-600', icon: Info, bg: 'bg-gray-50' };
+    }
+  };
+
+  return (
+    <>
+      {/* Advanced Settings Modal */}
+      {showSettingsModal && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <Card className="max-w-4xl w-full max-h-[85vh] overflow-y-auto">
+            <CardHeader>
+              <CardTitle className="flex items-center justify-between">
+                <span className="flex items-center gap-2">
+                  <Settings className="h-5 w-5" />
+                  إعدادات التحويل المتقدمة
+                </span>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => setShowSettingsModal(false)}
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <Tabs defaultValue="general" className="w-full">
+                <TabsList className="grid w-full grid-cols-4">
+                  <TabsTrigger value="general">عام</TabsTrigger>
+                  <TabsTrigger value="ai">الذكاء الاصطناعي</TabsTrigger>
+                  <TabsTrigger value="format">التنسيق</TabsTrigger>
+                  <TabsTrigger value="export">التصدير</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="general" className="space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label>اللغة الافتراضية</Label>
+                      <Select 
+                        value={transcriptionSettings.language} 
+                        onValueChange={(value) => setTranscriptionSettings({...transcriptionSettings, language: value})}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder="اختر اللغة" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="auto">كشف تلقائي</SelectItem>
+                          <SelectItem value="ar">العربية</SelectItem>
+                          <SelectItem value="en">الإنجليزية</SelectItem>
+                          <SelectItem value="fr">الفرنسية</SelectItem>
+                          <SelectItem value="es">الإسبانية</SelectItem>
+                          <SelectItem value="de">الألمانية</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label>نموذج الذكاء الاصطناعي</Label>
+                      <Select 
+                        value={transcriptionSettings.aiModel} 
+                        onValueChange={(value: 'fast' | 'balanced' | 'accurate') => 
+                          setTranscriptionSettings({...transcriptionSettings, aiModel: value})
+                        }
+                      >
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="fast">⚡ سريع (دقة 88%)</SelectItem>
+                          <SelectItem value="balanced">⚖️ متوازن (دقة 94%)</SelectItem>
+                          <SelectItem value="accurate">🎯 دقيق (دقة 96%)</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="auto-detect-lang"
+                        checked={transcriptionSettings.autoDetectLanguage}
+                        onCheckedChange={(checked) =>
+                          setTranscriptionSettings({
+                            ...transcriptionSettings,
+                            autoDetectLanguage: checked as boolean
+                          })
+                        }
+                      />
+                      <Label htmlFor="auto-detect-lang">الكشف التلقائي للغة</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="speaker-diarization"
+                        checked={transcriptionSettings.speakerDiarization}
+                        onCheckedChange={(checked) =>
+                          setTranscriptionSettings({
+                            ...transcriptionSettings,
+                            speakerDiarization: checked as boolean
+                          })
+                        }
+                      />
+                      <Label htmlFor="speaker-diarization">تمييز المتحدثين</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="timestamps"
+                        checked={transcriptionSettings.includeTimestamps}
+                        onCheckedChange={(checked) =>
+                          setTranscriptionSettings({
+                            ...transcriptionSettings,
+                            includeTimestamps: checked as boolean
+                          })
+                        }
+                      />
+                      <Label htmlFor="timestamps">الطوابع الزمنية</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="confidence-scores"
+                        checked={transcriptionSettings.includeConfidence}
+                        onCheckedChange={(checked) =>
+                          setTranscriptionSettings({
+                            ...transcriptionSettings,
+                            includeConfidence: checked as boolean
+                          })
+                        }
+                      />
+                      <Label htmlFor="confidence-scores">مستوى الثقة</Label>
+                    </div>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="ai" className="space-y-4">
+                  <div className="space-y-4">
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="profanity-filter"
+                        checked={transcriptionSettings.profanityFilter}
+                        onCheckedChange={(checked) =>
+                          setTranscriptionSettings({
+                            ...transcriptionSettings,
+                            profanityFilter: checked as boolean
+                          })
+                        }
+                      />
+                      <Label htmlFor="profanity-filter">🚫 تصفية الكلمات البذيئة</Label>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label className="flex items-center gap-2">
+                        <Brain className="h-4 w-4" />
+                        المفردات المخصصة ({transcriptionSettings.customVocabulary.length} كلمة)
+                      </Label>
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          placeholder="أضف كلمة جديدة..."
+                          value={newVocabularyWord}
+                          onChange={(e) => setNewVocabularyWord(e.target.value)}
+                          onKeyPress={(e) => e.key === 'Enter' && addVocabularyWord()}
+                          className="flex-1 px-3 py-2 border rounded-md text-sm"
+                        />
+                        <Button size="sm" onClick={addVocabularyWord}>
+                          إضافة
+                        </Button>
+                      </div>
+                      <div className="flex flex-wrap gap-2 max-h-32 overflow-y-auto">
+                        {transcriptionSettings.customVocabulary.map((word, index) => (
+                          <Badge 
+                            key={index} 
+                            variant="secondary" 
+                            className="flex items-center gap-1"
+                          >
+                            {word}
+                            <X 
+                              className="h-3 w-3 cursor-pointer hover:text-red-500" 
+                              onClick={() => removeVocabularyWord(word)}
+                            />
+                          </Badge>
+                        ))}
+                      </div>
+                      <p className="text-xs text-gray-500">
+                        💡 هذه الكلمات ستساعد في تحسين دقة التعرف على المصطلحات المتخصصة
+                      </p>
+                    </div>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="format" className="space-y-4">
+                  <div className="space-y-4">
+                    <Label className="text-base font-medium flex items-center gap-2">
+                      <FileText className="h-4 w-4" />
+                      خيارات تنسيق النص
+                    </Label>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="add-punctuation"
+                          checked={transcriptionSettings.textFormatting.addPunctuation}
+                          onCheckedChange={(checked) =>
+                            setTranscriptionSettings({
+                              ...transcriptionSettings,
+                              textFormatting: {
+                                ...transcriptionSettings.textFormatting,
+                                addPunctuation: checked as boolean
+                              }
+                            })
+                          }
+                        />
+                        <Label htmlFor="add-punctuation">إضافة علامات الترقيم تلقائياً</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="divide-paragraphs"
+                          checked={transcriptionSettings.textFormatting.divideParagraphs}
+                          onCheckedChange={(checked) =>
+                            setTranscriptionSettings({
+                              ...transcriptionSettings,
+                              textFormatting: {
+                                ...transcriptionSettings.textFormatting,
+                                divideParagraphs: checked as boolean
+                              }
+                            })
+                          }
+                        />
+                        <Label htmlFor="divide-paragraphs">تقسيم الفقرات تلقائياً</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="capitalize-names"
+                          checked={transcriptionSettings.textFormatting.capitalizeNames}
+                          onCheckedChange={(checked) =>
+                            setTranscriptionSettings({
+                              ...transcriptionSettings,
+                              textFormatting: {
+                                ...transcriptionSettings.textFormatting,
+                                capitalizeNames: checked as boolean
+                              }
+                            })
+                          }
+                        />
+                        <Label htmlFor="capitalize-names">تكبير الأسماء تلقائياً</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="format-numbers"
+                          checked={transcriptionSettings.textFormatting.formatNumbers}
+                          onCheckedChange={(checked) =>
+                            setTranscriptionSettings({
+                              ...transcriptionSettings,
+                              textFormatting: {
+                                ...transcriptionSettings.textFormatting,
+                                formatNumbers: checked as boolean
+                              }
+                            })
+                          }
+                        />
+                        <Label htmlFor="format-numbers">تنسيق الأرقام</Label>
+                      </div>
+                    </div>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="export" className="space-y-4">
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <Label>صيغة التصدير الافتراضية</Label>
+                      <Select 
+                        value={exportSettings.format} 
+                        onValueChange={(value) => setExportSettings({...exportSettings, format: value})}
+                      >
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="txt">📄 نص عادي (TXT)</SelectItem>
+                          <SelectItem value="pdf">📕 PDF</SelectItem>
+                          <SelectItem value="docx">📘 مستند Word (DOCX)</SelectItem>
+                          <SelectItem value="srt">🎬 ترجمة SRT</SelectItem>
+                          <SelectItem value="vtt">🌐 ترجمة VTT</SelectItem>
+                          <SelectItem value="json">⚙️ بيانات JSON</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="export-timestamps"
+                          checked={exportSettings.includeTimestamps}
+                          onCheckedChange={(checked) =>
+                            setExportSettings({
+                              ...exportSettings,
+                              includeTimestamps: checked as boolean
+                            })
+                          }
+                        />
+                        <Label htmlFor="export-timestamps">تضمين الأوقات في التصدير</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="export-speakers"
+                          checked={exportSettings.includeSpeakers}
+                          onCheckedChange={(checked) =>
+                            setExportSettings({
+                              ...exportSettings,
+                              includeSpeakers: checked as boolean
+                            })
+                          }
+                        />
+                        <Label htmlFor="export-speakers">تضمين معلومات المتحدثين</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="export-confidence"
+                          checked={exportSettings.includeConfidence}
+                          onCheckedChange={(checked) =>
+                            setExportSettings({
+                              ...exportSettings,
+                              includeConfidence: checked as boolean
+                            })
+                          }
+                        />
+                        <Label htmlFor="export-confidence">تضمين مستوى الثقة</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="auto-save"
+                          checked={userPreferences.autoSave}
+                          onCheckedChange={(checked) =>
+                            setUserPreferences({
+                              ...userPreferences,
+                              autoSave: checked as boolean
+                            })
+                          }
+                        />
+                        <Label htmlFor="auto-save">الحفظ التلقائي</Label>
+                      </div>
+                    </div>
+                  </div>
+                </TabsContent>
+              </Tabs>
+
+              <div className="flex justify-between items-center pt-6 border-t">
+                <div className="flex gap-2">
+                  <Button 
+                    variant="outline" 
+                    onClick={() => {
+                      setShowVocabularyModal(true);
+                      setShowSettingsModal(false);
+                    }}
+                  >
+                    <BookOpen className="h-4 w-4 mr-1" />
+                    إدارة المفردات
+                  </Button>
+                </div>
+                <div className="flex gap-2">
+                  <Button variant="outline" onClick={() => setShowSettingsModal(false)}>
+                    إلغاء
+                  </Button>
+                  <Button onClick={() => {
+                    onSaveSettings();
+                    setShowSettingsModal(false);
+                  }}>
+                    💾 حفظ الإعدادات
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Conversion History Modal */}
+      {showHistory && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <Card className="max-w-6xl w-full max-h-[85vh] overflow-y-auto">
+            <CardHeader>
+              <CardTitle className="flex items-center justify-between">
+                <span className="flex items-center gap-2">
+                  <History className="h-5 w-5" />
+                  سجل التحويلات ({conversionHistory.length})
+                </span>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => setShowHistory(false)}
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {/* Filter Buttons */}
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { key: 'all', label: 'الكل', icon: Eye },
+                  { key: 'completed', label: 'مكتمل', icon: CheckCircle },
+                  { key: 'processing', label: 'قيد المعالجة', icon: Clock },
+                  { key: 'error', label: 'خطأ', icon: AlertCircle }
+                ].map(({ key, label, icon: Icon }) => (
+                  <Button
+                    key={key}
+                    variant={historyFilter === key ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setHistoryFilter(key as any)}
+                    className="flex items-center gap-2"
+                  >
+                    <Icon className="h-3 w-3" />
+                    {label}
+                    <Badge variant="secondary" className="ml-1">
+                      {key === 'all' ? conversionHistory.length : 
+                       conversionHistory.filter(item => item.status === key).length}
+                    </Badge>
+                  </Button>
+                ))}
+              </div>
+
+              {/* History List */}
+              <div className="space-y-3 max-h-[400px] overflow-y-auto">
+                {filteredHistory.length === 0 ? (
+                  <div className="text-center py-8 text-gray-500">
+                    <History className="h-12 w-12 mx-auto mb-3 opacity-50" />
+                    <p>لا توجد عمليات تحويل {historyFilter !== 'all' ? `بحالة "${historyFilter}"` : ''}</p>
+                  </div>
+                ) : (
+                  filteredHistory.map((item) => {
+                    const statusDisplay = getStatusDisplay(item.status);
+                    const StatusIcon = statusDisplay.icon;
+                    
+                    return (
+                      <Card key={item.id} className={`p-4 ${statusDisplay.bg} border-l-4 border-l-current`}>
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 mb-2">
+                              <StatusIcon className={`h-4 w-4 ${statusDisplay.color}`} />
+                              <span className="font-medium">{item.fileName}</span>
+                              <Badge variant="outline" className="text-xs">
+                                {item.fileType}
+                              </Badge>
+                              <Badge variant="outline" className="text-xs">
+                                {(item.fileSize / 1024 / 1024).toFixed(1)} MB
+                              </Badge>
+                            </div>
+                            <div className="text-sm text-gray-600 grid grid-cols-2 gap-4">
+                              <div>اللغة: {item.language}</div>
+                              <div>الثقة: {item.confidence}%</div>
+                              <div>طول النص: {item.textLength} حرف</div>
+                              <div>التاريخ: {new Date(item.timestamp).toLocaleString('ar-SA')}</div>
+                            </div>
+                          </div>
+                          <div className="flex gap-2">
+                            {item.status === 'completed' && (
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => onRestoreFromHistory(item)}
+                                title="استعادة هذا النص"
+                              >
+                                <Download className="h-3 w-3" />
+                              </Button>
+                            )}
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => onDeleteHistoryItem(item.id)}
+                              className="text-red-600 hover:bg-red-50"
+                              title="حذف من السجل"
+                            >
+                              <Trash2 className="h-3 w-3" />
+                            </Button>
+                          </div>
+                        </div>
+                      </Card>
+                    );
+                  })
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Share Modal */}
+      {showShareModal && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <Card className="max-w-md w-full">
+            <CardHeader>
+              <CardTitle className="flex items-center justify-between">
+                <span className="flex items-center gap-2">
+                  <Share2 className="h-5 w-5" />
+                  مشاركة النص
+                </span>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => setShowShareModal(false)}
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-3">
+                <Button
+                  className="w-full justify-start"
+                  variant="outline"
+                  onClick={() => onShareText('copy')}
+                >
+                  <Copy className="h-4 w-4 mr-2" />
+                  نسخ النص إلى الحافظة
+                </Button>
+                <Button
+                  className="w-full justify-start"
+                  variant="outline"
+                  onClick={() => onShareText('email')}
+                >
+                  <Share2 className="h-4 w-4 mr-2" />
+                  مشاركة عبر البريد الإلكتروني
+                </Button>
+                <Button
+                  className="w-full justify-start"
+                  variant="outline"
+                  onClick={() => onShareText('native')}
+                >
+                  <Share2 className="h-4 w-4 mr-2" />
+                  مشاركة عبر التطبيقات
+                </Button>
+              </div>
+              
+              <div className="pt-4 border-t">
+                <Label className="text-sm font-medium">تصدير كملف:</Label>
+                <div className="grid grid-cols-2 gap-2 mt-2">
+                  {[
+                    { format: 'txt', label: 'TXT', icon: '📄' },
+                    { format: 'pdf', label: 'PDF', icon: '📕' },
+                    { format: 'srt', label: 'SRT', icon: '🎬' },
+                    { format: 'docx', label: 'DOCX', icon: '📘' }
+                  ].map(({ format, label, icon }) => (
+                    <Button
+                      key={format}
+                      size="sm"
+                      variant="outline"
+                      onClick={() => onExportText(format)}
+                      className="flex items-center gap-1"
+                    >
+                      <span>{icon}</span>
+                      {label}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default SpeechToTextModals;
