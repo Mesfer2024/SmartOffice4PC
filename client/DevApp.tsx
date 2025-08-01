@@ -51,7 +51,7 @@ import RegulationsAssistant from "./pages/RegulationsAssistant";
 import TechSupportAssistant from "./pages/TechSupportAssistant";
 import StrategicPlanningAssistant from "./pages/StrategicPlanningAssistant";
 import MyStatistics from "./pages/MyStatistics";
-import Settings from "./pages/Settings";
+import SettingsUpdated from "./pages/SettingsUpdated";
 import TranslationRequirementsReport from "./pages/TranslationRequirementsReport";
 import NotFound from "./pages/NotFound";
 
