@@ -1099,6 +1099,76 @@ export default function GrammarCheck() {
                           </div>
                         </CardContent>
                       </Card>
+
+                      {/* قائمة الأخطاء للمستندات */}
+                      {errors.length > 0 && (
+                        <div className="mt-6">
+                          <Card className="bg-gradient-to-br from-red-50 to-pink-50 border-2 border-red-200">
+                            <CardContent className="p-6">
+                              <div className="space-y-4">
+                                <div className="flex items-center gap-3">
+                                  <AlertCircle className="h-6 w-6 text-red-600" />
+                                  <Label className="text-lg font-semibold text-red-800">الأخطاء المكتشفة</Label>
+                                  <Badge variant="destructive" className="ml-auto">
+                                    {errors.filter(e => !e.isIgnored).length} خطأ
+                                  </Badge>
+                                </div>
+
+                                <div className="space-y-3 max-h-64 overflow-y-auto">
+                                  {errors.map((error) => (
+                                    <div
+                                      key={error.id}
+                                      className={`p-4 bg-white rounded-lg border-l-4 shadow-sm ${
+                                        error.isAccepted ? 'border-green-400 bg-green-50' :
+                                        error.isIgnored ? 'border-gray-400 bg-gray-50' :
+                                        'border-red-400'
+                                      }`}
+                                    >
+                                      <div className="flex items-start justify-between">
+                                        <div className="flex-1">
+                                          <div className="flex items-center gap-2 mb-2">
+                                            <Badge variant="outline" className={
+                                              errorTypes.find(t => t.id === error.type)?.color || 'text-gray-600 bg-gray-50'
+                                            }>
+                                              {errorTypes.find(t => t.id === error.type)?.name}
+                                            </Badge>
+                                          </div>
+                                          <p className="text-sm text-gray-700 mb-2">{error.message}</p>
+                                          {error.suggestion && (
+                                            <p className="text-sm text-green-600">
+                                              <strong>الاقتراح:</strong> {error.suggestion}
+                                            </p>
+                                          )}
+                                        </div>
+                                        <div className="flex gap-2 ml-3">
+                                          <Button
+                                            size="sm"
+                                            variant="ghost"
+                                            className={`text-green-600 hover:bg-green-50 ${error.isAccepted ? 'bg-green-100' : ''}`}
+                                            onClick={() => acceptError(error.id)}
+                                            disabled={error.isAccepted}
+                                          >
+                                            <CheckCircle className="h-3 w-3" />
+                                          </Button>
+                                          <Button
+                                            size="sm"
+                                            variant="ghost"
+                                            className={`text-red-600 hover:bg-red-50 ${error.isIgnored ? 'bg-red-100' : ''}`}
+                                            onClick={() => rejectError(error.id)}
+                                            disabled={error.isIgnored}
+                                          >
+                                            <X className="h-3 w-3" />
+                                          </Button>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      )}
                     </div>
                   )}
 
