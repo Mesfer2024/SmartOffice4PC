@@ -389,7 +389,7 @@ export default function SpeechToText() {
 
   // قوائم البيانات
   const languages = [
-    { value: "auto", label: "الكشف التلقائي للغة", flag: "🌐", code: "auto", category: "auto" },
+    { value: "auto", label: "الكشف التلقائي للغة", flag: "����", code: "auto", category: "auto" },
 
     // اللغا�� العربية الأكثر استخداماً
     { value: "ar", label: "العربية (فصحى)", flag: "🇸🇦", code: "ar-SA", category: "arabic" },
@@ -434,7 +434,7 @@ export default function SpeechToText() {
     { value: "ar-SA-eastern", label: "السعودية (الشرقية)" },
     { value: "ar-EG", label: "المصرية" },
     { value: "ar-AE", label: "الإماراتية" },
-    { value: "ar-KW", label: "الكويتية" },
+    { value: "ar-KW", label: "الكو��تية" },
     { value: "ar-QA", label: "القطرية" },
     { value: "ar-BH", label: "البحرينية" },
     { value: "ar-OM", label: "العمانية" },
@@ -1318,7 +1318,7 @@ export default function SpeechToText() {
               <button class="print-button" onclick="window.close()">إغلاق</button>
               <p><strong>نصائح للطباعة:</strong></p>
               <ul>
-                <li>تأكد من تعيين الطابعة على "وضع الجودة العالية"</li>
+                <li>تأكد من ت��يين الطابعة على "وضع الجودة العالية"</li>
                 <li>اختر حجم الورق A4</li>
                 <li>تأكد من وجود حبر كافي في الطابعة</li>
               </ul>
@@ -1833,7 +1833,7 @@ export default function SpeechToText() {
             title="الخروج من الخدمة"
           >
             <X className="h-4 w-4 mr-1" />
-            خروج
+            خ��وج
           </Button>
         </div>
       </div>
@@ -2038,7 +2038,7 @@ export default function SpeechToText() {
                 variant="outline"
                 size="sm"
                 className="bg-white border-blue-300 text-blue-700 hover:bg-blue-50 flex items-center gap-2"
-                title="الإرشادات وشروط الاستخدام"
+                title="الإرشادات وش��وط الاستخدام"
                 aria-label="فتح الإرشادات"
               >
                 <HelpCircle className="h-4 w-4" />
@@ -2547,7 +2547,7 @@ export default function SpeechToText() {
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
-                      تجنب الضوضاء والأصوات الخلفية
+                      تجنب الضوضاء والأصوات ال��لفية
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
@@ -2586,6 +2586,33 @@ export default function SpeechToText() {
           </Card>
         </div>
       )}
+
+      {/* Enhanced Modals */}
+      <SpeechToTextModals
+        showSettingsModal={showAdvancedSettingsModal}
+        setShowSettingsModal={setShowAdvancedSettingsModal}
+        transcriptionSettings={transcriptionSettings}
+        setTranscriptionSettings={setTranscriptionSettings}
+        userPreferences={userPreferences}
+        setUserPreferences={setUserPreferences}
+        exportSettings={exportSettings}
+        setExportSettings={setExportSettings}
+        showVocabularyModal={showVocabularyModal}
+        setShowVocabularyModal={setShowVocabularyModal}
+        showShareModal={showShareModal}
+        setShowShareModal={setShowShareModal}
+        showHistory={showHistory}
+        setShowHistory={setShowHistory}
+        conversionHistory={conversionHistory}
+        historyFilter={historyFilter}
+        setHistoryFilter={setHistoryFilter}
+        currentText={editableText || convertedText || ''}
+        onSaveSettings={saveUserPreferences}
+        onExportText={enhancedExportTranscription}
+        onShareText={shareText}
+        onDeleteHistoryItem={deleteHistoryItem}
+        onRestoreFromHistory={restoreFromHistory}
+      />
     </div>
   );
 }
