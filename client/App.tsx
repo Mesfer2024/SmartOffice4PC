@@ -149,7 +149,7 @@ const AppContent = () => {
             <Route path="/digital-assistant/regulations" element={<RegulationsAssistant />} />
             <Route path="/digital-assistant/tech-support" element={<TechSupportAssistant />} />
             <Route path="/digital-assistant/strategic-planning" element={<StrategicPlanningAssistant />} />
-            <Route path="/requirements-report" element={<RequirementsReport />} />
+            <Route path="/requirements-report" element={<RequirementsReportSimple />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
           <ChatBot />
