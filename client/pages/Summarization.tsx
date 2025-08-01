@@ -88,7 +88,7 @@ export default function Summarization() {
   // دالة تلخيص النصوص
   const handleSummarize = useCallback(async () => {
     if (!sourceText.trim()) {
-      alert("يرجى إدخال النص المراد تلخيصه");
+      alert("يرجى إدخال النص المراد ��لخيصه");
       return;
     }
     
@@ -160,7 +160,7 @@ export default function Summarization() {
       
       // التحقق من حجم الملف (100 جيجابايت)
       if (file.size > 100 * 1024 * 1024 * 1024) {
-        setUploadError("حجم الملف كبير جداً. الحد الأقصى 100 جيجابايت");
+        setUploadError("حجم الملف ��بير جداً. الحد الأقصى 100 جيجابايت");
         return;
       }
       
@@ -213,14 +213,17 @@ export default function Summarization() {
           
           try {
             const response = JSON.parse(xhr.responseText);
-            if (response.success) {
+            console.log("Document summarization response received:", response);
+
+            if (response.summary) {
+              console.log("Summary result:", response.summary.substring(0, 100) + "...");
               setSummaryResult(response.summary);
               setEditableSummary(response.summary);
               setUploadStatus('completed');
 
               alert("تم تلخيص المستند بنجاح! يمكنك مراجعة النتيجة أدناه.");
             } else {
-              throw new Error(response.error || 'فشل في المعالجة');
+              throw new Error(response.error || 'لم يتم العثور على تلخيص في الاستجابة');
             }
           } catch (error) {
             reject(error);
@@ -463,7 +466,7 @@ export default function Summarization() {
               <div
                 onClick={() => setShowSettingsModal(true)}
                 className="bg-white border border-blue-300 rounded-lg px-3 py-2 shadow-sm flex items-center gap-2 hover:bg-blue-50 cursor-pointer transition-colors"
-                title="الإعدادات"
+                title="ال��عدادات"
               >
                 <Settings className="h-4 w-4 text-blue-500" />
                 <span className="text-blue-700 text-xs">الإعدادات</span>
@@ -976,7 +979,7 @@ export default function Summarization() {
                       <div className="space-y-4">
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">استخدم نصوص واضحة ومنظمة</span>
+                          <span className="text-sm text-gray-700">استخدم نصوص ��اضحة ومنظمة</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
