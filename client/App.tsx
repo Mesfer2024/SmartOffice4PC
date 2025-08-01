@@ -49,6 +49,7 @@ import CybersecurityAssistant from "./pages/CybersecurityAssistant";
 import RegulationsAssistant from "./pages/RegulationsAssistant";
 import TechSupportAssistant from "./pages/TechSupportAssistant";
 import StrategicPlanningAssistant from "./pages/StrategicPlanningAssistant";
+import RequirementsReport from "./pages/RequirementsReport";
 import MyStatistics from "./pages/MyStatistics";
 import NotFound from "./pages/NotFound";
 import Settings from "./pages/Settings";
