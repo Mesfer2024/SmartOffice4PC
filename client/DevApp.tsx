@@ -44,7 +44,7 @@ import SecurityPrivacy from "./pages/SecurityPrivacy";
 import InterfaceCustomization from "./pages/InterfaceCustomization";
 import FAQ from "./pages/FAQ";
 import UserGuide from "./pages/UserGuide";
-import DigitalAssistant from "./pages/DigitalAssistant";
+import ModernDigitalAssistant from "./pages/ModernDigitalAssistant";
 import HRAssistant from "./pages/HRAssistant";
 import CybersecurityAssistant from "./pages/CybersecurityAssistant";
 import RegulationsAssistant from "./pages/RegulationsAssistant";
