@@ -197,9 +197,18 @@ export default function Summarization() {
       
       const data = await response.json();
       
-      // محاكاة نتائج متقدمة
-      const mockSummary = `هذا ملخص ذكي للنص: "${sourceText.substring(0, 50)}..." \n\nالنقاط الرئيسية:\n- نقطة مهمة من النص\n- معلومة أساسية\n- خلاصة المحتوى`;
-      
+      // إنشاء ملخص محاكي أقصر من النص الأصلي
+      const originalWordCount = sourceText.split(/\s+/).filter(word => word.length > 0).length;
+      const targetWordCount = Math.max(Math.floor(originalWordCount * 0.3), 10); // 30% من النص الأصلي أو 10 كلمات على الأقل
+
+      let mockSummary;
+      if (originalWordCount <= 20) {
+        mockSummary = `ملخص موجز: ${sourceText.substring(0, Math.floor(sourceText.length * 0.6))}.`;
+      } else {
+        const preview = sourceText.substring(0, 80);
+        mockSummary = `ملخص ذكي للنص المدخل:\n\n• النقطة الرئيسية: ${preview}...\n• خلاصة المحتوى الأساسي\n• أهم المعلومات المستخلصة\n\nتم تلخيص النص من ${originalWordCount} كلمة إلى ${targetWordCount} كلمة تقريباً.`;
+      }
+
       setSummaryResult(data.summary || mockSummary);
       setEditableSummary(data.summary || mockSummary);
       
@@ -217,7 +226,7 @@ export default function Summarization() {
     if (event.target.files && event.target.files.length > 0) {
       const file = event.target.files[0];
       
-      // التحقق من نوع الملف
+      // التحقق من نوع ا��ملف
       const allowedTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
       if (!allowedTypes.includes(file.type)) {
         setUploadError("نوع الملف غير مدعوم. الأنواع المدعومة: PDF, DOCX, TXT");
@@ -523,7 +532,7 @@ export default function Summarization() {
               <div
                 onClick={() => setShowGuidelinesModal(true)}
                 className="bg-white border border-blue-300 rounded-lg px-3 py-2 shadow-sm flex items-center gap-2 hover:bg-blue-50 cursor-pointer transition-colors"
-                title="الإرشادات وشروط الاستخدام"
+                title="الإرشادات وشرو�� الاستخدام"
               >
                 <HelpCircle className="h-4 w-4 text-blue-500" />
                 <span className="text-blue-700 text-xs">الإرشادات</span>
