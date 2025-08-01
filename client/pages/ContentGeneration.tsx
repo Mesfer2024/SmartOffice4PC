@@ -44,7 +44,7 @@ const writingTones = [
   { id: 'technical', name: 'تقني', description: 'أسلوب علمي ودقيق' }
 ];
 
-// إعدادات إنتاج المحتوى
+// إعدادات إن��اج المحتوى
 interface GenerationSettings {
   contentType: string;
   contentLength: string;
@@ -339,7 +339,7 @@ export default function ContentGeneration() {
       
       const data = await response.json();
       
-      // إنشاء محتوى محاكي متطور
+      // إنشاء محتو�� محاكي متطور
       const contentTypeInfo = contentTypes.find(t => t.id === generationSettings.contentType);
       const lengthInfo = contentLengths.find(l => l.id === generationSettings.contentLength);
       const originalWordCount = promptText.split(/\s+/).filter(word => word.length > 0).length;
@@ -384,7 +384,7 @@ ${generationSettings.includeIntro ? `مقدمة:
 
 ${generationSettings.includeConclusion ? `
 الخاتمة:
-في الختام، نؤكد على جودة هذا المحتوى وملاءمته للغرض المطلوب.` : ''}
+في الختام، ��ؤكد على جودة هذا المحتوى وملاءمته للغرض المطلوب.` : ''}
 
 ---
 تم إنتاج هذا المحتوى بطول ${targetWordCount} كلمة تقريباً باللغة ${generationSettings.language === 'ar' ? 'العربية' : 'الإنجليزية'}.`;
@@ -614,7 +614,7 @@ ${generationSettings.includeConclusion ? `
                   <div className="flex items-center justify-between">
                     <CardTitle className="flex items-center gap-3">
                       <PenTool className="h-6 w-6 text-purple-600" />
-                      <span>إنتاج المحتوى الإبداعي</span>
+                      <span>إنتاج المحتوى الذكي</span>
                     </CardTitle>
                   </div>
                 </CardHeader>
@@ -919,7 +919,7 @@ ${generationSettings.includeConclusion ? `
                               className="w-full bg-gradient-to-r from-orange-500 to-pink-600 hover:from-orange-600 hover:to-pink-700 text-white font-semibold"
                             >
                               <PenTool className="h-5 w-5 ml-2" />
-                              أنتج محتوى من المستند
+                              أنتج محتوى من المس��ند
                             </Button>
 
                             {/* أزرار إضافية */}
