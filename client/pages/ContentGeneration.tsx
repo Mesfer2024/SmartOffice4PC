@@ -22,7 +22,7 @@ const contentTypes = [
   { id: 'article', name: 'مقال شامل', description: 'مقال تفصيلي ومتكامل' },
   { id: 'email', name: 'بريد إلكتروني', description: 'رسالة إلكترونية احترافية' },
   { id: 'social', name: 'منشور اجتماعي', description: 'محتوى لوسائل التواصل' },
-  { id: 'report', name: 'تقرير تحليلي', description: 'تق��ير مفصل ومنظم' },
+  { id: 'report', name: 'تقرير تحليلي', description: 'تقرير مفصل ومنظم' },
   { id: 'story', name: 'قصة إبداعية', description: 'محتوى إبداعي وجذاب' },
   { id: 'presentation', name: 'عرض تقديمي', description: 'محتوى للعروض التقديمية' }
 ];
@@ -35,7 +35,7 @@ const contentLengths = [
   { id: 'extensive', name: 'مفصل', description: '1000+ كلمة', words: 1200 }
 ];
 
-// نبرات الكتابة
+// نب��ات الكتابة
 const writingTones = [
   { id: 'formal', name: 'رسمي', description: 'أسلوب احترافي ومنظم' },
   { id: 'casual', name: 'ودود', description: 'أسلوب بسيط ومألوف' },
@@ -404,7 +404,7 @@ ${generationSettings.includeConclusion ? `
       setEditableContent(finalContent);
 
       // التأكد من تطبيق الإعدادات على النتائج
-      console.log('إعدادات الإنتاج المطبقة:', generationSettings);
+      console.log('إعدادات الإنتاج المطب��ة:', generationSettings);
       console.log('المحتوى المنتج:', finalContent.substring(0, 100) + '...');
       
     } catch (error: any) {
@@ -855,6 +855,43 @@ ${generationSettings.includeConclusion ? `
                           >
                             تقرير تحليلي
                           </Button>
+                          <Button
+                            size="sm"
+                            variant="solid"
+                            onClick={() => {
+                              setPromptText("اكتب مقال شامل حول فوائد الذكاء الاصطناعي في التعليم");
+                              // محاكاة نتيجة فورية للتطوير
+                              setTimeout(() => {
+                                const demoContent = `# فوائد الذكاء الاصطناعي في التعليم
+
+## مقدمة
+يشهد قطاع التعليم تطوراً مذهلاً بفضل تقنيات الذكاء الاصطناعي المتقدمة، حيث تساهم هذه التقنيات في تحسين جودة التعليم وجعله أكثر تفاعلاً وفعالية.
+
+## الفوائد الرئيسية
+
+### 1. التعلم المخصص
+يمكن للذكاء الاصطناعي تحليل أداء الطلاب وتقديم محتوى تعليمي مخصص يناسب احتياجات كل طالب على حدة.
+
+### 2. التقييم الذكي
+تساعد أنظمة التقييم الذكية في تقديم تغذية راجعة فورية ودقيقة للطلاب والمعلمين.
+
+### 3. المساعدة التلقائية
+توفر أنظمة المساعدة الذكية دعماً على مدار الساعة للإجابة على استفسارات الطلاب.
+
+## الخاتمة
+يعد الذكاء الاصطناعي ثورة حقيقية في التعليم، ومن المتوقع أن تزداد فوائده في المستقبل القريب.
+
+---
+تم إنتاج هذا المحتوى باستخدام تقنيات الذكاء الاصطناعي المتطورة.
+العدد المقدر للكلمات: ${lengthInfo?.words || 450} كلمة`;
+                                setGeneratedContent(demoContent);
+                                setEditableContent(demoContent);
+                              }, 500);
+                            }}
+                            className="text-xs bg-purple-600 text-white hover:bg-purple-700"
+                          >
+                            ⚡ توليد سريع
+                          </Button>
                         </div>
                       </div>
                     )}
@@ -1287,7 +1324,7 @@ ${generationSettings.includeConclusion ? `
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">حدد نوع المحتوى المناس��</span>
+                          <span className="text-sm text-gray-700">حدد نوع المحتوى المناسب</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
