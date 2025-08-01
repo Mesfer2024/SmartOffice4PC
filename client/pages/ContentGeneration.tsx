@@ -356,7 +356,7 @@ export default function ContentGeneration() {
 تناول هذا الموضوع من خلال النقاط التالية:
 
 • النقطة الأولى: تحليل شامل للموضوع المطروح
-• النقطة الثانية: استعراض الجوانب المختلفة والمتنوعة
+• النقطة الثانية: استعراض الجوانب المختلف�� والمتنوعة
 • النقطة الثالثة: تقديم رؤى عملية وقابلة للتطبيق
 
 ## التفاصيل المهمة
@@ -378,13 +378,13 @@ ${generationSettings.includeIntro ? `مقدمة:
 هذا نص متميز تم إنشاؤه باستخدام تقنيات الذكاء الاصطناعي المتقدمة. يتميز بـ:
 
 ✓ جودة عالية في التعبير
-✓ مراعاة النبرة ${writingTones.find(t => t.id === generationSettings.writingTone)?.name}
+✓ مراعاة الن��رة ${writingTones.find(t => t.id === generationSettings.writingTone)?.name}
 ✓ طول مناسب (${lengthInfo?.description})
 ✓ محتوى منظم ومترابط
 
 ${generationSettings.includeConclusion ? `
-الخاتم��:
-في الختام، نؤكد على جودة هذا المحتوى وملاءمته للغرض المطلوب.` : ''}
+الخاتمة:
+ف�� الختام، نؤكد على جودة هذا المحتوى وملاءمته للغرض المطلوب.` : ''}
 
 ---
 تم إنتاج هذا المحتوى بطول ${targetWordCount} كلمة تقريباً باللغة ${generationSettings.language === 'ar' ? 'العربية' : 'الإنجليزية'}.`;
@@ -419,9 +419,9 @@ ${generationSettings.includeConclusion ? `
         return;
       }
       
-      // التحقق من حجم الملف (100 جيجابايت)
-      if (file.size > 100 * 1024 * 1024 * 1024) {
-        setUploadError("حجم الملف كبير جداً. الحد الأقصى 100 جيجابايت");
+      // التحقق من حجم الملف (100 ميجابايت)
+      if (file.size > 100 * 1024 * 1024) {
+        setUploadError("حجم الملف كبير جداً. الحد الأقصى 100 ميجابايت");
         return;
       }
       
@@ -646,7 +646,7 @@ ${generationSettings.includeConclusion ? `
 
                   {/* مناطق النص */}
                   <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
-                    {/* النص المص��ر */}
+                    {/* النص المصدر */}
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
                         <div className="p-2 bg-purple-100 rounded-lg">
@@ -1097,7 +1097,7 @@ ${generationSettings.includeConclusion ? `
                     </div>
                     <div>
                       <h2 className="text-2xl font-bold">إرشادات استخدام خدمة إنتاج المحتوى</h2>
-                      <p className="text-pink-100 mt-1">دليل شامل للاستخدام الأمثل لخدمة إنتاج المحتوى</p>
+                      <p className="text-pink-100 mt-1">دلي�� شامل للاستخدام الأمثل لخدمة إنتاج المحتوى</p>
                     </div>
                   </div>
                   <button
@@ -1191,7 +1191,7 @@ ${generationSettings.includeConclusion ? `
                     <CheckCircle className="h-5 w-5 text-green-600" />
                     <span className="font-semibold text-gray-800">بقراءة هذه الإر��ادات، أنت تؤكد فهمك لشروط الاستخدام</span>
                   </div>
-                  <p className="text-sm text-gray-600">استخدم الخدمة بإبداع ��مسؤولية</p>
+                  <p className="text-sm text-gray-600">استخدم الخدمة بإبداع ومسؤولي��</p>
                 </div>
               </div>
             </div>
