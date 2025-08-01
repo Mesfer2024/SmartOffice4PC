@@ -381,7 +381,7 @@ export default function GrammarCheck() {
       
       // التحقق من حجم الملف
       if (file.size > 50 * 1024 * 1024) {
-        setUploadError("حجم الملف كبير جداً. الحد الأقصى 50 ميجابايت");
+        setUploadError("ح��م الملف كبير جداً. الحد الأقصى 50 ميجابايت");
         return;
       }
       
@@ -452,13 +452,13 @@ export default function GrammarCheck() {
           
           resolve();
         } else {
-          let errorMsg = `فشل في الم��الجة (${xhr.status})`;
+          let errorMsg = `فشل في المعالجة (${xhr.status})`;
           if (xhr.status === 401) {
             errorMsg = 'انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.';
           } else if (xhr.status === 413) {
             errorMsg = 'حجم الملف كبير جداً. يرجى استخدام ملف أصغر.';
           } else if (xhr.status === 500) {
-            errorMsg = 'خطأ في الخادم. يرجى المحاولة لاحقاً.';
+            errorMsg = 'خط�� في الخادم. يرجى المحاولة لاحقاً.';
           }
           reject(new Error(errorMsg));
         }
@@ -562,7 +562,7 @@ export default function GrammarCheck() {
                     تدقيق النصوص
                   </div>
                   <div className="text-sm opacity-80">
-                    تدقيق مباشر وسريع
+                    تدقيق مباشر ��سريع
                   </div>
                 </div>
               </TabsTrigger>
@@ -798,10 +798,22 @@ export default function GrammarCheck() {
                                 )}
                               </div>
                               <div className="flex gap-2">
-                                <Button size="sm" variant="ghost" className="text-green-600">
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  className={`text-green-600 hover:bg-green-50 ${error.isAccepted ? 'bg-green-100' : ''}`}
+                                  onClick={() => acceptError(error.id)}
+                                  disabled={error.isAccepted}
+                                >
                                   <CheckCircle className="h-3 w-3" />
                                 </Button>
-                                <Button size="sm" variant="ghost" className="text-red-600">
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  className={`text-red-600 hover:bg-red-50 ${error.isIgnored ? 'bg-red-100' : ''}`}
+                                  onClick={() => rejectError(error.id)}
+                                  disabled={error.isIgnored}
+                                >
                                   <X className="h-3 w-3" />
                                 </Button>
                               </div>
@@ -816,7 +828,7 @@ export default function GrammarCheck() {
             </div>
           </TabsContent>
 
-          {/* تبويب تدقيق المستندات */}
+          {/* تبويب تدقيق المستند��ت */}
           <TabsContent value="document-checking" className="space-y-6">
             <div className="grid grid-cols-1 gap-6">
               <Card className="overflow-hidden shadow-xl border-0 backdrop-blur-lg glass-card">
@@ -1139,7 +1151,7 @@ export default function GrammarCheck() {
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Settings className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">تدقيق أكاديم�� وتجاري وإبداعي</span>
+                          <span className="text-sm text-gray-700">تدقيق أكاديمي وتجاري وإبداعي</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Languages className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
@@ -1246,7 +1258,7 @@ export default function GrammarCheck() {
                         <div className="p-2 bg-gradient-to-r from-yellow-500 to-orange-600 rounded-xl shadow-lg">
                           <Settings className="h-6 w-6 text-white" />
                         </div>
-                        <h3 className="text-xl font-bold text-gray-800">خيارات الت��قيق</h3>
+                        <h3 className="text-xl font-bold text-gray-800">خيارات التدقيق</h3>
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1262,7 +1274,7 @@ export default function GrammarCheck() {
                             />
                             <Label htmlFor="checkSpelling" className="text-base font-medium cursor-pointer flex-1 flex items-center gap-2">
                               <AlertCircle className="h-4 w-4 text-green-600" />
-                              تدقيق الإملاء
+                              تدقيق ا��إملاء
                             </Label>
                           </div>
 
