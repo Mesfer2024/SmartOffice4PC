@@ -120,6 +120,34 @@ export default function Summarization() {
     }
   };
 
+  // دالة مسح النص والتلخيص في تبويب النصوص
+  const clearTextTab = () => {
+    setSourceText('');
+    setSummaryResult('');
+    setEditableSummary('');
+    setIsEditMode(false);
+    setProcessingProgress(0);
+  };
+
+  // دالة مسح كل شيء في تبويب المستندات
+  const clearDocumentTab = () => {
+    setUploadedFile(null);
+    setUploadStatus('ready');
+    setUploadProgress(0);
+    setUploadError('');
+    setSummaryResult('');
+    setEditableSummary('');
+    setIsEditMode(false);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+    // إلغاء الرفع الجاري إن وجد
+    if (uploadXhrRef.current) {
+      uploadXhrRef.current.abort();
+      uploadXhrRef.current = null;
+    }
+  };
+
   // دالة تلخيص النصوص
   const handleSummarize = useCallback(async () => {
     if (!sourceText.trim()) {
@@ -1110,7 +1138,7 @@ export default function Summarization() {
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Eye className="h-4 w-4 text-yellow-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">راجع النتائج قبل الاستخدام النهائي</span>
+                          <span className="text-sm text-gray-700">راجع النتا��ج قبل الاستخدام النهائي</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Edit3 className="h-4 w-4 text-yellow-600 mt-0.5 flex-shrink-0" />
@@ -1134,7 +1162,7 @@ export default function Summarization() {
           </div>
         )}
 
-        {/* مود��ل الإعدادات */}
+        {/* مود��ل الإعداد��ت */}
         {showSettingsModal && (
           <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
@@ -1283,7 +1311,7 @@ export default function Summarization() {
                         <div className="p-2 bg-gradient-to-r from-yellow-500 to-orange-600 rounded-xl shadow-lg">
                           <Settings className="h-6 w-6 text-white" />
                         </div>
-                        <h3 className="text-xl font-bold text-gray-800">الخيارات المتقدمة</h3>
+                        <h3 className="text-xl font-bold text-gray-800">ال��يارات المتقدمة</h3>
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
