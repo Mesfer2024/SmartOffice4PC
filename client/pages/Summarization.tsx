@@ -237,12 +237,9 @@ export default function Summarization() {
       });
       
       xhr.open('POST', '/api/summarize-document');
-      
-      const token = localStorage.getItem('authToken');
-      if (token) {
-        xhr.setRequestHeader('Authorization', `Bearer ${token}`);
-      }
-      
+      xhr.withCredentials = true; // إرسال cookies للمصادقة
+      xhr.timeout = 300000; // 5 دقائق timeout
+
       xhr.send(formData);
     });
   };
