@@ -61,7 +61,12 @@ import {
   Calendar,
   Globe,
   MessageSquare,
+  Edit3,
+  Save,
+  Printer,
+  FileDown,
 } from "lucide-react";
+import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
 
 interface ClassificationResult {
   id: string;
@@ -353,6 +358,8 @@ export default function SmartClassification() {
                 <Settings className="h-4 w-4 text-blue-500" />
                 <span className="text-blue-700 text-xs">الإعدادات</span>
               </div>
+
+              <InlineFavoriteButton />
             </div>
           </div>
 
@@ -371,7 +378,7 @@ export default function SmartClassification() {
                         onChange={(e) => setInputText(e.target.value)}
                         rows={8}
                         className="resize-y pr-20 rtl:pl-20 rtl:pr-4 text-lg"
-                        placeholder="اكتب أو الصق النص هنا للحصول على تصنيف ذكي..."
+                        placeholder="اكتب أو الصق النص هنا للح��ول على تصنيف ذكي..."
                         dir="auto"
                       />
                       <div className="absolute top-3 left-3 rtl:right-3 rtl:left-auto flex flex-col gap-2">
@@ -387,6 +394,19 @@ export default function SmartClassification() {
                           title="لصق نص"
                         >
                           <Clipboard className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => {
+                            if (inputText.trim()) {
+                              navigator.clipboard.writeText(inputText);
+                            }
+                          }}
+                          className="h-8 w-8 p-0 hover:bg-green-100 text-green-600"
+                          title="نسخ النص"
+                        >
+                          <Copy className="h-4 w-4" />
                         </Button>
                         <Button
                           size="sm"
@@ -566,12 +586,98 @@ export default function SmartClassification() {
                             onClick={() => copyToClipboard(JSON.stringify(result, null, 2))}
                             variant="outline"
                             size="sm"
+                            className="border-2 border-blue-300 hover:bg-blue-50 text-blue-700"
                           >
                             <Copy className="h-4 w-4 ml-2" />
                             نسخ النتيجة
                           </Button>
-                          <Button variant="outline" size="sm">
-                            <Download className="h-4 w-4 ml-2" />
+                          <Button
+                            onClick={() => {
+                              const content = `التصنيف الرئيسي: ${result.category}\nمستوى الثقة: ${result.confidence}%\nالتصنيفات الفرعية: ${result.subCategories.join(', ')}\nالكلمات المفتاحية: ${result.keywords.join(', ')}\nملخص المحتوى: ${result.summary}\nأسباب التصنيف: ${result.reasons.join('\n- ')}`;
+                              const printContent = `
+                                <!DOCTYPE html>
+                                <html dir="rtl" lang="ar">
+                                <head>
+                                  <meta charset="UTF-8">
+                                  <title>نتيجة التصنيف الذكي</title>
+                                  <style>
+                                    body {
+                                      font-family: 'Arial', 'Tahoma', sans-serif;
+                                      font-size: 14px;
+                                      line-height: 1.6;
+                                      margin: 20px;
+                                      direction: rtl;
+                                      text-align: right;
+                                    }
+                                    .header {
+                                      text-align: center;
+                                      border-bottom: 2px solid #2563eb;
+                                      padding-bottom: 10px;
+                                      margin-bottom: 20px;
+                                    }
+                                    .content {
+                                      margin: 20px 0;
+                                      padding: 15px;
+                                      border: 1px solid #e5e7eb;
+                                      border-radius: 8px;
+                                      background-color: #f9fafb;
+                                    }
+                                  </style>
+                                </head>
+                                <body>
+                                  <div class="header">
+                                    <h1>نتيجة التصنيف الذكي</h1>
+                                    <p>تم إنشاؤه في: ${new Date().toLocaleDateString('ar-SA')}</p>
+                                  </div>
+                                  <div class="content">
+                                    ${content.replace(/\n/g, '<br>')}
+                                  </div>
+                                </body>
+                                </html>
+                              `;
+                              const iframe = document.createElement('iframe');
+                              iframe.style.position = 'absolute';
+                              iframe.style.top = '-9999px';
+                              iframe.style.left = '-9999px';
+                              document.body.appendChild(iframe);
+                              const doc = iframe.contentWindow?.document;
+                              if (doc) {
+                                doc.open();
+                                doc.write(printContent);
+                                doc.close();
+                                iframe.onload = () => {
+                                  setTimeout(() => {
+                                    iframe.contentWindow?.print();
+                                    setTimeout(() => document.body.removeChild(iframe), 1000);
+                                  }, 500);
+                                };
+                              }
+                            }}
+                            variant="outline"
+                            size="sm"
+                            className="border-2 border-green-300 hover:bg-green-50 text-green-700"
+                          >
+                            <Printer className="h-4 w-4 ml-2" />
+                            طباعة
+                          </Button>
+                          <Button
+                            onClick={() => {
+                              const content = `التصنيف الرئيسي: ${result.category}\nمستوى الثقة: ${result.confidence}%\nالتصنيفات الفرعية: ${result.subCategories.join(', ')}\nالكلمات المفتاحية: ${result.keywords.join(', ')}\nملخص المحتوى: ${result.summary}\nأسباب التصنيف: ${result.reasons.join('\n- ')}`;
+                              const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+                              const url = URL.createObjectURL(blob);
+                              const a = document.createElement('a');
+                              a.href = url;
+                              a.download = `تصنيف-${result.fileName}-${new Date().toLocaleDateString('ar-SA')}.txt`;
+                              document.body.appendChild(a);
+                              a.click();
+                              document.body.removeChild(a);
+                              URL.revokeObjectURL(url);
+                            }}
+                            variant="outline"
+                            size="sm"
+                            className="border-2 border-orange-300 hover:bg-orange-50 text-orange-700"
+                          >
+                            <FileDown className="h-4 w-4 ml-2" />
                             تصدير
                           </Button>
                         </div>
@@ -609,9 +715,6 @@ export default function SmartClassification() {
                           <h4 className="text-xl font-semibold text-gray-900 mb-2">
                             اسحب المستندات هنا أو اضغط للاختيار
                           </h4>
-                          <p className="text-sm text-gray-600">
-                            الأنواع المدعومة: PDF, DOCX, TXT, DOC
-                          </p>
                         </div>
                         <Button
                           onClick={() => {
@@ -817,12 +920,98 @@ export default function SmartClassification() {
                             onClick={() => copyToClipboard(JSON.stringify(result, null, 2))}
                             variant="outline"
                             size="sm"
+                            className="border-2 border-blue-300 hover:bg-blue-50 text-blue-700"
                           >
                             <Copy className="h-4 w-4 ml-2" />
                             نسخ النتيجة
                           </Button>
-                          <Button variant="outline" size="sm">
-                            <Download className="h-4 w-4 ml-2" />
+                          <Button
+                            onClick={() => {
+                              const content = `التصنيف الرئيسي: ${result.category}\nمستوى الثقة: ${result.confidence}%\nالتصنيفات الفرعية: ${result.subCategories.join(', ')}\nالكلمات المفتاحية: ${result.keywords.join(', ')}\nملخص المحتوى: ${result.summary}\nأسباب التصنيف: ${result.reasons.join('\n- ')}`;
+                              const printContent = `
+                                <!DOCTYPE html>
+                                <html dir="rtl" lang="ar">
+                                <head>
+                                  <meta charset="UTF-8">
+                                  <title>نتيجة التصنيف الذكي</title>
+                                  <style>
+                                    body {
+                                      font-family: 'Arial', 'Tahoma', sans-serif;
+                                      font-size: 14px;
+                                      line-height: 1.6;
+                                      margin: 20px;
+                                      direction: rtl;
+                                      text-align: right;
+                                    }
+                                    .header {
+                                      text-align: center;
+                                      border-bottom: 2px solid #2563eb;
+                                      padding-bottom: 10px;
+                                      margin-bottom: 20px;
+                                    }
+                                    .content {
+                                      margin: 20px 0;
+                                      padding: 15px;
+                                      border: 1px solid #e5e7eb;
+                                      border-radius: 8px;
+                                      background-color: #f9fafb;
+                                    }
+                                  </style>
+                                </head>
+                                <body>
+                                  <div class="header">
+                                    <h1>نتيجة التصنيف الذكي</h1>
+                                    <p>تم إنشاؤه في: ${new Date().toLocaleDateString('ar-SA')}</p>
+                                  </div>
+                                  <div class="content">
+                                    ${content.replace(/\n/g, '<br>')}
+                                  </div>
+                                </body>
+                                </html>
+                              `;
+                              const iframe = document.createElement('iframe');
+                              iframe.style.position = 'absolute';
+                              iframe.style.top = '-9999px';
+                              iframe.style.left = '-9999px';
+                              document.body.appendChild(iframe);
+                              const doc = iframe.contentWindow?.document;
+                              if (doc) {
+                                doc.open();
+                                doc.write(printContent);
+                                doc.close();
+                                iframe.onload = () => {
+                                  setTimeout(() => {
+                                    iframe.contentWindow?.print();
+                                    setTimeout(() => document.body.removeChild(iframe), 1000);
+                                  }, 500);
+                                };
+                              }
+                            }}
+                            variant="outline"
+                            size="sm"
+                            className="border-2 border-green-300 hover:bg-green-50 text-green-700"
+                          >
+                            <Printer className="h-4 w-4 ml-2" />
+                            طباعة
+                          </Button>
+                          <Button
+                            onClick={() => {
+                              const content = `التصنيف الرئيسي: ${result.category}\nمستوى الثقة: ${result.confidence}%\nالتصنيفات الفرعية: ${result.subCategories.join(', ')}\nالكلمات المفتاحية: ${result.keywords.join(', ')}\nملخص المحتوى: ${result.summary}\nأسباب التصنيف: ${result.reasons.join('\n- ')}`;
+                              const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+                              const url = URL.createObjectURL(blob);
+                              const a = document.createElement('a');
+                              a.href = url;
+                              a.download = `تصنيف-${result.fileName}-${new Date().toLocaleDateString('ar-SA')}.txt`;
+                              document.body.appendChild(a);
+                              a.click();
+                              document.body.removeChild(a);
+                              URL.revokeObjectURL(url);
+                            }}
+                            variant="outline"
+                            size="sm"
+                            className="border-2 border-orange-300 hover:bg-orange-50 text-orange-700"
+                          >
+                            <FileDown className="h-4 w-4 ml-2" />
                             تصدير
                           </Button>
                         </div>
