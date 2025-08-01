@@ -159,7 +159,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
     const normalizeArabicText = (text: string) => {
       return text
         .toLowerCase()
-        .replace(/[ًٌٍَُِّْ]/g, '') // إزالة التشكيل
+        .replace(/[ًٌٍَُِّْ]/g, '') // إزا��ة التشكيل
         .replace(/[أإآا]/g, 'ا') // توحيد الألف
         .replace(/[ة]/g, 'ه') // توحيد التاء المربوطة
         .replace(/[ي]/g, 'ى') // توحيد الياء
@@ -199,7 +199,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
   }
 
   return (
-    <aside className="professional-sidebar fixed right-0 top-16 h-[calc(100vh-4rem)] w-80 z-30 flex flex-col">
+    <aside key="sidebar-v2" className="professional-sidebar fixed right-0 top-16 h-[calc(100vh-4rem)] w-80 z-30 flex flex-col">
 
       {/* Top Section - User Profile */}
       <div className="user-section p-4">
@@ -353,7 +353,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                   </div>
 
                   <div className="flex items-center gap-1">
-                    {/* ��ر التثبيت */}
+                    {/* زر التثبيت */}
                     {activeTab === 'الرئيسية' && (
                       <button
                         onClick={(e) => {
