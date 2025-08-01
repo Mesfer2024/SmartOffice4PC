@@ -1,3 +1,4 @@
+// تم مسح الذاكرة المؤقتة: ${new Date().toISOString()}
 import React, { useState } from 'react';
 import {
   BarChart3, LineChart, PieChart, TrendingUp, TrendingDown,
@@ -225,7 +226,7 @@ export default function Analytics() {
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                   >
                     <option value="today">اليوم</option>
-                    <option value="week">هذا الأسبوع</option>
+                    <option value="week">هذا الأسبو��</option>
                     <option value="month">هذا الشهر</option>
                     <option value="quarter">هذا الربع</option>
                     <option value="year">هذا العام</option>
