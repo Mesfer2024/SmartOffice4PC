@@ -545,7 +545,7 @@ export default function Summarization() {
           {/* تبويب تلخيص النصوص */}
           <TabsContent value="text-summary" className="space-y-6">
             <div className="grid grid-cols-1 gap-6">
-              {/* منطقة التلخيص الرئيسية */}
+              {/* منطقة التلخي�� الرئيسية */}
               <Card className="overflow-hidden shadow-2xl border-0 bg-white/90 backdrop-blur-xl">
                 <CardHeader className="bg-gradient-to-br from-emerald-50 via-blue-50 to-purple-50 border-b border-gray-100/50 p-8">
                   <div className="flex items-center justify-between">
@@ -660,11 +660,11 @@ export default function Summarization() {
                               {(isEditMode ? editableSummary : summaryResult).length} حرف
                             </span>
                           </div>
-                          {summaryResult && sourceText && (
+                          {summaryResult && (
                             <div className="flex items-center gap-2">
-                              <Target className="h-4 w-4 text-emerald-500" />
+                              <FileText className="h-4 w-4 text-emerald-500" />
                               <span className="text-emerald-600 font-medium">
-                                نسبة التلخيص: {Math.round((summaryResult.length / sourceText.length) * 100)}%
+                                عدد الكلمات: {(isEditMode ? editableSummary : summaryResult).split(/\s+/).filter(word => word.length > 0).length} كلمة
                               </span>
                             </div>
                           )}
