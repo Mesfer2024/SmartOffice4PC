@@ -74,7 +74,7 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
   };
 
   return (
-    <header className="fixed top-0 right-0 left-0 h-16 bg-white border-b border-gray-200/50 z-40 shadow-sm">
+    <header key="header-v2" className="fixed top-0 right-0 left-0 h-16 bg-white border-b border-gray-200/50 z-40 shadow-sm">
       <div className="flex items-center justify-between h-full px-6">
         
         {/* Left Section - Logo & Brand */}
