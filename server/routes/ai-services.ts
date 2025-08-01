@@ -46,7 +46,7 @@ function getMockSummary(text: string): string {
 
 📝 ملخص النص المدخل:
 
-النص المرفق يحتوي على ${wordCount} كلمة و ${charCount} حرف. هذا ملخص تجريبي يوضح النقاط الرئيسية:
+النص المرفق يحتوي على ${wordCount} كلمة و ${charCount} ح��ف. هذا ملخص تجريبي يوضح النقاط الرئيسية:
 
 • المحتوى: "${text.substring(0, 100)}${text.length > 100 ? '...' : ''}"
 • عدد الكلمات: ${wordCount}
@@ -325,17 +325,99 @@ export async function handleGrammarCheck(req: Request, res: Response) {
     if (!text) {
       return res.status(400).json({ error: "النص مطلوب للتدقيق" });
     }
-    const ollamaEndpoint = process.env.LLM_API_ENDPOINT;
-    if (!ollamaEndpoint) {
-      throw new Error("متغير LLM_API_ENDPOINT غير محدد");
+
+    // التحقق من وضع التطوير
+    const isDevelopment = process.env.NODE_ENV === 'development' ||
+                         process.env.DEV_MODE === 'true' ||
+                         !process.env.LLM_API_ENDPOINT;
+
+    let result;
+
+    if (isDevelopment) {
+      // تدقيق وهمي في وضع التطوير
+      console.log("🔄 Development mode: Using mock grammar check");
+      result = getMockGrammarCheck(text);
+    } else {
+      const ollamaEndpoint = process.env.LLM_API_ENDPOINT;
+      if (!ollamaEndpoint) {
+        throw new Error("متغير LLM_API_ENDPOINT غير محدد");
+      }
+      const payload = { model: "qwen2:7b", messages: [{ role: "system", content: "أنت مدقق لغوي خبير. صحح الأخطاء الإملائية والنحوية وأخرج النص المصحح فقط دون شروحات." },{ role: "user", content: text }], stream: false };
+      const response = await axios.post(`${ollamaEndpoint}/chat/completions`, payload);
+      const correctedText = response.data.choices[0]?.message?.content || "";
+      result = { correctedText, errors: [] };
     }
-    const payload = { model: "qwen2:7b", messages: [{ role: "system", content: "أنت مدقق لغوي خبير. صحح الأخطاء الإملائية والنحوية وأخرج النص المصحح فقط دون شروحات." },{ role: "user", content: text }], stream: false };
-    const response = await axios.post(`${ollamaEndpoint}/chat/completions`, payload);
-    const correctedText = response.data.choices[0]?.message?.content || "";
-    res.json({ correctedText, errors: [] });
+
+    res.json(result);
   } catch (error: any) {
     console.error("[AI-SERVICE-GRAMMAR]", error.message);
     res.status(500).json({ error: "حدث خطأ أثناء التدقيق" });
+  }
+}
+
+// معالج تدقيق ال��ستندات
+export async function handleGrammarCheckDocument(req: Request, res: Response) {
+  if (!req.file) {
+    return res.status(400).json({ error: "لم يتم رفع أي ملف" });
+  }
+
+  const filePath = req.file.path;
+  let text = "";
+
+  try {
+    const buffer = fs.readFileSync(filePath);
+
+    if (req.file.mimetype === 'application/pdf') {
+      const data = await pdf(buffer);
+      text = data.text;
+    } else if (req.file.mimetype === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+      const { value } = await mammoth.extractRawText({ buffer });
+      text = value;
+    } else if (req.file.mimetype === 'text/plain') {
+      text = buffer.toString('utf-8');
+    } else {
+      return res.status(400).json({ error: "نوع الملف غير مدعوم" });
+    }
+
+    // التحقق من وضع التطوير أولاً
+    const isDevelopment = process.env.NODE_ENV === 'development' ||
+                         process.env.DEV_MODE === 'true' ||
+                         !process.env.LLM_API_ENDPOINT;
+
+    let result;
+
+    if (isDevelopment) {
+      // في وضع التطوير، استخدم تدقيق وهمي
+      console.log("🔄 Development mode: Using mock document grammar check");
+      console.log("Source text length:", text.length);
+      result = getMockGrammarCheck(text);
+      console.log("Mock grammar check result:", result.correctedText.substring(0, 100) + "...");
+    } else {
+      // في الإنتاج، استخدم Ollama
+      const ollamaEndpoint = process.env.LLM_API_ENDPOINT;
+      if (!ollamaEndpoint) throw new Error("متغير LLM_API_ENDPOINT غير محدد");
+
+      const payload = {
+        model: "qwen2:7b",
+        messages: [
+          { role: "system", content: "أنت مدقق لغوي خبير. صحح الأخطاء الإملائية والنحوية وأخرج النص المصحح فقط دون شروحات." },
+          { role: "user", content: `دقق النص التالي:\n\n${text}` }
+        ],
+        stream: false
+      };
+
+      const response = await axios.post(`${ollamaEndpoint}/chat/completions`, payload);
+      const correctedText = response.data.choices[0]?.message?.content || "";
+      result = { correctedText, errors: [] };
+    }
+
+    res.json(result);
+  } catch (error: any) {
+    console.error("[DOC-GRAMMAR-CHECK] حدث خطأ:", error.message);
+    res.status(500).json({ error: "حدث خطأ أثناء تدقيق المستند" });
+  } finally {
+    // حذف الملف المؤقت مهما كانت النتيجة
+    try { fs.unlinkSync(filePath); } catch (_) {}
   }
 }
 
@@ -614,7 +696,7 @@ export async function handleEntityRecognition(req: Request, res: Response) {
       const parsedResult = JSON.parse(jsonString);
       const extractedEntities = parsedResult.entities || [];
 
-      // ✅ =====  الخطوة 2: الكود يقوم بالجزء الصعب (حساب المؤشرات)  =====
+      // ✅ =====  الخطوة 2: الك��د يقوم بالجزء الصعب (حساب المؤشرات)  =====
       const finalEntities: any[] = [];
       let lastIndex = 0;
 
