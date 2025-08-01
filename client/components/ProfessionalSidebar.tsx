@@ -68,7 +68,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
     };
 
     const handleServiceUnfavorited = (event: CustomEvent) => {
-      // يمكن إضافة منطق إضافي ��نا عند حذف خدمة من المفضلة
+      // يمكن إضافة منطق إضافي هنا عند حذف خدمة من المفضلة
       console.log('Service unfavorited:', event.detail.serviceId);
     };
 
@@ -353,7 +353,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                   </div>
 
                   <div className="flex items-center gap-1">
-                    {/* زر التثبيت */}
+                    {/* ��ر التثبيت */}
                     {activeTab === 'الرئيسية' && (
                       <button
                         onClick={(e) => {
@@ -384,7 +384,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                         }
                       }}
                       className="p-1 hover:bg-gray-100 rounded-sm"
-                      title={favoriteServices.includes(service.id) ? 'إزالة من المفضلة' : 'إضافة للمف��لة'}
+                      title={favoriteServices.includes(service.id) ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
                     >
                       <Star
                         className={`star-rating h-3 w-3 ${
@@ -408,7 +408,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
         >
           <Grid3X3 className="h-4 w-4 text-gray-600 group-hover:text-blue-600 ml-2" />
           <span className="text-sm font-medium text-gray-700 group-hover:text-blue-700 arabic-text">
-            عرض بقية الخدمات
+            عرض بقية الخدمات ✨
           </span>
           <span className="bg-blue-100 text-blue-600 text-xs font-semibold px-2 py-1 rounded-full mr-2">
             {getOtherServices().length}
@@ -416,7 +416,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
         </button>
       </div>
 
-      {/* Modal لعرض الخدمات المتوفرة - ��صميم جديد مع قائمة أفقية */}
+      {/* Modal لعرض الخدمات المتوفرة - تصميم جديد مع قائمة أفقية */}
       {showAllServices && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-6xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
