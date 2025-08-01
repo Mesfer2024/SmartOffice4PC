@@ -30,7 +30,7 @@ const contentTypes = [
 // أطوال المحتوى
 const contentLengths = [
   { id: 'short', name: 'قصير', description: '100-300 كلمة', words: 200 },
-  { id: 'medium', name: 'مت��سط', description: '300-600 كلمة', words: 450 },
+  { id: 'medium', name: 'متوسط', description: '300-600 كلمة', words: 450 },
   { id: 'long', name: 'طويل', description: '600-1000 كلمة', words: 800 },
   { id: 'extensive', name: 'مفصل', description: '1000+ كلمة', words: 1200 }
 ];
@@ -104,7 +104,7 @@ export default function ContentGeneration() {
   const [generationProgress, setGenerationProgress] = useState(0);
   const [currentTab, setCurrentTab] = useState("text-generation");
   
-  // إعدادات إنتاج ��لمحتوى
+  // إعدادات إنتاج المحتوى
   const [generationSettings, setGenerationSettings] = useState<GenerationSettings>(loadSavedSettings);
   
   // حالات الواجهة
@@ -356,7 +356,7 @@ export default function ContentGeneration() {
 تناول هذا الموضوع من خلال النقاط التالية:
 
 • النقطة الأولى: تحليل شامل للموضوع المطروح
-• النقطة الثانية: استعراض الجوانب المختلفة والمتنوعة
+• النقطة الثانية: استعراض الجوانب المخت��فة والمتنوعة
 • النقطة الثالثة: تقديم رؤى عملية وقابلة للتطبيق
 
 ## التفاصيل المهمة
@@ -378,7 +378,7 @@ ${generationSettings.includeIntro ? `مقدمة:
 هذا نص متميز تم إنشاؤه باستخدام تقنيات الذكاء الاصطناعي المتقدمة. يتميز بـ:
 
 ✓ جودة عالية في التعبير
-✓ مراعاة النبرة ${writingTones.find(t => t.id === generationSettings.writingTone)?.name}
+✓ مراعاة ا��نبرة ${writingTones.find(t => t.id === generationSettings.writingTone)?.name}
 ✓ طول مناسب (${lengthInfo?.description})
 ✓ محتوى منظم ومترابط
 
@@ -429,7 +429,7 @@ ${generationSettings.includeConclusion ? `
       
       // التحقق من حجم الملف (100 ميجابايت)
       if (file.size > 100 * 1024 * 1024) {
-        setUploadError("حجم الملف كبير جدا��. الحد الأقصى 100 ميجابايت");
+        setUploadError("حجم الملف كبير جداً. الحد الأقصى 100 ميجابايت");
         return;
       }
       
@@ -509,7 +509,7 @@ ${generationSettings.includeConclusion ? `
       });
       
       xhr.open('POST', '/api/generate-content-document');
-      xhr.withCredentials = true; // إ��سال cookies للمصادقة
+      xhr.withCredentials = true; // إرسال cookies للمصادقة
       xhr.timeout = 300000; // 5 دقائق timeout
 
       xhr.send(formData);
@@ -641,7 +641,7 @@ ${generationSettings.includeConclusion ? `
                           <div className="p-2 bg-purple-500 rounded-full shadow-md">
                             <Loader2 className="h-6 w-6 text-white animate-spin" />
                           </div>
-                          <span className="text-purple-800 font-semibold text-lg">جاري إ��تاج المحتوى بالذكاء الاصطناعي...</span>
+                          <span className="text-purple-800 font-semibold text-lg">جاري إنتاج المحتوى بالذكاء الاصطناعي...</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-purple-700 font-bold text-2xl">{Math.round(generationProgress)}%</span>
@@ -792,7 +792,7 @@ ${generationSettings.includeConclusion ? `
                             className="border-2 border-blue-300 hover:bg-blue-50 text-blue-700 px-6 py-4 shadow-lg"
                           >
                             <Copy className="h-5 w-5 ml-2" />
-                            نسخ المحتوى
+                            نسخ المحت��ى
                           </Button>
 
                           <Button
@@ -908,9 +908,10 @@ ${generationSettings.includeConclusion ? `
                     <input
                       ref={fileInputRef}
                       type="file"
-                      accept=".pdf,.docx,.txt"
+                      accept=".pdf,.docx,.txt,.doc"
                       onChange={handleFileChange}
                       className="hidden"
+                      multiple={false}
                     />
                     
                     <div className="space-y-4">
@@ -1095,7 +1096,7 @@ ${generationSettings.includeConclusion ? `
         {showGuidelinesModal && (
           <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
-              {/* رأس ا��مودال */}
+              {/* رأس المودال */}
               <div className="relative bg-gradient-to-br from-purple-600 via-pink-600 to-orange-700 text-white p-8">
                 <div className="absolute inset-0 bg-black/10"></div>
                 <div className="relative flex items-center justify-between">
