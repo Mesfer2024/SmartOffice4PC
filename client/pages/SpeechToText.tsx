@@ -253,7 +253,7 @@ export default function SpeechToText() {
     { 
       id: 'upload', 
       name: 'رفع الملف', 
-      description: 'تحميل الملف الصوتي', 
+      description: 'تحميل الملف الصو��ي', 
       progress: 0, 
       isActive: false, 
       isCompleted: false,
@@ -394,10 +394,10 @@ export default function SpeechToText() {
     { value: "ar", label: "العربية (فصحى)", flag: "🇸🇦", code: "ar-SA", category: "arabic" },
     { value: "ar-eg", label: "العربية المصرية", flag: "🇪🇬", code: "ar-EG", category: "arabic" },
     { value: "ar-ae", label: "العربية الإماراتية", flag: "🇦🇪", code: "ar-AE", category: "arabic" },
-    { value: "ar-kw", label: "��لعربية الكويتية", flag: "🇰🇼", code: "ar-KW", category: "arabic" },
+    { value: "ar-kw", label: "العربية الكويتية", flag: "🇰🇼", code: "ar-KW", category: "arabic" },
     { value: "ar-lb", label: "العربية اللبنانية", flag: "🇱🇧", code: "ar-LB", category: "arabic" },
     { value: "ar-ma", label: "العربية المغربية", flag: "🇲🇦", code: "ar-MA", category: "arabic" },
-    { value: "ar-jo", label: "العربية الأردنية", flag: "🇯🇴", code: "ar-JO", category: "arabic" },
+    { value: "ar-jo", label: "العربية ا��أردنية", flag: "🇯🇴", code: "ar-JO", category: "arabic" },
 
     // اللغات العالمية الرئيسية
     { value: "en", label: "الإنجليزية (أمريكية)", flag: "🇺🇸", code: "en-US", category: "international" },
@@ -597,7 +597,7 @@ export default function SpeechToText() {
   const getErrorSuggestion = (code: string): string => {
     switch (code) {
       case 'MICROPHONE_DENIED':
-        return 'يرجى السماح بالوصول للميكروفون من إعدادات المتصفح والمحاولة مرة أخرى.';
+        return '��رجى السماح بالوصول للميكروفون من إعدادات المتصفح والمحاولة مرة أخرى.';
       case 'FILE_TOO_LARGE':
         return 'يرجى اختيار ملف أصغر أو ضغط الملف قبل الرفع.';
       case 'UNSUPPORTED_FORMAT':
@@ -1074,7 +1074,7 @@ export default function SpeechToText() {
             <div className="flex-1 space-y-3">
               <div>
                 <h3 className="font-semibold text-red-800 dark:text-red-200 mb-1">
-                  ح��ث خطأ - {currentError.code}
+                  حدث خطأ - {currentError.code}
                 </h3>
                 <p className="text-red-700 dark:text-red-300 text-sm mb-2">
                   {currentError.message}
@@ -1550,6 +1550,19 @@ export default function SpeechToText() {
       }
     }
   }, [handleServiceConflict, updateSystemState, handleError]);
+
+  // تحميل الإعدادات عند بدء التشغيل
+  useEffect(() => {
+    loadUserPreferences();
+    loadConversionHistory();
+  }, [loadUserPreferences, loadConversionHistory]);
+
+  // حفظ الإعدادات تلقائياً عند التغيير
+  useEffect(() => {
+    if (userPreferences.autoSave) {
+      saveUserPreferences();
+    }
+  }, [transcriptionSettings, userPreferences, saveUserPreferences]);
 
   // Cleanup effects
   useEffect(() => {
