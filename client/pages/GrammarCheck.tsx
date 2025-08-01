@@ -65,6 +65,7 @@ interface GrammarError {
 }
 
 export default function GrammarCheck() {
+  // تصميم جديد متقدم مبني على SpeechToText - v4.0
   // الحالات الأساسية
   const [sourceText, setSourceText] = useState("");
   const [correctedText, setCorrectedText] = useState("");
@@ -282,7 +283,7 @@ export default function GrammarCheck() {
               setUploadStatus('completed');
               
               const targetLanguageName = checkingSettings.language === 'ar' ? 'العربية' : 'الإنجليزية';
-              alert(`تم تدقيق المستند بنجاح باللغة ${targetLanguageName}! يمكنك مراجعة النتيجة أدناه.`);
+              alert(`تم تدقيق المستند بنجاح باللغة ${targetLanguageName}! يمكنك مراجعة النتيجة أدنا��.`);
             } else {
               throw new Error(response.error || 'لم يتم العثور على نتيجة في الاستجابة');
             }
@@ -380,7 +381,7 @@ export default function GrammarCheck() {
       <div className="text-center mb-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
-            المدقق اللغوي والنحوي المتطور بدقة ع��لية ودعم جميع أنواع النصوص
+            المدقق اللغوي والنحوي المتطور بدقة عالية ودعم جميع أنواع النصوص
           </h2>
         </div>
       </div>
@@ -486,7 +487,7 @@ export default function GrammarCheck() {
                     {/* النص المصدر */}
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label>النص المراد تدقيقه</Label>
+                        <Label>ال��ص المراد تدقيقه</Label>
                         {sourceText && (
                           <Button
                             onClick={() => setSourceText('')}
@@ -702,7 +703,7 @@ export default function GrammarCheck() {
                     <div className="mb-6 p-4 bg-red-50 rounded-lg border border-red-200">
                       <div className="flex items-center gap-3">
                         <AlertCircle className="h-5 w-5 text-red-600" />
-                        <span className="text-red-700 font-medium">خطأ في المعالجة</span>
+                        <span className="text-red-700 font-medium">��طأ في المعالجة</span>
                       </div>
                       <p className="text-sm text-red-600 mt-1">{uploadError}</p>
                     </div>
