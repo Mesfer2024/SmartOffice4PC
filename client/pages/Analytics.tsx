@@ -1,905 +1,402 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
-  Activity,
-  BarChart3,
-  Calendar,
-  Download,
-  Filter,
-  RefreshCw,
-  TrendingDown,
-  TrendingUp,
-  Users,
-  Mic,
-  FileText,
-  Sparkles,
-  Edit,
-  Eye,
-  Presentation,
-  CalendarDays,
-  UserCheck,
-  Clock,
-  Target,
-  Globe,
-  CheckCircle,
-  MessageSquare,
-  Layers,
-  Database,
-  Zap,
-  Settings,
-  Star,
-  Award,
-  PieChart,
-  LineChart,
-  Shield,
-  Cpu,
-  HardDrive,
-  Network,
-} from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+  BarChart3, LineChart, PieChart, TrendingUp, TrendingDown,
+  Download, Printer, Filter, Calendar, RefreshCw, FileText,
+  Users, Activity, Clock, Target, CheckCircle, AlertCircle,
+  Eye, Share2, Settings, Search, X, ChevronDown
+} from 'lucide-react';
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
+  LineChart as RechartsLineChart, Line, PieChart as RechartsPieChart,
+  Cell, Pie, ResponsiveContainer, Area, AreaChart
+} from 'recharts';
 
 export default function Analytics() {
-  const [selectedPeriod, setSelectedPeriod] = useState("30d");
-  const [selectedService, setSelectedService] = useState("all");
+  const [selectedPeriod, setSelectedPeriod] = useState('week');
+  const [selectedService, setSelectedService] = useState('all');
+  const [chartType, setChartType] = useState('bar');
+  const [showFilters, setShowFilters] = useState(false);
 
-  // System Monitoring KPIs
-  const overallKPIs = [
-    {
-      title: "حالة النظام",
-      value: "تعمل بكفاءة",
-      change: "99.98% Uptime",
-      trend: "up",
-      icon: CheckCircle,
-      color: "text-green-600 bg-green-50",
-      border: "border-green-200",
-    },
-    {
-      title: "استخدام الخادم",
-      value: "68%",
-      change: "ضمن الحدود الطبيعية",
-      trend: "up",
-      icon: Cpu,
-      color: "text-blue-600 bg-blue-50",
-      border: "border-blue-200",
-    },
-    {
-      title: "حالة قاعدة البيانات",
-      value: "مستقرة",
-      change: "2.3ms متوسط الاستجابة",
-      trend: "up",
-      icon: Database,
-      color: "text-purple-600 bg-purple-50",
-      border: "border-purple-200",
-    },
-    {
-      title: "الأمان والحماية",
-      value: "آمن",
-      change: "0 تهديدات نشطة",
-      trend: "up",
-      icon: Shield,
-      color: "text-orange-600 bg-orange-50",
-      border: "border-orange-200",
-    },
+  // بيانات وهمية للتقارير
+  const usageData = [
+    { name: 'الأحد', translation: 65, summarization: 45, ocr: 30, speech: 25 },
+    { name: 'الإثنين', translation: 85, summarization: 55, ocr: 40, speech: 35 },
+    { name: 'الثلاثاء', translation: 75, summarization: 60, ocr: 45, speech: 30 },
+    { name: 'الأربعاء', translation: 95, summarization: 70, ocr: 50, speech: 40 },
+    { name: 'الخميس', translation: 88, summarization: 65, ocr: 42, speech: 38 },
+    { name: 'الجمعة', translation: 45, summarization: 35, ocr: 20, speech: 15 },
+    { name: 'السبت', translation: 55, summarization: 40, ocr: 25, speech: 20 }
   ];
 
-  // Service-specific statistics
-  const serviceStats = [
-    {
-      id: "speech-to-text",
-      name: "تحويل الصوت والفيديو إلى نص",
-      icon: Mic,
-      stats: {
-        processed: 2847,
-        hours: 124,
-        accuracy: 98.5,
-        speakers: 36,
-        avgTime: 2.3,
-        languages: 15,
-      },
-      color: "from-blue-500 to-blue-600",
-      bgColor: "bg-blue-50",
-      borderColor: "border-blue-200",
-    },
-    {
-      id: "summarization",
-      name: "تلخيص النصوص",
-      icon: FileText,
-      stats: {
-        summarized: 4125,
-        compression: 87,
-        wordsPerDay: 2800,
-        users: 456,
-        avgLength: 150,
-        types: 5,
-      },
-      color: "from-green-500 to-green-600",
-      bgColor: "bg-green-50",
-      borderColor: "border-green-200",
-    },
-    {
-      id: "content-generation",
-      name: "إنتاج المحتوى",
-      icon: Sparkles,
-      stats: {
-        generated: 7249,
-        types: 15,
-        satisfaction: 89,
-        languages: 12,
-        avgLength: 350,
-        avgTime: 1.8,
-      },
-      color: "from-purple-500 to-purple-600",
-      bgColor: "bg-purple-50",
-      borderColor: "border-purple-200",
-    },
-    {
-      id: "grammar-check",
-      name: "المدقق اللغوي والنحوي",
-      icon: Edit,
-      stats: {
-        checked: 3845,
-        corrected: 12467,
-        accuracy: 96.8,
-        errorTypes: 4,
-        avgErrors: 3.2,
-        avgTime: 1.1,
-      },
-      color: "from-red-500 to-red-600",
-      bgColor: "bg-red-50",
-      borderColor: "border-red-200",
-    },
-    {
-      id: "entity-recognition",
-      name: "التعرف على الكيانات",
-      icon: Eye,
-      stats: {
-        analyzed: 5672,
-        entities: 18934,
-        accuracy: 95.2,
-        types: 8,
-        avgEntities: 3.3,
-        avgTime: 0.9,
-      },
-      color: "from-indigo-500 to-indigo-600",
-      bgColor: "bg-indigo-50",
-      borderColor: "border-indigo-200",
-    },
-    {
-      id: "presentation-creator",
-      name: "إنشاء العروض التقديمية",
-      icon: Presentation,
-      stats: {
-        presentations: 1245,
-        slides: 18670,
-        templates: 4,
-        satisfaction: 92,
-        avgSlides: 15,
-        avgTime: 45,
-      },
-      color: "from-pink-500 to-pink-600",
-      bgColor: "bg-pink-50",
-      borderColor: "border-pink-200",
-    },
-    {
-      id: "meeting-management",
-      name: "إدارة الاجتماعات",
-      icon: CalendarDays,
-      stats: {
-        meetings: 567,
-        tasks: 2134,
-        attendance: 89,
-        completion: 76,
-        avgDuration: 45,
-        avgParticipants: 8,
-      },
-      color: "from-teal-500 to-teal-600",
-      bgColor: "bg-teal-50",
-      borderColor: "border-teal-200",
-    },
-    {
-      id: "committee-management",
-      name: "إدارة اللجان",
-      icon: UserCheck,
-      stats: {
-        committees: 47,
-        members: 324,
-        decisions: 1856,
-        efficiency: 82,
-        avgMembers: 6.9,
-        taskCompletion: 78,
-      },
-      color: "from-amber-500 to-amber-600",
-      bgColor: "bg-amber-50",
-      borderColor: "border-amber-200",
-    },
+  const serviceDistribution = [
+    { name: 'الترجمة', value: 40, color: '#3B82F6' },
+    { name: 'التلخيص', value: 25, color: '#10B981' },
+    { name: 'OCR', value: 20, color: '#F59E0B' },
+    { name: 'الصوت إلى نص', value: 15, color: '#EF4444' }
   ];
 
-  // System metrics
-  const systemMetrics = [
+  const stats = [
     {
-      name: "معالج خادم الذكاء الاصطناعي",
-      value: 68,
-      icon: Cpu,
-      color: "text-blue-600",
-      bgColor: "bg-blue-100",
+      title: 'إجمالي الاستخدام',
+      value: '2,547',
+      change: '+12.5%',
+      trending: 'up',
+      icon: Activity,
+      color: 'blue'
     },
     {
-      name: "ذاكرة خادم قواعد البيانات",
-      value: 72,
-      icon: HardDrive,
-      color: "text-green-600",
-      bgColor: "bg-green-100",
+      title: 'المستخدمين النشطين',
+      value: '489',
+      change: '+8.2%',
+      trending: 'up',
+      icon: Users,
+      color: 'green'
     },
     {
-      name: "شبكة الخدمات السحابية",
-      value: 45,
-      icon: Network,
-      color: "text-purple-600",
-      bgColor: "bg-purple-100",
+      title: 'متوسط وقت المعالجة',
+      value: '2.3 ثانية',
+      change: '-5.1%',
+      trending: 'down',
+      icon: Clock,
+      color: 'orange'
     },
     {
-      name: "أمان ومراقبة التهديدات",
-      value: 2,
-      icon: Shield,
-      color: "text-red-600",
-      bgColor: "bg-red-100",
-    },
+      title: 'معدل النجاح',
+      value: '98.7%',
+      change: '+1.2%',
+      trending: 'up',
+      icon: Target,
+      color: 'purple'
+    }
   ];
 
-  // Performance trends
-  const performanceTrends = [
-    {
-      period: "آخر 7 أيام",
-      requests: 45621,
-      success: 97.8,
-      avgTime: 1.6,
-      trend: "up",
-    },
-    {
-      period: "آخر 30 يوم",
-      requests: 189453,
-      success: 97.2,
-      avgTime: 1.8,
-      trend: "stable",
-    },
-    {
-      period: "آخر 90 يوم",
-      requests: 567234,
-      success: 96.9,
-      avgTime: 2.1,
-      trend: "down",
-    },
+  const exportOptions = [
+    { id: 'pdf', label: 'PDF', icon: FileText },
+    { id: 'excel', label: 'Excel', icon: FileText },
+    { id: 'csv', label: 'CSV', icon: FileText }
   ];
+
+  const chartTypes = [
+    { id: 'bar', label: 'عمودي', icon: BarChart3 },
+    { id: 'line', label: 'خطي', icon: LineChart },
+    { id: 'area', label: 'منطقة', icon: Activity },
+    { id: 'pie', label: 'دائري', icon: PieChart }
+  ];
+
+  const handleExport = (format: string) => {
+    alert(`تصدير التقرير بصيغة ${format}`);
+  };
+
+  const handlePrint = () => {
+    window.print();
+  };
+
+  const renderChart = () => {
+    const colors = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444'];
+    
+    switch (chartType) {
+      case 'line':
+        return (
+          <ResponsiveContainer width="100%" height={400}>
+            <RechartsLineChart data={usageData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="name" />
+              <YAxis />
+              <Tooltip />
+              <Legend />
+              <Line type="monotone" dataKey="translation" stroke="#3B82F6" strokeWidth={2} name="الترجمة" />
+              <Line type="monotone" dataKey="summarization" stroke="#10B981" strokeWidth={2} name="التلخيص" />
+              <Line type="monotone" dataKey="ocr" stroke="#F59E0B" strokeWidth={2} name="OCR" />
+              <Line type="monotone" dataKey="speech" stroke="#EF4444" strokeWidth={2} name="الصوت إلى نص" />
+            </RechartsLineChart>
+          </ResponsiveContainer>
+        );
+      case 'area':
+        return (
+          <ResponsiveContainer width="100%" height={400}>
+            <AreaChart data={usageData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="name" />
+              <YAxis />
+              <Tooltip />
+              <Legend />
+              <Area type="monotone" dataKey="translation" stackId="1" stroke="#3B82F6" fill="#3B82F6" name="الترجمة" />
+              <Area type="monotone" dataKey="summarization" stackId="1" stroke="#10B981" fill="#10B981" name="التلخيص" />
+              <Area type="monotone" dataKey="ocr" stackId="1" stroke="#F59E0B" fill="#F59E0B" name="OCR" />
+              <Area type="monotone" dataKey="speech" stackId="1" stroke="#EF4444" fill="#EF4444" name="الصوت إلى نص" />
+            </AreaChart>
+          </ResponsiveContainer>
+        );
+      case 'pie':
+        return (
+          <ResponsiveContainer width="100%" height={400}>
+            <RechartsPieChart>
+              <Pie
+                data={serviceDistribution}
+                cx="50%"
+                cy="50%"
+                labelLine={false}
+                label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                outerRadius={120}
+                fill="#8884d8"
+                dataKey="value"
+              >
+                {serviceDistribution.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={entry.color} />
+                ))}
+              </Pie>
+              <Tooltip />
+            </RechartsPieChart>
+          </ResponsiveContainer>
+        );
+      default:
+        return (
+          <ResponsiveContainer width="100%" height={400}>
+            <BarChart data={usageData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="name" />
+              <YAxis />
+              <Tooltip />
+              <Legend />
+              <Bar dataKey="translation" fill="#3B82F6" name="الترجمة" />
+              <Bar dataKey="summarization" fill="#10B981" name="التلخيص" />
+              <Bar dataKey="ocr" fill="#F59E0B" name="OCR" />
+              <Bar dataKey="speech" fill="#EF4444" name="الصوت إلى نص" />
+            </BarChart>
+          </ResponsiveContainer>
+        );
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50">
-      {/* Enhanced Header */}
-      <div className="relative bg-white border-b border-gray-200 shadow-xl">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/5 via-purple-600/5 to-indigo-600/5"></div>
-        <div className="relative py-8">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
-            <div className="flex items-center space-x-6 gap-2">
+    <div className="min-h-screen bg-gray-50 p-6" dir="rtl">
+      <div className="max-w-7xl mx-auto">
+        {/* العنوان والأدوات */}
+        <div className="bg-white rounded-xl shadow-sm p-6 mb-6">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">التقارير والتحليلات</h1>
+              <p className="text-gray-600">تتبع استخدام الخدمات وتحليل البيانات</p>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => setShowFilters(!showFilters)}
+                className={`px-4 py-2 rounded-lg transition-colors font-medium ${
+                  showFilters ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
+              >
+                <Filter className="h-4 w-4 ml-2 inline" />
+                الفلاتر
+              </button>
+              <button
+                onClick={handlePrint}
+                className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors font-medium"
+              >
+                <Printer className="h-4 w-4 ml-2 inline" />
+                طباعة
+              </button>
               <div className="relative">
-                <div className="w-20 h-20 bg-gradient-to-br from-green-500 via-blue-500 to-purple-500 rounded-2xl flex items-center justify-center shadow-xl">
-                  <Activity className="h-10 w-10 text-white" />
-                  <div className="absolute -top-2 -right-2 rtl:-left-2 rtl:-right-auto w-6 h-6 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center animate-pulse">
-                    <CheckCircle className="h-3 w-3 text-white" />
-                  </div>
+                <select
+                  onChange={(e) => handleExport(e.target.value)}
+                  className="appearance-none bg-green-600 text-white px-4 py-2 rounded-lg font-medium cursor-pointer hover:bg-green-700 transition-colors"
+                  defaultValue=""
+                >
+                  <option value="" disabled>تصدير</option>
+                  {exportOptions.map(option => (
+                    <option key={option.id} value={option.label}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+                <Download className="h-4 w-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-white pointer-events-none" />
+              </div>
+            </div>
+          </div>
+
+          {/* شريط الفلاتر */}
+          {showFilters && (
+            <div className="border-t pt-4 mt-4">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">الفترة الزمنية</label>
+                  <select
+                    value={selectedPeriod}
+                    onChange={(e) => setSelectedPeriod(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="today">اليوم</option>
+                    <option value="week">هذا الأسبوع</option>
+                    <option value="month">هذا الشهر</option>
+                    <option value="quarter">هذا الربع</option>
+                    <option value="year">هذا العام</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">الخدمة</label>
+                  <select
+                    value={selectedService}
+                    onChange={(e) => setSelectedService(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="all">جميع الخدمات</option>
+                    <option value="translation">الترجمة</option>
+                    <option value="summarization">التلخيص</option>
+                    <option value="ocr">OCR</option>
+                    <option value="speech">الصوت إلى نص</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">من تاريخ</label>
+                  <input
+                    type="date"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">إلى تاريخ</label>
+                  <input
+                    type="date"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+              </div>
+              <div className="flex justify-end mt-4 gap-2">
+                <button className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+                  <X className="h-4 w-4 ml-1 inline" />
+                  مسح
+                </button>
+                <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                  <Search className="h-4 w-4 ml-1 inline" />
+                  تطبيق
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* الإحصائيات الرئيسية */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+          {stats.map((stat, index) => (
+            <div key={index} className="bg-white rounded-xl shadow-sm p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className={`p-3 rounded-lg bg-${stat.color}-100`}>
+                  <stat.icon className={`h-6 w-6 text-${stat.color}-600`} />
+                </div>
+                <div className={`flex items-center gap-1 text-sm font-medium ${
+                  stat.trending === 'up' ? 'text-green-600' : 'text-red-600'
+                }`}>
+                  {stat.trending === 'up' ? <TrendingUp className="h-4 w-4" /> : <TrendingDown className="h-4 w-4" />}
+                  {stat.change}
                 </div>
               </div>
               <div>
-                <h1 className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-purple-800 bg-clip-text text-transparent">
-                  مراقبة النظام
-                </h1>
-                <p className="text-lg text-gray-600 mt-2 max-w-2xl">
-                  مراقبة فورية لحالة النظام والخوادم والشبكة والأمان
-                </p>
+                <p className="text-sm text-gray-600 mb-1">{stat.title}</p>
+                <p className="text-2xl font-bold text-gray-900">{stat.value}</p>
               </div>
             </div>
-
-            <div className="flex items-center gap-4">
-              <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
-                <SelectTrigger className="w-40">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="7d">آخر 7 أيام</SelectItem>
-                  <SelectItem value="30d">آخر 30 يوم</SelectItem>
-                  <SelectItem value="90d">آخر 90 يوم</SelectItem>
-                  <SelectItem value="1y">آخر سنة</SelectItem>
-                </SelectContent>
-              </Select>
-              <Button variant="outline" size="sm">
-                <RefreshCw className="h-4 w-4 ml-2" />
-                تحديث
-              </Button>
-              <Button variant="outline" size="sm">
-                <Download className="h-4 w-4 ml-2" />
-                تصدير
-              </Button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="py-8">
-        {/* Overall KPIs */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          {overallKPIs.map((kpi, index) => (
-            <Card
-              key={index}
-              className={`${kpi.border} bg-white/70 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300`}
-            >
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-gray-600 mb-1">
-                      {kpi.title}
-                    </p>
-                    <div className="flex items-center space-x-2 gap-2">
-                      <p className="text-3xl font-bold text-gray-900">
-                        {kpi.value}
-                      </p>
-                      <Badge
-                        variant={kpi.trend === "up" ? "default" : "secondary"}
-                        className={`${kpi.trend === "up" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"} text-xs`}
-                      >
-                        {kpi.change}
-                      </Badge>
-                    </div>
-                  </div>
-                  <div
-                    className={`w-12 h-12 ${kpi.color} rounded-xl flex items-center justify-center`}
-                  >
-                    <kpi.icon className="h-6 w-6" />
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
           ))}
         </div>
 
-        <Tabs defaultValue="servers" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5 bg-white/50 backdrop-blur-sm">
-            <TabsTrigger
-              value="services"
-              className="flex items-center space-x-2 gap-2"
-            >
-              <Layers className="h-4 w-4" />
-              <span>إحصائيات الخدما��</span>
-            </TabsTrigger>
-            <TabsTrigger
-              value="performance"
-              className="flex items-center space-x-2 gap-2"
-            >
-              <LineChart className="h-4 w-4" />
-              <span>الأداء</span>
-            </TabsTrigger>
-            <TabsTrigger
-              value="system"
-              className="flex items-center space-x-2 gap-2"
-            >
-              <Settings className="h-4 w-4" />
-              <span>النظام</span>
-            </TabsTrigger>
-            <TabsTrigger
-              value="trends"
-              className="flex items-center space-x-2 gap-2"
-            >
-              <TrendingUp className="h-4 w-4" />
-              <span>الاتجاهات</span>
-            </TabsTrigger>
-          </TabsList>
-
-          {/* Services Statistics Tab */}
-          <TabsContent value="services" className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {serviceStats.map((service, index) => (
-                <Card
-                  key={index}
-                  className={`${service.borderColor} bg-white/70 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300`}
-                >
-                  <CardHeader>
-                    <CardTitle className="flex items-start justify-between">
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`w-12 h-12 bg-gradient-to-r ${service.color} rounded-xl flex items-center justify-center shadow-lg`}
-                        >
-                          <service.icon className="h-6 w-6 text-white" />
-                        </div>
-                        <div>
-                          <h3 className="text-lg font-bold text-gray-900">
-                            {service.name}
-                          </h3>
-                          <p className="text-sm text-gray-600">
-                            إحصائيات شا��لة للخدمة
-                          </p>
-                        </div>
-                      </div>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="grid grid-cols-2 gap-4">
-                      {service.id === "speech-to-text" && (
-                        <>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-blue-600">
-                              {service.stats.processed.toLocaleString()}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              ملف معالج
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-green-600">
-                              {service.stats.hours}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              ساعة تسجيل
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-purple-600">
-                              {service.stats.accuracy}%
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              دقة التعرف
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-orange-600">
-                              {service.stats.speakers}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              متحدث مميز
-                            </div>
-                          </div>
-                        </>
-                      )}
-
-                      {service.id === "summarization" && (
-                        <>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-blue-600">
-                              {service.stats.summarized.toLocaleString()}
-                            </div>
-                            <div className="text-xs text-gray-600">نص ملخص</div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-green-600">
-                              {service.stats.compression}%
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              متوسط الضغط
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-purple-600">
-                              {service.stats.wordsPerDay.toLocaleString()}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              كلمة موفرة يومياً
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-orange-600">
-                              {service.stats.users}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              مستخدم نشط
-                            </div>
-                          </div>
-                        </>
-                      )}
-
-                      {service.id === "content-generation" && (
-                        <>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-blue-600">
-                              {service.stats.generated.toLocaleString()}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              محتوى منتج
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-green-600">
-                              {service.stats.types}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              نوع ��حتوى
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xs text-gray-600 mb-1">
-                              معدل الرضا:
-                            </div>
-                            <div className="text-xl font-bold text-purple-600">
-                              {service.stats.satisfaction} %
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-orange-600">
-                              {service.stats.languages}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              لغة مدعومة
-                            </div>
-                          </div>
-                        </>
-                      )}
-
-                      {service.id === "grammar-check" && (
-                        <>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-blue-600">
-                              {service.stats.checked.toLocaleString()}
-                            </div>
-                            <div className="text-xs text-gray-600">نص مدقق</div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-green-600">
-                              {service.stats.corrected.toLocaleString()}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              خطأ مصحح
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-purple-600">
-                              {service.stats.accuracy}%
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              دقة التصحيح
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-orange-600">
-                              {service.stats.errorTypes}
-                            </div>
-                            <div className="text-xs text-gray-600">نوع خطأ</div>
-                          </div>
-                        </>
-                      )}
-
-                      {service.id === "entity-recognition" && (
-                        <>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-blue-600">
-                              {service.stats.analyzed.toLocaleString()}
-                            </div>
-                            <div className="text-xs text-gray-600">نص محلل</div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-green-600">
-                              {service.stats.entities.toLocaleString()}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              كيان مستخرج
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-purple-600">
-                              {service.stats.accuracy}%
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              دقة التعرف
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-orange-600">
-                              {service.stats.types}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              نوع كيا��
-                            </div>
-                          </div>
-                        </>
-                      )}
-
-                      {service.id === "presentation-creator" && (
-                        <>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-blue-600">
-                              {service.stats.presentations.toLocaleString()}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              عرض تقديمي
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-green-600">
-                              {service.stats.slides.toLocaleString()}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              شريحة منشأة
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-purple-600">
-                              {service.stats.templates}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              قالب متاح
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xs text-gray-600 mb-1">
-                              معدل الرضا:
-                            </div>
-                            <div className="text-xl font-bold text-orange-600">
-                              {service.stats.satisfaction} %
-                            </div>
-                          </div>
-                        </>
-                      )}
-
-                      {service.id === "meeting-management" && (
-                        <>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-blue-600">
-                              {service.stats.meetings}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              اجتماع مدار
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-green-600">
-                              {service.stats.tasks.toLocaleString()}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              مهمة مستخرجة
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-purple-600">
-                              {service.stats.attendance}%
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              معدل الحضور
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-orange-600">
-                              {service.stats.completion}%
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              إنجا�� المهام
-                            </div>
-                          </div>
-                        </>
-                      )}
-
-                      {service.id === "committee-management" && (
-                        <>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-blue-600">
-                              {service.stats.committees}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              لجنة نشطة
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-green-600">
-                              {service.stats.members}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              عضو مشارك
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-purple-600">
-                              {service.stats.decisions.toLocaleString()}
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              قرا�� متخذ
-                            </div>
-                          </div>
-                          <div
-                            className={`text-center p-3 ${service.bgColor} rounded-lg border ${service.borderColor}`}
-                          >
-                            <div className="text-xl font-bold text-orange-600">
-                              {service.stats.efficiency}%
-                            </div>
-                            <div className="text-xs text-gray-600">
-                              كفاءة الأداء
-                            </div>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* الرسم البياني الرئيسي */}
+          <div className="lg:col-span-2 bg-white rounded-xl shadow-sm p-6">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h3 className="text-lg font-bold text-gray-900 mb-1">استخدام الخدمات</h3>
+                <p className="text-sm text-gray-600">تتبع نشاط الخدمات عبر الوقت</p>
+              </div>
+              <div className="flex items-center gap-2">
+                {chartTypes.map(type => (
+                  <button
+                    key={type.id}
+                    onClick={() => setChartType(type.id)}
+                    className={`p-2 rounded-lg transition-colors ${
+                      chartType === type.id 
+                        ? 'bg-blue-600 text-white' 
+                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    }`}
+                    title={type.label}
+                  >
+                    <type.icon className="h-4 w-4" />
+                  </button>
+                ))}
+                <button className="p-2 bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200 transition-colors">
+                  <RefreshCw className="h-4 w-4" />
+                </button>
+              </div>
             </div>
-          </TabsContent>
+            {renderChart()}
+          </div>
 
-          {/* Performance Tab */}
-          <TabsContent value="performance" className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {performanceTrends.map((trend, index) => (
-                <Card
-                  key={index}
-                  className="bg-white/70 backdrop-blur-sm shadow-lg"
-                >
-                  <CardHeader>
-                    <CardTitle className="flex items-center justify-between">
-                      <span>{trend.period}</span>
-                      <Badge
-                        variant={
-                          trend.trend === "up"
-                            ? "default"
-                            : trend.trend === "stable"
-                              ? "secondary"
-                              : "destructive"
-                        }
-                      >
-                        {trend.trend === "up"
-                          ? "صاعد"
-                          : trend.trend === "stable"
-                            ? "مستقر"
-                            : "نازل"}
-                      </Badge>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-600">
-                        إجمالي الطلبات
-                      </span>
-                      <span className="font-bold">
-                        {trend.requests.toLocaleString()}
-                      </span>
+          {/* الإحصائيات الجانبية */}
+          <div className="space-y-6">
+            {/* توزيع الخدمات */}
+            <div className="bg-white rounded-xl shadow-sm p-6">
+              <h3 className="text-lg font-bold text-gray-900 mb-4">توزيع الاستخدام</h3>
+              <div className="space-y-3">
+                {serviceDistribution.map((service, index) => (
+                  <div key={index} className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div 
+                        className="w-3 h-3 rounded-full"
+                        style={{ backgroundColor: service.color }}
+                      ></div>
+                      <span className="text-sm text-gray-700">{service.name}</span>
                     </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-600">معدل النجاح</span>
-                      <span className="font-bold text-green-600">
-                        {trend.success}%
-                      </span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-600">
-                        وقت الاستجابة
-                      </span>
-                      <span className="font-bold text-blue-600">
-                        {trend.avgTime}s
-                      </span>
-                    </div>
-                    <Progress value={trend.success} className="h-2" />
-                  </CardContent>
-                </Card>
-              ))}
+                    <span className="font-semibold text-gray-900">{service.value}%</span>
+                  </div>
+                ))}
+              </div>
             </div>
-          </TabsContent>
 
-          {/* System Tab */}
-          <TabsContent value="system" className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {systemMetrics.map((metric, index) => (
-                <Card
-                  key={index}
-                  className="bg-white/70 backdrop-blur-sm shadow-lg"
-                >
-                  <CardContent className="p-6">
-                    <div className="flex items-start justify-between mb-4">
-                      <div>
-                        <p className="text-sm font-medium text-gray-600 mb-2">
-                          {metric.name}
-                        </p>
-                        <p className="text-2xl font-bold">{metric.value}%</p>
-                      </div>
-                      <div
-                        className={`w-12 h-12 ${metric.bgColor} rounded-xl flex items-center justify-center`}
-                      >
-                        <metric.icon className={`h-6 w-6 ${metric.color}`} />
-                      </div>
-                    </div>
-                    <Progress value={metric.value} className="mt-2 h-2" />
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </TabsContent>
-
-          {/* Trends Tab */}
-          <TabsContent value="trends" className="space-y-6">
-            <Card className="bg-white/70 backdrop-blur-sm shadow-lg">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <TrendingUp className="h-6 w-6 text-green-600" />
-                  <span>اتجاهات الاستخدام الشهرية</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-6">
-                  <div className="text-center py-12 text-gray-500">
-                    <BarChart3 className="h-16 w-16 mx-auto mb-4 text-gray-300" />
-                    <p className="text-lg">
-                      سيتم عرض الرسوم البيانية التفاعلية هنا
-                    </p>
-                    <p className="text-sm">
-                      تتضمن اتجاهات الاستخدام والنمو لجميع الخدمات
-                    </p>
+            {/* النشاط الأخير */}
+            <div className="bg-white rounded-xl shadow-sm p-6">
+              <h3 className="text-lg font-bold text-gray-900 mb-4">النشاط الأخير</h3>
+              <div className="space-y-3">
+                <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                  <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium text-gray-900">نجح تحليل 245 ملف</p>
+                    <p className="text-xs text-gray-500">منذ ساعة واحدة</p>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-        </Tabs>
+                <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+                  <Activity className="h-5 w-5 text-blue-600 flex-shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium text-gray-900">ذروة استخدام في الترجمة</p>
+                    <p className="text-xs text-gray-500">منذ 3 ساعات</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg">
+                  <AlertCircle className="h-5 w-5 text-orange-600 flex-shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium text-gray-900">تحديث النظام مطلوب</p>
+                    <p className="text-xs text-gray-500">منذ يوم واحد</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* أدوات سريعة */}
+            <div className="bg-white rounded-xl shadow-sm p-6">
+              <h3 className="text-lg font-bold text-gray-900 mb-4">أدوات سريعة</h3>
+              <div className="grid grid-cols-1 gap-3">
+                <button className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors text-right">
+                  <Eye className="h-5 w-5 text-gray-600" />
+                  <span className="text-sm font-medium text-gray-900">عرض التقرير المفصل</span>
+                </button>
+                <button className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors text-right">
+                  <Share2 className="h-5 w-5 text-gray-600" />
+                  <span className="text-sm font-medium text-gray-900">مشاركة التقرير</span>
+                </button>
+                <button className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors text-right">
+                  <Settings className="h-5 w-5 text-gray-600" />
+                  <span className="text-sm font-medium text-gray-900">إعدادات التقارير</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
