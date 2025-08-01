@@ -431,7 +431,7 @@ export default function SpeechToText() {
     { value: "auto", label: "كشف اللهجة تلقائياً" },
     { value: "ar-SA", label: "السعودية (نجد)" },
     { value: "ar-SA-hejaz", label: "ال��عودية (الحجاز)" },
-    { value: "ar-SA-eastern", label: "السعودية (الشرقية)" },
+    { value: "ar-SA-eastern", label: "السعودي�� (الشرقية)" },
     { value: "ar-EG", label: "المصرية" },
     { value: "ar-AE", label: "الإماراتية" },
     { value: "ar-KW", label: "الكويتية" },
@@ -600,7 +600,7 @@ export default function SpeechToText() {
       case 'MICROPHONE_DENIED':
         return '��رجى السماح بالوصول للميكروفون من إعدادات المتصفح والمحاولة مرة أخرى.';
       case 'FILE_TOO_LARGE':
-        return 'يرجى اختيار ملف أصغر أو ضغط الملف قبل الرفع.';
+        return 'يرجى اختي��ر ملف أصغر أو ضغط الملف قبل الرفع.';
       case 'UNSUPPORTED_FORMAT':
         return 'يرجى استخدام ملف بصيغة مدعومة (MP3, WAV, MP4, AVI).';
       case 'NETWORK_ERROR':
@@ -1804,68 +1804,7 @@ export default function SpeechToText() {
         {/* Header without buttons now */}
       </div>
 
-      {/* Conversion Status Bar */}
-      <div className="max-w-7xl mx-auto mb-6">
-        <Card className="bg-gradient-to-r from-gray-50 to-blue-50 border-gray-200">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-4">
-                <h3 className="font-semibold text-gray-800">إحصائيات التحويل</h3>
-                <div className="flex items-center gap-4 text-sm">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                    <span>مكتمل: {conversionHistory.filter(h => h.status === 'completed').length}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
-                    <span>قيد المعالجة: {conversionHistory.filter(h => h.status === 'processing').length}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-                    <span>خطأ: {conversionHistory.filter(h => h.status === 'error').length}</span>
-                  </div>
-                </div>
-              </div>
-              <Button
-                onClick={() => setShowHistory(true)}
-                variant="outline"
-                size="sm"
-                className="flex items-center gap-2"
-              >
-                <Eye className="h-4 w-4" />
-                عرض سجل التحويل
-              </Button>
-            </div>
 
-            {/* Quick Filter Buttons */}
-            <div className="flex items-center gap-2">
-              {[
-                { key: 'all', label: 'الكل', count: conversionHistory.length, color: 'bg-gray-100' },
-                { key: 'completed', label: 'مكتمل', count: conversionHistory.filter(h => h.status === 'completed').length, color: 'bg-green-100' },
-                { key: 'processing', label: 'قيد المعالجة', count: conversionHistory.filter(h => h.status === 'processing').length, color: 'bg-blue-100' },
-                { key: 'error', label: 'خطأ', count: conversionHistory.filter(h => h.status === 'error').length, color: 'bg-red-100' }
-              ].map(({ key, label, count, color }) => (
-                <Button
-                  key={key}
-                  variant={historyFilter === key ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => {
-                    setHistoryFilter(key as any);
-                    if (count > 0) setShowHistory(true);
-                  }}
-                  className={`flex items-center gap-2 ${historyFilter === key ? '' : color}`}
-                  disabled={count === 0}
-                >
-                  {label}
-                  <Badge variant="secondary" className="text-xs">
-                    {count}
-                  </Badge>
-                </Button>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      </div>
 
       {/* System Status Display */}
       <div className="max-w-7xl mx-auto mb-6">
@@ -2116,7 +2055,7 @@ export default function SpeechToText() {
                         </div>
                         <div className="flex flex-wrap gap-2 justify-center">
                           <Badge variant="outline">
-                            {uploadedFile.type.startsWith('audio/') ? 'ملف صوتي' : 'ملف فيديو'}
+                            {uploadedFile.type.startsWith('audio/') ? 'ملف ��وتي' : 'ملف فيديو'}
                           </Badge>
                           <Badge variant="outline" className="bg-green-100 text-green-800">
                             ✅ جاهز للتحويل
@@ -2463,7 +2402,7 @@ export default function SpeechToText() {
                       }))
                     }
                   />
-                  <Label htmlFor="timestamps">تضمين الطو��بع الزمنية</Label>
+                  <Label htmlFor="timestamps">تضمين الطو��بع ��لزمنية</Label>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Checkbox
