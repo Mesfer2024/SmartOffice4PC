@@ -163,7 +163,8 @@ const App = () => {
   console.log('🚀 App component rendering...');
 
   try {
-    // Always use DevApp for now to debug
+    // Force DevApp usage for all environments to ensure updates are visible
+    console.log('✅ Using DevApp with ModernLayout and ProfessionalSidebarV2');
     return <DevApp />;
   } catch (error) {
     console.error('❌ App error:', error);
