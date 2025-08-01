@@ -394,9 +394,16 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                   </div>
                 </TabsContent>
 
-                <TabsContent value="ai" className="space-y-4">
-                  <div className="space-y-4">
-                    <div className="flex items-center space-x-2">
+                <TabsContent value="ai" className="p-6 space-y-6">
+                  {/* Profanity Filter Section */}
+                  <div className="bg-red-50 rounded-xl p-4 border border-red-200">
+                    <div className="flex items-center gap-2 mb-4">
+                      <div className="w-8 h-8 bg-red-600 rounded-lg flex items-center justify-center">
+                        <span className="text-white text-sm">🚫</span>
+                      </div>
+                      <h3 className="font-semibold text-red-800">تصفية المحتوى</h3>
+                    </div>
+                    <div className="flex items-center space-x-2 p-3 bg-white rounded-lg border">
                       <Checkbox
                         id="profanity-filter"
                         checked={transcriptionSettings.profanityFilter}
@@ -407,45 +414,84 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                           })
                         }
                       />
-                      <Label htmlFor="profanity-filter">🚫 تصفية الكلمات البذيئة</Label>
+                      <div className="flex-1">
+                        <Label htmlFor="profanity-filter" className="font-medium">تصفية الكلمات غير المناسبة</Label>
+                        <p className="text-xs text-gray-500">استبدال أو إخفاء الكلمات البذيئة في النص المحول</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Custom Vocabulary Section */}
+                  <div className="bg-green-50 rounded-xl p-4 border border-green-200">
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
+                          <Brain className="w-4 h-4 text-white" />
+                        </div>
+                        <div>
+                          <h3 className="font-semibold text-green-800">المفردات المخصصة</h3>
+                          <p className="text-xs text-green-600">{transcriptionSettings.customVocabulary.length} كلمة مضافة</p>
+                        </div>
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setShowVocabularyModal(true)}
+                        className="border-green-300 text-green-700 hover:bg-green-100"
+                      >
+                        <BookOpen className="h-4 w-4 mr-1" />
+                        إدارة متقدمة
+                      </Button>
                     </div>
 
-                    <div className="space-y-2">
-                      <Label className="flex items-center gap-2">
-                        <Brain className="h-4 w-4" />
-                        المفردات المخصصة ({transcriptionSettings.customVocabulary.length} كلمة)
-                      </Label>
+                    <div className="space-y-4">
                       <div className="flex gap-2">
                         <input
                           type="text"
-                          placeholder="أضف كلمة جديدة..."
+                          placeholder="أضف كلمة أو مصطلح جديد..."
                           value={newVocabularyWord}
                           onChange={(e) => setNewVocabularyWord(e.target.value)}
                           onKeyPress={(e) => e.key === 'Enter' && addVocabularyWord()}
-                          className="flex-1 px-3 py-2 border rounded-md text-sm"
+                          className="flex-1 px-4 py-2 border border-green-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
                         />
-                        <Button size="sm" onClick={addVocabularyWord}>
-                          إضافة
+                        <Button
+                          size="sm"
+                          onClick={addVocabularyWord}
+                          className="bg-green-600 hover:bg-green-700 text-white px-4"
+                          disabled={!newVocabularyWord.trim()}
+                        >
+                          <span className="text-sm">إضافة</span>
                         </Button>
                       </div>
-                      <div className="flex flex-wrap gap-2 max-h-32 overflow-y-auto">
-                        {transcriptionSettings.customVocabulary.map((word, index) => (
-                          <Badge 
-                            key={index} 
-                            variant="secondary" 
-                            className="flex items-center gap-1"
-                          >
-                            {word}
-                            <X 
-                              className="h-3 w-3 cursor-pointer hover:text-red-500" 
-                              onClick={() => removeVocabularyWord(word)}
-                            />
-                          </Badge>
-                        ))}
-                      </div>
-                      <p className="text-xs text-gray-500">
-                        💡 هذه الكلمات ستساعد في تحسين دقة التعرف على المصطلحات المتخصصة
-                      </p>
+
+                      {transcriptionSettings.customVocabulary.length > 0 ? (
+                        <div className="space-y-2">
+                          <div className="flex flex-wrap gap-2 max-h-32 overflow-y-auto p-3 bg-white rounded-lg border border-green-200">
+                            {transcriptionSettings.customVocabulary.map((word, index) => (
+                              <Badge
+                                key={index}
+                                variant="secondary"
+                                className="flex items-center gap-1 bg-green-100 text-green-800 border-green-300"
+                              >
+                                {word}
+                                <X
+                                  className="h-3 w-3 cursor-pointer hover:text-red-500 transition-colors"
+                                  onClick={() => removeVocabularyWord(word)}
+                                />
+                              </Badge>
+                            ))}
+                          </div>
+                          <p className="text-xs text-green-600 bg-green-100 p-2 rounded">
+                            💡 هذه الكلمات ستساعد في تحسين دقة التعرف على المصطلحات المتخصصة والأسماء
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="text-center py-6 bg-white rounded-lg border border-green-200 border-dashed">
+                          <Brain className="h-8 w-8 text-green-400 mx-auto mb-2" />
+                          <p className="text-sm text-gray-500">لم تتم إضافة أي كلمات مخصصة بعد</p>
+                          <p className="text-xs text-gray-400">أضف المصطلحات التقنية والأسماء لتحسين الدقة</p>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </TabsContent>
@@ -707,7 +753,7 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                               </Badge>
                             </div>
                             <div className="text-sm text-gray-600 grid grid-cols-2 gap-4">
-                              <div>��للغة: {item.language}</div>
+                              <div>اللغة: {item.language}</div>
                               <div>الثقة: {item.confidence}%</div>
                               <div>طول النص: {item.textLength} حرف</div>
                               <div>التاريخ: {new Date(item.timestamp).toLocaleString('ar-SA')}</div>
