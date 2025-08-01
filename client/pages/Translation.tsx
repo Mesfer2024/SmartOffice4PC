@@ -61,7 +61,7 @@ const languages = [
 const translationTypes = [
   { id: 'standard', name: 'ترجمة عادية', description: 'ترجمة سريعة ود��يقة للاستخدام العام' },
   { id: 'formal', name: 'ترجمة رسمية', description: 'مناس��ة لل���ثائق الرسمي�� والمراسلات' },
-  { id: 'technical', name: 'ترجمة ت��نية', description: 'للمصطلحات التقني�� والعلمية' },
+  { id: 'technical', name: 'ترجمة تقنية', description: 'للمصطلحات التقني�� والعلمية' },
   { id: 'literary', name: 'ترجمة أدب��ة', description: 'تحافظ على الأسلوب وال��عنى الأدبي' },
   { id: 'business', name: 'ترجمة تجارية', description: 'للمراسلات والوثائق التجارية' }
 ];
@@ -104,7 +104,7 @@ export default function Translation() {
   const [detectedLanguage, setDetectedLanguage] = useState("");
   const [translationConfidence, setTranslationConfidence] = useState(0);
   
-  // إعدادات الترجمة مع حفظ في localStorage
+  // إعدادات التر��مة مع حفظ في localStorage
   const [translationSettings, setTranslationSettings] = useState<TranslationSettings>(() => {
     try {
       const saved = localStorage.getItem('translationSettings');
@@ -154,6 +154,17 @@ export default function Translation() {
   
   // بدائل الترجمة
   const [translationAlternatives, setTranslationAlternatives] = useState<string[]>([]);
+
+  // دالة حفظ الإعدادات
+  const saveTranslationSettings = (newSettings: TranslationSettings) => {
+    try {
+      localStorage.setItem('translationSettings', JSON.stringify(newSettings));
+      setTranslationSettings(newSettings);
+    } catch (error) {
+      console.warn('Failed to save translation settings to localStorage');
+      setTranslationSettings(newSettings);
+    }
+  };
   
   // دالة ترجمة النصوص المتقدمة
   const handleTranslate = useCallback(async () => {
@@ -308,7 +319,7 @@ export default function Translation() {
               setEditableTranslation(response.translation);
               setUploadStatus('completed');
 
-              // إش��ار المستخدم بنجاح الترجمة
+              // إشعار المستخدم بنجاح الترجمة
               alert("تم ترجمة المستند بنجاح! يم��نك مراجعة النتيجة أدناه.");
             } else {
               throw new Error(response.error || 'لم يتم العثور على ترجمة في الاستجابة');
@@ -427,7 +438,7 @@ export default function Translation() {
         mimeType = 'text/plain;charset=utf-8';
         break;
       case 'docx':
-        // يم��ن إضا����ة ت��دير DOCX لاحقاً
+        // يم����ن إضا��ة ت��دير DOCX لاحقاً
         alert('تصدير DOCX قريباً');
         return;
       default:
@@ -1158,7 +1169,7 @@ export default function Translation() {
                                 {isEditMode ? (
                                   <>
                                     <Save className="h-4 w-4 ml-2" />
-                                    حف��
+                                    حفظ
                                   </>
                                 ) : (
                                   <>
@@ -1235,7 +1246,7 @@ export default function Translation() {
                   <div className="w-20 h-20 bg-gradient-to-br from-emerald-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                     <Languages className="h-10 w-10 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-2">مرحباً بك ��ي نظام الترجمة الذكي</h3>
+                  <h3 className="text-xl font-bold text-gray-800 mb-2">مرحباً بك في نظام ��لترجمة الذكي</h3>
                   <p className="text-gray-600">اتبع هذه الإرشا��ات للحصول على أفضل تجرب�� ترجمة</p>
                 </div>
 
@@ -1272,7 +1283,7 @@ export default function Translation() {
                     </div>
                   </div>
 
-                  {/* أنواع الترجم�� المدعومة */}
+                  {/* أنواع الترجمة المدعومة */}
                   <div className="group">
                     <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 border border-purple-200 hover:shadow-lg transition-all duration-300">
                       <div className="flex items-center gap-3 mb-6">
