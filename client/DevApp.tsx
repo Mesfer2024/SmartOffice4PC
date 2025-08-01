@@ -78,7 +78,7 @@ export const DevApp: React.FC = () => {
               <Route path="/translation" element={<Translation />} />
 
 
-              <Route path="/analytics" element={<Analytics />} />
+              <Route path="/analytics" element={<AnalyticsUpdated />} />
               <Route path="/speech-to-text" element={<SpeechToText />} />
               <Route path="/summarization" element={<Summarization />} />
               <Route path="/service-evaluation" element={<ServiceEvaluation />} />
