@@ -50,7 +50,7 @@ const languages = [
   { code: "zh", name: "الصينية", flag: "🇨🇳", category: "asian" },
   { code: "ja", name: "اليابانية", flag: "🇯🇵", category: "asian" },
   { code: "ko", name: "الكورية", flag: "🇰🇷", category: "asian" },
-  { code: "hi", name: "الهندية", flag: "🇮🇳", category: "asian" },
+  { code: "hi", name: "الهندية", flag: "���🇳", category: "asian" },
   { code: "th", name: "التايلاندي��", flag: "🇹🇭", category: "asian" },
   { code: "vi", name: "الفيتنامية", flag: "🇻🇳", category: "asian" },
   { code: "id", name: "الإندونيسية", flag: "🇮���", category: "asian" },
@@ -104,7 +104,7 @@ export default function Translation() {
   const [detectedLanguage, setDetectedLanguage] = useState("");
   const [translationConfidence, setTranslationConfidence] = useState(0);
   
-  // إعدادات التر��مة مع حفظ في localStorage
+  // إعدادات الترجمة مع حفظ في localStorage
   const [translationSettings, setTranslationSettings] = useState<TranslationSettings>(() => {
     try {
       const saved = localStorage.getItem('translationSettings');
@@ -217,7 +217,7 @@ export default function Translation() {
       const data = await response.json();
       console.log("Text translation response received:", data);
 
-      // ��حاكاة نتائج متقدمة
+      // ��حاكاة نتائج متقدم��
       const mockTranslation = `هذه ترجم�� متقدمة للنص: "${sourceText.substring(0, 50)}..."`;
       const mockAlternatives = [
         `بديل 1: ${mockTranslation}`,
@@ -244,7 +244,7 @@ export default function Translation() {
     }
   }, [sourceText, sourceLang, targetLang, translationSettings]);
   
-  // دالة رفع وترجمة المستندات
+  // دالة رفع وترجمة المست��دات
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
       const file = event.target.files[0];
@@ -438,7 +438,7 @@ export default function Translation() {
         mimeType = 'text/plain;charset=utf-8';
         break;
       case 'docx':
-        // يم����ن إضا��ة ت��دير DOCX لاحقاً
+        // يم��ن إضا��ة ت��دير DOCX لاحقاً
         alert('تصدير DOCX قريباً');
         return;
       default:
@@ -663,7 +663,7 @@ export default function Translation() {
                     ترجمة ��لمستن��ات
                   </div>
                   <div className="text-sm opacity-80">
-                    رفع وترجمة الملفات
+                    رفع وترجمة ��لملفات
                   </div>
                 </div>
               </TabsTrigger>
@@ -1246,7 +1246,7 @@ export default function Translation() {
                   <div className="w-20 h-20 bg-gradient-to-br from-emerald-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                     <Languages className="h-10 w-10 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-2">مرحباً بك في نظام ��لترجمة الذكي</h3>
+                  <h3 className="text-xl font-bold text-gray-800 mb-2">مرحباً بك في نظام الترجمة الذكي</h3>
                   <p className="text-gray-600">اتبع هذه الإرشا��ات للحصول على أفضل تجرب�� ترجمة</p>
                 </div>
 
@@ -1684,8 +1684,16 @@ export default function Translation() {
 
                     <Button
                       onClick={() => {
-                        // حفظ الإعدادات وإغلاق المودال
+                        // حفظ الإعدادات الحالية في localStorage
+                        try {
+                          localStorage.setItem('translationSettings', JSON.stringify(translationSettings));
+                        } catch (error) {
+                          console.warn('Failed to save translation settings');
+                        }
+
+                        // إغلاق المودال
                         setShowSettingsModal(false);
+
                         // إظهار رسالة تأكيد
                         alert("تم حفظ إعدادات الترجمة بنجاح! ستطبق على الترجمات التالية.");
                       }}
