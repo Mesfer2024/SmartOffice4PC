@@ -31,7 +31,7 @@ const languages = [
   { code: "ar-ae", name: "ال��ربية الإماراتية", flag: "🇦🇪", category: "arabic" },
   { code: "ar-kw", name: "العر��ية الكويتية", flag: "🇰🇼", category: "arabic" },
   { code: "ar-sa", name: "العربية السعودية", flag: "🇸🇦", category: "arabic" },
-  { code: "fa", name: "الفارسية", flag: "��🇷", category: "arabic" },
+  { code: "fa", name: "الفارسية", flag: "����🇷", category: "arabic" },
   { code: "he", name: "العبرية", flag: "🇮🇱", category: "arabic" },
   { code: "ur", name: "الأردية", flag: "🇵🇰", category: "arabic" },
   { code: "tr", name: "التركية", flag: "🇹🇷", category: "arabic" },
@@ -63,7 +63,7 @@ const translationTypes = [
   { id: 'formal', name: 'ترجمة رسمية', description: 'مناس��ة لل���ثائق الرسمي�� والمراسلات' },
   { id: 'technical', name: 'ترجمة تقنية', description: 'للمصطلحات التقني�� والعلمية' },
   { id: 'literary', name: 'ترجمة أدب��ة', description: 'تحافظ على الأسلوب وال��عنى الأدبي' },
-  { id: 'business', name: 'ترجمة تجارية', description: 'للمراسلات والوثائق التجارية' }
+  { id: 'business', name: 'ترجمة تجاري��', description: 'للمراسلات والوثائق التجارية' }
 ];
 
 // إعدادات الترجمة
@@ -231,7 +231,7 @@ export default function Translation() {
       // التحقق من نوع الملف
       const allowedTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
       if (!allowedTypes.includes(file.type)) {
-        setUploadError("نوع الملف غير مدعوم. الأنواع المدعومة: PDF, DOCX, TXT");
+        setUploadError("نوع المل�� غير مدعوم. الأنواع المدعومة: PDF, DOCX, TXT");
         return;
       }
       
@@ -899,10 +899,32 @@ export default function Translation() {
             <div className="grid grid-cols-1 gap-6">
               <Card className="overflow-hidden shadow-xl border-0 backdrop-blur-lg glass-card">
                 <CardHeader className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20">
-                  <CardTitle className="flex items-center gap-3">
-                    <FileText className="h-6 w-6 text-green-600" />
-                    <span>ترج��ة المستندات</span>
-                  </CardTitle>
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="flex items-center gap-3">
+                      <FileText className="h-6 w-6 text-green-600" />
+                      <span>ترج��ة المستندات</span>
+                    </CardTitle>
+
+                    {/* مؤشر الإعدادات الحالية للمستندات */}
+                    <div className="flex items-center gap-2">
+                      <div className="text-xs text-gray-600">
+                        جودة: {translationSettings.qualityLevel === 'fast' ? 'سريع' : translationSettings.qualityLevel === 'balanced' ? 'متوازن' : 'عالي'}
+                      </div>
+                      <div className="h-4 w-px bg-gray-400"></div>
+                      <div className="text-xs text-gray-600">
+                        نوع: {translationTypes.find(t => t.id === translationSettings.translationType)?.name}
+                      </div>
+                      <div className="h-4 w-px bg-gray-400"></div>
+                      <div className="flex items-center gap-1 text-xs text-gray-600">
+                        <Settings className="h-3 w-3" />
+                        {(translationSettings.includeAlternatives ? 1 : 0) +
+                         (translationSettings.contextAware ? 1 : 0) +
+                         (translationSettings.showConfidence ? 1 : 0) +
+                         (translationSettings.preserveFormatting ? 1 : 0) +
+                         (translationSettings.culturalAdaptation ? 1 : 0)}/5 خصائص
+                      </div>
+                    </div>
+                  </div>
                 </CardHeader>
                 <CardContent className="p-6">
                   {/* حالة الرفع والمعال��ة */}
@@ -1247,7 +1269,7 @@ export default function Translation() {
                         <div className="w-10 h-10 bg-purple-600 rounded-xl flex items-center justify-center">
                           <Globe className="h-5 w-5 text-white" />
                         </div>
-                        <h4 className="text-xl font-bold text-purple-800">أنواع الترج��ة المدعومة</h4>
+                        <h4 className="text-xl font-bold text-purple-800">أنواع الترج����ة المدعومة</h4>
                       </div>
 
                       <div className="space-y-4">
