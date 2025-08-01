@@ -69,13 +69,52 @@ export default function HRAssistant() {
     setTimeout(() => {
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
-        content: "شكراً لتواصلك معي. أقوم بمراجعة استفسارك المتعلق بالموارد البشرية وسأقدم لك الإجابة الشاملة.",
+        content: "شكراً لتواصلك معي. أقوم بمراجعة استفسارك المتعلق بالموارد ��لبشرية وسأقدم لك الإجابة الشاملة.",
         sender: "assistant",
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, assistantMessage]);
       setIsTyping(false);
     }, 1500);
+  };
+
+  const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = event.target.files;
+    if (!files) return;
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const fileData = {
+        id: Date.now() + i,
+        name: file.name,
+        size: file.size,
+        type: file.type,
+        uploadDate: new Date(),
+        category: getFileCategory(file.name),
+        status: 'uploaded'
+      };
+
+      setUploadedFiles(prev => [...prev, fileData]);
+
+      // إضافة رسالة تأكيد في المحادثة
+      const uploadMessage: Message = {
+        id: (Date.now() + i).toString(),
+        content: `تم رفع الملف "${file.name}" بنجاح. سيتم معالجته وإضافته إلى قاعدة المعرفة الخاصة بالموارد البشرية.`,
+        sender: "assistant",
+        timestamp: new Date(),
+      };
+
+      setMessages(prev => [...prev, uploadMessage]);
+    }
+  };
+
+  const getFileCategory = (filename: string) => {
+    const name = filename.toLowerCase();
+    if (name.includes('إجازة') || name.includes('leave')) return 'إجازات';
+    if (name.includes('راتب') || name.includes('salary')) return 'رواتب';
+    if (name.includes('توظيف') || name.includes('hire')) return 'توظيف';
+    if (name.includes('تقييم') || name.includes('performance')) return 'تقييم الأداء';
+    return 'عام';
   };
 
   const quickActions = [
