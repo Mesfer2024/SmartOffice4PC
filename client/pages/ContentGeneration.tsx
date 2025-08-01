@@ -44,7 +44,7 @@ const writingTones = [
   { id: 'technical', name: 'تقني', description: 'أسلوب علمي ودقيق' }
 ];
 
-// إعدادات إن��اج المحتوى
+// إعدادات إنتاج المحتوى
 interface GenerationSettings {
   contentType: string;
   contentLength: string;
@@ -339,7 +339,7 @@ export default function ContentGeneration() {
       
       const data = await response.json();
       
-      // إنشاء محتو�� محاكي متطور
+      // إنشاء محتوى محاكي متطور
       const contentTypeInfo = contentTypes.find(t => t.id === generationSettings.contentType);
       const lengthInfo = contentLengths.find(l => l.id === generationSettings.contentLength);
       const originalWordCount = promptText.split(/\s+/).filter(word => word.length > 0).length;
@@ -383,15 +383,20 @@ ${generationSettings.includeIntro ? `مقدمة:
 ✓ محتوى منظم ومترابط
 
 ${generationSettings.includeConclusion ? `
-الخاتمة:
-في الختام، ��ؤكد على جودة هذا المحتوى وملاءمته للغرض المطلوب.` : ''}
+الخاتم��:
+في الختام، نؤكد على جودة هذا المحتوى وملاءمته للغرض المطلوب.` : ''}
 
 ---
 تم إنتاج هذا المحتوى بطول ${targetWordCount} كلمة تقريباً باللغة ${generationSettings.language === 'ar' ? 'العربية' : 'الإنجليزية'}.`;
       }
       
-      setGeneratedContent(data.content || mockContent);
-      setEditableContent(data.content || mockContent);
+      const finalContent = data.content || mockContent;
+      setGeneratedContent(finalContent);
+      setEditableContent(finalContent);
+
+      // التأكد من تطبيق الإعدادات على النتائج
+      console.log('إعدادات الإنتاج المطبقة:', generationSettings);
+      console.log('المحتوى المنتج:', finalContent.substring(0, 100) + '...');
       
     } catch (error: any) {
       console.error("فشل طلب إنتاج المحتوى:", error);
@@ -641,7 +646,7 @@ ${generationSettings.includeConclusion ? `
 
                   {/* مناطق النص */}
                   <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
-                    {/* النص المصدر */}
+                    {/* النص المص��ر */}
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
                         <div className="p-2 bg-purple-100 rounded-lg">
@@ -919,7 +924,7 @@ ${generationSettings.includeConclusion ? `
                               className="w-full bg-gradient-to-r from-orange-500 to-pink-600 hover:from-orange-600 hover:to-pink-700 text-white font-semibold"
                             >
                               <PenTool className="h-5 w-5 ml-2" />
-                              أنتج محتوى من المس��ند
+                              أنتج محتوى من المستند
                             </Button>
 
                             {/* أزرار إضافية */}
@@ -1186,7 +1191,7 @@ ${generationSettings.includeConclusion ? `
                     <CheckCircle className="h-5 w-5 text-green-600" />
                     <span className="font-semibold text-gray-800">بقراءة هذه الإر��ادات، أنت تؤكد فهمك لشروط الاستخدام</span>
                   </div>
-                  <p className="text-sm text-gray-600">استخدم الخدمة بإبداع ومسؤولية</p>
+                  <p className="text-sm text-gray-600">استخدم الخدمة بإبداع ��مسؤولية</p>
                 </div>
               </div>
             </div>
