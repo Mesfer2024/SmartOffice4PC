@@ -942,6 +942,16 @@ export default function Summarization() {
                             {/* أزرار التحكم */}
                             <div className="flex flex-wrap items-center gap-3 pt-4">
                               <Button
+                                onClick={clearDocumentTab}
+                                variant="outline"
+                                size="lg"
+                                className="bg-white hover:bg-red-50 border-red-200 text-red-600"
+                              >
+                                <X className="h-4 w-4 ml-2" />
+                                مسح الكل
+                              </Button>
+
+                              <Button
                                 onClick={() => copyToClipboard(isEditMode ? editableSummary : summaryResult)}
                                 variant="outline"
                                 size="lg"
