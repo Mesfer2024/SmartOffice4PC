@@ -142,7 +142,7 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
           {/* Dark Mode Toggle */}
           <button
             onClick={handleDarkModeToggle}
-            className="p-2 rounded-lg hover:bg-gray-100 transition-colors hidden sm:block"
+            className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
             title={isDarkMode ? 'التبديل للنمط الفاتح' : 'التبديل للنمط الغامق'}
           >
             <Lightbulb className={`h-5 w-5 transition-colors ${
