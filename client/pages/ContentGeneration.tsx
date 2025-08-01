@@ -293,7 +293,7 @@ export default function ContentGeneration() {
   // دالة إنتاج المحتوى
   const handleGenerate = useCallback(async () => {
     if (!promptText.trim()) {
-      alert("يرجى إدخال فكرة أو موضوع لإنتاج المحتوى");
+      alert("يرجى إدخال فكرة أو موض��ع لإنتاج المحتوى");
       return;
     }
     
@@ -356,10 +356,10 @@ export default function ContentGeneration() {
 تناول هذا الموضوع من خلال النقاط التالية:
 
 • النقطة الأولى: تحليل شامل للموضوع المطروح
-• النقطة الثانية: استعراض الجوانب المخت��فة والمتنوعة
+• النقطة الثانية: استعراض الجوانب المختلفة والمتنوعة
 • النقطة الثالثة: تقديم رؤى عملية وقابلة للتطبيق
 
-## التفاصيل المهمة
+## الت��اصيل المهمة
 يركز المحتوى على تقديم معلومات دقيقة ومفيدة تخدم احتياجات القارئ. تم مراعاة النبرة ${writingTones.find(t => t.id === generationSettings.writingTone)?.name} في الكتابة.
 
 ## الخاتمة
@@ -378,7 +378,7 @@ ${generationSettings.includeIntro ? `مقدمة:
 هذا نص متميز تم إنشاؤه باستخدام تقنيات الذكاء الاصطناعي المتقدمة. يتميز بـ:
 
 ✓ جودة عالية في التعبير
-✓ مراعاة ا��نبرة ${writingTones.find(t => t.id === generationSettings.writingTone)?.name}
+✓ مراعاة النبرة ${writingTones.find(t => t.id === generationSettings.writingTone)?.name}
 ✓ طول مناسب (${lengthInfo?.description})
 ✓ محتوى منظم ومترابط
 
@@ -668,7 +668,7 @@ ${generationSettings.includeConclusion ? `
                           placeholder="اكتب فكرة أو موضوع أو عنوان لإنتاج محتوى إبداعي حوله..."
                           value={promptText}
                           onChange={(e) => setPromptText(e.target.value)}
-                          className="min-h-[280px] text-lg resize-none border-2 border-gray-200 hover:border-purple-400 focus:border-purple-500 transition-all duration-200 bg-white shadow-sm rounded-2xl p-6"
+                          className="min-h-[280px] text-lg resize-none border-2 border-gray-200 hover:border-purple-400 focus:border-purple-500 transition-all duration-200 bg-white shadow-sm rounded-2xl p-6 pr-16"
                           disabled={isGenerating}
                           dir="auto"
                         />
@@ -792,7 +792,7 @@ ${generationSettings.includeConclusion ? `
                             className="border-2 border-blue-300 hover:bg-blue-50 text-blue-700 px-6 py-4 shadow-lg"
                           >
                             <Copy className="h-5 w-5 ml-2" />
-                            نسخ المحت��ى
+                            نسخ المحتوى
                           </Button>
 
                           <Button
@@ -971,7 +971,7 @@ ${generationSettings.includeConclusion ? `
                       ) : (
                         <div>
                           <h3 className="text-lg font-semibold text-gray-700 mb-2">
-                            قم برفع مستندك لإنتاج محتوى جديد منه
+                            قم برفع مستندك لإنتاج مح��وى جديد منه
                           </h3>
                         </div>
                       )}
@@ -1125,7 +1125,7 @@ ${generationSettings.includeConclusion ? `
                   <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                     <PenTool className="h-10 w-10 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-2">مرحباً بك في نظام إنتاج المحتوى الذكي</h3>
+                  <h3 className="text-xl font-bold text-gray-800 mb-2">مرحبا�� بك في نظام إنتاج المحتوى الذكي</h3>
                   <p className="text-gray-600">اتبع هذه الإرشادات للحصول على أفضل محتوى إبداعي</p>
                 </div>
 
