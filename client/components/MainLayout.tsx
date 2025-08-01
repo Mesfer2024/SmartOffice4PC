@@ -8,7 +8,7 @@ import {
   Smile, Image, Tag, BarChart3, Settings, Bell, User, LogOut, Sun, Moon,
   Globe, ChevronDown, Menu, X, Brain, Pin, PinOff, Phone, Users, Headphones,
   ChevronLeft, ChevronRight, CheckCircle, FileSearch, Mail, BookOpen,
-  HelpCircle, Shield, Bot, Monitor,
+  HelpCircle, Shield, Bot, Monitor, Lightbulb, Trash2,
 } from "lucide-react";
 
 interface MainLayoutProps {
@@ -24,10 +24,16 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [theme, setTheme] = useState("light");
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const { language, setLanguage, t } = useLanguage();
   const [user, setUser] = useState<UserData | null>(null);
+  const [notificationsList, setNotificationsList] = useState([
+    { id: 1, text: 'تم إكمال تحليل النص بنجاح', time: 'منذ 5 دقائق', type: 'success' },
+    { id: 2, text: 'تحديث جديد متاح للنظام', time: 'منذ ساعة', type: 'info' },
+    { id: 3, text: 'انتهاء صلاحية الجلسة قريباً', time: 'منذ ساعتين', type: 'warning' }
+  ]);
 
 
 
@@ -112,7 +118,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       hijriDate = `${now.getDate()} محرم ${hijriYear} هـ`;
     }
 
-    return `${hijriDate} | ${gregorianDate} م`;
+    return `${hijriDate} | ${gregorianDate} ��`;
   };
 
   const desktopGroup = {
@@ -449,6 +455,114 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
               <Home className="h-6 w-6 group-hover:scale-110 transition-transform duration-200" />
             </Link>
 
+            {/* Language Toggle */}
+            <button
+              onClick={() => {
+                const newLang = language === "ar" ? "en" : "ar";
+                setLanguage(newLang);
+                console.log('تم النقر على تبديل اللغة');
+              }}
+              className={`p-3 rounded-lg ${theme === "dark" ? "hover:bg-gray-700 text-white" : "hover:bg-gray-100 text-gray-700"} transition-colors duration-200 group`}
+              title="تبديل اللغة"
+            >
+              <Globe className="h-6 w-6 group-hover:scale-110 transition-transform duration-200" />
+            </button>
+
+            {/* Dark Mode Toggle */}
+            <button
+              onClick={() => {
+                const newTheme = theme === "dark" ? "light" : "dark";
+                setTheme(newTheme);
+                console.log('تم النقر على تبديل النمط');
+              }}
+              className={`p-3 rounded-lg ${theme === "dark" ? "hover:bg-gray-700 text-white" : "hover:bg-gray-100 text-gray-700"} transition-colors duration-200 group`}
+              title={theme === "dark" ? 'التبديل للنمط الفاتح' : 'التبديل للنمط الغامق'}
+            >
+              <Lightbulb className={`h-6 w-6 group-hover:scale-110 transition-transform duration-200 ${
+                theme === "dark" ? 'text-yellow-400' : 'text-gray-700'
+              }`} />
+            </button>
+
+            {/* Notifications */}
+            <div className="relative">
+              <button
+                onClick={() => setNotificationsOpen(!notificationsOpen)}
+                className={`p-3 rounded-lg ${theme === "dark" ? "hover:bg-gray-700 text-white" : "hover:bg-gray-100 text-gray-700"} transition-colors duration-200 group relative`}
+                title="الإشعارات"
+              >
+                <Bell className="h-6 w-6 group-hover:scale-110 transition-transform duration-200" />
+                {notificationsList.length > 0 && (
+                  <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
+                    <span className="text-xs text-white font-bold">{notificationsList.length}</span>
+                  </div>
+                )}
+              </button>
+
+              {notificationsOpen && (
+                <div className={`absolute left-0 mt-2 w-80 ${theme === "dark" ? "bg-gray-800 border-gray-700" : "bg-white border-gray-200"} border rounded-xl shadow-2xl z-50`}>
+                  <div className={`p-4 border-b ${theme === "dark" ? "border-gray-700" : "border-gray-200"} flex items-center justify-between`}>
+                    <h3 className={`font-semibold ${theme === "dark" ? "text-white" : "text-gray-900"}`}>الإشعارات</h3>
+                    <div className="flex items-center space-x-2 space-x-reverse">
+                      {notificationsList.length > 0 && (
+                        <button
+                          onClick={() => setNotificationsList([])}
+                          className={`p-1 rounded-lg ${theme === "dark" ? "hover:bg-gray-700" : "hover:bg-gray-100"} transition-colors`}
+                          title="مسح جميع الإشعارات"
+                        >
+                          <Trash2 className={`h-4 w-4 ${theme === "dark" ? "text-gray-400" : "text-gray-500"}`} />
+                        </button>
+                      )}
+                      <button
+                        onClick={() => setNotificationsOpen(false)}
+                        className={`p-1 rounded-lg ${theme === "dark" ? "hover:bg-gray-700" : "hover:bg-gray-100"} transition-colors`}
+                        title="إغلاق"
+                      >
+                        <X className={`h-4 w-4 ${theme === "dark" ? "text-gray-400" : "text-gray-500"}`} />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="max-h-80 overflow-y-auto">
+                    {notificationsList.length === 0 ? (
+                      <div className="p-8 text-center">
+                        <Bell className={`h-12 w-12 ${theme === "dark" ? "text-gray-500" : "text-gray-300"} mx-auto mb-4`} />
+                        <p className={`${theme === "dark" ? "text-gray-400" : "text-gray-500"}`}>لا توجد إشعارات</p>
+                      </div>
+                    ) : (
+                      notificationsList.map(notification => (
+                        <div key={notification.id} className={`p-4 ${theme === "dark" ? "hover:bg-gray-700 border-gray-700" : "hover:bg-gray-50 border-gray-200"} border-b last:border-0 group`}>
+                          <div className="flex items-start space-x-3 space-x-reverse">
+                            <div className={`w-2 h-2 rounded-full mt-2 ${
+                              notification.type === 'success' ? 'bg-green-500' :
+                              notification.type === 'warning' ? 'bg-yellow-500' :
+                              'bg-blue-500'
+                            }`} />
+                            <div className="flex-1">
+                              <p className={`text-sm ${theme === "dark" ? "text-gray-200" : "text-gray-900"}`}>{notification.text}</p>
+                              <p className={`text-xs ${theme === "dark" ? "text-gray-400" : "text-gray-500"} mt-1`}>{notification.time}</p>
+                            </div>
+                            <button
+                              onClick={() => setNotificationsList(prev => prev.filter(n => n.id !== notification.id))}
+                              className={`p-1 rounded-lg ${theme === "dark" ? "hover:bg-gray-600" : "hover:bg-gray-200"} transition-colors opacity-0 group-hover:opacity-100`}
+                              title="حذف الإشعار"
+                            >
+                              <X className={`h-3 w-3 ${theme === "dark" ? "text-gray-400" : "text-gray-500"}`} />
+                            </button>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                  {notificationsList.length > 0 && (
+                    <div className={`p-4 border-t ${theme === "dark" ? "border-gray-700" : "border-gray-200"}`}>
+                      <button className={`w-full text-center text-sm ${theme === "dark" ? "text-blue-400 hover:text-blue-300" : "text-blue-600 hover:text-blue-700"} font-medium`}>
+                        عرض جميع الإشعارات
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
             <div className="relative">
               <button
                 onClick={() => setUserMenuOpen(!userMenuOpen)}
@@ -496,32 +610,33 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                       className={`my-2 ${theme === "dark" ? "border-gray-700" : "border-gray-200"}`}
                     />
 
-                    {userMenuItems.map((item) => (
-                      <Link
-                        key={item.id}
-                        to={`/${item.id}`}
-                        className={`flex items-center space-x-3 space-x-reverse rtl:space-x-reverse px-4 py-2 text-sm ${theme === "dark" ? "text-gray-300 hover:bg-gray-700" : "text-gray-700 hover:bg-gray-100"} transition-colors duration-200`}
-                        onClick={() => setUserMenuOpen(false)}
-                      >
-                        <item.icon className="h-4 w-4" />
-                        <span>{item.name}</span>
-                      </Link>
-                    ))}
+                    <button
+                      onClick={() => {
+                        setUserMenuOpen(false);
+                        console.log('تم النقر على الملف الشخصي');
+                      }}
+                      className={`flex items-center space-x-3 space-x-reverse rtl:space-x-reverse px-4 py-2 text-sm w-full ${theme === "dark" ? "text-gray-300 hover:bg-gray-700" : "text-gray-700 hover:bg-gray-100"} transition-colors duration-200`}
+                    >
+                      <User className="h-4 w-4" />
+                      <span>الملف الشخصي</span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setUserMenuOpen(false);
+                        console.log('تم النقر على الإعدادات');
+                      }}
+                      className={`flex items-center space-x-3 space-x-reverse rtl:space-x-reverse px-4 py-2 text-sm w-full ${theme === "dark" ? "text-gray-300 hover:bg-gray-700" : "text-gray-700 hover:bg-gray-100"} transition-colors duration-200`}
+                    >
+                      <Settings className="h-4 w-4" />
+                      <span>الإعدادات</span>
+                    </button>
 
                     <hr
                       className={`my-2 ${theme === "dark" ? "border-gray-700" : "border-gray-200"}`}
                     />
 
-                    <button
-                      onClick={() => {
-                        const newLang = language === "ar" ? "en" : "ar";
-                        setLanguage(newLang);
-                      }}
-                      className={`flex items-center space-x-3 space-x-reverse rtl:space-x-reverse px-4 py-2 text-sm w-full ${theme === "dark" ? "text-gray-300 hover:bg-gray-700" : "text-gray-700 hover:bg-gray-100"} transition-colors duration-200`}
-                    >
-                      <Globe className="h-4 w-4" />
-                      <span>{t("language_toggle")}</span>
-                    </button>
+
 
                     <hr
                       className={`my-2 ${theme === "dark" ? "border-gray-700" : "border-gray-200"}`}
