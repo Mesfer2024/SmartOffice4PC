@@ -43,7 +43,7 @@ import SecurityPrivacy from "./pages/SecurityPrivacy";
 import InterfaceCustomization from "./pages/InterfaceCustomization";
 import FAQ from "./pages/FAQ";
 import UserGuide from "./pages/UserGuide";
-import ModernDigitalAssistant from "./pages/ModernDigitalAssistant";
+import DigitalAssistant from "./pages/DigitalAssistant";
 import HRAssistant from "./pages/HRAssistant";
 import CybersecurityAssistant from "./pages/CybersecurityAssistant";
 import RegulationsAssistant from "./pages/RegulationsAssistant";
@@ -187,7 +187,7 @@ const App = () => {
 document.documentElement.classList.add('js');
 document.documentElement.classList.remove('no-js');
 
-// منع الوميض أثناء التحميل
+// منع الومي�� أثناء التحميل
 document.documentElement.style.visibility = 'visible';
 document.body.style.visibility = 'visible';
 
