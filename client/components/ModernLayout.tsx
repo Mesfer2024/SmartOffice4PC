@@ -8,6 +8,7 @@ interface ModernLayoutProps {
 }
 
 export const ModernLayout: React.FC<ModernLayoutProps> = ({ children }) => {
+  console.log('🎯 ModernLayout loaded successfully with ProfessionalSidebarV2');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
