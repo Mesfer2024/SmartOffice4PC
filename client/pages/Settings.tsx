@@ -57,7 +57,7 @@ export default function Settings() {
     },
     {
       id: 'backup',
-      title: 'ا��نسخ الاحتياطي',
+      title: 'النسخ الاحتياطي',
       icon: Database,
       color: 'purple'
     }
@@ -96,7 +96,7 @@ export default function Settings() {
         <div className="bg-white rounded-xl shadow-sm p-6 mb-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">إعدادات النظام</h1>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">⚙️ إعدادات النظام - محدث ⚙️</h1>
               <p className="text-gray-600">إدارة وتخصيص إعدادات المكتب الذكي</p>
             </div>
             <div className="text-left">
@@ -212,7 +212,7 @@ export default function Settings() {
                         <div className="flex items-center gap-3">
                           <Bell className="h-5 w-5 text-gray-600" />
                           <div>
-                            <h4 className="font-medium text-gray-900">الإشعارات</h4>
+                            <h4 className="font-medium text-gray-900">الإشعارا��</h4>
                             <p className="text-sm text-gray-600">تلقي إشعارات النظام والتحديثات</p>
                           </div>
                         </div>
@@ -231,7 +231,7 @@ export default function Settings() {
                         <div className="flex items-center gap-3">
                           <Monitor className="h-5 w-5 text-gray-600" />
                           <div>
-                            <h4 className="font-medium text-gray-900">ا��حفظ التلقائي</h4>
+                            <h4 className="font-medium text-gray-900">الحفظ التلقائي</h4>
                             <p className="text-sm text-gray-600">حفظ التغييرات تلقائياً</p>
                           </div>
                         </div>
@@ -485,7 +485,7 @@ export default function Settings() {
                       </button>
                       <button className="flex items-center justify-center gap-2 p-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
                         <FileText className="h-4 w-4" />
-                        سجل النسخ
+                        سج�� النسخ
                       </button>
                     </div>
                   </div>
