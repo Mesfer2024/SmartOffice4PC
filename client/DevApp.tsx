@@ -94,7 +94,7 @@ export const DevApp: React.FC = () => {
               <Route path="/user-management" element={<UserManagement />} />
               <Route path="/reports" element={<Reports />} />
               <Route path="/support" element={<Support />} />
-              <Route path="/settings" element={<Settings />} />
+              <Route path="/settings" element={<SettingsUpdated />} />
               <Route path="/profile-settings" element={<ProfileSettings />} />
               <Route path="/security-privacy" element={<SecurityPrivacy />} />
               <Route path="/interface-customization" element={<InterfaceCustomization />} />
