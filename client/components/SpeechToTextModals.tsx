@@ -234,100 +234,162 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                   </div>
                 </TabsList>
 
-                <TabsContent value="general" className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label>اللغة الافتراضية</Label>
-                      <Select 
-                        value={transcriptionSettings.language} 
-                        onValueChange={(value) => setTranscriptionSettings({...transcriptionSettings, language: value})}
-                      >
-                        <SelectTrigger>
-                          <SelectValue placeholder="اختر اللغة" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="auto">كشف تلقائي</SelectItem>
-                          <SelectItem value="ar">العربية</SelectItem>
-                          <SelectItem value="en">الإنجليزية</SelectItem>
-                          <SelectItem value="fr">الفرنس��ة</SelectItem>
-                          <SelectItem value="es">الإسبانية</SelectItem>
-                          <SelectItem value="de">الألمانية</SelectItem>
-                        </SelectContent>
-                      </Select>
+                <TabsContent value="general" className="p-6 space-y-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {/* Language Settings Card */}
+                    <div className="bg-blue-50 rounded-xl p-4 border border-blue-200">
+                      <div className="flex items-center gap-2 mb-4">
+                        <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                          <span className="text-white text-sm">🌐</span>
+                        </div>
+                        <h3 className="font-semibold text-blue-800">إعدادات اللغة</h3>
+                      </div>
+                      <div className="space-y-4">
+                        <div>
+                          <Label className="text-sm font-medium text-gray-700 mb-2 block">اللغة الافتراضية</Label>
+                          <Select
+                            value={transcriptionSettings.language}
+                            onValueChange={(value) => setTranscriptionSettings({...transcriptionSettings, language: value})}
+                          >
+                            <SelectTrigger className="w-full">
+                              <SelectValue placeholder="اختر اللغة" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="auto">🌍 كشف تلقائي</SelectItem>
+                              <SelectItem value="ar">🇸🇦 العربية</SelectItem>
+                              <SelectItem value="en">🇺🇸 الإنجليزية</SelectItem>
+                              <SelectItem value="fr">🇫🇷 الفرنسية</SelectItem>
+                              <SelectItem value="es">🇪🇸 الإسبانية</SelectItem>
+                              <SelectItem value="de">🇩🇪 الألمانية</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Checkbox
+                            id="auto-detect-lang"
+                            checked={transcriptionSettings.autoDetectLanguage}
+                            onCheckedChange={(checked) =>
+                              setTranscriptionSettings({
+                                ...transcriptionSettings,
+                                autoDetectLanguage: checked as boolean
+                              })
+                            }
+                          />
+                          <Label htmlFor="auto-detect-lang" className="text-sm">تفعيل الكشف التلقائي للغة</Label>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="space-y-2">
-                      <Label>نموذج الذكاء الاصطناعي</Label>
-                      <Select 
-                        value={transcriptionSettings.aiModel} 
-                        onValueChange={(value: 'fast' | 'balanced' | 'accurate') => 
-                          setTranscriptionSettings({...transcriptionSettings, aiModel: value})
-                        }
-                      >
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="fast">⚡ سريع (دقة 88%)</SelectItem>
-                          <SelectItem value="balanced">⚖️ متوازن (دقة 94%)</SelectItem>
-                          <SelectItem value="accurate">🎯 دقيق (دقة 96%)</SelectItem>
-                        </SelectContent>
-                      </Select>
+                    {/* AI Model Settings Card */}
+                    <div className="bg-purple-50 rounded-xl p-4 border border-purple-200">
+                      <div className="flex items-center gap-2 mb-4">
+                        <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
+                          <Brain className="w-4 h-4 text-white" />
+                        </div>
+                        <h3 className="font-semibold text-purple-800">نموذج الذكاء الاصطناعي</h3>
+                      </div>
+                      <div className="space-y-4">
+                        <div>
+                          <Label className="text-sm font-medium text-gray-700 mb-2 block">اختر النموذج المناسب</Label>
+                          <Select
+                            value={transcriptionSettings.aiModel}
+                            onValueChange={(value: 'fast' | 'balanced' | 'accurate') =>
+                              setTranscriptionSettings({...transcriptionSettings, aiModel: value})
+                            }
+                          >
+                            <SelectTrigger className="w-full">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="fast">
+                                <div className="flex items-center gap-2">
+                                  <span>⚡</span>
+                                  <div>
+                                    <div className="font-medium">سريع</div>
+                                    <div className="text-xs text-gray-500">دقة 88% - معالجة سريعة</div>
+                                  </div>
+                                </div>
+                              </SelectItem>
+                              <SelectItem value="balanced">
+                                <div className="flex items-center gap-2">
+                                  <span>⚖️</span>
+                                  <div>
+                                    <div className="font-medium">متوازن</div>
+                                    <div className="text-xs text-gray-500">دقة 94% - الخيار الأمثل</div>
+                                  </div>
+                                </div>
+                              </SelectItem>
+                              <SelectItem value="accurate">
+                                <div className="flex items-center gap-2">
+                                  <span>🎯</span>
+                                  <div>
+                                    <div className="font-medium">دقيق</div>
+                                    <div className="text-xs text-gray-500">دقة 96% - أعلى جودة</div>
+                                  </div>
+                                </div>
+                              </SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="flex items-center space-x-2">
-                      <Checkbox
-                        id="auto-detect-lang"
-                        checked={transcriptionSettings.autoDetectLanguage}
-                        onCheckedChange={(checked) =>
-                          setTranscriptionSettings({
-                            ...transcriptionSettings,
-                            autoDetectLanguage: checked as boolean
-                          })
-                        }
-                      />
-                      <Label htmlFor="auto-detect-lang">الكشف التلقائي للغة</Label>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <Checkbox
-                        id="speaker-diarization"
-                        checked={transcriptionSettings.speakerDiarization}
-                        onCheckedChange={(checked) =>
-                          setTranscriptionSettings({
-                            ...transcriptionSettings,
-                            speakerDiarization: checked as boolean
-                          })
-                        }
-                      />
-                      <Label htmlFor="speaker-diarization">تمييز المتحدثين</Label>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <Checkbox
-                        id="timestamps"
-                        checked={transcriptionSettings.includeTimestamps}
-                        onCheckedChange={(checked) =>
-                          setTranscriptionSettings({
-                            ...transcriptionSettings,
-                            includeTimestamps: checked as boolean
-                          })
-                        }
-                      />
-                      <Label htmlFor="timestamps">الطوابع الزمنية</Label>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <Checkbox
-                        id="confidence-scores"
-                        checked={transcriptionSettings.includeConfidence}
-                        onCheckedChange={(checked) =>
-                          setTranscriptionSettings({
-                            ...transcriptionSettings,
-                            includeConfidence: checked as boolean
-                          })
-                        }
-                      />
-                      <Label htmlFor="confidence-scores">مستوى الثقة</Label>
+                  {/* Additional Options */}
+                  <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                    <h3 className="font-semibold text-gray-800 mb-4 flex items-center gap-2">
+                      <span>⚙️</span>
+                      خيارات إضافية
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="flex items-center space-x-2 p-3 bg-white rounded-lg border">
+                        <Checkbox
+                          id="speaker-diarization"
+                          checked={transcriptionSettings.speakerDiarization}
+                          onCheckedChange={(checked) =>
+                            setTranscriptionSettings({
+                              ...transcriptionSettings,
+                              speakerDiarization: checked as boolean
+                            })
+                          }
+                        />
+                        <div className="flex-1">
+                          <Label htmlFor="speaker-diarization" className="font-medium">تمييز المتحدثين</Label>
+                          <p className="text-xs text-gray-500">فصل وتحديد الأصوات المختلفة</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2 p-3 bg-white rounded-lg border">
+                        <Checkbox
+                          id="timestamps"
+                          checked={transcriptionSettings.includeTimestamps}
+                          onCheckedChange={(checked) =>
+                            setTranscriptionSettings({
+                              ...transcriptionSettings,
+                              includeTimestamps: checked as boolean
+                            })
+                          }
+                        />
+                        <div className="flex-1">
+                          <Label htmlFor="timestamps" className="font-medium">الطوابع الزمنية</Label>
+                          <p className="text-xs text-gray-500">إضافة أوقات النطق للنص</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2 p-3 bg-white rounded-lg border">
+                        <Checkbox
+                          id="confidence-scores"
+                          checked={transcriptionSettings.includeConfidence}
+                          onCheckedChange={(checked) =>
+                            setTranscriptionSettings({
+                              ...transcriptionSettings,
+                              includeConfidence: checked as boolean
+                            })
+                          }
+                        />
+                        <div className="flex-1">
+                          <Label htmlFor="confidence-scores" className="font-medium">مستوى الثقة</Label>
+                          <p className="text-xs text-gray-500">عرض نسبة دقة التحويل</p>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </TabsContent>
@@ -409,7 +471,7 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                             })
                           }
                         />
-                        <Label htmlFor="add-punctuation">إضافة علامات الت��قيم تلقائياً</Label>
+                        <Label htmlFor="add-punctuation">إضافة علامات الترقيم تلقائياً</Label>
                       </div>
                       <div className="flex items-center space-x-2">
                         <Checkbox
@@ -510,7 +572,7 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                             })
                           }
                         />
-                        <Label htmlFor="export-speakers">تضمين مع��ومات المتحدثين</Label>
+                        <Label htmlFor="export-speakers">تضمين معلومات المتحدثين</Label>
                       </div>
                       <div className="flex items-center space-x-2">
                         <Checkbox
@@ -645,7 +707,7 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                               </Badge>
                             </div>
                             <div className="text-sm text-gray-600 grid grid-cols-2 gap-4">
-                              <div>اللغة: {item.language}</div>
+                              <div>��للغة: {item.language}</div>
                               <div>الثقة: {item.confidence}%</div>
                               <div>طول النص: {item.textLength} حرف</div>
                               <div>التاريخ: {new Date(item.timestamp).toLocaleString('ar-SA')}</div>
@@ -718,7 +780,7 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                   onClick={() => onShareText('email')}
                 >
                   <Share2 className="h-4 w-4 mr-2" />
-                  م��اركة عبر البريد الإلكتروني
+                  مشاركة عبر البريد الإلكتروني
                 </Button>
                 <Button
                   className="w-full justify-start"
