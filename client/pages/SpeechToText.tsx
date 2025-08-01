@@ -26,11 +26,12 @@ import { AudioWaveform, ProcessingIndicator, SpeakerVisualizer, FloatingParticle
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
+import SpeechToTextModals from '@/components/SpeechToTextModals';
 
-// واجهات البي��نات المتقدمة
+// واجهات البيانات المتقدمة
 type SystemState =
   | 'idle'           // لا توجد عملية نشطة، كلتا الخدمتين متاحتان
-  | 'recording'      // المستخدم يقوم بالتس��يل المباشر
+  | 'recording'      // المستخدم يقوم بالتسجيل المباشر
   | 'uploading'      // عملية رفع الملف جارية
   | 'processing'     // الخادم يقوم بتحويل الصوت إلى نص
   | 'error'          // حدث خطأ في العملية النشطة
@@ -348,7 +349,7 @@ export default function SpeechToText() {
   const MAX_FILE_SIZE = 100 * 1024 * 1024 * 1024; // 200 ميجابايت للملف الكامل
   const CHUNK_SIZE_LIMIT = 1 * 1024 * 1024 * 1024; // 1 جيجابايت لكل قطعة
 
-  // حالات الواجهة
+  // حا��ات الواجهة
   const [isDragOver, setIsDragOver] = useState(false);
   const [showAdvancedSettings, setShowAdvancedSettings] = useState(false);
   const [isOnlineMode, setIsOnlineMode] = useState(true);
@@ -390,9 +391,9 @@ export default function SpeechToText() {
   const languages = [
     { value: "auto", label: "الكشف التلقائي للغة", flag: "🌐", code: "auto", category: "auto" },
 
-    // اللغات العربية الأكثر استخداماً
+    // اللغا�� العربية الأكثر استخداماً
     { value: "ar", label: "العربية (فصحى)", flag: "🇸🇦", code: "ar-SA", category: "arabic" },
-    { value: "ar-eg", label: "العربية المصرية", flag: "🇪🇬", code: "ar-EG", category: "arabic" },
+    { value: "ar-eg", label: "ال��ربية المصرية", flag: "🇪🇬", code: "ar-EG", category: "arabic" },
     { value: "ar-ae", label: "العربية الإماراتية", flag: "🇦🇪", code: "ar-AE", category: "arabic" },
     { value: "ar-kw", label: "العربية الكويتية", flag: "🇰🇼", code: "ar-KW", category: "arabic" },
     { value: "ar-lb", label: "العربية اللبنانية", flag: "🇱🇧", code: "ar-LB", category: "arabic" },
@@ -422,7 +423,7 @@ export default function SpeechToText() {
     { value: "ur", label: "الأردية", flag: "🇵🇰", code: "ur-PK", category: "regional" },
     { value: "fa", label: "الفارسية", flag: "🇮🇷", code: "fa-IR", category: "regional" },
     { value: "he", label: "العبرية", flag: "🇮🇱", code: "he-IL", category: "regional" },
-    { value: "id", label: "��لإندونيسية", flag: "🇮🇩", code: "id-ID", category: "regional" },
+    { value: "id", label: "الإندونيسية", flag: "🇮🇩", code: "id-ID", category: "regional" },
     { value: "ms", label: "الماليزية", flag: "🇲🇾", code: "ms-MY", category: "regional" }
   ];
 
@@ -642,7 +643,7 @@ export default function SpeechToText() {
     }
     if (!status.canStartUpload && attemptedService === 'upload') {
       handleError(
-        `لا يمكن رفع ��لف أثناء ${status.actionInProgress}. يرجى الانتظار حتى اكتمال العملية الحالية أو إلغاؤها.`,
+        `لا يم��ن رفع ��لف أثناء ${status.actionInProgress}. يرجى الانتظار حتى اكتمال العملية الحالية أو إلغاؤها.`,
         'SERVICE_CONFLICT',
         true
       );
@@ -770,7 +771,7 @@ export default function SpeechToText() {
       
       if (hasInputReady && status.canStartProcessing) {
         return {
-          text: 'بدء الت��ويل الذكي',
+          text: 'بدء التحويل الذكي',
           icon: <Wand2 className="h-6 w-6" />,
           disabled: false,
           className: 'bg-gradient-to-r from-green-500 to-teal-600 hover:from-green-600 hover:to-teal-700 transform hover:scale-105'
@@ -1292,7 +1293,7 @@ export default function SpeechToText() {
       printWindow.document.write(`
         <html dir="rtl">
           <head>
-            <title>نتيجة الت��ويل</title>
+            <title>نتيجة التحويل</title>
             <meta charset="UTF-8">
             <style>
               @media print {
@@ -1582,7 +1583,7 @@ export default function SpeechToText() {
       ];
 
       if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension || '')) {
-        handleError("نوع الملف غير مدعوم. الأنواع المدعومة: MP3*, WAV*, FLAC*, AAC*, M4A*, OGG, WMA, AIFF, AMR, APE, Opus, AU, MIDI (للصوت) و MP4*, AVI*, MOV*, MKV*, WMV, FLV, WebM, MPEG, 3GP, TS, VOB (للفيديو). النجمة (*) تشير للأولوية القصوى", "UNSUPPORTED_FORMAT", true);
+        handleError("نوع الملف غي�� مدعوم. الأنواع المدعومة: MP3*, WAV*, FLAC*, AAC*, M4A*, OGG, WMA, AIFF, AMR, APE, Opus, AU, MIDI (للصوت) و MP4*, AVI*, MOV*, MKV*, WMV, FLV, WebM, MPEG, 3GP, TS, VOB (للفيديو). النجمة (*) تشير للأولوية القصوى", "UNSUPPORTED_FORMAT", true);
         if (event.target) event.target.value = "";
         return;
       }
@@ -2278,7 +2279,7 @@ export default function SpeechToText() {
                         aria-label="بدء تسجيل جديد"
                       >
                         <Mic className="mr-2 h-5 w-5" />
-                        {getSystemStatus().canStartRecording ? 'بدء التسجيل' : 'ا��تسجيل معطل'}
+                        {getSystemStatus().canStartRecording ? 'بدء التسجيل' : 'التسجيل معطل'}
                       </Button>
                     </div>
                   ) : recordingStatus === 'stopped' ? (
@@ -2478,7 +2479,7 @@ export default function SpeechToText() {
                       }))
                     }
                   />
-                  <Label htmlFor="timestamps">تضمين الطوابع الزمنية</Label>
+                  <Label htmlFor="timestamps">تضمين الطو��بع الزمنية</Label>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Checkbox
