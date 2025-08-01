@@ -43,7 +43,7 @@ const languages = [
   { code: "es", name: "ال��سبانية", flag: "🇪��", category: "international" },
   { code: "de", name: "��لألمانية", flag: "🇩🇪", category: "international" },
   { code: "it", name: "الإيطالية", flag: "🇮����", category: "international" },
-  { code: "pt", name: "البرتغالية", flag: "🇧����", category: "international" },
+  { code: "pt", name: "البر��غالية", flag: "🇧����", category: "international" },
   { code: "ru", name: "الروسية", flag: "🇷🇺", category: "international" },
 
   // اللغات الآسيوية
@@ -409,7 +409,7 @@ export default function Translation() {
     }
   };
 
-  // دالة حذف الملف المرفوع
+  // دالة حذف ��لملف المرفوع
   const removeUploadedFile = () => {
     setUploadedFile(null);
     setUploadStatus('ready');
@@ -748,7 +748,7 @@ export default function Translation() {
                           <div className="p-2 bg-blue-500 rounded-full shadow-md">
                             <Loader2 className="h-6 w-6 text-white animate-spin" />
                           </div>
-                          <span className="text-blue-800 font-semibold text-lg">جاري المعالجة و��لترجمة ب��لذكاء الاصطناعي...</span>
+                          <span className="text-blue-800 font-semibold text-lg">جاري المعالجة و��لترجمة ب��لذكاء الا��طناعي...</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-blue-700 font-bold text-2xl">{Math.round(translationProgress)}%</span>
@@ -1032,7 +1032,7 @@ export default function Translation() {
                           <p className="font-semibold">{uploadedFile.name}</p>
                           <p className="text-sm">{(uploadedFile.size / 1024 / 1024).toFixed(2)} MB</p>
                           <div className="space-y-3 mt-3">
-                            {/* زر الترجمة الرئيسي */}
+                            {/* زر ا��ترجمة الرئيسي */}
                             <Button
                               onClick={startDocumentTranslation}
                               size="lg"
@@ -1096,9 +1096,17 @@ export default function Translation() {
                     <div className="mt-8 space-y-4">
                       <Separator />
 
-                      <div className="flex items-center gap-3">
-                        <CheckCircle className="h-6 w-6 text-green-600" />
-                        <h3 className="text-lg font-semibold text-gray-800">نتيجة الترجمة</h3>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <CheckCircle className="h-6 w-6 text-green-600" />
+                          <h3 className="text-lg font-semibold text-gray-800">نتيجة الترجمة</h3>
+                        </div>
+                        <div className="flex items-center gap-2 bg-blue-50 px-3 py-1 rounded-lg">
+                          <Globe className="h-4 w-4 text-blue-600" />
+                          <span className="text-sm font-medium text-blue-700">
+                            مترجم إلى: {languages.find(l => l.code === targetLang)?.name || targetLang}
+                          </span>
+                        </div>
                       </div>
 
                       <Card className="bg-gradient-to-br from-blue-50 to-green-50 border-2 border-green-200">
@@ -1272,7 +1280,7 @@ export default function Translation() {
                         <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
                           <Book className="h-5 w-5 text-white" />
                         </div>
-                        <h4 className="text-xl font-bold text-blue-800">إرشادات الاستخدام الأمثل</h4>
+                        <h4 className="text-xl font-bold text-blue-800">إرش��دات الاستخدام الأمثل</h4>
                       </div>
 
                       <div className="space-y-4">
@@ -1386,7 +1394,7 @@ export default function Translation() {
                 <div className="text-center p-6 bg-gradient-to-r from-gray-50 to-blue-50 rounded-2xl border border-gray-200">
                   <div className="flex items-center justify-center gap-2 mb-2">
                     <CheckCircle className="h-5 w-5 text-green-600" />
-                    <span className="font-semibold text-gray-800">بقراءة هذه الإرشادات، أنت تؤكد فهمك لشروط الاستخدام</span>
+                    <span className="font-semibold text-gray-800">بقراءة هذه الإرشادات، أنت تؤكد فهمك لشروط ال��ستخدام</span>
                   </div>
                   <p className="text-sm text-gray-600">استخدم الخدمة بحكمة ��مسؤولية</p>
                 </div>
@@ -1409,7 +1417,7 @@ export default function Translation() {
                     </div>
                     <div>
                       <h2 className="text-2xl font-bold">إعدادات الترجمة</h2>
-                      <p className="text-blue-100 mt-1">تخصيص إعدادات الت��جم�� والمعالجة</p>
+                      <p className="text-blue-100 mt-1">تخصيص إعدا��ات الت��جم�� والمعالجة</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
