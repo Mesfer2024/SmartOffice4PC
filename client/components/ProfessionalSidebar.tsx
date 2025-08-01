@@ -21,7 +21,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
   const [modalSearchQuery, setModalSearchQuery] = useState('');
   const { favoriteServices, toggleFavorite, isFavorite } = useFavorites();
   
-  // إدارة الخدمات الرئيسية
+  // إدارة الخدمات الرئي��ية
   const [pinnedServices, setPinnedServices] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('pinnedServices');
@@ -122,7 +122,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
       if (activeTab === 'المفضلة') {
         services = services.filter(service => favoriteServices.includes(service.id));
       } else {
-        // في التبويب الرئيسي، لا نعرض الخدمات المفضلة
+        // في ال��بويب الرئيسي، لا نعرض الخدمات المفضلة
         services = services.filter(service => !favoriteServices.includes(service.id));
       }
     } else {
@@ -378,7 +378,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
                         e.preventDefault();
                         e.stopPropagation();
                         toggleFavorite(service.id);
-                        // التبديل إلى تبويب المفضلة عند إضافة خدمة للمفضلة
+                        // ال��بديل إلى تبويب المفضلة عند إضافة خدمة للمفضلة
                         if (!favoriteServices.includes(service.id)) {
                           setActiveTab('المفضلة');
                         }
@@ -400,17 +400,18 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
         </div>
       </div>
 
-      {/* Bottom Section - Show All Services */}
-      <div className="p-4 border-t border-gray-100">
+      {/* Bottom Section - Show Remaining Services */}
+      <div className="p-4 border-t border-gray-100" key={`bottom-section-${Date.now()}`}>
         <button
           onClick={() => setShowAllServices(true)}
           className="action-button w-full flex items-center justify-center py-3 px-4 rounded-lg group hover:bg-blue-50 hover:border-blue-200"
+          key={`services-button-${Date.now()}`}
         >
           <Grid3X3 className="h-4 w-4 text-gray-600 group-hover:text-blue-600 ml-2" />
-          <span className="text-sm font-medium text-gray-700 group-hover:text-blue-700 arabic-text">
-            🔥 عرض بقية الخدمات - محدث الآن 🔥
+          <span className="text-sm font-medium text-red-600 group-hover:text-red-700 arabic-text font-bold">
+            ⭐ عرض بقية الخدمات المتوفرة ⭐
           </span>
-          <span className="bg-blue-100 text-blue-600 text-xs font-semibold px-2 py-1 rounded-full mr-2">
+          <span className="bg-red-100 text-red-600 text-xs font-semibold px-2 py-1 rounded-full mr-2">
             {getOtherServices().length}
           </span>
         </button>
