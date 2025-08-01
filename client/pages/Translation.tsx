@@ -199,9 +199,9 @@ export default function Translation() {
         `بديل 3: ${mockTranslation.replace('متقدمة', 'دقيقة')}`
       ];
       
-      setTranslatedText(data.translation || mockTranslation);
-      setEditableTranslation(data.translation || mockTranslation);
-      setDetectedLanguage(data.detectedLanguage || 'ar');
+      setTranslatedText(data.translation || 'فشل في الحصول على الترجمة');
+      setEditableTranslation(data.translation || 'فشل في الحصول على الترجمة');
+      setDetectedLanguage(sourceLang);
       setTranslationConfidence(data.confidence || 95);
       
       if (translationSettings.includeAlternatives) {
@@ -565,7 +565,7 @@ export default function Translation() {
       <div className="text-center mb-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
-            خدمة الترجمة ��لذكية للنصوص والمستندات بدقة عالية ودعم جميع اللغات
+            خدمة الترجمة ���لذكية للنصوص والمستندات بدقة عالية ودعم جميع اللغات
           </h2>
         </div>
       </div>
