@@ -1,3 +1,4 @@
+// تم التحديث في ${new Date().toLocaleTimeString('ar-SA')}
 import React, { useState, useEffect } from 'react';
 import { Bell, Search, Globe, User, Settings, LogOut, Menu, Brain, Eye, Palette, Lightbulb, X, Trash2 } from 'lucide-react';
 
@@ -17,7 +18,7 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
   const [notificationsList, setNotificationsList] = useState([
     { id: 1, text: 'تم إكمال تحليل النص بنجاح', time: 'منذ 5 دقائق', type: 'success' },
     { id: 2, text: 'تحديث جديد متاح للنظام', time: 'منذ ساعة', type: 'info' },
-    { id: 3, text: 'انتهاء صلاحية الجلسة قريباً', time: 'منذ ساعتين', type: 'warning' }
+    { id: 3, text: 'انتهاء صلاحية الجلسة قريباً', time: '��نذ ساعتين', type: 'warning' }
   ]);
 
   useEffect(() => {
