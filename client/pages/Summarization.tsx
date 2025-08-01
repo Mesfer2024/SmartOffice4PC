@@ -114,7 +114,7 @@ export default function Summarization() {
         headers: {
           "Content-Type": "application/json"
         },
-        credentials: 'include', // إرسال cookies للمصادقة
+        credentials: 'include', // إر��ال cookies للمصادقة
         body: JSON.stringify({
           text: sourceText,
           settings: summarySettings
@@ -125,8 +125,11 @@ export default function Summarization() {
       setProcessingProgress(100);
       
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'فشل الطلب');
+        if (response.status === 401) {
+          throw new Error('انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.');
+        }
+        const errorData = await response.json().catch(() => ({ error: 'خطأ غير معروف' }));
+        throw new Error(errorData.error || `خطأ في الخادم (${response.status})`);
       }
       
       const data = await response.json();
@@ -221,7 +224,7 @@ export default function Summarization() {
               setEditableSummary(response.summary);
               setUploadStatus('completed');
 
-              alert("تم تلخيص المستند بنجاح! يمكنك مراجع�� النتيجة أدناه.");
+              alert("تم تلخيص المستند بنجاح! يمكنك مراجعة النتيجة أدناه.");
             } else {
               throw new Error(response.error || 'لم يتم العثور على تلخيص في الاستجابة');
             }
@@ -408,7 +411,7 @@ export default function Summarization() {
       <div className="text-center mb-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
-            خد��ة التلخيص الذكي للنصوص والمستندات بتقنية الذكاء الاصطناعي المتطورة
+            خدمة التلخيص الذكي للنصوص والمستندات بتقنية الذكاء الاصطناعي المتطورة
           </h2>
         </div>
       </div>
@@ -452,7 +455,7 @@ export default function Summarization() {
               </TabsTrigger>
             </TabsList>
 
-            {/* الأيقونات في أقصى اليسار */}
+            {/* الأيقونا�� في أقصى اليسار */}
             <div className="flex flex-col gap-2 mr-4">
               <div
                 onClick={() => setShowGuidelinesModal(true)}
@@ -667,7 +670,7 @@ export default function Summarization() {
                             className="border-2 border-red-300 hover:bg-red-50 text-red-700 px-6 py-4 shadow-lg"
                           >
                             <FileDown className="h-5 w-5 ml-2" />
-                            تص��ير PDF
+                            تصدير PDF
                           </Button>
 
                           <Button
@@ -1164,7 +1167,7 @@ export default function Summarization() {
                 </div>
               </div>
 
-              {/* محتوى المود��ل */}
+              {/* محتوى المودال */}
               <div className="p-8 overflow-y-auto max-h-[calc(90vh-200px)] text-right" dir="rtl">
                 
                 {/* شبكة الإعدادات الرئيسية */}
@@ -1230,7 +1233,7 @@ export default function Summarization() {
                     </div>
                   </div>
 
-                  {/* الخيارات المتقدمة */}
+                  {/* الخي��رات المتقدمة */}
                   <div className="md:col-span-2">
                     <div className="bg-gradient-to-r from-yellow-50 via-orange-50 to-red-50 p-6 rounded-2xl border border-yellow-200 shadow-sm">
                       <div className="flex items-center gap-3 mb-6">
