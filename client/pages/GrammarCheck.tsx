@@ -207,7 +207,166 @@ export default function GrammarCheck() {
       setTimeout(() => setCheckingProgress(0), 1000);
     }
   }, [sourceText, checkingSettings]);
-  
+
+  // دالة قبول التصحيح
+  const acceptError = (errorId: string) => {
+    setErrors(prevErrors =>
+      prevErrors.map(error =>
+        error.id === errorId
+          ? { ...error, isAccepted: true, isIgnored: false }
+          : error
+      )
+    );
+
+    // تطبيق التصحيح على النص
+    const error = errors.find(e => e.id === errorId);
+    if (error && error.suggestion) {
+      const newText = editableText.substring(0, error.position.start) +
+                     error.suggestion +
+                     editableText.substring(error.position.end);
+      setEditableText(newText);
+      setCorrectedText(newText);
+    }
+  };
+
+  // دالة رفض التصحيح
+  const rejectError = (errorId: string) => {
+    setErrors(prevErrors =>
+      prevErrors.map(error =>
+        error.id === errorId
+          ? { ...error, isAccepted: false, isIgnored: true }
+          : error
+      )
+    );
+  };
+
+  // دالة نسخ النص للحافظة
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text);
+    alert("تم نسخ النص بنجاح!");
+  };
+
+  // دالة التصدير إلى PDF
+  const exportToPDF = () => {
+    const content = editableText || correctedText;
+    if (!content) {
+      alert('لا يوجد نص للتصدير');
+      return;
+    }
+
+    const printContent = `
+      <!DOCTYPE html>
+      <html dir="rtl" lang="ar">
+      <head>
+        <meta charset="UTF-8">
+        <title>النص المُدقق</title>
+        <style>
+          body {
+            font-family: 'Arial', 'Tahoma', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 20px;
+            direction: rtl;
+            text-align: right;
+          }
+          .header {
+            text-align: center;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+          }
+          .content {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background-color: #f9fafb;
+          }
+        </style>
+      </head>
+      <body>
+        <div class="header">
+          <h1>النص المُدقق</h1>
+          <p>تم إنشاؤه في: ${new Date().toLocaleDateString('ar-SA')}</p>
+        </div>
+        <div class="content">
+          ${content.replace(/\n/g, '<br>')}
+        </div>
+      </body>
+      </html>
+    `;
+
+    const printWindow = window.open('', '_blank');
+    if (printWindow) {
+      printWindow.document.write(printContent);
+      printWindow.document.close();
+      setTimeout(() => printWindow.print(), 500);
+    }
+  };
+
+  // دالة الطباعة
+  const printText = () => {
+    const content = editableText || correctedText;
+    if (!content) {
+      alert('لا يوجد نص للطباعة');
+      return;
+    }
+
+    const printContent = `
+      <!DOCTYPE html>
+      <html dir="rtl" lang="ar">
+      <head>
+        <meta charset="UTF-8">
+        <title>طباعة النص المُدقق</title>
+        <style>
+          body {
+            font-family: 'Arial', 'Tahoma', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            margin: 30px;
+            direction: rtl;
+            text-align: right;
+          }
+          .header {
+            text-align: center;
+            border-bottom: 3px solid #059669;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+          }
+        </style>
+      </head>
+      <body>
+        <div class="header">
+          <h1>النص المُدقق</h1>
+          <p>تاريخ الطباعة: ${new Date().toLocaleDateString('ar-SA')}</p>
+        </div>
+        <div class="content">
+          ${content.replace(/\n/g, '<br>')}
+        </div>
+      </body>
+      </html>
+    `;
+
+    const iframe = document.createElement('iframe');
+    iframe.style.position = 'absolute';
+    iframe.style.top = '-9999px';
+    iframe.style.left = '-9999px';
+    document.body.appendChild(iframe);
+
+    const doc = iframe.contentWindow?.document;
+    if (doc) {
+      doc.open();
+      doc.write(printContent);
+      doc.close();
+      iframe.onload = () => {
+        setTimeout(() => {
+          iframe.contentWindow?.print();
+          setTimeout(() => document.body.removeChild(iframe), 1000);
+        }, 500);
+      };
+    }
+  };
+
   // دالة رفع وتدقيق المستندات
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
@@ -293,7 +452,7 @@ export default function GrammarCheck() {
           
           resolve();
         } else {
-          let errorMsg = `فشل في المعالجة (${xhr.status})`;
+          let errorMsg = `فشل في الم��الجة (${xhr.status})`;
           if (xhr.status === 401) {
             errorMsg = 'انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.';
           } else if (xhr.status === 413) {
@@ -980,7 +1139,7 @@ export default function GrammarCheck() {
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Settings className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">تدقيق أكاديمي وتجاري وإبداعي</span>
+                          <span className="text-sm text-gray-700">تدقيق أكاديم�� وتجاري وإبداعي</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Languages className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
@@ -1087,7 +1246,7 @@ export default function GrammarCheck() {
                         <div className="p-2 bg-gradient-to-r from-yellow-500 to-orange-600 rounded-xl shadow-lg">
                           <Settings className="h-6 w-6 text-white" />
                         </div>
-                        <h3 className="text-xl font-bold text-gray-800">خيارات التدقيق</h3>
+                        <h3 className="text-xl font-bold text-gray-800">خيارات الت��قيق</h3>
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
