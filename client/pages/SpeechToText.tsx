@@ -396,7 +396,7 @@ export default function SpeechToText() {
     { value: "ar-eg", label: "ال��ربية المصرية", flag: "🇪🇬", code: "ar-EG", category: "arabic" },
     { value: "ar-ae", label: "العربية الإماراتية", flag: "🇦🇪", code: "ar-AE", category: "arabic" },
     { value: "ar-kw", label: "العربية الكويتية", flag: "🇰🇼", code: "ar-KW", category: "arabic" },
-    { value: "ar-lb", label: "العربية اللبنانية", flag: "🇱🇧", code: "ar-LB", category: "arabic" },
+    { value: "ar-lb", label: "العربية اللب��انية", flag: "🇱🇧", code: "ar-LB", category: "arabic" },
     { value: "ar-ma", label: "العربية المغربية", flag: "🇲🇦", code: "ar-MA", category: "arabic" },
     { value: "ar-jo", label: "العربية ا��أردنية", flag: "🇯🇴", code: "ar-JO", category: "arabic" },
 
@@ -423,7 +423,7 @@ export default function SpeechToText() {
     { value: "ur", label: "الأردية", flag: "🇵🇰", code: "ur-PK", category: "regional" },
     { value: "fa", label: "الفارسية", flag: "🇮🇷", code: "fa-IR", category: "regional" },
     { value: "he", label: "العبرية", flag: "🇮🇱", code: "he-IL", category: "regional" },
-    { value: "id", label: "الإندونيسية", flag: "🇮🇩", code: "id-ID", category: "regional" },
+    { value: "id", label: "الإندونيسية", flag: "🇮����", code: "id-ID", category: "regional" },
     { value: "ms", label: "الماليزية", flag: "🇲🇾", code: "ms-MY", category: "regional" }
   ];
 
@@ -446,7 +446,7 @@ export default function SpeechToText() {
     { value: "ar-MA", label: "المغربية" },
     { value: "ar-TN", label: "��لتونسية" },
     { value: "ar-DZ", label: "الجزائرية" },
-    { value: "ar-LY", label: "الليبية" },
+    { value: "ar-LY", label: "اللي��ية" },
     { value: "ar-SD", label: "السودانية" }
   ];
 
@@ -491,7 +491,7 @@ export default function SpeechToText() {
         statusMessage = 'حدث خطأ - يمكنك ��لمحاولة مرة أخرى';
         break;
       case 'completed':
-        statusMessage = 'تم التحويل بنجا��!';
+        statusMessage = 'تم التحويل بنجاح!';
         break;
       default:
         statusMessage = 'حالة غير معروفة';
@@ -1319,7 +1319,7 @@ export default function SpeechToText() {
           </head>
           <body>
             <div class="print-options no-print">
-              <h3>خيارات ا��طباعة</h3>
+              <h3>خيارات الطباعة</h3>
               <button class="print-button" onclick="window.print()">طباعة الآن</button>
               <button class="print-button" onclick="window.close()">إغلاق</button>
               <p><strong>نصائح للطباعة:</strong></p>
@@ -1470,7 +1470,7 @@ export default function SpeechToText() {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
 
-    alert(`تم تصدير ا��ملف بصيغة ${format.toUpperCase()} بنجاح! 📄`);
+    alert(`تم تصدير الملف بصيغة ${format.toUpperCase()} بنجاح! 📄`);
     setShowShareModal(false);
   };
 
@@ -1675,7 +1675,7 @@ export default function SpeechToText() {
           const newTime = prev + 1;
           if (newTime >= MAX_RECORDING_DURATION) {
             stopRecording();
-            alert("تم إي��اف التسجيل تلقائياً بعد الوصول للحد الأقصى (30 دقيقة).");
+            alert("تم إيقاف التسجيل تلقائياً بعد الوصول للحد الأقصى (30 دقيقة).");
             return MAX_RECORDING_DURATION;
           }
           return newTime;
@@ -1907,7 +1907,22 @@ export default function SpeechToText() {
                     إعادة معالجة
                   </Button>
                   <Button
-                    onClick={resetSystem}
+                    onClick={() => {
+                      setEditableText('');
+                      setConvertedText('');
+                      setUploadedFile(null);
+                      setRecordedBlob(null);
+                      setFileInfo(null);
+                      if (audioUrl) {
+                        URL.revokeObjectURL(audioUrl);
+                        setAudioUrl('');
+                      }
+                      if (fileInputRef.current) {
+                        fileInputRef.current.value = '';
+                      }
+                      updateSystemState('idle');
+                      setCurrentTab('upload');
+                    }}
                     size="sm"
                     variant="outline"
                     className="text-orange-600 border-orange-300 hover:bg-orange-50"
@@ -2499,7 +2514,7 @@ export default function SpeechToText() {
             <CardContent className="space-y-6">
               <div className="text-center">
                 <Sparkles className="h-16 w-16 text-blue-500 mx-auto mb-4" />
-                <h3 className="text-xl font-bold">مرحباً بك في نظام التحويل الذكي</h3>
+                <h3 className="text-xl font-bold">م��حباً بك في نظام التحويل الذكي</h3>
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
