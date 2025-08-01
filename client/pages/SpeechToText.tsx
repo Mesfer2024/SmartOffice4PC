@@ -27,10 +27,10 @@ import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
 
-// ��اجهات البيانات المتقدمة
+// واجهات البي��نات المتقدمة
 type SystemState =
   | 'idle'           // لا توجد عملية نشطة، كلتا الخدمتين متاحتان
-  | 'recording'      // المستخدم يقوم بالتسجيل المباشر
+  | 'recording'      // المستخدم يقوم بالتس��يل المباشر
   | 'uploading'      // عملية رفع الملف جارية
   | 'processing'     // الخادم يقوم بتحويل الصوت إلى نص
   | 'error'          // حدث خطأ في العملية النشطة
@@ -292,7 +292,7 @@ export default function SpeechToText() {
     },
     { 
       id: 'transcription', 
-      name: 'التحويل إلى ن��', 
+      name: 'التحويل إلى نص', 
       description: 'تحويل الصوت لنص', 
       progress: 0, 
       isActive: false, 
@@ -422,7 +422,7 @@ export default function SpeechToText() {
     { value: "ur", label: "الأردية", flag: "🇵🇰", code: "ur-PK", category: "regional" },
     { value: "fa", label: "الفارسية", flag: "🇮🇷", code: "fa-IR", category: "regional" },
     { value: "he", label: "العبرية", flag: "🇮🇱", code: "he-IL", category: "regional" },
-    { value: "id", label: "الإندونيسية", flag: "🇮🇩", code: "id-ID", category: "regional" },
+    { value: "id", label: "��لإندونيسية", flag: "🇮🇩", code: "id-ID", category: "regional" },
     { value: "ms", label: "الماليزية", flag: "🇲🇾", code: "ms-MY", category: "regional" }
   ];
 
@@ -770,7 +770,7 @@ export default function SpeechToText() {
       
       if (hasInputReady && status.canStartProcessing) {
         return {
-          text: 'بدء التحويل الذكي',
+          text: 'بدء الت��ويل الذكي',
           icon: <Wand2 className="h-6 w-6" />,
           disabled: false,
           className: 'bg-gradient-to-r from-green-500 to-teal-600 hover:from-green-600 hover:to-teal-700 transform hover:scale-105'
@@ -1008,7 +1008,7 @@ export default function SpeechToText() {
                 onChange={(e) => setEditableText(e.target.value)}
                 className="min-h-[300px] resize-y text-right bg-white dark:bg-gray-800 border-2 border-blue-300 dark:border-blue-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                 dir="rtl"
-                placeholder="ابدأ بكتابة أو تعد��ل ال��ص هنا..."
+                placeholder="ابدأ بكتابة أو تعد��ل النص هنا..."
                 style={{
                   fontSize: `${textFormatting.fontSize}px`,
                   textAlign: textFormatting.textAlign,
@@ -1175,7 +1175,7 @@ export default function SpeechToText() {
       })));
 
       // Set mock result
-      const mockText = "مرحباً بكم في خدمة تحويل الصوت إلى نص المتطورة. هذا النظام يستخدم تقنيات الذكاء الاصطناعي المتقدمة لتحويل المحتوى الصوتي والمرئي إلى نصوص دقيقة وواضحة. يدعم النظام أكثر من 26 لغة ولهجة مختلفة، ويوفر ميزات متقدمة مثل تميي�� المتحدثين وإزالة الضوضاء وتحسين جودة الصوت تلقائياً.";
+      const mockText = "مرحباً بكم في خدمة تحويل الصوت إلى نص المتطورة. هذا النظام يستخدم تقنيات الذكاء الاصطناعي المتقدمة لتحويل المحتوى الصوتي والمرئي إلى نصوص دقيقة وواضحة. يدعم النظام أكثر من 26 لغة ولهجة مختلفة، ويوفر ميزات متقدمة مثل تمييز المتحدثين وإزالة الضوضاء وتحسين جودة الصوت تلقائياً.";
       
       setEditableText(mockText);
       setConvertedText(mockText);
@@ -1292,7 +1292,7 @@ export default function SpeechToText() {
       printWindow.document.write(`
         <html dir="rtl">
           <head>
-            <title>نتيجة التحويل</title>
+            <title>نتيجة الت��ويل</title>
             <meta charset="UTF-8">
             <style>
               @media print {
@@ -1338,6 +1338,211 @@ export default function SpeechToText() {
           printWindow.focus();
         }, 500);
       };
+    }
+  };
+
+  // Enhanced share functions
+  const shareText = async (method: string) => {
+    const textToShare = editableText || convertedText || '';
+    if (!textToShare) {
+      alert('لا يوجد نص للمشاركة');
+      return;
+    }
+
+    switch (method) {
+      case 'copy':
+        try {
+          await navigator.clipboard.writeText(textToShare);
+          alert('تم نسخ النص إلى الحافظة بنجاح! 📋');
+        } catch (error) {
+          // Fallback for older browsers
+          const textArea = document.createElement('textarea');
+          textArea.value = textToShare;
+          document.body.appendChild(textArea);
+          textArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textArea);
+          alert('تم نسخ النص إلى الحافظة! 📋');
+        }
+        break;
+
+      case 'email':
+        const emailSubject = encodeURIComponent('نتيجة تحويل الصوت إلى نص');
+        const emailBody = encodeURIComponent(`مرحباً،\n\nإليك النص المحول من الصوت:\n\n${textToShare}\n\nتم إنشاؤه بواسطة خدمة تحويل الصوت إلى نص المتطورة.`);
+        window.open(`mailto:?subject=${emailSubject}&body=${emailBody}`);
+        break;
+
+      case 'native':
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: 'نتيجة تحويل الصوت إلى نص',
+              text: textToShare
+            });
+          } catch (error) {
+            console.log('Native sharing cancelled or failed');
+          }
+        } else {
+          // Fallback to copy
+          await shareText('copy');
+        }
+        break;
+
+      default:
+        console.log('Unknown share method:', method);
+    }
+    setShowShareModal(false);
+  };
+
+  // Enhanced export with real format support
+  const enhancedExportTranscription = (format: string) => {
+    const textToExport = editableText || convertedText || '';
+    if (!textToExport) {
+      alert('لا يوجد نص للتصدير');
+      return;
+    }
+
+    const timestamp = new Date().toISOString().slice(0, 10);
+    let content = textToExport;
+    let filename = `نص_محول_${timestamp}`;
+    let mimeType = 'text/plain;charset=utf-8';
+
+    switch (format.toLowerCase()) {
+      case 'txt':
+        filename += '.txt';
+        break;
+
+      case 'srt':
+        filename += '.srt';
+        mimeType = 'text/srt;charset=utf-8';
+        content = convertToSRT(textToExport);
+        break;
+
+      case 'vtt':
+        filename += '.vtt';
+        mimeType = 'text/vtt;charset=utf-8';
+        content = convertToVTT(textToExport);
+        break;
+
+      case 'json':
+        filename += '.json';
+        mimeType = 'application/json;charset=utf-8';
+        content = JSON.stringify({
+          text: textToExport,
+          language: detectedLanguage || transcriptionSettings.language,
+          confidence: overallConfidence,
+          timestamp: new Date().toISOString(),
+          settings: {
+            aiModel: transcriptionSettings.aiModel,
+            language: transcriptionSettings.language,
+            speakerDiarization: transcriptionSettings.speakerDiarization,
+            includeTimestamps: transcriptionSettings.includeTimestamps,
+            profanityFilter: transcriptionSettings.profanityFilter
+          },
+          metadata: {
+            fileInfo: fileInfo,
+            conversionDate: new Date().toLocaleDateString('ar-SA'),
+            wordCount: textToExport.split(/\s+/).length,
+            characterCount: textToExport.length
+          }
+        }, null, 2);
+        break;
+
+      default:
+        filename += '.txt';
+    }
+
+    // Create and download the file
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    alert(`تم تصدير الملف بصيغة ${format.toUpperCase()} بنجاح! 📄`);
+    setShowShareModal(false);
+  };
+
+  // Helper function to convert text to SRT format
+  const convertToSRT = (text: string): string => {
+    const words = text.split(' ');
+    const wordsPerSubtitle = 10;
+    let srtContent = '';
+    let subtitleIndex = 1;
+
+    for (let i = 0; i < words.length; i += wordsPerSubtitle) {
+      const subtitleWords = words.slice(i, i + wordsPerSubtitle);
+      const startTime = formatSRTTime(i * 0.5); // 0.5 seconds per word
+      const endTime = formatSRTTime((i + wordsPerSubtitle) * 0.5);
+
+      srtContent += `${subtitleIndex}\n`;
+      srtContent += `${startTime} --> ${endTime}\n`;
+      srtContent += `${subtitleWords.join(' ')}\n\n`;
+      subtitleIndex++;
+    }
+
+    return srtContent;
+  };
+
+  // Helper function to convert text to VTT format
+  const convertToVTT = (text: string): string => {
+    let vttContent = 'WEBVTT\n\n';
+    const words = text.split(' ');
+    const wordsPerSubtitle = 10;
+
+    for (let i = 0; i < words.length; i += wordsPerSubtitle) {
+      const subtitleWords = words.slice(i, i + wordsPerSubtitle);
+      const startTime = formatVTTTime(i * 0.5);
+      const endTime = formatVTTTime((i + wordsPerSubtitle) * 0.5);
+
+      vttContent += `${startTime} --> ${endTime}\n`;
+      vttContent += `${subtitleWords.join(' ')}\n\n`;
+    }
+
+    return vttContent;
+  };
+
+  // Time formatting helpers
+  const formatSRTTime = (seconds: number): string => {
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const secs = Math.floor(seconds % 60);
+    const ms = Math.floor((seconds % 1) * 1000);
+
+    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')},${ms.toString().padStart(3, '0')}`;
+  };
+
+  const formatVTTTime = (seconds: number): string => {
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const secs = Math.floor(seconds % 60);
+    const ms = Math.floor((seconds % 1) * 1000);
+
+    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}.${ms.toString().padStart(3, '0')}`;
+  };
+
+  // History management functions
+  const deleteHistoryItem = (id: string) => {
+    setConversionHistory(prev => prev.filter(item => item.id !== id));
+    // Update localStorage
+    const updatedHistory = conversionHistory.filter(item => item.id !== id);
+    localStorage.setItem('speechToText_conversionHistory', JSON.stringify(updatedHistory));
+  };
+
+  const restoreFromHistory = (item: ConversionHistoryItem) => {
+    if (item.originalText) {
+      setEditableText(item.originalText);
+      setConvertedText(item.originalText);
+      setOverallConfidence(item.confidence);
+      setDetectedLanguage(item.language);
+      setTranscriptionSettings(item.settings);
+      setShowHistory(false);
+      setCurrentTab('results');
+      alert('تم استعادة النص من السجل بنجاح! ✅');
     }
   };
 
@@ -1627,7 +1832,7 @@ export default function SpeechToText() {
             title="الخروج من الخدمة"
           >
             <X className="h-4 w-4 mr-1" />
-            خر��ج
+            خروج
           </Button>
         </div>
       </div>
@@ -2073,7 +2278,7 @@ export default function SpeechToText() {
                         aria-label="بدء تسجيل جديد"
                       >
                         <Mic className="mr-2 h-5 w-5" />
-                        {getSystemStatus().canStartRecording ? 'بدء التسجيل' : 'التسجيل معطل'}
+                        {getSystemStatus().canStartRecording ? 'بدء التسجيل' : 'ا��تسجيل معطل'}
                       </Button>
                     </div>
                   ) : recordingStatus === 'stopped' ? (
