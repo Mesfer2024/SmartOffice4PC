@@ -62,20 +62,34 @@ export async function handleTranslateDocument(req: Request, res: Response) {
       return res.status(400).json({ error: "نوع الملف غير مدعوم" });
     }
 
-    const ollamaEndpoint = process.env.LLM_API_ENDPOINT;
-    if (!ollamaEndpoint) throw new Error("متغير LLM_API_ENDPOINT غير محدد");
+    // التحقق من وضع التطوير أولاً
+    const isDevelopment = process.env.NODE_ENV === 'development' ||
+                         process.env.DEV_MODE === 'true' ||
+                         !process.env.LLM_API_ENDPOINT;
 
-    const payload = {
-      model: "qwen2:7b",
-      messages: [
-        { role: "system", content: "أنت مترجم فوري محترف. قم بترجمة النص التالي بدقة واحترافية." },
-        { role: "user", content: `ترجم النص التالي إلى اللغة "${targetLanguage}":\n\n${text}` }
-      ],
-      stream: false
-    };
+    let translatedText = "";
 
-    const response = await axios.post(`${ollamaEndpoint}/chat/completions`, payload);
-    const translatedText = response.data.choices[0]?.message?.content || "";
+    if (isDevelopment) {
+      // في وضع التطوير، استخ��م ترجمة وهمية
+      console.log("🔄 Development mode: Using mock translation");
+      translatedText = `[ترجمة تجريبية إلى ${targetLanguage}]\n\n${text}\n\n[تم إنشاء هذا النص في وضع التطوير - سيتم استبداله بترجمة حقيقية في الإنتاج]`;
+    } else {
+      // في الإنتاج، استخدم Ollama
+      const ollamaEndpoint = process.env.LLM_API_ENDPOINT;
+      if (!ollamaEndpoint) throw new Error("متغير LLM_API_ENDPOINT غير محدد");
+
+      const payload = {
+        model: "qwen2:7b",
+        messages: [
+          { role: "system", content: "أنت مترجم فوري محترف. قم بترجمة النص التالي بدقة واحترافية." },
+          { role: "user", content: `ترجم النص التالي إلى اللغة "${targetLanguage}":\n\n${text}` }
+        ],
+        stream: false
+      };
+
+      const response = await axios.post(`${ollamaEndpoint}/chat/completions`, payload);
+      translatedText = response.data.choices[0]?.message?.content || "";
+    }
 
     res.json({ translation: translatedText });
   } catch (error: any) {
@@ -230,7 +244,7 @@ export async function handleChat(req: Request, res: Response) {
          systemPrompt = "أنت مساعد موارد بشرية خبير ومتخصص. أجب فقط على الأسئلة المتعلقة بسياسات الموارد البشرية، الإجازات، الرواتب، التوظيف، التدريب، والشؤون الإدارية بشكل احترافي ودقيق. استخدم اللغة العربية الفصحى وكن مفيداً ومفصلاً في إجاباتك.";
          break;
        case "cybersecurity":
-         systemPrompt = "أنت خبير أمن سيبراني ومعلومات متخصص. قدم نصائح وإرشادات دقيقة حول أمن المعلومات، الحماية من الفيروسات، الممارسات الآمنة، حماية البيانات، والأمن الرقمي. أجب فقط على الأسئلة المتعلقة بالأمن السيبراني باللغة العربية.";
+         systemPrompt = "أنت خبير أمن سيبراني ومعلومات متخصص. قدم نصائح وإرشادات دقيقة حول أمن المعلومات، الحماية ��ن الفيروسات، الممارسات الآمنة، حماية البيانات، والأمن الرقمي. أجب فقط على الأسئلة المتعلقة بالأمن السيبراني باللغة العربية.";
          break;
        case "tech-support":
          systemPrompt = "أنت مساعد دعم فني متخصص وخبير. ساعد المستخدمين في حل مشاكلهم التقنية المتعلقة بالبرامج، الأجهزة، الشبكات، أنظمة التشغيل، والتطبيقات. قدم حلول عملية وخطوات واضحة باللغة العربية.";
@@ -296,7 +310,7 @@ export async function handleSmartClassification(req: Request, res: Response) {
     const classificationCategories = Array.isArray(categories) && categories.length > 0 ? categories : defaultCategories;
 
     const systemPrompt = `أنت نظام تصنيف ذكي. مهمتك تصنيف النص التالي إلى إحدى الفئات التالية: ${classificationCategories.join("، ")}.
-يجب أن يكون ردك صيغة JSON فقط بدون أي نص إضافي:
+يجب ��ن يكون ردك صيغة JSON فقط بدون أي نص إضافي:
 {
   "category": "الفئة الرئيسية",
   "confidence": 0.0,
@@ -403,7 +417,7 @@ export async function handleEntityRecognition(req: Request, res: Response) {
     }
 
     try {
-      if (!jsonString) throw new Error("لم يتم العثور على JSON صالح في الرد");
+      if (!jsonString) throw new Error("لم يتم ال��ثور على JSON صالح في الرد");
       
       const parsedResult = JSON.parse(jsonString);
       const extractedEntities = parsedResult.entities || [];
