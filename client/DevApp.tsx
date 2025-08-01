@@ -66,7 +66,8 @@ export const DevApp: React.FC = () => {
         <Sonner />
         <div className="main-app layout-container page-container">
       <BrowserRouter>
-        <FavoritesProvider>
+        <AuthProvider>
+          <FavoritesProvider>
           <LanguageProvider>
             <ModernLayout>
               <Routes>
@@ -114,8 +115,9 @@ export const DevApp: React.FC = () => {
             </Routes>
             <ChatBot />
           </ModernLayout>
-        </LanguageProvider>
-      </FavoritesProvider>
+          </LanguageProvider>
+        </FavoritesProvider>
+        </AuthProvider>
       </BrowserRouter>
         </div>
       </TooltipProvider>
