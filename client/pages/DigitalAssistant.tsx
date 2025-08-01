@@ -28,6 +28,8 @@ interface DigitalAssistant {
 }
 
 export default function DigitalAssistant() {
+  console.log('🚀 UPDATED DigitalAssistant with modern design loaded');
+  
   const [searchTerm, setSearchTerm] = useState("");
 
   const digitalAssistants: DigitalAssistant[] = [
@@ -64,7 +66,7 @@ export default function DigitalAssistant() {
     {
       id: "tech-support",
       name: "مساعد الدعم الفني",
-      description: "حل المشاكل التقنية واستكشاف ا��أخطاء",
+      description: "حل المشاكل التقنية واستكشاف الأخطاء",
       icon: HeadphonesIcon,
       color: "text-purple-600",
       gradient: "from-purple-500 to-violet-500",
@@ -104,7 +106,7 @@ export default function DigitalAssistant() {
           </div>
           
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            اختر مساعدك الرقمي
+            اختر مساعدك الرقمي - التصميم الجديد
           </h1>
           
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
