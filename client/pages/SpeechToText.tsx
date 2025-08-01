@@ -404,7 +404,7 @@ export default function SpeechToText() {
         if (uploadedFile || recordedBlob) {
           statusMessage = 'جاهز - يمكنك بدء التحويل';
         } else {
-          statusMessage = 'جاهز - يمكنك بدء التسجيل أو رفع ملف';
+          statusMessage = 'جاه�� - يمكنك بدء التسجيل أو رفع ملف';
         }
         break;
       case 'recording':
@@ -1438,14 +1438,56 @@ export default function SpeechToText() {
   return (
     <div className="min-h-screen bg-slate-50 p-4" role="main" aria-label="خدمة تحويل الصوت إلى نص">
       {/* Enhanced Header */}
-      <div className="text-center mb-8">
+      <div className="text-center mb-8 relative">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-2">
             🎤 خدمة تحويل الصوت إلى نص المتطورة
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300">
-            تحويل التسجيلات الصوتية أو مقاطع الفيديو إلى نصوص مكتوبة بدقة عالية باستخدام الذكاء الاصطناعي
+            تحويل التسجيلات الصوتية أ�� مقاطع الفيديو إلى نصوص مكتوبة بدقة عالية باستخدام الذكاء الاصطناعي
           </p>
+        </div>
+
+        {/* Service Control Panel */}
+        <div className="absolute top-0 left-0 flex gap-2">
+          <Button
+            onClick={() => {
+              setEditableText('');
+              setConvertedText('');
+              setUploadedFile(null);
+              setRecordedBlob(null);
+              setFileInfo(null);
+              if (audioUrl) {
+                URL.revokeObjectURL(audioUrl);
+                setAudioUrl('');
+              }
+              if (fileInputRef.current) {
+                fileInputRef.current.value = '';
+              }
+              updateSystemState('idle');
+              setCurrentTab('upload');
+            }}
+            variant="outline"
+            size="sm"
+            className="bg-white text-orange-600 border-orange-300 hover:bg-orange-50 shadow-lg"
+            title="بدء عملية جديدة"
+          >
+            <RotateCcw className="h-4 w-4 mr-1" />
+            جديد
+          </Button>
+
+          <Button
+            onClick={() => {
+              window.location.href = '/';
+            }}
+            variant="outline"
+            size="sm"
+            className="bg-white text-red-600 border-red-300 hover:bg-red-50 shadow-lg"
+            title="الخروج من الخدمة"
+          >
+            <X className="h-4 w-4 mr-1" />
+            خروج
+          </Button>
         </div>
       </div>
 
@@ -1757,7 +1799,7 @@ export default function SpeechToText() {
                         </p>
                         {isNearTimeLimit && (
                           <p className="text-xs text-red-500 font-bold mt-2 animate-pulse">
-                            تحذير: اقتراب انتهاء الوقت المتاح!
+                            تحذير: اقت��اب انتهاء الوقت المتاح!
                           </p>
                         )}
                       </div>
