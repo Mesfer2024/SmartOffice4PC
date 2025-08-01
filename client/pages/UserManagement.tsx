@@ -1,3 +1,4 @@
+// تم مسح الذاكرة المؤقتة: ${new Date().toISOString()}
 import React, { useState } from 'react';
 import {
   Users, UserPlus, Search, Filter, Edit3, Trash2, Save, X,
@@ -380,7 +381,7 @@ export default function UserManagement() {
                     {showPermissions === user.id && (
                       <div className="mt-4 pt-4 border-t border-gray-200">
                         <div className="flex items-center justify-between mb-4">
-                          <h4 className="font-semibold text-gray-900">إدارة الصلاحيات - {user.name}</h4>
+                          <h4 className="font-semibold text-gray-900">إدا��ة الصلاحيات - {user.name}</h4>
                           <div className="flex gap-2">
                             <button
                               onClick={() => {
@@ -455,7 +456,7 @@ export default function UserManagement() {
                       <div className="flex gap-2">
                         <button
                           onClick={() => {
-                            // منح جميع الصلاحيات للوحدة
+                            // منح جميع الصلاح��ات للوحدة
                             handleDepartmentPermissionToggle(dept.id, 'all');
                           }}
                           className="px-3 py-1 bg-green-100 text-green-700 rounded text-sm font-medium hover:bg-green-200"
