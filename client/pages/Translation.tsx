@@ -19,6 +19,7 @@ import {
   Volume2, Play, Pause, Printer, FileDown
 } from "lucide-react";
 import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
+import { useAuth } from '@/contexts/AuthContext';
 
 // تعريفات اللغات المتقدمة
 const languages = [
@@ -155,7 +156,7 @@ export default function Translation() {
     setTranslationAlternatives([]);
     
     try {
-      // محاكاة تقدم الترجم��
+      // محاكاة تقدم الت��جم��
       const progressInterval = setInterval(() => {
         setTranslationProgress(prev => {
           if (prev >= 90) {
@@ -192,7 +193,7 @@ export default function Translation() {
       const data = await response.json();
       
       // محاكاة نتائج متقدمة
-      const mockTranslation = `هذه ترجمة متقدمة للنص: "${sourceText.substring(0, 50)}..."`;
+      const mockTranslation = `هذه ترجمة متقدمة ل��نص: "${sourceText.substring(0, 50)}..."`;
       const mockAlternatives = [
         `بديل 1: ${mockTranslation}`,
         `بديل 2: ${mockTranslation.replace('متق��مة', 'محسنة')}`,
@@ -481,7 +482,7 @@ export default function Translation() {
   const printTranslation = () => {
     const content = editableTranslation || translatedText;
     if (!content) {
-      alert('لا يوجد ترجمة للطباعة');
+      alert('��ا يوجد ترجمة للطباعة');
       return;
     }
 
@@ -1178,7 +1179,7 @@ export default function Translation() {
                       <div className="space-y-4">
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Database className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">حد أقصى 100 جيجابايت للمستندات</span>
+                          <span className="text-sm text-gray-700">حد أقصى 100 ج��جابايت للمستندات</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Hash className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" />
@@ -1213,7 +1214,7 @@ export default function Translation() {
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Edit3 className="h-4 w-4 text-yellow-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">استخدم خاصية التحرير لتحسين النتائج</span>
+                          <span className="text-sm text-gray-700">استخدم خاصية التحرير لتحسين النت��ئج</span>
                         </div>
                       </div>
                     </div>
@@ -1382,7 +1383,7 @@ export default function Translation() {
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="fast">⚡ سريع (أقل دقة)</SelectItem>
-                          <SelectItem value="balanced">⚖️ متوازن (موصى به)</SelectItem>
+                          <SelectItem value="balanced">⚖️ متواز�� (موصى به)</SelectItem>
                           <SelectItem value="high">💎 عالي الجودة (أبطأ)</SelectItem>
                         </SelectContent>
                       </Select>
