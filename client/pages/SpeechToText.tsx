@@ -30,7 +30,7 @@ import SpeechToTextModals from '@/components/SpeechToTextModals';
 
 // واجهات البيانات المتقدمة
 type SystemState =
-  | 'idle'           // لا توجد عملية نشطة، كلتا الخدمتين متاحتان
+  | 'idle'           // لا توج�� عملية نشطة، كلتا الخدمتين متاحتان
   | 'recording'      // المستخدم يقوم بالتسجيل المباشر
   | 'uploading'      // عملية رفع الملف جارية
   | 'processing'     // الخادم يقوم بتحويل الصوت إلى نص
@@ -389,14 +389,14 @@ export default function SpeechToText() {
 
   // قوائم البيانات
   const languages = [
-    { value: "auto", label: "الكشف التلقائي للغة", flag: "����", code: "auto", category: "auto" },
+    { value: "auto", label: "الكشف التلقائي للغة", flag: "🌐", code: "auto", category: "auto" },
 
     // اللغا�� العربية الأكثر استخداماً
     { value: "ar", label: "العربية (فصحى)", flag: "🇸🇦", code: "ar-SA", category: "arabic" },
     { value: "ar-eg", label: "ال��ربية المصرية", flag: "🇪🇬", code: "ar-EG", category: "arabic" },
     { value: "ar-ae", label: "العربية الإماراتية", flag: "🇦🇪", code: "ar-AE", category: "arabic" },
     { value: "ar-kw", label: "العربية الكويتية", flag: "🇰🇼", code: "ar-KW", category: "arabic" },
-    { value: "ar-lb", label: "العربية اللبنانية", flag: "🇱🇧", code: "ar-LB", category: "arabic" },
+    { value: "ar-lb", label: "العربية اللبنانية", flag: "��🇧", code: "ar-LB", category: "arabic" },
     { value: "ar-ma", label: "العربية المغربية", flag: "🇲🇦", code: "ar-MA", category: "arabic" },
     { value: "ar-jo", label: "العربية ا��أردنية", flag: "🇯🇴", code: "ar-JO", category: "arabic" },
 
@@ -434,7 +434,7 @@ export default function SpeechToText() {
     { value: "ar-SA-eastern", label: "السعودية (الشرقية)" },
     { value: "ar-EG", label: "المصرية" },
     { value: "ar-AE", label: "الإماراتية" },
-    { value: "ar-KW", label: "الكو��تية" },
+    { value: "ar-KW", label: "الكويتية" },
     { value: "ar-QA", label: "القطرية" },
     { value: "ar-BH", label: "البحرينية" },
     { value: "ar-OM", label: "العمانية" },
@@ -1176,7 +1176,7 @@ export default function SpeechToText() {
       })));
 
       // Set mock result
-      const mockText = "مرحباً بكم في خدمة تحويل الصوت إلى نص المتطورة. هذا النظام يستخدم تقنيات الذكاء الاصطناعي المتقدمة لتحويل المحتوى الصوتي والمرئي إلى نصوص دقيقة وواضحة. يدعم النظام أكثر من 26 لغة ولهجة مختلفة، ويوفر ميزات متقدمة مثل تمييز المتحدثين وإزالة الضوضاء وتحسين جودة الصوت تلقائياً.";
+      const mockText = "مرحباً بكم في خدمة تحويل الصوت إلى نص المتطورة. هذا النظام يستخدم تقنيات الذكاء الاصطناعي المتقدمة لتحويل المحتوى الصوتي والمرئي إلى نصوص دقيقة وواضحة. يدعم النظام أكثر من 26 لغة ولهجة مختلفة، ويوفر ميزات متقدمة مثل تمييز المتحدثين وإزالة الضوضاء وتحسين جودة الصوت تل��ائياً.";
       
       setEditableText(mockText);
       setConvertedText(mockText);
@@ -1318,7 +1318,7 @@ export default function SpeechToText() {
               <button class="print-button" onclick="window.close()">إغلاق</button>
               <p><strong>نصائح للطباعة:</strong></p>
               <ul>
-                <li>تأكد من ت��يين الطابعة على "وضع الجودة العالية"</li>
+                <li>تأكد من تعيين الطابعة على "وضع الجودة العالية"</li>
                 <li>اختر حجم الورق A4</li>
                 <li>تأكد من وجود حبر كافي في الطابعة</li>
               </ul>
@@ -1833,7 +1833,7 @@ export default function SpeechToText() {
             title="الخروج من الخدمة"
           >
             <X className="h-4 w-4 mr-1" />
-            خ��وج
+            خروج
           </Button>
         </div>
       </div>
@@ -2038,7 +2038,7 @@ export default function SpeechToText() {
                 variant="outline"
                 size="sm"
                 className="bg-white border-blue-300 text-blue-700 hover:bg-blue-50 flex items-center gap-2"
-                title="الإرشادات وش��وط الاستخدام"
+                title="الإرشادات وشروط الاستخدام"
                 aria-label="فتح الإرشادات"
               >
                 <HelpCircle className="h-4 w-4" />
@@ -2046,7 +2046,7 @@ export default function SpeechToText() {
               </Button>
 
               <Button
-                onClick={() => setShowSettingsModal(true)}
+                onClick={() => setShowAdvancedSettingsModal(true)}
                 variant="outline"
                 size="sm"
                 className="bg-white border-blue-300 text-blue-700 hover:bg-blue-50 flex items-center gap-2"
@@ -2547,7 +2547,7 @@ export default function SpeechToText() {
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
-                      تجنب الضوضاء والأصوات ال��لفية
+                      تجنب الضوضاء والأصوات الخلفية
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
