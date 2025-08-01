@@ -287,7 +287,7 @@ export default function Summarization() {
               setEditableSummary(response.summary);
               setUploadStatus('completed');
 
-              alert("تم تلخيص المستند بنجاح! يمكنك مراجعة النتيجة أدناه.");
+              alert("ت�� تلخيص المستند بنجاح! يمكنك مراجعة النتيجة أدناه.");
             } else {
               throw new Error(response.error || 'لم يتم العثور على تلخيص في الاستجابة');
             }
@@ -965,7 +965,7 @@ export default function Summarization() {
                                 onClick={exportToPDF}
                                 variant="outline"
                                 size="lg"
-                                className="bg-white hover:bg-red-50 border-red-200 text-red-600"
+                                className="bg-white hover:bg-orange-50 border-orange-200 text-orange-600"
                               >
                                 <FileDown className="h-4 w-4 ml-2" />
                                 تصدير PDF
