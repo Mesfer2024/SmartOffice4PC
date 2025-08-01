@@ -159,7 +159,7 @@ export default function Translation() {
     setTranslationAlternatives([]);
     
     try {
-      // محاكاة تقدم الترجم��
+      // محاكا�� تقدم الترجم��
       const progressInterval = setInterval(() => {
         setTranslationProgress(prev => {
           if (prev >= 90) {
@@ -196,7 +196,7 @@ export default function Translation() {
       const data = await response.json();
       
       // محاكاة نتائج متقدمة
-      const mockTranslation = `هذه ترجمة متقدمة للنص: "${sourceText.substring(0, 50)}..."`;
+      const mockTranslation = `هذه ترجم�� متقدمة للنص: "${sourceText.substring(0, 50)}..."`;
       const mockAlternatives = [
         `بديل 1: ${mockTranslation}`,
         `بديل 2: ${mockTranslation.replace('متق��مة', 'محسنة')}`,
@@ -234,7 +234,7 @@ export default function Translation() {
       }
       
       // التحقق من حجم الملف (100 جيجابايت)
-      if (file.size > 100 * 1024 * 1024 * 1024) {
+      if (file.size > 50 * 1024 * 1024) {
         setUploadError("حجم الملف كبير جداً. ا��حد الأقصى 100 جيجابا��ت");
         return;
       }
@@ -390,7 +390,7 @@ export default function Translation() {
         mimeType = 'text/plain;charset=utf-8';
         break;
       case 'docx':
-        // يمكن إضا��ة ت��دير DOCX لاحقاً
+        // يم��ن إضا��ة ت��دير DOCX لاحقاً
         alert('تصدير DOCX قريباً');
         return;
       default:
@@ -741,7 +741,7 @@ export default function Translation() {
                       ) : (
                         <>
                           <Languages className="h-5 w-5 ml-2" />
-                          ت��جم الآن
+                          ت��جم ا��آن
                         </>
                       )}
                     </Button>
@@ -1088,7 +1088,7 @@ export default function Translation() {
                       <HelpCircle className="h-6 w-6" />
                     </div>
                     <div>
-                      <h2 className="text-2xl font-bold">إرشادات استخدام خدمة الترجمة</h2>
+                      <h2 className="text-2xl font-bold">إرشادات ��ستخدام خدمة الترجمة</h2>
                       <p className="text-blue-100 mt-1">دليل شامل للاستخدام الأمثل لخدمة الترجمة</p>
                     </div>
                   </div>
@@ -1109,7 +1109,7 @@ export default function Translation() {
                     <Languages className="h-10 w-10 text-white" />
                   </div>
                   <h3 className="text-xl font-bold text-gray-800 mb-2">مرحباً بك في نظام الترجمة الذكي</h3>
-                  <p className="text-gray-600">اتبع هذه الإرشادات للحصول على أفضل تجربة ترجمة</p>
+                  <p className="text-gray-600">اتبع هذه الإرشا��ات للحصول على أفضل تجربة ترجمة</p>
                 </div>
 
                 {/* الأقسام الرئيسية */}
@@ -1203,7 +1203,7 @@ export default function Translation() {
                     </div>
                   </div>
 
-                  {/* نصائح إضافية */}
+                  {/* نصا��ح إضافية */}
                   <div className="group">
                     <div className="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-6 border border-yellow-200 hover:shadow-lg transition-all duration-300">
                       <div className="flex items-center gap-3 mb-6">
