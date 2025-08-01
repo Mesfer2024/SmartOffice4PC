@@ -347,7 +347,7 @@ export default function SpeechToText() {
     // اللغات الآسيوية
     { value: "zh", label: "الصينية", flag: "🇨🇳", code: "zh-CN", category: "asian" },
     { value: "ja", label: "اليابانية", flag: "🇯🇵", code: "ja-JP", category: "asian" },
-    { value: "ko", label: "الكورية", flag: "🇰🇷", code: "ko-KR", category: "asian" },
+    { value: "ko", label: "الكورية", flag: "���🇷", code: "ko-KR", category: "asian" },
     { value: "hi", label: "الهندية", flag: "🇮🇳", code: "hi-IN", category: "asian" },
     { value: "th", label: "التايلاندية", flag: "🇹🇭", code: "th-TH", category: "asian" },
     { value: "vi", label: "الفيتنامية", flag: "🇻🇳", code: "vi-VN", category: "asian" },
@@ -364,7 +364,7 @@ export default function SpeechToText() {
   const arabicDialects = [
     { value: "auto", label: "كشف اللهجة تلقائياً" },
     { value: "ar-SA", label: "السعودية (نجد)" },
-    { value: "ar-SA-hejaz", label: "السعودية (الحجاز)" },
+    { value: "ar-SA-hejaz", label: "ال��عودية (الحجاز)" },
     { value: "ar-SA-eastern", label: "السعودية (الشرقية)" },
     { value: "ar-EG", label: "المصرية" },
     { value: "ar-AE", label: "الإماراتية" },
@@ -422,7 +422,7 @@ export default function SpeechToText() {
         actionInProgress = activeService === 'recording' ? 'معالجة التسجيل' : 'معالجة الملف';
         break;
       case 'error':
-        statusMessage = 'حدث خطأ - يمكنك المحاولة مرة أخرى';
+        statusMessage = 'حدث خطأ - يمكنك ��لمحاولة مرة أخرى';
         break;
       case 'completed':
         statusMessage = 'تم التحويل بنجاح!';
@@ -1851,7 +1851,7 @@ export default function SpeechToText() {
                   </div>
 
                   {/* Service Control Buttons */}
-                  {(editableText || convertedText) && (
+                  {(uploadedFile || recordedBlob || editableText || convertedText) && (
                     <div className="flex items-center gap-2">
                       <Button
                         onClick={() => {
