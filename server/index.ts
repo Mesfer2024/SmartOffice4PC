@@ -37,7 +37,7 @@ import {
 const prisma = new PrismaClient();
 const upload = multer({ dest: 'uploads/' });
 
-// التحقق من ��جود المفتاح ال��ري للجلسات
+// التحقق من ����جود المفتاح ال��ري للجلسات
 if (!process.env.SESSION_SECRET) {
   console.error('FATAL ERROR: SESSION_SECRET is not defined in .env file.');
   process.exit(1);
@@ -74,7 +74,7 @@ export function createServer() {
 
   // --- Middleware للحماية باستخدام JWT ---
   const isAuthenticated = (req: express.Request, res: express.Response, next: express.NextFunction) => {
-    // Development mode bypass للمصادقة
+    // Development mode bypass للمصاد��ة
     const isDevelopment = process.env.NODE_ENV === 'development' ||
                          process.env.DEV_MODE === 'true' ||
                          req.headers.host?.includes('fly.dev') ||
@@ -116,6 +116,8 @@ export function createServer() {
   // --- مسارات رفع الملفات المتقدمة ---
   app.use('/api', isAuthenticated, uploadAudioRouter);
   app.post('/api/translate-document', isAuthenticated, upload.single('documentFile'), handleTranslateDocument);
+  app.post('/api/summarize-document', isAuthenticated, upload.single('documentFile'), handleSummarizeDocument);
+  app.post('/api/grammar-check-document', isAuthenticated, upload.single('documentFile'), handleGrammarCheckDocument);
   // --- مسارات تجريبية (غير محمية) ---
   app.get('/api/ping', (_req, res) => res.json({ message: 'Hello from Express server v2!' }));
   app.get('/api/demo', handleDemo);
@@ -128,7 +130,7 @@ export function createServer() {
     if (!req.path.startsWith('/api/')) {
       res.sendFile(path.join(clientBuildPath, 'index.html'));
     } else {
-      // إذا لم يطابق أي مسار API آخر�� أرجع 404
+      // إذا لم يطابق أي مسار API آخر، أرجع 404
       res.status(404).json({ error: `API endpoint not found: ${req.method} ${req.path}` });
     }
   });
