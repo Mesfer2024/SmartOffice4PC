@@ -32,14 +32,17 @@ export default function HRAssistant() {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "welcome",
-      content: "أهلاً وسهلاً بك في مساعد الموارد البشرية الذكي. أنا هنا لمساعدتك في جميع شؤون الموظفين والإجراءات الإدارية.",
+      content: "أهلاً وسهلاً بك في مساعد الموارد البشرية الذكي. أنا هنا لمساعدتك في جميع شؤون الموظفين والإجراءات الإدارية. يمكنك أيضاً رفع الملفات والوثائق المتعلقة بالموارد البشرية.",
       sender: "assistant",
       timestamp: new Date(),
     },
   ]);
   const [newMessage, setNewMessage] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  const [showUpload, setShowUpload] = useState(false);
+  const [uploadedFiles, setUploadedFiles] = useState<any[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
