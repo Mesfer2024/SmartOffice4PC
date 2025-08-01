@@ -345,7 +345,7 @@ export default function SpeechToText() {
   // ثوابت التسجيل المحدثة لدعم 30 دقيقة
   const MAX_RECORDING_DURATION = 1800; // 30 دقيقة للمستخدم
   const WARNING_TIME = 1740; // 29 دقيقة تحذير
-  const CHUNK_DURATION = 300; // 5 دقائق لكل قطعة للخدمة الخارجية
+  const CHUNK_DURATION = 300; // 5 دقائق لكل قطعة للخ��مة الخارجية
   const MAX_FILE_SIZE = 100 * 1024 * 1024 * 1024; // 200 ميجابايت ل��ملف الكامل
   const CHUNK_SIZE_LIMIT = 1 * 1024 * 1024 * 1024; // 1 جيجابايت لكل قطعة
 
@@ -630,6 +630,71 @@ export default function SpeechToText() {
     setProcessingStage('idle');
     clearError();
   }, [updateSystemState, clearError]);
+
+  // وظيفة جديدة لمسح جميع البيانات السابقة عند الضغط على "جديد"
+  const startNewConversion = useCallback(() => {
+    // مسح النصوص والنتائج
+    setEditableText('');
+    setConvertedText('');
+    setTranscriptionSegments([]);
+    setSpeakers([]);
+    setDetectedLanguage('');
+    setDetectedDialect('');
+    setOverallConfidence(0);
+
+    // مسح الملفات والتسجيلات
+    setUploadedFile(null);
+    setRecordedBlob(null);
+    setFileInfo(null);
+
+    // تنظيف رابط الصوت
+    if (audioUrl) {
+      URL.revokeObjectURL(audioUrl);
+      setAudioUrl('');
+    }
+
+    // مسح حقل رفع الملف
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+
+    // إعادة تعيين مراحل المعالجة
+    setProcessingStages(prev => prev.map(stage => ({
+      ...stage,
+      progress: 0,
+      isActive: false,
+      isCompleted: false,
+      hasError: false
+    })));
+
+    // إعادة تعيين حالات التحرير
+    setIsEditMode(false);
+    setSelectedSegment(null);
+    setEditingSegmentId(null);
+
+    // إعادة تعيين المشغل الصوتي
+    setCurrentPlayTime(0);
+    setIsPlaying(false);
+    setAudioLevel(0);
+
+    // إعادة تعيين حالات التسجيل
+    setRecordingStatus('ready');
+    setIsNearTimeLimit(false);
+
+    // إعادة تعيين حالات الرفع
+    setUploadProgress(0);
+    setUploadStatus('ready');
+    setUploadError('');
+
+    // إعادة تعيين النظام
+    updateSystemState('idle');
+
+    // العودة ل��بويبة الرفع
+    setCurrentTab('upload');
+
+    // رسالة تأكيد للمستخدم
+    alert('تم بدء عملية تحويل جديدة بنجاح! ✨\nجميع البيانات السابقة تم مسحها.');
+  }, [audioUrl, updateSystemState]);
 
   const handleServiceConflict = useCallback((attemptedService: 'recording' | 'upload') => {
     const status = getSystemStatus();
@@ -2466,7 +2531,7 @@ export default function SpeechToText() {
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
-                      استخدم جودة عالية للحصول على أفضل النتائج
+                      استخدم جودة عالية للحص��ل على أفضل النتائج
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
