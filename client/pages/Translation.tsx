@@ -311,11 +311,7 @@ export default function Translation() {
       });
       
       xhr.open('POST', '/api/translate-document');
-      
-      const token = localStorage.getItem('authToken');
-      if (token) {
-        xhr.setRequestHeader('Authorization', `Bearer ${token}`);
-      }
+      xhr.withCredentials = true; // إرسال cookies للمصادقة
       
       xhr.send(formData);
     });
@@ -576,7 +572,7 @@ export default function Translation() {
         </div>
       </div>
 
-      {/* واجهة التبويبات المتقدمة */}
+      {/* واجهة الت��ويبات المتقدمة */}
       <div className="max-w-7xl mx-auto">
         <Tabs value={currentTab} onValueChange={setCurrentTab} className="space-y-6" dir="rtl">
           <div className="flex items-start gap-4">
@@ -593,7 +589,7 @@ export default function Translation() {
                     ترجمة النصوص
                   </div>
                   <div className="text-sm opacity-80">
-                    ترجمة مباشرة وسريعة
+                    ت��جمة مباشرة وسريعة
                   </div>
                 </div>
               </TabsTrigger>
@@ -811,7 +807,7 @@ export default function Translation() {
             </div>
           </TabsContent>
 
-          {/* تبويب ترجمة المستندات */}
+          {/* تبويب ��رجمة المستندات */}
           <TabsContent value="document-translation" className="space-y-6">
             <div className="grid grid-cols-1 gap-6">
               <Card className="overflow-hidden shadow-xl border-0 backdrop-blur-lg glass-card">
@@ -1083,7 +1079,7 @@ export default function Translation() {
                     </div>
                     <div>
                       <h2 className="text-2xl font-bold">إرشادات استخدام خدمة الترجمة</h2>
-                      <p className="text-blue-100 mt-1">دليل شامل للاستخدام الأمثل لخد��ة الترجمة</p>
+                      <p className="text-blue-100 mt-1">دليل شامل للاستخدام الأمثل لخدمة الترجمة</p>
                     </div>
                   </div>
                   <button
