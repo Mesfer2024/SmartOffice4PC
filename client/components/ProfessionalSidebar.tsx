@@ -87,7 +87,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
     { id: 'translation', name: 'الترجمة', icon: Languages, path: '/translation', color: 'orange' },
     { id: 'summarization', name: 'التلخيص', icon: Copy, path: '/summarization', color: 'purple' },
     { id: 'service-evaluation', name: 'تقييم الخدمات', icon: Star, path: '/service-evaluation', color: 'yellow' },
-    { id: 'ocr', name: 'تحويل الصور إلى نص', icon: FileText, path: '/ocr', color: 'green' },
+    { id: 'ocr', name: 'تحويل الصور إلى ن��', icon: FileText, path: '/ocr', color: 'green' },
     { id: 'grammar-check', name: 'المدقق اللغوي والنحوي', icon: FileText, path: '/grammar-check', color: 'red' },
     { id: 'content-generation', name: 'إنتاج المحتوى', icon: FileText, path: '/content-generation', color: 'yellow' },
     { id: 'presentation-creator', name: 'إنشاء العروض', icon: FileText, path: '/presentation-creator', color: 'indigo' },
@@ -408,7 +408,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
         >
           <Grid3X3 className="h-4 w-4 text-gray-600 group-hover:text-blue-600 ml-2" />
           <span className="text-sm font-medium text-gray-700 group-hover:text-blue-700 arabic-text">
-            عرض بقية الخدمات ✨
+            🔥 عرض بقية الخدمات - محدث الآن 🔥
           </span>
           <span className="bg-blue-100 text-blue-600 text-xs font-semibold px-2 py-1 rounded-full mr-2">
             {getOtherServices().length}
