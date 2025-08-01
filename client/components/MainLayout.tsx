@@ -118,7 +118,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       hijriDate = `${now.getDate()} محرم ${hijriYear} هـ`;
     }
 
-    return `${hijriDate} | ${gregorianDate} ��`;
+    return `${hijriDate} | ${gregorianDate} م`;
   };
 
   const desktopGroup = {
@@ -157,7 +157,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       },
       {
         id: "translation",
-        name: "الترجمة",
+        name: "الت��جمة",
         icon: Languages,
         path: "/translation",
         color: "text-orange-600",
@@ -393,7 +393,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   }, []);
 
   const themes = [
-    { id: "day", name: "مظهر نهاري", class: "bg-yellow-50" },
+    { id: "day", name: "مظهر ��هاري", class: "bg-yellow-50" },
     { id: "night", name: "مظهر ليلي", class: "bg-gray-800" },
   ];
 
@@ -629,7 +629,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                       className={`flex items-center space-x-3 space-x-reverse rtl:space-x-reverse px-4 py-2 text-sm w-full ${theme === "dark" ? "text-gray-300 hover:bg-gray-700" : "text-gray-700 hover:bg-gray-100"} transition-colors duration-200`}
                     >
                       <Settings className="h-4 w-4" />
-                      <span>الإعدادات</span>
+                      <span>الإع��ادات</span>
                     </button>
 
                     <hr
@@ -656,6 +656,14 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
           </div>
         </div>
       </header>
+
+      {/* Overlay for notifications */}
+      {notificationsOpen && (
+        <div
+          className="fixed inset-0 bg-black/20 backdrop-blur-sm z-30"
+          onClick={() => setNotificationsOpen(false)}
+        />
+      )}
 
       <div className="flex">
         <aside
