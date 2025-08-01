@@ -249,7 +249,7 @@ export default function SpeechToText() {
     customFormatting: false
   });
   
-  // حالات المعالجة المتقدمة - Enhanced with better UI
+  // ح��لات المعالجة المتقدمة - Enhanced with better UI
   const [processingStages, setProcessingStages] = useState<ProcessingStage[]>([
     { 
       id: 'upload', 
@@ -294,7 +294,7 @@ export default function SpeechToText() {
     { 
       id: 'transcription', 
       name: 'التحويل إلى نص', 
-      description: 'تحويل الصوت لنص', 
+      description: 'تحويل الصوت لن��', 
       progress: 0, 
       isActive: false, 
       isCompleted: false,
@@ -423,7 +423,7 @@ export default function SpeechToText() {
     { value: "ur", label: "الأردية", flag: "🇵🇰", code: "ur-PK", category: "regional" },
     { value: "fa", label: "الفارسية", flag: "🇮🇷", code: "fa-IR", category: "regional" },
     { value: "he", label: "العبرية", flag: "🇮🇱", code: "he-IL", category: "regional" },
-    { value: "id", label: "الإندونيسية", flag: "🇮🇩", code: "id-ID", category: "regional" },
+    { value: "id", label: "الإندونيسي��", flag: "🇮🇩", code: "id-ID", category: "regional" },
     { value: "ms", label: "الماليزية", flag: "🇲🇾", code: "ms-MY", category: "regional" }
   ];
 
@@ -485,7 +485,7 @@ export default function SpeechToText() {
         statusMessage = activeService === 'recording'
           ? 'جاري معالجة التسجيل...'
           : 'جاري معالجة الملف المرفوع...';
-        actionInProgress = activeService === 'recording' ? 'معالج�� التسجيل' : 'معالجة الملف';
+        actionInProgress = activeService === 'recording' ? 'معالجة التسجيل' : 'معالجة الملف';
         break;
       case 'error':
         statusMessage = 'حدث خطأ - يمكنك ��لمحاولة مرة أخرى';
@@ -779,7 +779,7 @@ export default function SpeechToText() {
       }
 
       return {
-        text: 'ي��جى رفع ملف أو إجراء تسجيل أولاً',
+        text: 'يرجى رفع ملف أو إجراء تسجيل أولاً',
         icon: <AlertTriangle className="h-6 w-6" />,
         disabled: true,
         className: 'bg-gray-400 cursor-not-allowed'
@@ -918,6 +918,16 @@ export default function SpeechToText() {
             >
               <Edit3 className="h-4 w-4" />
               {isEditMode ? 'إنهاء التحرير' : 'تحرير النص'}
+            </Button>
+
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => setShowShareModal(true)}
+              className="flex items-center gap-2 border-green-300 text-green-600 hover:bg-green-50"
+            >
+              <Share2 className="h-4 w-4" />
+              مشاركة النص
             </Button>
           </div>
         </CardContent>
@@ -1579,7 +1589,7 @@ export default function SpeechToText() {
       ];
 
       if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension || '')) {
-        handleError("نوع الملف غي�� مدعوم. الأنواع المدعومة: MP3*, WAV*, FLAC*, AAC*, M4A*, OGG, WMA, AIFF, AMR, APE, Opus, AU, MIDI (للصوت) و MP4*, AVI*, MOV*, MKV*, WMV, FLV, WebM, MPEG, 3GP, TS, VOB (للفيديو). النجمة (*) تشير للأولوية القصوى", "UNSUPPORTED_FORMAT", true);
+        handleError("نوع الملف غي�� مدعوم. الأنواع المدعومة: MP3*, WAV*, FLAC*, AAC*, M4A*, OGG, WMA, AIFF, AMR, APE, Opus, AU, MIDI (للصوت) و MP4*, AVI*, MOV*, MKV*, WMV, FLV, WebM, MPEG, 3GP, TS, VOB (للفيدي��). النجمة (*) تشير للأولوية القصوى", "UNSUPPORTED_FORMAT", true);
         if (event.target) event.target.value = "";
         return;
       }
@@ -1787,7 +1797,7 @@ export default function SpeechToText() {
             🎤 خدمة تحويل الصوت إلى نص المتطورة
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300">
-            تحويل التسجيلات الصوتية أ�� مقاطع الفيديو إلى نصوص ��كتوبة بدقة عالية باستخدام الذكاء الاصطناعي
+            تحويل التسجيلات الصوتية أ�� مقاطع الفيديو إلى نصوص مكتوبة بدقة عالية باستخدام الذكاء الاصطناعي
           </p>
         </div>
 
@@ -2006,7 +2016,7 @@ export default function SpeechToText() {
               >
                 <Mic className="h-8 w-8" />
                 <div className="text-right">
-                  <div className="text-lg font-bold">التسجيل المباشر</div>
+                  <div className="text-lg font-bold">التسجيل المباش��</div>
                   <div className="text-sm opacity-80">تسجيل مباشر من الميكروفون</div>
                 </div>
               </TabsTrigger>
