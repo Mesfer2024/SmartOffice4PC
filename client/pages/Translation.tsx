@@ -168,26 +168,27 @@ export default function Translation() {
       
       const response = await fetch('/api/translate', {
         method: "POST",
-        headers: { 
-          "Content-Type": "application/json",
-          'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+        headers: {
+          "Content-Type": "application/json"
         },
-        body: JSON.stringify({ 
-          text: sourceText, 
-          sourceLang: sourceLang,
-          targetLang: targetLang,
-          settings: translationSettings
+        credentials: 'include', // إرسال cookies للمصادقة
+        body: JSON.stringify({
+          text: sourceText,
+          targetLanguage: targetLang // تغيير اسم المتغير ليطابق API
         }),
       });
-      
+
       clearInterval(progressInterval);
       setTranslationProgress(100);
-      
+
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'فشل الطلب');
+        if (response.status === 401) {
+          throw new Error('انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.');
+        }
+        const errorData = await response.json().catch(() => ({ error: 'خطأ غير معروف' }));
+        throw new Error(errorData.error || `خطأ في الخادم (${response.status})`);
       }
-      
+
       const data = await response.json();
       
       // محاكاة نتائج متقدمة
@@ -1082,7 +1083,7 @@ export default function Translation() {
                     </div>
                     <div>
                       <h2 className="text-2xl font-bold">إرشادات استخدام خدمة الترجمة</h2>
-                      <p className="text-blue-100 mt-1">دليل شامل للاستخدام الأمثل لخدمة الترجمة</p>
+                      <p className="text-blue-100 mt-1">دليل شامل للاستخدام الأمثل لخد��ة الترجمة</p>
                     </div>
                   </div>
                   <button
