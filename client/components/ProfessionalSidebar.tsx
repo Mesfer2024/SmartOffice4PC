@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   Search, User, Mic, Languages, FileText, Copy,
-  Star, Clock, Grid3X3, ChevronDown, MoreHorizontal, X
+  Star, Clock, Grid3X3, ChevronDown, MoreHorizontal, X, Pin
 } from 'lucide-react';
 import { useFavorites } from '../contexts/FavoritesContext';
 import '../styles/professional-sidebar.css';
