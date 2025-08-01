@@ -631,7 +631,7 @@ export default function GrammarCheck() {
                           <div className="p-2 bg-green-500 rounded-full shadow-md">
                             <Loader2 className="h-6 w-6 text-white animate-spin" />
                           </div>
-                          <span className="text-green-800 font-semibold text-lg">جاري المعالجة والتدقيق بالذكاء الاص��ناعي...</span>
+                          <span className="text-green-800 font-semibold text-lg">جاري المعالجة والتدقيق بالذكاء الاص����ناعي...</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-green-700 font-bold text-2xl">{Math.round(checkingProgress)}%</span>
@@ -978,7 +978,7 @@ export default function GrammarCheck() {
                       ) : (
                         <div>
                           <h3 className="text-lg font-semibold text-gray-700 mb-2">
-                            قم برفع مستندك للتدقيق
+                            قم برفع مستندك للتدقي��
                           </h3>
                           <p className="text-gray-500 mb-4">
                             أنواع الملفات المدعومة: PDF, DOCX, TXT
@@ -1058,10 +1058,30 @@ export default function GrammarCheck() {
                             {/* أزرار التحكم */}
                             <div className="flex flex-wrap items-center gap-3 pt-4">
                               <Button
+                                onClick={() => {
+                                  setCorrectedText('');
+                                  setEditableText('');
+                                  setErrors([]);
+                                  setUploadedFile(null);
+                                  setUploadStatus('ready');
+                                  setUploadProgress(0);
+                                  if (fileInputRef.current) {
+                                    fileInputRef.current.value = '';
+                                  }
+                                }}
+                                variant="outline"
+                                size="lg"
+                                className="bg-white hover:bg-red-50 border-red-200 text-red-600"
+                              >
+                                <X className="h-4 w-4 ml-2" />
+                                مسح الكل
+                              </Button>
+
+                              <Button
                                 onClick={() => copyToClipboard(isEditMode ? editableText : correctedText)}
                                 variant="outline"
                                 size="lg"
-                                className="bg-white hover:bg-green-50 border-green-200"
+                                className="bg-white hover:bg-blue-50 border-blue-200 text-blue-600"
                               >
                                 <Copy className="h-4 w-4 ml-2" />
                                 نسخ
@@ -1087,13 +1107,23 @@ export default function GrammarCheck() {
                               </Button>
 
                               <Button
-                                onClick={() => exportCorrectedText('txt')}
+                                onClick={exportToPDF}
                                 variant="outline"
                                 size="lg"
-                                className="bg-white hover:bg-blue-50 border-blue-200 text-blue-600"
+                                className="bg-white hover:bg-orange-50 border-orange-200 text-orange-600"
                               >
-                                <Download className="h-4 w-4 ml-2" />
-                                تصدير TXT
+                                <FileDown className="h-4 w-4 ml-2" />
+                                تصدير PDF
+                              </Button>
+
+                              <Button
+                                onClick={printText}
+                                variant="outline"
+                                size="lg"
+                                className="bg-white hover:bg-green-50 border-green-200 text-green-600"
+                              >
+                                <Printer className="h-4 w-4 ml-2" />
+                                طباعة
                               </Button>
                             </div>
                           </div>
@@ -1255,7 +1285,7 @@ export default function GrammarCheck() {
                       <div className="space-y-4">
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">تدقيق النصوص المباشرة (ح��ى 10,000 حرف)</span>
+                          <span className="text-sm text-gray-700">تدقيق النصوص المباش��ة (ح��ى 10,000 حرف)</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <FileText className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
