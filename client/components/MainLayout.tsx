@@ -437,7 +437,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
             <h2
               className={`text-2xl font-bold ${theme === "dark" ? "text-white" : "text-gray-900"} mb-1`}
             >
-              المكتب الذكي
+              المكتب الذكي - محدث ✅
             </h2>
             <p
               className={`text-sm ${theme === "dark" ? "text-gray-300" : "text-gray-600"}`}
