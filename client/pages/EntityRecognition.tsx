@@ -261,7 +261,7 @@ ${entityResults.entities.map(entity =>
     const content = `
 تق��ير تصنيف الكيانات
 
-ع��د الكيانات: ${entityResults.summary.totalEntities}
+ع��د ��لكيانات: ${entityResults.summary.totalEntities}
 متوسط الثقة: ${entityResults.summary.averageConfidence.toFixed(1)}%
 
 الكيانات المكتشفة:
@@ -379,12 +379,12 @@ ${entityResults.entities.map(entity =>
 
       console.log('تحليل النص:', {
         النص_الأصلي: sourceText.substring(0, 100) + '...',
-        عدد_الكل��ات: words.length,
+        عدد_الكلمات: words.length,
         أنواع_الكيانات_المطلوبة: recognitionSettings.entityTypes,
         حد_الثقة: recognitionSettings.confidenceThreshold
       });
 
-      // قوائم كيانات واقعية لأغراض التجريب
+      // ق��ائم كيانات واقعية لأغراض التجريب
       const demoEntities = {
         person: ['محمد', 'أحمد', 'فاطمة', 'علي', 'سارة', 'خالد', 'نور', 'عبدالله', 'مريم', 'يوسف', 'ناديلا', 'سميث'],
         location: ['الرياض', 'جدة', 'مكة', 'المدينة', 'الدمام', 'الكويت', 'دبي', 'القاهرة', 'سياتل', 'لندن', 'نيويورك'],
@@ -465,11 +465,11 @@ ${entityResults.entities.map(entity =>
       setEntityResults(finalResults);
 
       // التأكد من تطبيق الإعدادات على النتائج
-      console.log('إعدادات الت��نيف المطبقة:', recognitionSettings);
+      console.log('إعدادات التصنيف المطبقة:', recognitionSettings);
       console.log('نتائج تصنيف الكيانات:', finalResults);
       
     } catch (error: any) {
-      console.error("فشل طلب تصنيف الكيانات:", error);
+      console.error("فشل طلب ت��نيف الكيانات:", error);
       alert(`عذراً، حدث خطأ أثناء تصنيف الكيانات: ${error.message}`);
     } finally {
       setIsProcessing(false);
@@ -499,7 +499,7 @@ ${entityResults.entities.map(entity =>
 
       // التحقق من حجم الملف (100 ميجابايت)
       if (file.size > 100 * 1024 * 1024) {
-        setUploadError("حجم الملف كبير جداً. الحد الأقصى 100 ميجابايت");
+        setUploadError("حجم الملف ك��ير جداً. الحد الأقصى 100 ميجابايت");
         return;
       }
       
@@ -574,7 +574,7 @@ ${entityResults.entities.map(entity =>
       });
       
       xhr.addEventListener('error', () => {
-        reject(new Error('فشل في الاتصال با��خادم'));
+        reject(new Error('فشل في الاتصال بالخادم'));
       });
       
       xhr.open('POST', '/api/entity-recognition-document');
@@ -661,7 +661,7 @@ ${entityResults.entities.map(entity =>
                     تصنيف المستندات
                   </div>
                   <div className="text-sm opacity-80">
-                    تحليل ملف��ت المستندات
+                    تحليل ملفات المستندات
                   </div>
                 </div>
               </TabsTrigger>
@@ -694,7 +694,7 @@ ${entityResults.entities.map(entity =>
           {/* تبويب تصنيف النصوص */}
           <TabsContent value="text-recognition" className="space-y-6">
             <div className="grid grid-cols-1 gap-6">
-              {/* منطق�� تصنيف الكيانات الرئيسية */}
+              {/* منطقة تصنيف الكيانات الرئيسية */}
               <Card className="overflow-hidden shadow-2xl border-0 bg-white/90 backdrop-blur-xl">
                 <CardHeader className="bg-gradient-to-br from-cyan-50 via-teal-50 to-blue-50 border-b border-gray-100/50 p-8">
                   <div className="flex items-center justify-between">
@@ -842,10 +842,46 @@ ${entityResults.entities.map(entity =>
                           <Button
                             size="sm"
                             variant="outline"
-                            onClick={() => setSourceText("ولد أحمد محمد عبدالله في الكويت عام 1985، وتخرج من جامعة الملك سعود في الرياض. عمل في شركة سابك لمدة 10 سنوات قبل أن ينتقل للعمل في أرامكو السعودية في الظهران.")}
+                            onClick={() => setSourceText("ولد أحمد محمد عبدالله في الكويت عام 1985، وتخرج من جامعة الملك سعود في الرياض. عمل في شركة سابك لمدة 10 سنوات قب�� أن ينتقل للعمل في أرامكو السعودية في الظهران.")}
                             className="text-xs border-blue-300 text-blue-700 hover:bg-blue-100"
                           >
                             نص شخصي
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="solid"
+                            onClick={() => {
+                              const demoText = "التقى الرئيس محمد أحمد مع وزير الخارجية في الرياض يوم الأحد الماضي لمناقشة العلاقات الدبلوماسية. حضر الاجتماع أيضاً سفير المملكة المتحدة جون سميث وممثلون من شركة أرامكو السعودية. تم الاتفاق على استثمار بقيمة 2.5 مليار دولار في مشاريع الطاقة المتجددة. للمزيد من المعلومات يمكن التواصل على البريد الإلكتروني info@energy.gov.sa أو الهاتف +966-11-1234567.";
+                              setSourceText(demoText);
+                              // محاكاة نتيجة فورية للتطوير
+                              setTimeout(() => {
+                                const demoResults = {
+                                  entities: [
+                                    { text: "محمد أحمد", type: "person", confidence: 95, startIndex: 11, endIndex: 21, metadata: { category: "political_figure" } },
+                                    { text: "وزير الخارجية", type: "person", confidence: 88, startIndex: 26, endIndex: 40, metadata: { category: "government_official" } },
+                                    { text: "الرياض", type: "location", confidence: 98, startIndex: 44, endIndex: 51, metadata: { category: "capital_city" } },
+                                    { text: "الأحد", type: "date", confidence: 92, startIndex: 56, endIndex: 61, metadata: { category: "weekday" } },
+                                    { text: "جون سميث", type: "person", confidence: 96, startIndex: 151, endIndex: 160, metadata: { category: "diplomat" } },
+                                    { text: "المملكة المتحدة", type: "location", confidence: 99, startIndex: 170, endIndex: 186, metadata: { category: "country" } },
+                                    { text: "أرامكو السعودية", type: "organization", confidence: 97, startIndex: 200, endIndex: 217, metadata: { category: "energy_company" } },
+                                    { text: "2.5 مليار دولار", type: "money", confidence: 94, startIndex: 248, endIndex: 263, metadata: { category: "investment" } },
+                                    { text: "info@energy.gov.sa", type: "email", confidence: 99, startIndex: 380, endIndex: 400, metadata: { category: "government_email" } },
+                                    { text: "+966-11-1234567", type: "phone", confidence: 97, startIndex: 415, endIndex: 431, metadata: { category: "saudi_phone" } }
+                                  ],
+                                  summary: {
+                                    totalEntities: 10,
+                                    entityTypes: { person: 3, location: 2, organization: 1, money: 1, email: 1, phone: 1, date: 1 },
+                                    averageConfidence: 95.5
+                                  },
+                                  processedText: demoText,
+                                  processingTime: 234
+                                };
+                                setEntityResults(demoResults);
+                              }, 500);
+                            }}
+                            className="text-xs bg-cyan-600 text-white hover:bg-cyan-700"
+                          >
+                            ⚡ تحليل سريع
                           </Button>
                         </div>
                       </div>
@@ -1180,7 +1216,7 @@ ${entityResults.entities.map(entity =>
                       <Card className="bg-gradient-to-br from-teal-50 to-cyan-50 border-2 border-teal-200">
                         <CardContent className="p-6">
                           <div className="space-y-4">
-                            {/* إح��ائيات مختصرة */}
+                            {/* إحصائيات مختصرة */}
                             <div className="bg-white p-4 rounded-xl shadow-sm">
                               <div className="grid grid-cols-3 gap-4 text-center">
                                 <div>
@@ -1409,7 +1445,7 @@ ${entityResults.entities.map(entity =>
                 {/* شبكة الإعدادات الرئيسية */}
                 <div className="space-y-6">
                   
-                  {/* اختيار أنواع الكيانات */}
+                  {/* اختيار أنواع الكيان��ت */}
                   <div>
                     <div className="bg-gradient-to-br from-cyan-50 to-teal-50 p-6 rounded-2xl border border-cyan-200 shadow-sm">
                       <div className="flex items-center gap-3 mb-4">
