@@ -341,7 +341,7 @@ export default function SpeechToText() {
   const uploadXhrRef = useRef<XMLHttpRequest | null>(null);
   const editableTextRef = useRef<HTMLTextAreaElement>(null);
 
-  // ثوابت التسجيل المحدثة لدعم 30 دقيقة
+  // ثوابت التسجيل المحد��ة لدعم 30 دقيقة
   const MAX_RECORDING_DURATION = 1800; // 30 دقيقة للمستخدم
   const WARNING_TIME = 1740; // 29 دقيقة تحذير
   const CHUNK_DURATION = 300; // 5 دقائق لكل قطعة للخدمة الخارجية
@@ -397,7 +397,7 @@ export default function SpeechToText() {
     { value: "ar-kw", label: "العربية الكويتية", flag: "🇰🇼", code: "ar-KW", category: "arabic" },
     { value: "ar-lb", label: "العربية اللبنانية", flag: "🇱🇧", code: "ar-LB", category: "arabic" },
     { value: "ar-ma", label: "العربية المغربية", flag: "🇲🇦", code: "ar-MA", category: "arabic" },
-    { value: "ar-jo", label: "العربية ا��أردنية", flag: "🇯🇴", code: "ar-JO", category: "arabic" },
+    { value: "ar-jo", label: "العربية ا��أردني��", flag: "🇯🇴", code: "ar-JO", category: "arabic" },
 
     // اللغات العالمية الرئيسية
     { value: "en", label: "الإنجليزية (أمريكية)", flag: "🇺🇸", code: "en-US", category: "international" },
@@ -484,7 +484,7 @@ export default function SpeechToText() {
         statusMessage = activeService === 'recording'
           ? 'جاري معالجة التسجيل...'
           : 'جاري معالجة الملف المرفوع...';
-        actionInProgress = activeService === 'recording' ? 'معالجة التسجيل' : 'معالجة الملف';
+        actionInProgress = activeService === 'recording' ? 'معالجة التسجيل' : 'م��الجة الملف';
         break;
       case 'error':
         statusMessage = 'حدث خطأ - يمكنك ��لمحاولة مرة أخرى';
@@ -778,7 +778,7 @@ export default function SpeechToText() {
       }
 
       return {
-        text: 'يرجى رفع ملف أو إجراء تسجيل أولاً',
+        text: 'يرجى رفع ملف أو إ��راء تسجيل أولاً',
         icon: <AlertTriangle className="h-6 w-6" />,
         disabled: true,
         className: 'bg-gray-400 cursor-not-allowed'
@@ -1377,7 +1377,7 @@ export default function SpeechToText() {
       ];
 
       if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension || '')) {
-        handleError("نوع الملف غير مدعوم. الأنواع المدعومة: MP3*, WAV*, FLAC*, AAC*, M4A*, OGG, WMA, AIFF, AMR, APE, Opus, AU, MIDI (للصوت) و MP4*, AVI*, MOV*, MKV*, WMV, FLV, WebM, MPEG, 3GP, TS, VOB (للفيديو). النجمة (*) تشير للأولوية القصوى", "UNSUPPORTED_FORMAT", true);
+        handleError("نوع ال��لف غير مدعوم. الأنواع المدعومة: MP3*, WAV*, FLAC*, AAC*, M4A*, OGG, WMA, AIFF, AMR, APE, Opus, AU, MIDI (للصوت) و MP4*, AVI*, MOV*, MKV*, WMV, FLV, WebM, MPEG, 3GP, TS, VOB (للفيديو). النجمة (*) تشير للأولوية القصوى", "UNSUPPORTED_FORMAT", true);
         if (event.target) event.target.value = "";
         return;
       }
@@ -1632,11 +1632,74 @@ export default function SpeechToText() {
         </div>
       </div>
 
+      {/* Conversion Status Bar */}
+      <div className="max-w-7xl mx-auto mb-6">
+        <Card className="bg-gradient-to-r from-gray-50 to-blue-50 border-gray-200">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-4">
+                <h3 className="font-semibold text-gray-800">إحصائيات التحويل</h3>
+                <div className="flex items-center gap-4 text-sm">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                    <span>مكتمل: {conversionHistory.filter(h => h.status === 'completed').length}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
+                    <span>قيد المعالجة: {conversionHistory.filter(h => h.status === 'processing').length}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+                    <span>خطأ: {conversionHistory.filter(h => h.status === 'error').length}</span>
+                  </div>
+                </div>
+              </div>
+              <Button
+                onClick={() => setShowHistory(true)}
+                variant="outline"
+                size="sm"
+                className="flex items-center gap-2"
+              >
+                <Eye className="h-4 w-4" />
+                عرض سجل التحويل
+              </Button>
+            </div>
+
+            {/* Quick Filter Buttons */}
+            <div className="flex items-center gap-2">
+              {[
+                { key: 'all', label: 'الكل', count: conversionHistory.length, color: 'bg-gray-100' },
+                { key: 'completed', label: 'مكتمل', count: conversionHistory.filter(h => h.status === 'completed').length, color: 'bg-green-100' },
+                { key: 'processing', label: 'قيد المعالجة', count: conversionHistory.filter(h => h.status === 'processing').length, color: 'bg-blue-100' },
+                { key: 'error', label: 'خطأ', count: conversionHistory.filter(h => h.status === 'error').length, color: 'bg-red-100' }
+              ].map(({ key, label, count, color }) => (
+                <Button
+                  key={key}
+                  variant={historyFilter === key ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => {
+                    setHistoryFilter(key as any);
+                    if (count > 0) setShowHistory(true);
+                  }}
+                  className={`flex items-center gap-2 ${historyFilter === key ? '' : color}`}
+                  disabled={count === 0}
+                >
+                  {label}
+                  <Badge variant="secondary" className="text-xs">
+                    {count}
+                  </Badge>
+                </Button>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
       {/* System Status Display */}
       <div className="max-w-7xl mx-auto mb-6">
         <Card className={`transition-all duration-300 ${
-          systemState === 'error' 
-            ? 'border-red-300 bg-red-50' 
+          systemState === 'error'
+            ? 'border-red-300 bg-red-50'
             : systemState === 'completed'
             ? 'border-green-300 bg-green-50'
             : 'border-blue-300 bg-blue-50'
@@ -1656,6 +1719,15 @@ export default function SpeechToText() {
               </div>
               {systemState === 'completed' ? (
                 <div className="flex items-center gap-2">
+                  <Button
+                    onClick={() => setShowShareModal(true)}
+                    size="sm"
+                    variant="outline"
+                    className="text-green-600 border-green-300 hover:bg-green-50"
+                  >
+                    <Share2 className="h-4 w-4 mr-1" />
+                    مشاركة
+                  </Button>
                   <Button
                     onClick={() => {
                       if (uploadedFile || recordedBlob) {
@@ -2201,7 +2273,7 @@ export default function SpeechToText() {
                       }))
                     }
                   />
-                  <Label htmlFor="timestamps">تضمين الطوابع الزمنية</Label>
+                  <Label htmlFor="timestamps">تضمي�� الطوابع الزمنية</Label>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Checkbox
