@@ -21,12 +21,12 @@ function getMockTranslation(text: string, targetLanguage: string): string {
     'it': `[Traduzione Simulata in Italiano]\n\nQuesta è una traduzione in modalità sviluppo del vostro testo arabo:\n\n"${text}"\n\n[Questa è una traduzione simulata che sarà sostituita da vera traduzione IA in produzione]`,
     'pt': `[Tradução Simulada para Português]\n\nEsta é uma tradução em modo de desenvolvimento do seu texto árabe:\n\n"${text}"\n\n[Esta é uma tradução simulada que será substituída por tradução IA real em produção]`,
     'ru': `[Макет Перевода на Русский]\n\nЭто перевод в режиме разработки вашего арабского текста:\n\n"${text}"\n\n[Это макет перевода, который будет заменен настоящим ИИ переводом в продакшене]`,
-    'zh': `[模拟中文翻译]\n\n这是您阿拉伯语文本的开发模式翻译：\n\n"${text}"\n\n[这是一个模拟翻译，在生产环境中将被真正的AI翻译所替代]`,
+    'zh': `[模拟中文翻译]\n\n这是您阿拉伯语文本的开发模式翻译：\n\n"${text}"\n\n[这是一个模拟翻���，在生产环境中将被真正的AI翻译所替代]`,
     'ja': `[日本語模擬翻訳]\n\nこれはあなたのアラビア語テキストの開発モード翻訳です：\n\n"${text}"\n\n[これは模擬翻訳であり、本番環境では実際のAI翻訳に置き換えられます]`,
     'ko': `[한국어 모의 번역]\n\n이것은 귀하의 아랍어 텍스트의 개발 모드 번역입니다:\n\n"${text}"\n\n[이것은 프로덕션에서 실제 AI 번역으로 대체될 모의 번역입니다]`,
     'hi': `[हिंदी में मॉक अनुवाद]\n\nयह आपके अरबी पाठ का विकास मोड अनुवाद है:\n\n"${text}"\n\n[यह एक मॉक अनुवाद है जो उत्पादन में ���ास्तविक AI अनुवाद से बदल दिया जाएगा]`,
     'tr': `[Türkçe Sahte Çeviri]\n\nBu, Arapça metninizin geliştirme modu çevirisidir:\n\n"${text}"\n\n[Bu, üretimde gerçek AI çevirisi ile değiştirilecek sahte bir çeviridir]`,
-    'fa': `[ترجمه آزمایشی به فارسی]\n\nاین ترجمه حالت توسعه متن عربی شماست:\n\n"${text}"\n\n[این یک ترجمه آزمایشی است که در تولید با ترجمه واقعی هوش مصنوعی جایگزین می‌شود]`,
+    'fa': `[ترجمه آزمایشی به فارسی]\n\nاین ترجمه حالت توسعه متن عربی شماست:\n\n"${text}"\n\n[این یک ترجمه آزمایشی است که در تولید با ت��جمه واقعی هوش مصنوعی جایگزین می‌شود]`,
     'ur': `[اردو میں نقلی ترجمہ]\n\nیہ آپ کے عربی متن کا ڈیولپمنٹ موڈ ترجمہ ہے:\n\n"${text}"\n\n[یہ ایک نقلی ترجمہ ہے جو پروڈکشن میں حقیقی AI ترجمے سے بدل دیا جائے گا]`,
     'he': `[תרגום דמה לעברית]\n\nזהו תרגום במצב פיתוח של הטקסט הערבי שלכם:\n\n"${text}"\n\n[זהו תרגום דמה שיוחלף בתרגום AI אמיתי בייצור]`
   };
@@ -39,7 +39,7 @@ function getMockTranslation(text: string, targetLanguage: string): string {
 // ============== دالة التلخيص الوهمية لوضع ال��طوير ================
 // =================================================================
 function getMockSummary(text: string): string {
-  const wordCount = text.split(' ').length;
+  const wordCount = text.split(/\s+/).filter(word => word.length > 0).length;
   const charCount = text.length;
 
   return `[تلخيص تجريبي في وضع التطوير]
@@ -71,7 +71,7 @@ ${text}
 [تم فحص النص وإجراء التصحيحات التالية:]
 - تصحيح الأخطاء الإملائية
 - تحسين علامات الترقيم
-- مراجعة القواعد النحوية
+- مراجعة ��لقواعد النحوية
 - تحسين الأسلوب والصياغة
 
 [هذا نص مُدقق تجريبي سيتم استبداله بالتدقيق الذكي الفعلي في الإنتاج]`;
@@ -203,7 +203,7 @@ export async function handleSummarizeDocument(req: Request, res: Response) {
 
 
 // =================================================================
-// =========== المعالج الخاص بخدمة ترجم�� المستندات (النسخة المصححة) =====
+// =========== المعالج الخاص بخدمة ترجم�� المستندات (النسخة ا��مصححة) =====
 // =================================================================
 
 export async function handleTranslateDocument(req: Request, res: Response) {
@@ -271,7 +271,7 @@ export async function handleTranslateDocument(req: Request, res: Response) {
     console.error("[DOC-TRANSLATE] حدث خطأ:", error.message);
     res.status(500).json({ error: "حدث خطأ أثناء ترجمة المستند" });
   } finally {
-    // حذف الملف المؤقت مهما كانت النتيجة
+    // حذف الملف المؤ��ت مهما كانت النتيجة
     try { fs.unlinkSync(filePath); } catch (_) {}
   }
 }
@@ -527,7 +527,7 @@ export async function handleChat(req: Request, res: Response) {
          systemPrompt = "أنت مساعد ق��نوني ولوائح متخصص. ساعد في الاستفسارات المتعلقة بالقوانين، اللوائح، الأنظمة الحكومية، والإجراءات القانونية. قدم معلومات دقيقة ومفصلة باللغة العربية مع التأكيد على ضرورة استشارة محامي مختص للحالات المعقدة.";
          break;
        case "strategic-planning":
-         systemPrompt = "أنت مستشار تخطيط استراتيجي وإداري خبير. ساعد في وضع الخطط الاستراتيجية، تحليل البيانات، اتخاذ القرارات، إدارة المشاريع، والتطوير المؤسسي. قدم نصائح عم���ية ومنه��ية باللغة العربية.";
+         systemPrompt = "أنت مس��شار تخطيط استراتيجي وإداري خبير. ساعد في وضع الخطط الاستراتيجية، تحليل البيانات، اتخاذ القرارات، إدارة المشاريع، والتطوير المؤسسي. قدم نصائح عم���ية ومنه��ية باللغة العربية.";
          break;
      }
      const payload = {
@@ -583,8 +583,8 @@ export async function handleSmartClassification(req: Request, res: Response) {
     const defaultCategories = ["وثائق رسمية", "مراسلات", "تقارير", "عقود", "فواتير", "قرارات إدارية", "طلبات", "شهادات"];
     const classificationCategories = Array.isArray(categories) && categories.length > 0 ? categories : defaultCategories;
 
-    const systemPrompt = `أنت نظام تصنيف ذكي. مهمتك تصنيف النص التالي إلى إحدى الفئات التالية: ${classificationCategories.join("، ")}.
-يجب ��ن يكون ردك صيغة JSON فقط بدون أي نص إضافي:
+    const systemPrompt = `أنت نظام تصنيف ذكي. ��همتك تصنيف النص التالي إلى إحدى الفئات التالية: ${classificationCategories.join("، ")}.
+يجب ��ن يكون ردك صيغة JSON فقط بدون أي نص إض��في:
 {
   "category": "الفئة الرئيسية",
   "confidence": 0.0,
