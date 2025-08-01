@@ -10,7 +10,7 @@ import {
 
 export default function RequirementsReportSimple() {
   console.log('🚀 RequirementsReportSimple component loaded');
-
+  
   const [activeReport, setActiveReport] = useState('translation');
 
   const downloadTranslationReport = () => {
@@ -26,25 +26,16 @@ export default function RequirementsReportSimple() {
 ### FR-001: واجهة التبويبات المتقدمة
 **الوصف**: واجهة تبويبات تفاعلية تدعم ترجمة النصوص والمستندات
 **المكونات**: TabsList, TabsTrigger, TabsContent
-**مقاطع الكود**:
-\`\`\`typescript
-<Tabs value={currentTab} onValueChange={setCurrentTab}>
-  <TabsList className="grid w-full grid-cols-2 gap-4">
-    <TabsTrigger value="text-translation">ترجمة النصوص</TabsTrigger>
-    <TabsTrigger value="document-translation">ترجمة المستندات</TabsTrigger>
-  </TabsList>
-</Tabs>
-\`\`\`
 
-### FR-002: نظام دعم اللغات المتعدد
+### FR-002: نظام دعم اللغات المتعدد  
 **الوصف**: دعم أكثر من 50 لغة عالمية مع تجميع حسب المناطق
 
 ### FR-003: أنواع الترجمة المتخصصة
 **الوصف**: خمسة أنواع متخصصة من الترجمة لسياقات مختلفة
 - ترجمة عادية: ترجمة سريعة ودقيقة للاستخدام العام
 - ترجمة رسمية: مناسبة للوثائق الرسمية والمراسلات
-- ترجمة تقنية: للمصطلحات التقنية والعلمية
-- ترجمة أدبية: تحافظ على الأسلوب والمعنى ��لأدبي
+- ترجمة تقنية: للمصطلحات ��لتقنية والعلمية
+- ترجمة أدبية: تحافظ على الأسلوب والمعنى الأدبي
 - ترجمة تجارية: للمراسلات والوثائق التجارية
 
 ### FR-004: ترجمة النصوص المباشرة
@@ -59,10 +50,6 @@ export default function RequirementsReportSimple() {
 
 ### FR-007: الإعدادات المتقدمة
 **الوصف**: تخصيص شامل لسلوك الترجمة وجودتها
-- مستويات الجودة: سريع، متوازن، عالي الجودة
-- بدائل الترجمة
-- الترجمة حسب السياق
-- التكيف الثقافي
 
 ### FR-008: بدائل الترجمة
 **الوصف**: عرض ترجمات بديلة للنص الواحد
@@ -77,7 +64,7 @@ export default function RequirementsReportSimple() {
 **الوصف**: تصدير النتائج بصيغ متعددة (TXT, PDF)
 
 ### FR-012: الطباعة المتقدمة
-**الوصف**: طباعة الترجمة بتنسيق احترافي
+**الوصف**: طباعة الترجمة بتنسيق ا��ترافي
 
 ---
 
@@ -117,7 +104,7 @@ export default function RequirementsReportSimple() {
 ### NFR-007: قابلية التوسعة
 - بنية مكونات قابلة للإعادة الاستخدام
 - فصل المنطق عن العرض
-- قاب��ية إضافة لغات جديدة
+- قابلية إضافة لغات جديدة
 
 ---
 
@@ -186,7 +173,7 @@ export default function RequirementsReportSimple() {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
   };
-
+  
   return (
     <div className="min-h-screen bg-gray-50 p-6" dir="rtl">
       <div className="max-w-6xl mx-auto">
@@ -344,7 +331,7 @@ export default function RequirementsReportSimple() {
                 </div>
 
                 <div className="text-center">
-                  <Button
+                  <Button 
                     onClick={downloadTranslationReport}
                     size="lg"
                     className="bg-emerald-600 hover:bg-emerald-700 text-white px-8"
@@ -440,7 +427,7 @@ export default function RequirementsReportSimple() {
                 </div>
 
                 <div className="text-center">
-                  <Button
+                  <Button 
                     onClick={downloadSpeechReport}
                     size="lg"
                     className="bg-blue-600 hover:bg-blue-700 text-white px-8"
