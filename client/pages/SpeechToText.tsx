@@ -491,7 +491,7 @@ export default function SpeechToText() {
         statusMessage = 'حدث خطأ - يمكنك ��لمحاولة مرة أخرى';
         break;
       case 'completed':
-        statusMessage = 'تم التحويل بنجاح!';
+        statusMessage = 'تم التحويل بنجا��!';
         break;
       default:
         statusMessage = 'حالة غير معروفة';
@@ -1319,7 +1319,7 @@ export default function SpeechToText() {
           </head>
           <body>
             <div class="print-options no-print">
-              <h3>خيارات الطباعة</h3>
+              <h3>خيارات ا��طباعة</h3>
               <button class="print-button" onclick="window.print()">طباعة الآن</button>
               <button class="print-button" onclick="window.close()">إغلاق</button>
               <p><strong>نصائح للطباعة:</strong></p>
@@ -1470,7 +1470,7 @@ export default function SpeechToText() {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
 
-    alert(`تم تصدير الملف بصيغة ${format.toUpperCase()} بنجاح! 📄`);
+    alert(`تم تصدير ا��ملف بصيغة ${format.toUpperCase()} بنجاح! 📄`);
     setShowShareModal(false);
   };
 
@@ -1675,7 +1675,7 @@ export default function SpeechToText() {
           const newTime = prev + 1;
           if (newTime >= MAX_RECORDING_DURATION) {
             stopRecording();
-            alert("تم إيقاف التسجيل تلقائياً بعد الوصول للحد الأقصى (30 دقيقة).");
+            alert("تم إي��اف التسجيل تلقائياً بعد الوصول للحد الأقصى (30 دقيقة).");
             return MAX_RECORDING_DURATION;
           }
           return newTime;
@@ -1913,7 +1913,18 @@ export default function SpeechToText() {
                     className="text-orange-600 border-orange-300 hover:bg-orange-50"
                   >
                     <RotateCcw className="h-4 w-4 mr-1" />
-                    ��دء جديد
+                    جديد
+                  </Button>
+                  <Button
+                    onClick={() => {
+                      window.location.href = '/';
+                    }}
+                    size="sm"
+                    variant="outline"
+                    className="text-red-600 border-red-300 hover:bg-red-50"
+                  >
+                    <X className="h-4 w-4 mr-1" />
+                    خروج
                   </Button>
                 </div>
               ) : systemState !== 'idle' && systemState !== 'error' && (
