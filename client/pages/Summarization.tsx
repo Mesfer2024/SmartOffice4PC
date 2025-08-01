@@ -21,7 +21,7 @@ import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
 // أنواع التلخيص
 const summaryTypes = [
   { id: 'extractive', name: 'استخلاصي', description: 'يختار أهم الجمل من النص الأصل��' },
-  { id: 'abstractive', name: 'تجريدي', description: 'يعيد صياغة المحتوى بكلمات جديدة' },
+  { id: 'abstractive', name: 'تجريدي', description: 'يعيد صياغة المحتوى بكلمات ج��يدة' },
   { id: 'hybrid', name: 'مختلط', description: 'يجمع بين الطريقتين للحصول على أفضل نتيجة' },
   { id: 'keyword', name: 'نقاط رئيسية', description: 'ير��ز على المفاهيم والكلمات المفتاحية' },
   { id: 'structured', name: 'منظم', description: 'يقسم الملخص إلى عناوين وفقرات' }
@@ -646,7 +646,7 @@ export default function Summarization() {
                         {summaryResult && (
                           <div className="absolute top-4 left-4">
                             <Badge variant="secondary" className="bg-blue-100 text-blue-700">
-                              {isEditMode ? 'تحرير' : 'ملخص'}
+                              {isEditMode ? 'ت��رير' : 'ملخص'}
                             </Badge>
                           </div>
                         )}
@@ -862,10 +862,19 @@ export default function Summarization() {
                             {/* أزرار إضافية */}
                             <div className="flex gap-2 justify-center">
                               <Button
-                                onClick={removeUploadedFile}
+                                onClick={clearDocumentTab}
                                 variant="outline"
                                 size="sm"
                                 className="text-red-600 border-red-300 hover:bg-red-50"
+                              >
+                                <X className="h-4 w-4 ml-1" />
+                                مسح الكل
+                              </Button>
+                              <Button
+                                onClick={removeUploadedFile}
+                                variant="outline"
+                                size="sm"
+                                className="text-orange-600 border-orange-300 hover:bg-orange-50"
                               >
                                 <Trash2 className="h-4 w-4 ml-1" />
                                 حذف الملف
