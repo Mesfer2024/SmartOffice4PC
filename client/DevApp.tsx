@@ -52,7 +52,7 @@ import TechSupportAssistant from "./pages/TechSupportAssistant";
 import StrategicPlanningAssistant from "./pages/StrategicPlanningAssistant";
 import MyStatistics from "./pages/MyStatistics";
 import Settings from "./pages/Settings";
-import RequirementsReport from "./pages/RequirementsReport";
+import RequirementsReportSimple from "./pages/RequirementsReportSimple";
 import NotFound from "./pages/NotFound";
 
 // Development app with original MainLayout and all functionality
