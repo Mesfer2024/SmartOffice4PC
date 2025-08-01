@@ -25,7 +25,7 @@ import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
 // أنواع الكيانات
 const entityTypes = [
   { id: 'person', name: 'الأشخاص', description: 'أسماء الأشخاص والشخصيات', icon: User, color: 'bg-blue-100 text-blue-800 border-blue-300' },
-  { id: 'location', name: 'ا��أماكن', description: 'المدن والدول والمواقع', icon: MapPin, color: 'bg-green-100 text-green-800 border-green-300' },
+  { id: 'location', name: 'الأماكن', description: 'المدن والدول والمواقع', icon: MapPin, color: 'bg-green-100 text-green-800 border-green-300' },
   { id: 'organization', name: 'المؤسسات', description: 'الشركات والمنظمات', icon: Building, color: 'bg-purple-100 text-purple-800 border-purple-300' },
   { id: 'date', name: 'التواريخ', description: 'التواريخ ��الأوقات', icon: Calendar, color: 'bg-orange-100 text-orange-800 border-orange-300' },
   { id: 'money', name: 'الأموال', description: 'المبالغ المالية والعملات', icon: DollarSign, color: 'bg-yellow-100 text-yellow-800 border-yellow-300' },
@@ -144,7 +144,7 @@ export default function EntityRecognition() {
       alert('تم حفظ الإعدادات بنجاح!');
       setShowSettingsModal(false);
     } catch (error) {
-      console.error('خطأ في حفظ الإعدادات:', error);
+      console.error('خطأ في حفظ الإعدا��ات:', error);
       alert('حدث خطأ أثناء حفظ الإعدادات');
     }
   };
@@ -157,7 +157,7 @@ export default function EntityRecognition() {
     setProcessingProgress(0);
   };
 
-  // ��الة مسح كل شيء في تبويب المستندات
+  // دالة مسح كل شيء في تبويب المستندات
   const clearDocumentTab = () => {
     setUploadedFile(null);
     setUploadStatus('ready');
@@ -233,7 +233,7 @@ ${entityResults.entities.map(entity =>
       </head>
       <body>
         <div class="header">
-          <h1>تقرير تصنيف الكيانات</h1>
+          <h1>تق��ير تصنيف الكيانات</h1>
           <p>تم إنشاؤه في: ${new Date().toLocaleDateString('ar-SA')}</p>
         </div>
         <div class="content">
@@ -337,7 +337,7 @@ ${entityResults.entities.map(entity =>
     setEntityResults(null);
     
     try {
-      // محاكاة تقدم ��لمعالجة
+      // محاكاة تقدم المعالجة
       const progressInterval = setInterval(() => {
         setProcessingProgress(prev => {
           if (prev >= 90) {
@@ -664,7 +664,7 @@ ${entityResults.entities.map(entity =>
                   <div className="flex items-center justify-between">
                     <CardTitle className="flex items-center gap-3">
                       <Tag className="h-6 w-6 text-cyan-600" />
-                      <span>التعرف ع��ى الكيانات الذكي</span>
+                      <span>التعرف على الكيانات الذكي</span>
                     </CardTitle>
                   </div>
                 </CardHeader>
@@ -703,7 +703,7 @@ ${entityResults.entities.map(entity =>
                         placeholder="اكتب أو الصق النص هنا لبدء تصنيف الكيانات واستخراج المعلومات..."
                         value={sourceText}
                         onChange={(e) => setSourceText(e.target.value)}
-                        className="min-h-[200px] text-lg resize-none border-2 border-gray-200 hover:border-cyan-400 focus:border-cyan-500 transition-all duration-200 bg-white shadow-sm rounded-2xl p-6"
+                        className="min-h-[200px] text-lg resize-none border-2 border-gray-200 hover:border-cyan-400 focus:border-cyan-500 transition-all duration-200 bg-white shadow-sm rounded-2xl p-6 pr-16"
                         disabled={isProcessing}
                         dir="auto"
                       />
@@ -994,7 +994,7 @@ ${entityResults.entities.map(entity =>
                               className="w-full bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-semibold"
                             >
                               <Tag className="h-5 w-5 ml-2" />
-                              صنف كيانات المستن��
+                              صنف كيانات المستند
                             </Button>
 
                             {/* أزرار إضافية */}
@@ -1121,7 +1121,7 @@ ${entityResults.entities.map(entity =>
                                 className="bg-white hover:bg-green-50 border-green-200 text-green-600"
                               >
                                 <Printer className="h-4 w-4 ml-2" />
-                                ��باعة
+                                طباعة
                               </Button>
                             </div>
                           </div>
@@ -1188,7 +1188,7 @@ ${entityResults.entities.map(entity =>
                       <div className="space-y-4">
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">استخدم نصوص ��اضحة ومنظمة</span>
+                          <span className="text-sm text-gray-700">استخدم نصوص واضحة ومنظمة</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
