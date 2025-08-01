@@ -34,7 +34,7 @@ type SystemState =
   | 'recording'      // المستخدم يقوم بالتسجيل المباشر
   | 'uploading'      // عملية رفع الملف جارية
   | 'processing'     // الخادم يقوم بتحويل الصوت إلى نص
-  | 'error'          // حدث خطأ في العملية النشطة
+  | 'error'          // حدث خطأ في العملية ��لنشطة
   | 'completed';     // عملية التحويل انتهت بنجاح
 
 interface SystemStatus {
@@ -166,7 +166,7 @@ interface ErrorInfo {
 }
 
 export default function SpeechToText() {
-  // ✨ نظام إدارة الحالة الشامل الجديد
+  // ✨ نظام إدارة الحالة ال��امل الجديد
   const [systemState, setSystemState] = useState<SystemState>('idle');
   const [activeService, setActiveService] = useState<'none' | 'recording' | 'upload'>('none');
 
@@ -249,7 +249,7 @@ export default function SpeechToText() {
     customFormatting: false
   });
   
-  // ح��لات المعالجة المتقدمة - Enhanced with better UI
+  // حالات المعالجة المتقدمة - Enhanced with better UI
   const [processingStages, setProcessingStages] = useState<ProcessingStage[]>([
     { 
       id: 'upload', 
@@ -294,7 +294,7 @@ export default function SpeechToText() {
     { 
       id: 'transcription', 
       name: 'التحويل إلى نص', 
-      description: 'تحويل الصوت لن��', 
+      description: 'تحويل الصوت لنص', 
       progress: 0, 
       isActive: false, 
       isCompleted: false,
@@ -346,7 +346,7 @@ export default function SpeechToText() {
   const MAX_RECORDING_DURATION = 1800; // 30 دقيقة للمستخدم
   const WARNING_TIME = 1740; // 29 دقيقة تحذير
   const CHUNK_DURATION = 300; // 5 دقائق لكل قطعة للخدمة الخارجية
-  const MAX_FILE_SIZE = 100 * 1024 * 1024 * 1024; // 200 ميجابايت للملف الكامل
+  const MAX_FILE_SIZE = 100 * 1024 * 1024 * 1024; // 200 ميجابايت ل��ملف الكامل
   const CHUNK_SIZE_LIMIT = 1 * 1024 * 1024 * 1024; // 1 جيجابايت لكل قطعة
 
   // حا��ات الواجهة
@@ -405,7 +405,7 @@ export default function SpeechToText() {
     { value: "en-gb", label: "الإنجليزية البريطانية", flag: "🇬🇧", code: "en-GB", category: "international" },
     { value: "fr", label: "الفرنسية", flag: "🇫🇷", code: "fr-FR", category: "international" },
     { value: "es", label: "الإسبانية", flag: "🇪🇸", code: "es-ES", category: "international" },
-    { value: "de", label: "الألمانية", flag: "🇩🇪", code: "de-DE", category: "international" },
+    { value: "de", label: "الألمان��ة", flag: "🇩🇪", code: "de-DE", category: "international" },
     { value: "it", label: "الإيطالية", flag: "🇮🇹", code: "it-IT", category: "international" },
     { value: "pt", label: "البرتغالية", flag: "🇧🇷", code: "pt-BR", category: "international" },
     { value: "ru", label: "الروسية", flag: "🇷🇺", code: "ru-RU", category: "international" },
@@ -423,7 +423,7 @@ export default function SpeechToText() {
     { value: "ur", label: "الأردية", flag: "🇵🇰", code: "ur-PK", category: "regional" },
     { value: "fa", label: "الفارسية", flag: "🇮🇷", code: "fa-IR", category: "regional" },
     { value: "he", label: "العبرية", flag: "🇮🇱", code: "he-IL", category: "regional" },
-    { value: "id", label: "الإندونيسي��", flag: "🇮🇩", code: "id-ID", category: "regional" },
+    { value: "id", label: "الإندونيسية", flag: "🇮🇩", code: "id-ID", category: "regional" },
     { value: "ms", label: "الماليزية", flag: "🇲🇾", code: "ms-MY", category: "regional" }
   ];
 
@@ -1589,7 +1589,7 @@ export default function SpeechToText() {
       ];
 
       if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension || '')) {
-        handleError("نوع الملف غي�� مدعوم. الأنواع المدعومة: MP3*, WAV*, FLAC*, AAC*, M4A*, OGG, WMA, AIFF, AMR, APE, Opus, AU, MIDI (للصوت) و MP4*, AVI*, MOV*, MKV*, WMV, FLV, WebM, MPEG, 3GP, TS, VOB (للفيدي��). النجمة (*) تشير للأولوية القصوى", "UNSUPPORTED_FORMAT", true);
+        handleError("نوع الملف غي�� مدعوم. الأنواع المدعومة: MP3*, WAV*, FLAC*, AAC*, M4A*, OGG, WMA, AIFF, AMR, APE, Opus, AU, MIDI (للصوت) و MP4*, AVI*, MOV*, MKV*, WMV, FLV, WebM, MPEG, 3GP, TS, VOB (للفيديو). النجمة (*) تشير للأولوية القصوى", "UNSUPPORTED_FORMAT", true);
         if (event.target) event.target.value = "";
         return;
       }
@@ -1609,7 +1609,7 @@ export default function SpeechToText() {
       setUploadedFile(file);
       setAudioUrl(URL.createObjectURL(file));
       updateSystemState('idle', 'upload');
-      alert(`تم ��فع الملف بنجاح! 📁\nاسم الملف: ${file.name}\nالحجم: ${(file.size / 1024 / 1024).toFixed(2)} MB`);
+      alert(`تم ��فع الملف بنجاح! 📁\n��سم الملف: ${file.name}\nالحجم: ${(file.size / 1024 / 1024).toFixed(2)} MB`);
     }
   };
 
@@ -1801,47 +1801,7 @@ export default function SpeechToText() {
           </p>
         </div>
 
-        {/* Service Control Panel */}
-        <div className="absolute top-0 left-0 flex gap-2">
-          <Button
-            onClick={() => {
-              setEditableText('');
-              setConvertedText('');
-              setUploadedFile(null);
-              setRecordedBlob(null);
-              setFileInfo(null);
-              if (audioUrl) {
-                URL.revokeObjectURL(audioUrl);
-                setAudioUrl('');
-              }
-              if (fileInputRef.current) {
-                fileInputRef.current.value = '';
-              }
-              updateSystemState('idle');
-              setCurrentTab('upload');
-            }}
-            variant="outline"
-            size="sm"
-            className="bg-white text-orange-600 border-orange-300 hover:bg-orange-50 shadow-lg"
-            title="بدء عملية جديدة"
-          >
-            <RotateCcw className="h-4 w-4 mr-1" />
-            جديد
-          </Button>
-
-          <Button
-            onClick={() => {
-              window.location.href = '/';
-            }}
-            variant="outline"
-            size="sm"
-            className="bg-white text-red-600 border-red-300 hover:bg-red-50 shadow-lg"
-            title="الخروج من الخدمة"
-          >
-            <X className="h-4 w-4 mr-1" />
-            خروج
-          </Button>
-        </div>
+        {/* Header without buttons now */}
       </div>
 
       {/* Conversion Status Bar */}
@@ -1961,7 +1921,7 @@ export default function SpeechToText() {
                     className="text-orange-600 border-orange-300 hover:bg-orange-50"
                   >
                     <RotateCcw className="h-4 w-4 mr-1" />
-                    بدء جديد
+                    ��دء جديد
                   </Button>
                 </div>
               ) : systemState !== 'idle' && systemState !== 'error' && (
@@ -2016,7 +1976,7 @@ export default function SpeechToText() {
               >
                 <Mic className="h-8 w-8" />
                 <div className="text-right">
-                  <div className="text-lg font-bold">التسجيل المباش��</div>
+                  <div className="text-lg font-bold">التسجيل المباشر</div>
                   <div className="text-sm opacity-80">تسجيل مباشر من الميكروفون</div>
                 </div>
               </TabsTrigger>
@@ -2292,7 +2252,7 @@ export default function SpeechToText() {
                     <div className="space-y-4">
                       <CheckCircle className="h-16 w-16 text-green-500 mx-auto" />
                       <h3 className="text-xl font-semibold text-green-700">تم الانتهاء من التسجيل!</h3>
-                      <p className="text-gray-600">المدة: {formatTime(recordingTime)}</p>
+                      <p className="text-gray-600">ا��مدة: {formatTime(recordingTime)}</p>
                       <div className="flex gap-2 justify-center">
                         <Button
                           onClick={discardRecording}
