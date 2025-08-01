@@ -133,7 +133,7 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
           {/* Language Toggle */}
           <button
             onClick={handleLanguageToggle}
-            className="p-2 rounded-lg hover:bg-gray-100 transition-colors hidden sm:block"
+            className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
             title="تبديل اللغة"
           >
             <Globe className="h-5 w-5 text-gray-600" />
