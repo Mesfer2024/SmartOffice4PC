@@ -69,7 +69,7 @@ export const DevApp: React.FC = () => {
         <AuthProvider>
           <FavoritesProvider>
           <LanguageProvider>
-            <ModernLayout>
+            <ModernLayoutUpdated>
               <Routes>
               <Route path="/" element={<Homepage />} />
               <Route path="/homepage" element={<Homepage />} />
@@ -114,7 +114,7 @@ export const DevApp: React.FC = () => {
               <Route path="*" element={<NotFound />} />
             </Routes>
             <ChatBot />
-          </ModernLayout>
+          </ModernLayoutUpdated>
           </LanguageProvider>
         </FavoritesProvider>
         </AuthProvider>
