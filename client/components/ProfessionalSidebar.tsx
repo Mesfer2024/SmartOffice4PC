@@ -20,6 +20,41 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
   const [modalSearchQuery, setModalSearchQuery] = useState('');
   const { favoriteServices, toggleFavorite, isFavorite } = useFavorites();
 
+  // إدارة الخدمات الرئيسية
+  const [pinnedServices, setPinnedServices] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem('pinnedServices');
+      return saved ? JSON.parse(saved) : ['speech-to-text', 'translation', 'summarization', 'ocr', 'grammar-check'];
+    } catch {
+      return ['speech-to-text', 'translation', 'summarization', 'ocr', 'grammar-check'];
+    }
+  });
+
+  // حفظ الخدمات الرئيسية في localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem('pinnedServices', JSON.stringify(pinnedServices));
+    } catch (error) {
+      console.error('Error saving pinned services:', error);
+    }
+  }, [pinnedServices]);
+
+  // دالة تبديل حالة التثبيت للخدمة
+  const togglePinService = (serviceId: string) => {
+    setPinnedServices(prev => {
+      if (prev.includes(serviceId)) {
+        return prev.filter(id => id !== serviceId);
+      } else {
+        // التأكد من عدم تجاوز 5 خدمات رئيسية
+        if (prev.length >= 5) {
+          alert('يمكن تثبيت 5 خدمات رئيسية كحد أقصى');
+          return prev;
+        }
+        return [...prev, serviceId];
+      }
+    });
+  };
+
   // إحصائيات المفضلة
   const favoritesCount = favoriteServices.length;
   const hasFavorites = favoritesCount > 0;
@@ -411,7 +446,7 @@ export const ProfessionalSidebar: React.FC<ProfessionalSidebarProps> = ({ isColl
         </button>
       </div>
 
-      {/* Modal لعرض جميع الخدمات */}
+      {/* Modal لعرض جميع ال��دمات */}
       {showAllServices && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full max-h-[80vh] overflow-hidden shadow-2xl">
