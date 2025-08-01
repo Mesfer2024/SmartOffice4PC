@@ -222,7 +222,7 @@ export default function SpeechToText() {
     }
   });
 
-  // إعدادات المس��خدم المحفوظة
+  // إعدادات المستخدم المحفوظة
   const [userPreferences, setUserPreferences] = useState<UserPreferences>({
     defaultLanguage: 'ar',
     defaultAIModel: 'balanced',
@@ -312,7 +312,7 @@ export default function SpeechToText() {
     }
   ]);
   
-  // ح��لات التحرير المحسنة
+  // حالات التحرير المحسنة
   const [isEditMode, setIsEditMode] = useState(false);
   const [selectedSegment, setSelectedSegment] = useState<string | null>(null);
   const [editingSegmentId, setEditingSegmentId] = useState<string | null>(null);
@@ -394,7 +394,7 @@ export default function SpeechToText() {
     { value: "ar", label: "العربية (فصحى)", flag: "🇸🇦", code: "ar-SA", category: "arabic" },
     { value: "ar-eg", label: "العربية المصرية", flag: "🇪🇬", code: "ar-EG", category: "arabic" },
     { value: "ar-ae", label: "العربية الإماراتية", flag: "🇦🇪", code: "ar-AE", category: "arabic" },
-    { value: "ar-kw", label: "العربية الكويتية", flag: "🇰🇼", code: "ar-KW", category: "arabic" },
+    { value: "ar-kw", label: "��لعربية الكويتية", flag: "🇰🇼", code: "ar-KW", category: "arabic" },
     { value: "ar-lb", label: "العربية اللبنانية", flag: "🇱🇧", code: "ar-LB", category: "arabic" },
     { value: "ar-ma", label: "العربية المغربية", flag: "🇲🇦", code: "ar-MA", category: "arabic" },
     { value: "ar-jo", label: "العربية الأردنية", flag: "🇯🇴", code: "ar-JO", category: "arabic" },
@@ -513,6 +513,69 @@ export default function SpeechToText() {
       setActiveService(service);
     } else if (newState === 'idle' || newState === 'completed') {
       setActiveService('none');
+    }
+  }, []);
+
+  // وظائف حفظ وتحميل الإعدادات
+  const saveUserPreferences = useCallback(() => {
+    try {
+      const preferencesToSave = {
+        ...userPreferences,
+        favoriteSettings: transcriptionSettings
+      };
+      localStorage.setItem('speechToText_userPreferences', JSON.stringify(preferencesToSave));
+      localStorage.setItem('speechToText_transcriptionSettings', JSON.stringify(transcriptionSettings));
+    } catch (error) {
+      console.error('خطأ في حفظ الإعدادات:', error);
+    }
+  }, [userPreferences, transcriptionSettings]);
+
+  const loadUserPreferences = useCallback(() => {
+    try {
+      const savedPreferences = localStorage.getItem('speechToText_userPreferences');
+      const savedTranscriptionSettings = localStorage.getItem('speechToText_transcriptionSettings');
+
+      if (savedPreferences) {
+        const parsedPreferences = JSON.parse(savedPreferences);
+        setUserPreferences(parsedPreferences);
+      }
+
+      if (savedTranscriptionSettings) {
+        const parsedSettings = JSON.parse(savedTranscriptionSettings);
+        setTranscriptionSettings(parsedSettings);
+      }
+    } catch (error) {
+      console.error('خطأ في تحميل الإعدادات:', error);
+    }
+  }, []);
+
+  const saveConversionToHistory = useCallback((conversion: Omit<ConversionHistory, 'id' | 'timestamp'>) => {
+    const newConversion: ConversionHistory = {
+      ...conversion,
+      id: Date.now().toString(),
+      timestamp: new Date()
+    };
+
+    setConversionHistory(prev => [newConversion, ...prev.slice(0, 49)]); // Keep last 50 conversions
+
+    // Save to localStorage
+    try {
+      const updatedHistory = [newConversion, ...conversionHistory.slice(0, 49)];
+      localStorage.setItem('speechToText_conversionHistory', JSON.stringify(updatedHistory));
+    } catch (error) {
+      console.error('خطأ في حفظ سجل التحويل:', error);
+    }
+  }, [conversionHistory]);
+
+  const loadConversionHistory = useCallback(() => {
+    try {
+      const savedHistory = localStorage.getItem('speechToText_conversionHistory');
+      if (savedHistory) {
+        const parsedHistory = JSON.parse(savedHistory);
+        setConversionHistory(parsedHistory);
+      }
+    } catch (error) {
+      console.error('خطأ في تحميل سجل التحويل:', error);
     }
   }, []);
 
@@ -1011,7 +1074,7 @@ export default function SpeechToText() {
             <div className="flex-1 space-y-3">
               <div>
                 <h3 className="font-semibold text-red-800 dark:text-red-200 mb-1">
-                  حدث خطأ - {currentError.code}
+                  ح��ث خطأ - {currentError.code}
                 </h3>
                 <p className="text-red-700 dark:text-red-300 text-sm mb-2">
                   {currentError.message}
@@ -1866,7 +1929,7 @@ export default function SpeechToText() {
                     <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200">
                       <AlertCircle className="h-8 w-8 text-red-500 mx-auto mb-2" />
                       <p className="text-red-700 dark:text-red-300 font-medium">تم رفض الإذن للوصول إلى الميكروفون</p>
-                      <p className="text-sm text-red-600 dark:text-red-400 mt-1">يُرجى السماح بالوصول من إعدادات المتصفح وإعادة المحاو��ة</p>
+                      <p className="text-sm text-red-600 dark:text-red-400 mt-1">يُرجى السماح بالوصول من إعدادات المتصفح وإعادة المحاولة</p>
                     </div>
                   )}
 
@@ -2147,7 +2210,7 @@ export default function SpeechToText() {
                 </Button>
                 <Button onClick={() => {
                   setShowSettingsModal(false);
-                  alert('تم حفظ ا��إعدادات!');
+                  alert('تم حفظ الإعدادات!');
                 }}>
                   حفظ الإعدادات
                 </Button>
