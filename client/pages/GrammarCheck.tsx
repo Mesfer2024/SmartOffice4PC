@@ -24,7 +24,7 @@ import * as pdfjsLib from 'pdfjs-dist';
 // أنواع الأخطاء اللغوية
 const errorTypes = [
   { id: 'spelling', name: 'الأخطاء الإملائية', color: 'text-red-600 bg-red-50', icon: AlertCircle },
-  { id: 'grammar', name: 'الأخطاء ال��حوية', color: 'text-orange-600 bg-orange-50', icon: BookOpen },
+  { id: 'grammar', name: 'الأخطاء النحوية', color: 'text-orange-600 bg-orange-50', icon: BookOpen },
   { id: 'punctuation', name: 'علامات الترقيم', color: 'text-blue-600 bg-blue-50', icon: Edit3 },
   { id: 'style', name: 'التحسينات الأسلوبية', color: 'text-green-600 bg-green-50', icon: Sparkles },
   { id: 'formatting', name: 'التنسيق والبنية', color: 'text-purple-600 bg-purple-50', icon: Palette }
@@ -173,7 +173,7 @@ export default function GrammarCheck() {
           type: 'spelling',
           position: { start: 10, end: 15 },
           message: 'خطأ إملائي في الكلمة',
-          suggestion: 'الكلمة الصحيحة',
+          suggestion: 'الك��مة الصحيحة',
           severity: 'high'
         },
         {
@@ -466,7 +466,7 @@ export default function GrammarCheck() {
       });
       
       xhr.addEventListener('error', () => {
-        reject(new Error('فشل في الاتصال بالخادم. يرجى التحقق من اتصال الإنترنت.'));
+        reject(new Error('فشل في الاتصال ب��لخادم. يرجى التحقق من اتصال الإنترنت.'));
       });
       
       xhr.open('POST', '/api/grammar-check-document');
@@ -476,11 +476,7 @@ export default function GrammarCheck() {
     });
   };
   
-  // دالة النسخ للحافظة
-  const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text);
-    alert("تم نسخ النص بنجاح!");
-  };
+
 
   // دالة حذف الملف المرفوع
   const removeUploadedFile = () => {
@@ -1008,7 +1004,7 @@ export default function GrammarCheck() {
                         <div className="flex items-center gap-2 bg-green-50 px-3 py-1 rounded-lg">
                           <Globe className="h-4 w-4 text-green-600" />
                           <span className="text-sm font-medium text-green-700">
-                            مُدقق باللغة: {checkingSettings.language === 'ar' ? 'العربية' : 'الإنجليزية'}
+                            ��ُدقق باللغة: {checkingSettings.language === 'ar' ? 'العربية' : 'الإنجليزية'}
                           </span>
                         </div>
                       </div>
@@ -1444,7 +1440,7 @@ export default function GrammarCheck() {
                             />
                             <Label htmlFor="checkPunctuation" className="text-base font-medium cursor-pointer flex-1 flex items-center gap-2">
                               <Edit3 className="h-4 w-4 text-blue-600" />
-                              علامات الت��قيم
+                              علامات الترقيم
                             </Label>
                           </div>
                         </div>
