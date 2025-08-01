@@ -1,4 +1,4 @@
-// تم التحديث بتاريخ: ${new Date().toISOString()}
+// نسخة محدثة: v2.0 - ${new Date().toISOString()}
 import React, { useState, useEffect } from 'react';
 import {
   Bell, Search, Globe, User, Settings, LogOut, Menu, Brain,
