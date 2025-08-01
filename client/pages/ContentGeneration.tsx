@@ -293,7 +293,7 @@ export default function ContentGeneration() {
   // دالة إنتاج المحتوى
   const handleGenerate = useCallback(async () => {
     if (!promptText.trim()) {
-      alert("يرجى إدخال فكرة أو موض��ع لإنتاج المحتوى");
+      alert("يرجى إدخال فكرة أو موضوع لإنتاج المحتوى");
       return;
     }
     
@@ -356,11 +356,11 @@ export default function ContentGeneration() {
 تناول هذا الموضوع من خلال النقاط التالية:
 
 • النقطة الأولى: تحليل شامل للموضوع المطروح
-• النقطة الثانية: استعراض الجوانب المختلفة والمتنوعة
+• النقطة الثانية: است��راض الجوانب المختلفة والمتنوعة
 • النقطة الثالثة: تقديم رؤى عملية وقابلة للتطبيق
 
-## الت��اصيل المهمة
-يركز المحتوى على تقديم معلومات دقيقة ومفيدة تخدم احتياجات القارئ. تم مراعاة النبرة ${writingTones.find(t => t.id === generationSettings.writingTone)?.name} في الكتابة.
+## التفاصيل المهمة
+يركز المحتو�� على تقديم معلومات دقيقة ومفيدة تخدم احتياجات القارئ. تم مراعاة النبرة ${writingTones.find(t => t.id === generationSettings.writingTone)?.name} في الكتابة.
 
 ## الخاتمة
 في الختام، نؤكد على أهمية الموضوع وتأثيره الإيجابي. تم إنتاج هذا المحتوى بعناية فائقة ليحقق أفضل النتائج.
@@ -380,7 +380,7 @@ ${generationSettings.includeIntro ? `مقدمة:
 ✓ جودة عالية في التعبير
 ✓ مراعاة النبرة ${writingTones.find(t => t.id === generationSettings.writingTone)?.name}
 ✓ طول مناسب (${lengthInfo?.description})
-✓ محتوى منظم ومترابط
+✓ محتوى منظم ومتر��بط
 
 ${generationSettings.includeConclusion ? `
 الخاتمة:
@@ -679,6 +679,30 @@ ${generationSettings.includeConclusion ? `
                             </Badge>
                           </div>
                         )}
+                        <div className="absolute top-3 right-3 flex flex-col gap-2">
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => {
+                              if (promptText.trim()) {
+                                navigator.clipboard.writeText(promptText);
+                              }
+                            }}
+                            className="h-8 w-8 p-0 hover:bg-green-100 text-green-600"
+                            title="نسخ النص"
+                          >
+                            <Copy className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => setPromptText("")}
+                            className="h-8 w-8 p-0 hover:bg-red-100 text-red-600"
+                            title="مسح النص"
+                          >
+                            <X className="h-4 w-4" />
+                          </Button>
+                        </div>
                       </div>
                       
                       <div className="bg-gray-50 p-4 rounded-xl border border-gray-200">
@@ -971,7 +995,7 @@ ${generationSettings.includeConclusion ? `
                       ) : (
                         <div>
                           <h3 className="text-lg font-semibold text-gray-700 mb-2">
-                            قم برفع مستندك لإنتاج مح��وى جديد منه
+                            قم برفع مست��دك لإنتاج محتوى جديد منه
                           </h3>
                         </div>
                       )}
@@ -1125,7 +1149,7 @@ ${generationSettings.includeConclusion ? `
                   <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                     <PenTool className="h-10 w-10 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-2">مرحبا�� بك في نظام إنتاج المحتوى الذكي</h3>
+                  <h3 className="text-xl font-bold text-gray-800 mb-2">مرحباً بك في نظام إنتاج المحتوى الذكي</h3>
                   <p className="text-gray-600">اتبع هذه الإرشادات للحصول على أفضل محتوى إبداعي</p>
                 </div>
 
@@ -1246,7 +1270,7 @@ ${generationSettings.includeConclusion ? `
               {/* محتوى المودال */}
               <div className="p-8 overflow-y-auto max-h-[calc(90vh-200px)] text-right" dir="rtl">
                 
-                {/* شبكة الإعدادات الرئيسية */}
+                {/* شبكة الإع��ادات الرئيسية */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
                   
                   {/* نوع المحتوى */}
