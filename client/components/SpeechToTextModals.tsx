@@ -258,7 +258,7 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                               <SelectItem value="auto">🌍 كشف تلقائي</SelectItem>
                               <SelectItem value="ar">🇸🇦 العربية</SelectItem>
                               <SelectItem value="en">🇺🇸 الإنجليزية</SelectItem>
-                              <SelectItem value="fr">🇫🇷 الفرنسية</SelectItem>
+                              <SelectItem value="fr">🇫🇷 ��لفرنسية</SelectItem>
                               <SelectItem value="es">🇪🇸 الإسبانية</SelectItem>
                               <SelectItem value="de">🇩🇪 الألمانية</SelectItem>
                             </SelectContent>
@@ -354,7 +354,7 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                           }
                         />
                         <div className="flex-1">
-                          <Label htmlFor="speaker-diarization" className="font-medium">تمييز المتحدثين</Label>
+                          <Label htmlFor="speaker-diarization" className="font-medium">تم��يز المتحدثين</Label>
                           <p className="text-xs text-gray-500">فصل وتحديد الأصوات المختلفة</p>
                         </div>
                       </div>
@@ -520,7 +520,7 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                           }
                         />
                         <div className="flex-1">
-                          <Label htmlFor="add-punctuation" className="font-medium">علامات الترقيم التل��ائية</Label>
+                          <Label htmlFor="add-punctuation" className="font-medium">علامات الترقيم التلقائية</Label>
                           <p className="text-xs text-gray-500">إضافة النقاط والفواصل تلقائياً</p>
                         </div>
                       </div>
@@ -539,7 +539,7 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                           }
                         />
                         <div className="flex-1">
-                          <Label htmlFor="divide-paragraphs" className="font-medium">تقسيم الفقرات</Label>
+                          <Label htmlFor="divide-paragraphs" className="font-medium">تقسيم الف��رات</Label>
                           <p className="text-xs text-gray-500">فصل النص إلى فقرات منطقية</p>
                         </div>
                       </div>
@@ -727,29 +727,71 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                 </TabsContent>
               </Tabs>
 
-              <div className="flex justify-between items-center pt-6 border-t">
-                <div className="flex gap-2">
-                  <Button 
-                    variant="outline" 
-                    onClick={() => {
-                      setShowVocabularyModal(true);
-                      setShowSettingsModal(false);
-                    }}
-                  >
-                    <BookOpen className="h-4 w-4 mr-1" />
-                    إدارة المفردات
-                  </Button>
-                </div>
-                <div className="flex gap-2">
-                  <Button variant="outline" onClick={() => setShowSettingsModal(false)}>
-                    إلغاء
-                  </Button>
-                  <Button onClick={() => {
-                    onSaveSettings();
-                    setShowSettingsModal(false);
-                  }}>
-                    💾 حفظ الإعدادات
-                  </Button>
+              <div className="bg-gray-50 border-t p-6">
+                <div className="flex justify-between items-center">
+                  <div className="flex gap-3">
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        setShowVocabularyModal(true);
+                        setShowSettingsModal(false);
+                      }}
+                      className="border-blue-300 text-blue-700 hover:bg-blue-50"
+                    >
+                      <BookOpen className="h-4 w-4 mr-2" />
+                      إدارة المفردات المتقدمة
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        // Reset to default settings
+                        setTranscriptionSettings({
+                          language: "auto",
+                          dialect: "auto",
+                          autoDetectLanguage: true,
+                          autoDetectDialect: true,
+                          speakerDiarization: true,
+                          speakerCount: "auto",
+                          includeTimestamps: true,
+                          includeConfidence: true,
+                          detectEmotions: false,
+                          profanityFilter: false,
+                          punctuationMode: 'auto',
+                          customVocabulary: [],
+                          aiModel: 'balanced',
+                          textFormatting: {
+                            addPunctuation: true,
+                            divideParagraphs: true,
+                            capitalizeNames: true,
+                            formatNumbers: true
+                          }
+                        });
+                      }}
+                      className="border-gray-300 text-gray-700 hover:bg-gray-100"
+                    >
+                      <span className="mr-2">🔄</span>
+                      استعادة الافتراضي
+                    </Button>
+                  </div>
+                  <div className="flex gap-3">
+                    <Button
+                      variant="outline"
+                      onClick={() => setShowSettingsModal(false)}
+                      className="px-6 border-gray-300 text-gray-700 hover:bg-gray-100"
+                    >
+                      إلغاء
+                    </Button>
+                    <Button
+                      onClick={() => {
+                        onSaveSettings();
+                        setShowSettingsModal(false);
+                      }}
+                      className="px-8 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white shadow-lg"
+                    >
+                      <span className="mr-2">💾</span>
+                      حفظ جميع الإعدادات
+                    </Button>
+                  </div>
                 </div>
               </div>
             </CardContent>
