@@ -16,7 +16,6 @@ import { AuthProvider, useAuth } from "./contexts/AuthContext";
 // استيراد المكونات والصفحات
 import MainLayout from "./components/MainLayout";
 import LoginPage from "./pages/Login";
-import Index from "./pages/Index";
 import Homepage from "./pages/Homepage";
 import Dashboard from "./pages/Dashboard";
 import Translation from "./pages/Translation";
