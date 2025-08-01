@@ -37,8 +37,8 @@ export const ModernLayout: React.FC<ModernLayoutProps> = ({ children }) => {
         sidebarCollapsed={sidebarCollapsed}
       />
 
-      {/* Professional Sidebar */}
-      <ProfessionalSidebar
+      {/* Professional Sidebar V2 */}
+      <ProfessionalSidebarV2
         isCollapsed={sidebarCollapsed}
         onToggle={toggleSidebar}
       />
