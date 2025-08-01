@@ -176,7 +176,7 @@ export default function Analytics() {
         <div className="bg-white rounded-xl shadow-sm p-6 mb-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">التقارير والتحليلات</h1>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">🔄 التقارير والتحليلات - محدث 🔄</h1>
               <p className="text-gray-600">تتبع استخدام الخدمات وتحليل البيانات</p>
             </div>
             <div className="flex items-center gap-3">
@@ -226,7 +226,7 @@ export default function Analytics() {
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                   >
                     <option value="today">اليوم</option>
-                    <option value="week">هذا الأسبو��</option>
+                    <option value="week">هذا الأسبوع</option>
                     <option value="month">هذا الشهر</option>
                     <option value="quarter">هذا الربع</option>
                     <option value="year">هذا العام</option>
@@ -329,7 +329,7 @@ export default function Analytics() {
             {renderChart()}
           </div>
 
-          {/* الإحصائيات الجانبية */}
+          {/* الإحصائيات ��لجانبية */}
           <div className="space-y-6">
             {/* توزيع الخدمات */}
             <div className="bg-white rounded-xl shadow-sm p-6">
