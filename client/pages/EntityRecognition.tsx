@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
 
-// أنواع الكيا��ات
+// أنواع الكيانات
 const entityTypes = [
   { id: 'person', name: 'الأشخاص', description: 'أسماء الأشخاص والشخصيات', icon: User, color: 'bg-blue-100 text-blue-800 border-blue-300' },
   { id: 'location', name: 'الأماكن', description: 'المدن والدول والمواقع', icon: MapPin, color: 'bg-green-100 text-green-800 border-green-300' },
@@ -149,7 +149,7 @@ export default function EntityRecognition() {
     }
   };
 
-  // دال�� مسح النص والنتائج في تبويب النصوص
+  // دالة مسح النص والنتائج في تبويب النصوص
   const clearTextTab = () => {
     setSourceText('');
     setEntityResults(null);
@@ -328,7 +328,7 @@ ${entityResults.entities.map(entity =>
   // دالة تصنيف الكيانات
   const handleRecognition = useCallback(async () => {
     if (!sourceText.trim()) {
-      alert("يرجى إدخال ا��نص المراد تحليله وتصنيف كياناته");
+      alert("يرجى إدخال النص المراد تحليله وتصنيف كياناته");
       return;
     }
     
@@ -368,7 +368,7 @@ ${entityResults.entities.map(entity =>
           throw new Error('انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.');
         }
         const errorData = await response.json().catch(() => ({ error: 'خطأ غير معروف' }));
-        throw new Error(errorData.error || `خطأ في الخا��م (${response.status})`);
+        throw new Error(errorData.error || `خطأ في الخادم (${response.status})`);
       }
       
       const data = await response.json();
@@ -425,7 +425,12 @@ ${entityResults.entities.map(entity =>
         processingTime: 150 + Math.random() * 200
       };
       
-      setEntityResults(data.results || mockResults);
+      const finalResults = data.results || mockResults;
+      setEntityResults(finalResults);
+
+      // التأكد من تطبيق الإعدادات على النتائج
+      console.log('إعدادات التصنيف المطبقة:', recognitionSettings);
+      console.log('نتائج تصنيف الكيانات:', finalResults);
       
     } catch (error: any) {
       console.error("فشل طلب تصنيف الكيانات:", error);
@@ -1045,7 +1050,7 @@ ${entityResults.entities.map(entity =>
                       
                       <div className="flex items-center gap-3">
                         <CheckCircle className="h-6 w-6 text-teal-600" />
-                        <h3 className="text-lg font-semibold text-gray-800">نتائج ال��صنيف</h3>
+                        <h3 className="text-lg font-semibold text-gray-800">نتائج التصنيف</h3>
                       </div>
 
                       <Card className="bg-gradient-to-br from-teal-50 to-cyan-50 border-2 border-teal-200">
@@ -1088,7 +1093,7 @@ ${entityResults.entities.map(entity =>
                                 className="bg-white hover:bg-blue-50 border-blue-200 text-blue-600"
                               >
                                 <Copy className="h-4 w-4 ml-2" />
-                                نسخ الن��ائج
+                                نسخ النتائج
                               </Button>
 
                               <Button
@@ -1193,7 +1198,7 @@ ${entityResults.entities.map(entity =>
                     </div>
                   </div>
 
-                  {/* أنواع الكيانات المدعومة */}
+                  {/* أن��اع الكيانات المدعومة */}
                   <div className="group">
                     <div className="bg-gradient-to-br from-teal-50 to-blue-50 rounded-2xl p-6 border border-teal-200 hover:shadow-lg transition-all duration-300">
                       <div className="flex items-center gap-3 mb-6">
@@ -1416,7 +1421,7 @@ ${entityResults.entities.map(entity =>
                             />
                             <Label htmlFor="filterDuplicates" className="text-base font-medium cursor-pointer flex-1 flex items-center gap-2">
                               <Filter className="h-4 w-4 text-purple-600" />
-                              تصفية المكر��ات
+                              تصفية المكررات
                             </Label>
                           </div>
                           
