@@ -1,0 +1,278 @@
+// رأس الصفحة المحدث - نسخة جديدة
+import React, { useState, useEffect } from 'react';
+import {
+  Bell, Search, Globe, User, Settings, LogOut, Menu, Brain,
+  Lightbulb, X, Trash2
+} from 'lucide-react';
+
+interface ModernHeaderUpdatedProps {
+  onMenuToggle: () => void;
+  sidebarCollapsed: boolean;
+}
+
+export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenuToggle, sidebarCollapsed }) => {
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [currentDate, setCurrentDate] = useState(new Date());
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const saved = localStorage.getItem('darkMode');
+    return saved ? JSON.parse(saved) : false;
+  });
+  const [notificationsList, setNotificationsList] = useState([
+    { id: 1, text: 'تم إكمال تحليل النص بنجاح', time: 'منذ 5 دقائق', type: 'success' },
+    { id: 2, text: 'تحديث جديد متاح للنظام', time: 'منذ ساعة', type: 'info' },
+    { id: 3, text: 'انتهاء صلاحية الجلسة قريباً', time: 'منذ ساعتين', type: 'warning' }
+  ]);
+
+  useEffect(() => {
+    const updateDate = () => {
+      setCurrentDate(new Date());
+    };
+
+    updateDate();
+    const interval = setInterval(updateDate, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem('darkMode', JSON.stringify(isDarkMode));
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [isDarkMode]);
+
+  const toggleDarkMode = () => {
+    setIsDarkMode(!isDarkMode);
+  };
+
+  const handleClearNotifications = () => {
+    setNotificationsList([]);
+    alert('تم مسح جميع الإشعارات');
+  };
+
+  const handleDeleteNotification = (id: number) => {
+    setNotificationsList(prev => prev.filter(notif => notif.id !== id));
+  };
+
+  const formatDate = (date: Date) => {
+    return new Intl.DateTimeFormat('ar-SA', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    }).format(date);
+  };
+
+  const formatTime = (date: Date) => {
+    return new Intl.DateTimeFormat('ar-SA', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    }).format(date);
+  };
+
+  const getNotificationIcon = (type: string) => {
+    switch (type) {
+      case 'success': return '✅';
+      case 'warning': return '⚠️';
+      case 'info': return 'ℹ️';
+      default: return '📢';
+    }
+  };
+
+  return (
+    <>
+      {/* Header الرئيسي */}
+      <header className="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-lg shadow-sm border-b border-gray-100 z-50" dir="rtl">
+        <div className="flex items-center justify-between h-16 px-4">
+          {/* الجانب الأيمن - القائمة والشعار */}
+          <div className="flex items-center gap-4">
+            <button
+              onClick={onMenuToggle}
+              className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+              aria-label="تبديل القائمة الجانبية"
+            >
+              <Menu className="h-6 w-6 text-gray-600" />
+            </button>
+            
+            <div className="flex items-center gap-3">
+              <div className="h-8 w-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                <Brain className="h-5 w-5 text-white" />
+              </div>
+              <div className="hidden md:block">
+                <h2 className="text-lg font-bold text-gray-900">المكتب الذكي - محدث بنجاح ✅</h2>
+                <div className="text-sm text-gray-700">
+                  <span className="font-medium">{formatDate(currentDate)}</span>
+                  <span className="mx-2">•</span>
+                  <span className="font-mono">{formatTime(currentDate)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* الجانب الأيسر - الأدوات والإعدادات */}
+          <div className="flex items-center gap-3">
+            {/* شريط البحث */}
+            <div className="hidden md:flex relative">
+              <input
+                type="text"
+                placeholder="البحث في النظام..."
+                className="w-64 pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+              />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+            </div>
+
+            {/* تبديل اللغة */}
+            <button
+              className="p-2 rounded-lg hover:bg-gray-100 transition-colors relative group"
+              title="تغيير اللغة"
+            >
+              <Globe className="h-5 w-5 text-gray-600" />
+              <span className="absolute -top-1 -right-1 bg-green-500 text-white text-xs rounded-full h-3 w-3 flex items-center justify-center">AR</span>
+            </button>
+
+            {/* تبديل الوضع المظلم/المضيء */}
+            <button
+              onClick={toggleDarkMode}
+              className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+              title={isDarkMode ? 'التبديل للوضع المضيء' : 'التبديل للوضع المظلم'}
+            >
+              <Lightbulb className={`h-5 w-5 ${isDarkMode ? 'text-yellow-500' : 'text-gray-600'}`} />
+            </button>
+
+            {/* الإشعارات */}
+            <div className="relative">
+              <button
+                onClick={() => setNotificationsOpen(!notificationsOpen)}
+                className="p-2 rounded-lg hover:bg-gray-100 transition-colors relative"
+                title="الإشعارات"
+              >
+                <Bell className="h-5 w-5 text-gray-600" />
+                {notificationsList.length > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                    {notificationsList.length}
+                  </span>
+                )}
+              </button>
+
+              {/* قائمة الإشعارات */}
+              {notificationsOpen && (
+                <div className="absolute top-full left-0 mt-2 w-80 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
+                  <div className="p-4 border-b border-gray-200">
+                    <div className="flex items-center justify-between">
+                      <h3 className="font-semibold text-gray-900">الإشعارات</h3>
+                      <div className="flex gap-2">
+                        <button
+                          onClick={handleClearNotifications}
+                          className="p-1 rounded hover:bg-gray-100 transition-colors"
+                          title="مسح جميع الإشعارات"
+                        >
+                          <Trash2 className="h-4 w-4 text-gray-500" />
+                        </button>
+                        <button
+                          onClick={() => setNotificationsOpen(false)}
+                          className="p-1 rounded hover:bg-gray-100 transition-colors"
+                          title="إغلاق"
+                        >
+                          <X className="h-4 w-4 text-gray-500" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="max-h-64 overflow-y-auto">
+                    {notificationsList.length > 0 ? (
+                      notificationsList.map((notification) => (
+                        <div key={notification.id} className="p-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                          <div className="flex items-start gap-3">
+                            <span className="text-lg flex-shrink-0">
+                              {getNotificationIcon(notification.type)}
+                            </span>
+                            <div className="flex-1 min-w-0">
+                              <p className="text-sm text-gray-900">{notification.text}</p>
+                              <p className="text-xs text-gray-500 mt-1">{notification.time}</p>
+                            </div>
+                            <button
+                              onClick={() => handleDeleteNotification(notification.id)}
+                              className="p-1 rounded hover:bg-gray-200 transition-colors opacity-0 group-hover:opacity-100"
+                              title="حذف"
+                            >
+                              <X className="h-3 w-3 text-gray-400" />
+                            </button>
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      <div className="p-6 text-center text-gray-500">
+                        <Bell className="h-8 w-8 mx-auto mb-2 text-gray-300" />
+                        <p>لا توجد إشعارات جديدة</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* قائمة المستخدم */}
+            <div className="relative">
+              <button
+                onClick={() => setUserMenuOpen(!userMenuOpen)}
+                className="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 transition-colors"
+              >
+                <div className="h-8 w-8 bg-blue-100 rounded-full flex items-center justify-center">
+                  <User className="h-5 w-5 text-blue-600" />
+                </div>
+                <div className="hidden md:block text-right">
+                  <p className="text-sm font-medium text-gray-900">مدير النظام</p>
+                  <p className="text-xs text-gray-500">متصل الآن</p>
+                </div>
+              </button>
+
+              {/* قائمة المستخدم المنسدلة */}
+              {userMenuOpen && (
+                <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
+                  <div className="p-2">
+                    <button className="w-full flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 transition-colors text-right">
+                      <User className="h-4 w-4 text-gray-500" />
+                      <span className="text-sm text-gray-700">الملف الشخصي</span>
+                    </button>
+                    <button className="w-full flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 transition-colors text-right">
+                      <Settings className="h-4 w-4 text-gray-500" />
+                      <span className="text-sm text-gray-700">الإعدادات</span>
+                    </button>
+                    <hr className="my-2" />
+                    <button className="w-full flex items-center gap-2 p-2 rounded-lg hover:bg-red-50 transition-colors text-right">
+                      <LogOut className="h-4 w-4 text-red-500" />
+                      <span className="text-sm text-red-700">تسجيل الخروج</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* النسخة المصغرة للشاشات الصغيرة */}
+      <div className="md:hidden fixed top-16 left-0 right-0 bg-white border-b border-gray-100 z-40">
+        <div className="text-center py-2">
+          <h2 className="text-lg font-bold text-gray-900">المكتب الذكي ✅</h2>
+          <p className="text-xs text-gray-600">نظام الخدمات الذكية</p>
+        </div>
+      </div>
+
+      {/* Backdrop لإغلاق القوائم */}
+      {(userMenuOpen || notificationsOpen) && (
+        <div
+          className="fixed inset-0 z-30"
+          onClick={() => {
+            setUserMenuOpen(false);
+            setNotificationsOpen(false);
+          }}
+        />
+      )}
+    </>
+  );
+};
