@@ -17,7 +17,6 @@ import "./styles/layout-fix.css";
 const queryClient = new QueryClient();
 
 // Import all pages
-import Index from "./pages/Index";
 import Homepage from "./pages/Homepage";
 import Dashboard from "./pages/Dashboard";
 import Translation from "./pages/Translation";
