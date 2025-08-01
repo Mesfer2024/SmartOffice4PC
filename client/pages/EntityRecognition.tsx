@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
 
-// أنواع الكيانات
+// أنواع ال��يانات
 const entityTypes = [
   { id: 'person', name: 'الأشخاص', description: 'أسماء الأشخاص والشخصيات', icon: User, color: 'bg-blue-100 text-blue-800 border-blue-300' },
   { id: 'location', name: 'الأماكن', description: 'المدن والدول والمواقع', icon: MapPin, color: 'bg-green-100 text-green-800 border-green-300' },
@@ -149,7 +149,7 @@ export default function EntityRecognition() {
     }
   };
 
-  // دالة مسح النص والنتائج في تبويب النصوص
+  // ��الة مسح النص والنتائج في تبويب النصوص
   const clearTextTab = () => {
     setSourceText('');
     setEntityResults(null);
@@ -368,7 +368,7 @@ ${entityResults.entities.map(entity =>
           throw new Error('انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.');
         }
         const errorData = await response.json().catch(() => ({ error: 'خطأ غير معروف' }));
-        throw new Error(errorData.error || `خطأ في الخادم (${response.status})`);
+        throw new Error(errorData.error || `خطأ في ا��خادم (${response.status})`);
       }
       
       const data = await response.json();
@@ -441,21 +441,29 @@ ${entityResults.entities.map(entity =>
     }
   }, [sourceText, recognitionSettings]);
 
-  // دالة رفع المستندات
+  // دالة ��فع المستندات
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
       const file = event.target.files[0];
       
       // التحقق من نوع الملف
-      const allowedTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
-      if (!allowedTypes.includes(file.type)) {
-        setUploadError("نوع الملف غير مدعوم. الأنواع المدعومة: PDF, DOCX, TXT");
+      const allowedTypes = [
+        'application/pdf',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'application/msword',
+        'text/plain'
+      ];
+      const allowedExtensions = ['.pdf', '.docx', '.doc', '.txt'];
+      const fileExtension = file.name.toLowerCase().substr(file.name.lastIndexOf('.'));
+
+      if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension)) {
+        setUploadError("نوع الملف غير مدعوم. الأنواع المدعومة: PDF, DOCX, DOC, TXT");
         return;
       }
-      
-      // التحقق من حجم الملف (100 جيجابايت)
-      if (file.size > 100 * 1024 * 1024 * 1024) {
-        setUploadError("حجم الملف كبير جداً. الحد الأقصى 100 جيجابايت");
+
+      // التحقق من حجم الملف (100 ميجابايت)
+      if (file.size > 100 * 1024 * 1024) {
+        setUploadError("حجم الملف كبير جداً. الحد الأقصى 100 ميجابايت");
         return;
       }
       
@@ -1198,7 +1206,7 @@ ${entityResults.entities.map(entity =>
                     </div>
                   </div>
 
-                  {/* أن��اع الكيانات المدعومة */}
+                  {/* أنواع الكيانات المدعومة */}
                   <div className="group">
                     <div className="bg-gradient-to-br from-teal-50 to-blue-50 rounded-2xl p-6 border border-teal-200 hover:shadow-lg transition-all duration-300">
                       <div className="flex items-center gap-3 mb-6">
