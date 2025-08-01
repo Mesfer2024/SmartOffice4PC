@@ -96,8 +96,8 @@ export default function Settings() {
         <div className="bg-white rounded-xl shadow-sm p-6 mb-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">⚙️ إعدادات النظام - محدث ⚙️</h1>
-              <p className="text-gray-600">إدارة وتخصيص إعدادات المكتب الذكي</p>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">⚙️ إعدادات النظام - تم التحديث بنجاح ⚙️</h1>
+              <p className="text-gray-600">إدارة وتخصيص إعدادات المكتب الذكي • آخر تحديث: الآن</p>
             </div>
             <div className="text-left">
               <Settings2 className="h-12 w-12 text-blue-600" />
@@ -192,7 +192,7 @@ export default function Settings() {
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
                           <Clock className="h-4 w-4 inline ml-2" />
-                          المنطقة الزمنية
+                          الم��طقة الزمنية
                         </label>
                         <select
                           value={settings.timezone}
@@ -213,7 +213,7 @@ export default function Settings() {
                           <Bell className="h-5 w-5 text-gray-600" />
                           <div>
                             <h4 className="font-medium text-gray-900">الإشعارا��</h4>
-                            <p className="text-sm text-gray-600">تلقي إشعارات النظام والتحديثات</p>
+                            <p className="text-sm text-gray-600">تلقي إشعارات ال��ظام والتحديثات</p>
                           </div>
                         </div>
                         <label className="relative inline-flex items-center cursor-pointer">
@@ -513,7 +513,7 @@ export default function Settings() {
                         className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
                       >
                         <Save className="h-4 w-4 ml-2 inline" />
-                        حفظ الإعدادات
+                        حفظ الإعدا��ات
                       </button>
                     </div>
                   </div>

@@ -176,8 +176,8 @@ export default function Analytics() {
         <div className="bg-white rounded-xl shadow-sm p-6 mb-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">🔄 التقارير والتحليلات - محدث 🔄</h1>
-              <p className="text-gray-600">تتبع استخدام الخدمات وتحليل البيانات</p>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">📊 التقارير والتحليلات - تم التحديث بنجاح 📊</h1>
+              <p className="text-gray-600">تتبع استخدام الخدمات وتحليل البيانات • آخر تحديث: الآن</p>
             </div>
             <div className="flex items-center gap-3">
               <button

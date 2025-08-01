@@ -224,8 +224,8 @@ export default function UserManagement() {
         <div className="bg-white rounded-xl shadow-sm p-6 mb-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">👥 إدارة المستخدمين - محدث 👥</h1>
-              <p className="text-gray-600">إدارة المستخدمين والصلاحيات والوحدات الإدارية</p>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">👥 إدارة المستخدمين - تم التحديث بنجاح 👥</h1>
+              <p className="text-gray-600">إدارة المستخدمين والصلاحيات والوحدات الإدارية • آخر تحديث: الآن</p>
             </div>
             <div className="flex items-center gap-3">
               <button
