@@ -49,25 +49,48 @@ interface SummarySettings {
 }
 
 export default function Summarization() {
+  // تحميل الإعدادات المحفوظة من localStorage
+  const loadSavedSettings = (): SummarySettings => {
+    try {
+      const saved = localStorage.getItem('summarizationSettings');
+      if (saved) {
+        return { ...{
+          summaryType: 'hybrid',
+          summaryLength: 'medium',
+          focusArea: 'general',
+          preserveFormatting: true,
+          includeKeywords: false,
+          contextAware: true,
+          qualityLevel: 'balanced',
+          language: 'ar',
+          showMetrics: true
+        }, ...JSON.parse(saved) };
+      }
+    } catch (error) {
+      console.error('خطأ في تحميل الإعدادات المحفوظة:', error);
+    }
+    return {
+      summaryType: 'hybrid',
+      summaryLength: 'medium',
+      focusArea: 'general',
+      preserveFormatting: true,
+      includeKeywords: false,
+      contextAware: true,
+      qualityLevel: 'balanced',
+      language: 'ar',
+      showMetrics: true
+    };
+  };
+
   // الحالات الأساسية
   const [sourceText, setSourceText] = useState("");
   const [summaryResult, setSummaryResult] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
   const [processingProgress, setProcessingProgress] = useState(0);
   const [currentTab, setCurrentTab] = useState("text-summary");
-  
+
   // إعدادات التلخيص
-  const [summarySettings, setSummarySettings] = useState<SummarySettings>({
-    summaryType: 'hybrid',
-    summaryLength: 'medium',
-    focusArea: 'general',
-    preserveFormatting: true,
-    includeKeywords: false,
-    contextAware: true,
-    qualityLevel: 'balanced',
-    language: 'ar',
-    showMetrics: true
-  });
+  const [summarySettings, setSummarySettings] = useState<SummarySettings>(loadSavedSettings);
   
   // حالات الواجهة
   const [showSettingsModal, setShowSettingsModal] = useState(false);
@@ -84,6 +107,18 @@ export default function Summarization() {
   // المراجع
   const fileInputRef = useRef<HTMLInputElement>(null);
   const uploadXhrRef = useRef<XMLHttpRequest | null>(null);
+
+  // دالة حفظ الإعدادات في localStorage
+  const saveSettings = () => {
+    try {
+      localStorage.setItem('summarizationSettings', JSON.stringify(summarySettings));
+      alert('تم حفظ الإعدادات بنجاح!');
+      setShowSettingsModal(false);
+    } catch (error) {
+      console.error('خطأ في حفظ الإعدادات:', error);
+      alert('حدث خطأ أثناء حفظ الإعدادات');
+    }
+  };
 
   // دالة تلخيص النصوص
   const handleSummarize = useCallback(async () => {
@@ -239,7 +274,7 @@ export default function Summarization() {
       });
       
       xhr.addEventListener('error', () => {
-        reject(new Error('فشل في الات��ال بالخادم'));
+        reject(new Error('فشل ف�� الات��ال بالخادم'));
       });
       
       xhr.open('POST', '/api/summarize-document');
@@ -558,7 +593,7 @@ export default function Summarization() {
                       </div>
                     </div>
 
-                    {/* النص الملخص */}
+                    {/* النص ال��لخص */}
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
                         <div className="p-2 bg-blue-100 rounded-lg">
@@ -836,7 +871,7 @@ export default function Summarization() {
                       
                       <div className="flex items-center gap-3">
                         <CheckCircle className="h-6 w-6 text-green-600" />
-                        <h3 className="text-lg font-semibold text-gray-800">نتيجة التلخيص</h3>
+                        <h3 className="text-lg font-semibold text-gray-800">ن��يجة التلخيص</h3>
                       </div>
 
                       <Card className="bg-gradient-to-br from-blue-50 to-green-50 border-2 border-green-200">
@@ -1099,7 +1134,7 @@ export default function Summarization() {
           </div>
         )}
 
-        {/* مودال الإعدادات */}
+        {/* مود��ل الإعدادات */}
         {showSettingsModal && (
           <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
@@ -1156,6 +1191,14 @@ export default function Summarization() {
                     >
                       <X className="h-4 w-4 mr-2" />
                       إلغاء الكل
+                    </Button>
+                    <Button
+                      size="sm"
+                      onClick={saveSettings}
+                      className="bg-green-600 hover:bg-green-700 text-white font-semibold px-4 py-2 shadow-lg transition-all duration-200 hover:scale-105"
+                    >
+                      <Save className="h-4 w-4 mr-2" />
+                      حفظ التعديلات
                     </Button>
                     <button
                       onClick={() => setShowSettingsModal(false)}
