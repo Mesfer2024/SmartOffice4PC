@@ -194,7 +194,8 @@ export default function Translation() {
       }
 
       const data = await response.json();
-      
+      console.log("Text translation response received:", data);
+
       // ��حاكاة نتائج متقدمة
       const mockTranslation = `هذه ترجم�� متقدمة للنص: "${sourceText.substring(0, 50)}..."`;
       const mockAlternatives = [
@@ -202,7 +203,8 @@ export default function Translation() {
         `بديل 2: ${mockTranslation.replace('متق��مة', 'محسنة')}`,
         `بديل 3: ${mockTranslation.replace('متقدمة', 'دقيقة')}`
       ];
-      
+
+      console.log("Setting translated text to:", data.translation?.substring(0, 100) + "...");
       setTranslatedText(data.translation || 'فشل في الحصول على الترجمة');
       setEditableTranslation(data.translation || 'فشل في ال��صول على الترجمة');
       setDetectedLanguage(sourceLang);
@@ -637,7 +639,7 @@ export default function Translation() {
                 <FileText className="h-8 w-8" />
                 <div className="text-right">
                   <div className="text-lg font-bold">
-                    ترجمة المستن��ات
+                    ترجمة ��لمستن��ات
                   </div>
                   <div className="text-sm opacity-80">
                     رفع وترجمة الملفات
@@ -880,7 +882,7 @@ export default function Translation() {
                 <CardHeader className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20">
                   <CardTitle className="flex items-center gap-3">
                     <FileText className="h-6 w-6 text-green-600" />
-                    <span>ترجمة المستندات</span>
+                    <span>ترج��ة المستندات</span>
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="p-6">
@@ -1134,7 +1136,7 @@ export default function Translation() {
                                 className="bg-white hover:bg-indigo-50 border-indigo-200 text-indigo-600"
                               >
                                 <Languages className="h-4 w-4 ml-2" />
-                                عرض في محرر النصوص
+                                عرض ��ي محرر النصوص
                               </Button>
                             </div>
                           </div>
