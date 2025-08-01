@@ -22,7 +22,7 @@ const contentTypes = [
   { id: 'article', name: 'مقال شامل', description: 'مقال تفصيلي ومتكامل' },
   { id: 'email', name: 'بريد إلكتروني', description: 'رسالة إلكترونية احترافية' },
   { id: 'social', name: 'منشور اجتماعي', description: 'محتوى لوسائل التواصل' },
-  { id: 'report', name: 'تقرير تحليلي', description: 'تقرير مفصل ومنظم' },
+  { id: 'report', name: 'تقرير تحليلي', description: 'تق��ير مفصل ومنظم' },
   { id: 'story', name: 'قصة إبداعية', description: 'محتوى إبداعي وجذاب' },
   { id: 'presentation', name: 'عرض تقديمي', description: 'محتوى للعروض التقديمية' }
 ];
@@ -342,8 +342,17 @@ export default function ContentGeneration() {
       // إنشاء محتوى محاكي متطور
       const contentTypeInfo = contentTypes.find(t => t.id === generationSettings.contentType);
       const lengthInfo = contentLengths.find(l => l.id === generationSettings.contentLength);
+      const toneInfo = writingTones.find(t => t.id === generationSettings.writingTone);
       const originalWordCount = promptText.split(/\s+/).filter(word => word.length > 0).length;
       const targetWordCount = lengthInfo?.words || 450;
+
+      console.log('بيانات المحتوى المولد:', {
+        نوع_المحتوى: contentTypeInfo?.name,
+        طول_المحتوى: lengthInfo?.name,
+        نبرة_الكتابة: toneInfo?.name,
+        عدد_الكلمات_المستهدف: targetWordCount,
+        إعدادات_التوليد: generationSettings
+      });
       
       let mockContent;
       if (generationSettings.contentType === 'article') {
@@ -356,7 +365,7 @@ export default function ContentGeneration() {
 تناول هذا الموضوع من خلال النقاط التالية:
 
 • النقطة الأولى: تحليل شامل للموضوع المطروح
-• النقطة الثانية: استعراض الجوانب المختلفة ��المتنوعة
+• النقطة الثانية: استعراض الجوانب المختلفة والمتنوعة
 • النقطة الثالثة: تقديم رؤى عملية وقابلة للتطبيق
 
 ## التفاصيل المهمة
@@ -559,7 +568,7 @@ ${generationSettings.includeConclusion ? `
       <div className="max-w-7xl mx-auto">
         <Tabs value={currentTab} onValueChange={setCurrentTab} className="space-y-6" dir="rtl">
           <div className="flex items-start gap-4">
-            {/* التبوي��ات */}
+            {/* التبويبات */}
             <TabsList className="grid w-full grid-cols-2 gap-4 h-auto p-4 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 border-2 border-gray-200 dark:border-gray-700 rounded-2xl shadow-lg">
               <TabsTrigger
                 value="text-generation"
@@ -1278,7 +1287,7 @@ ${generationSettings.includeConclusion ? `
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">حدد نوع المحتوى المناسب</span>
+                          <span className="text-sm text-gray-700">حدد نوع المحتوى المناس��</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
