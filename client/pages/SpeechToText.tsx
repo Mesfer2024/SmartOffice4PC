@@ -880,7 +880,7 @@ export default function SpeechToText() {
                 onChange={(e) => setEditableText(e.target.value)}
                 className="min-h-[300px] resize-y text-right bg-white dark:bg-gray-800 border-2 border-blue-300 dark:border-blue-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                 dir="rtl"
-                placeholder="ابدأ بكتابة أو تعديل النص هنا..."
+                placeholder="ابدأ بكتابة أو تعد��ل النص هنا..."
                 style={{
                   fontSize: `${textFormatting.fontSize}px`,
                   textAlign: textFormatting.textAlign,
@@ -1223,12 +1223,33 @@ export default function SpeechToText() {
     if (event.target.files && event.target.files.length > 0) {
       const file = event.target.files[0];
 
-      const allowedTypes = ['audio/mp3', 'audio/wav', 'audio/flac', 'audio/mpeg', 'video/mp4', 'video/avi', 'video/mov'];
+      const allowedTypes = [
+        // Audio formats - highest priority
+        'audio/mp3', 'audio/mpeg', 'audio/wav', 'audio/flac', 'audio/aac', 'audio/m4a',
+        // Additional audio formats
+        'audio/ogg', 'audio/vorbis', 'audio/x-ms-wma', 'audio/aiff', 'audio/x-aiff',
+        'audio/amr', 'audio/ape', 'audio/opus', 'audio/basic', 'audio/au',
+        'audio/midi', 'audio/mid',
+        // Video formats - highest priority
+        'video/mp4', 'video/avi', 'video/quicktime', 'video/x-msvideo', 'video/x-matroska',
+        // Additional video formats
+        'video/x-ms-wmv', 'video/x-flv', 'video/webm', 'video/mpeg', 'video/3gpp',
+        'video/MP2T', 'video/mp2t', 'video/vob'
+      ];
       const fileExtension = file.name.toLowerCase().split('.').pop();
-      const allowedExtensions = ['mp3', 'wav', 'flac', 'mp4', 'avi', 'mov'];
+      const allowedExtensions = [
+        // Audio extensions - highest priority (*)
+        'mp3', 'wav', 'flac', 'aac', 'm4a',
+        // Additional audio extensions
+        'ogg', 'wma', 'aiff', 'amr', 'ape', 'opus', 'au', 'mid', 'midi',
+        // Video extensions - highest priority (*)
+        'mp4', 'avi', 'mov', 'mkv',
+        // Additional video extensions
+        'wmv', 'flv', 'webm', 'mpeg', 'mpg', '3gp', 'ts', 'mts', 'm2ts', 'vob'
+      ];
 
       if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension || '')) {
-        handleError("نوع الملف غير مدعوم. الأنواع المدعوم��: MP3, WAV, FLAC (للصوت) و MP4, AVI, MOV (للفيديو)", "UNSUPPORTED_FORMAT", true);
+        handleError("نوع الملف غير مدعوم. الأنواع المدعومة: MP3*, WAV*, FLAC*, AAC*, M4A*, OGG, WMA, AIFF, AMR, APE, Opus, AU, MIDI (للصوت) و MP4*, AVI*, MOV*, MKV*, WMV, FLV, WebM, MPEG, 3GP, TS, VOB (للفيديو). النجمة (*) تشير للأولوية القصوى", "UNSUPPORTED_FORMAT", true);
         if (event.target) event.target.value = "";
         return;
       }
@@ -1534,7 +1555,7 @@ export default function SpeechToText() {
                 aria-label="فتح الإرشادات"
               >
                 <HelpCircle className="h-4 w-4" />
-                <span className="text-xs">الإرشادات</span>
+                <span className="text-xs">الإرشا��ات</span>
               </Button>
 
               <Button
@@ -1602,7 +1623,7 @@ export default function SpeechToText() {
                   <input
                     ref={fileInputRef}
                     type="file"
-                    accept="audio/*,video/*,.mp3,.wav,.m4a,.mp4,.avi,.mov,.mkv,.flv,.webm,.ogg"
+                    accept="audio/*,video/*,.mp3,.wav,.flac,.aac,.m4a,.ogg,.wma,.aiff,.amr,.ape,.opus,.au,.mid,.midi,.mp4,.avi,.mov,.mkv,.wmv,.flv,.webm,.mpeg,.mpg,.3gp,.ts,.mts,.m2ts,.vob"
                     onChange={handleFileChange}
                     className="hidden"
                     multiple={false}
@@ -1657,7 +1678,7 @@ export default function SpeechToText() {
                           اسحب وأفلت الملف هنا أو انقر للاختيار
                         </h3>
                         <p className="text-gray-600 dark:text-gray-400">
-                          يدعم النظام ملفات MP3, WAV, FLAC للصوت و MP4, AVI, MOV للفيديو
+                          يدعم النظام جميع صيغ الصوت والفيديو الشائعة: MP3*, WAV*, FLAC*, AAC*, M4A*, OGG, WMA, AIFF, AMR (صوت) و MP4*, AVI*, MOV*, MKV*, WMV, FLV, WebM, MPEG (فيديو)
                         </p>
                         <Button
                           onClick={() => getSystemStatus().canStartUpload ? fileInputRef.current?.click() : null}
@@ -1977,7 +1998,7 @@ export default function SpeechToText() {
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
-                      اختر اللغة الصحيحة لضمان الدقة
+                      اختر اللغة الصحيحة لضمان الدق��
                     </li>
                   </ul>
                 </div>
@@ -1985,13 +2006,19 @@ export default function SpeechToText() {
                 <div className="space-y-4">
                   <h4 className="font-semibold text-purple-700">الملفات المدعومة</h4>
                   <div className="grid grid-cols-2 gap-2 text-sm">
-                    <div className="bg-blue-50 p-2 rounded">
-                      <strong>ملفات صوتية:</strong><br />
-                      MP3, WAV, FLAC
+                    <div className="bg-blue-50 p-3 rounded space-y-2">
+                      <strong>ملفات صوتية:</strong>
+                      <div className="text-xs space-y-1">
+                        <div><strong>أولوية قصوى (*):</strong> MP3, WAV, FLAC, AAC, M4A</div>
+                        <div><strong>مدعومة:</strong> OGG, WMA, AIFF, AMR, APE, Opus, AU, MIDI</div>
+                      </div>
                     </div>
-                    <div className="bg-purple-50 p-2 rounded">
-                      <strong>ملفات فيديو:</strong><br />
-                      MP4, AVI, MOV
+                    <div className="bg-purple-50 p-3 rounded space-y-2">
+                      <strong>ملفات فيديو:</strong>
+                      <div className="text-xs space-y-1">
+                        <div><strong>أولوية قصوى (*):</strong> MP4, AVI, MOV, MKV</div>
+                        <div><strong>مدعومة:</strong> WMV, FLV, WebM, MPEG, 3GP, TS, VOB</div>
+                      </div>
                     </div>
                   </div>
                 </div>
