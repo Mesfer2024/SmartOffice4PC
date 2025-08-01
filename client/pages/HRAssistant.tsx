@@ -69,7 +69,7 @@ export default function HRAssistant() {
     setTimeout(() => {
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
-        content: "شكراً لتواصلك معي. أقوم بمراجعة استفسارك المتعلق بالموارد ��لبشرية وسأقدم لك الإجابة الشاملة.",
+        content: "شكراً لتواصلك معي. أقوم بمراجعة استفسارك المتعلق بالموارد البشرية وسأقدم لك الإجابة الشاملة.",
         sender: "assistant",
         timestamp: new Date(),
       };
@@ -161,7 +161,53 @@ export default function HRAssistant() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           
           {/* Quick Actions */}
-          <div className="lg:col-span-1">
+          <div className="lg:col-span-1 space-y-6">
+
+            {/* رفع الملفات */}
+            <Card className="bg-white/60 backdrop-blur-sm border-0 shadow-xl">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-6">رفع الوثائق</h3>
+
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  multiple
+                  accept=".pdf,.doc,.docx,.txt"
+                  onChange={handleFileUpload}
+                  className="hidden"
+                />
+
+                <Button
+                  onClick={() => fileInputRef.current?.click()}
+                  className="w-full h-12 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 border-0 rounded-xl mb-4"
+                >
+                  <Upload className="h-4 w-4 ml-2" />
+                  رفع ملفات جديدة
+                </Button>
+
+                {uploadedFiles.length > 0 && (
+                  <div className="space-y-2">
+                    <h4 className="text-sm font-medium text-gray-700">الملفات المرفوعة:</h4>
+                    {uploadedFiles.slice(-3).map((file) => (
+                      <div key={file.id} className="flex items-center space-x-2 space-x-reverse p-2 bg-green-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-green-500" />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-xs font-medium text-gray-900 truncate">{file.name}</p>
+                          <p className="text-xs text-gray-500">{file.category}</p>
+                        </div>
+                      </div>
+                    ))}
+                    {uploadedFiles.length > 3 && (
+                      <p className="text-xs text-gray-500 text-center">
+                        و {uploadedFiles.length - 3} ملفات أخرى
+                      </p>
+                    )}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* الخدمات السريعة */}
             <Card className="bg-white/60 backdrop-blur-sm border-0 shadow-xl">
               <CardContent className="p-6">
                 <h3 className="text-lg font-bold text-gray-900 mb-6">الخدمات السريعة</h3>
