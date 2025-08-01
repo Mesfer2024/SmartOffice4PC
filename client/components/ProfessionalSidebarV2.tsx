@@ -123,7 +123,7 @@ export const ProfessionalSidebarV2: React.FC<ProfessionalSidebarProps> = ({ isCo
         .toLowerCase()
         .replace(/[ًٌٍَُِّْ]/g, '') // إزالة التشكيل
         .replace(/[أإآا]/g, 'ا') // توحيد الألف
-        .replace(/[ة]/g, 'ه') // توحيد التاء المربوطة
+        .replace(/[ة]/g, 'ه') // توحيد التاء المربوط��
         .replace(/[ي]/g, 'ى') // توحيد الياء
         .trim();
     };
@@ -296,7 +296,7 @@ export const ProfessionalSidebarV2: React.FC<ProfessionalSidebarProps> = ({ isCo
         >
           <Grid3X3 className="h-4 w-4 text-gray-600 group-hover:text-blue-600 ml-2" />
           <span className="text-sm font-medium text-red-600 group-hover:text-red-700 arabic-text font-bold">
-            🎯 عرض بقية الخدمات المتوفرة 🎯
+            🎯 عرض بقية الخدمات المتوفرة - محدث 🎯
           </span>
           <span className="bg-red-100 text-red-600 text-xs font-semibold px-2 py-1 rounded-full mr-2">
             {getOtherServices().length}
@@ -335,7 +335,7 @@ export const ProfessionalSidebarV2: React.FC<ProfessionalSidebarProps> = ({ isCo
                 <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-blue-200" />
                 <input
                   type="text"
-                  placeholder="البحث في الخدمات المتوفرة... (يمكنك البحث بالعربية أو الإنجليزية)"
+                  placeholder="البحث في الخدمات المتوفرة... (يمكنك ��لبحث بالعربية أو الإنجليزية)"
                   value={modalSearchQuery}
                   onChange={(e) => setModalSearchQuery(e.target.value)}
                   className="w-full pr-12 pl-10 py-3 border-0 rounded-lg focus:ring-2 focus:ring-white/30 arabic-text text-sm bg-white/10 placeholder-blue-200 text-white"
