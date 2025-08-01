@@ -44,13 +44,28 @@ export async function handleSummarize(req: Request, res: Response) {
     if (!text) {
       return res.status(400).json({ error: "النص مطلوب للتلخيص" });
     }
-    const ollamaEndpoint = process.env.LLM_API_ENDPOINT;
-    if (!ollamaEndpoint) {
-      throw new Error("متغير LLM_API_ENDPOINT غير محدد في ملف .env");
+
+    // التحقق من وضع التطوير
+    const isDevelopment = process.env.NODE_ENV === 'development' ||
+                         process.env.DEV_MODE === 'true' ||
+                         !process.env.LLM_API_ENDPOINT;
+
+    let summary = "";
+
+    if (isDevelopment) {
+      // تلخيص وهمي في وضع التطوير
+      console.log("🔄 Development mode: Using mock text summarization");
+      summary = getMockSummary(text);
+    } else {
+      const ollamaEndpoint = process.env.LLM_API_ENDPOINT;
+      if (!ollamaEndpoint) {
+        throw new Error("متغير LLM_API_ENDPOINT غير محدد في ملف .env");
+      }
+      const payload = { model: "qwen2:7b", messages: [{ role: "system", content: "أنت مساعد خبير في تلخيص النصوص. لخص النص التالي بشكل دقيق وموجز باللغة العربية." },{ role: "user", content: text }], stream: false };
+      const response = await axios.post(`${ollamaEndpoint}/chat/completions`, payload);
+      summary = response.data.choices[0]?.message?.content || "";
     }
-    const payload = { model: "qwen2:7b", messages: [{ role: "system", content: "أنت مساعد خبير في تلخيص النصوص. لخص النص التالي بشكل دقيق وموجز باللغة العربية." },{ role: "user", content: text }], stream: false };
-    const response = await axios.post(`${ollamaEndpoint}/chat/completions`, payload);
-    const summary = response.data.choices[0]?.message?.content || "";
+
     res.json({ summary });
   } catch (error: any) {
     console.error("[AI-SERVICE-SUMMARIZE]", error.message);
@@ -58,9 +73,74 @@ export async function handleSummarize(req: Request, res: Response) {
   }
 }
 
+// معالج تلخيص المستندات
+export async function handleSummarizeDocument(req: Request, res: Response) {
+  if (!req.file) {
+    return res.status(400).json({ error: "لم يتم رفع أي ملف" });
+  }
+
+  const filePath = req.file.path;
+  let text = "";
+
+  try {
+    const buffer = fs.readFileSync(filePath);
+
+    if (req.file.mimetype === 'application/pdf') {
+      const data = await pdf(buffer);
+      text = data.text;
+    } else if (req.file.mimetype === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+      const { value } = await mammoth.extractRawText({ buffer });
+      text = value;
+    } else if (req.file.mimetype === 'text/plain') {
+      text = buffer.toString('utf-8');
+    } else {
+      return res.status(400).json({ error: "نوع الملف غير مدعوم" });
+    }
+
+    // التحقق من وضع التطوير أولاً
+    const isDevelopment = process.env.NODE_ENV === 'development' ||
+                         process.env.DEV_MODE === 'true' ||
+                         !process.env.LLM_API_ENDPOINT;
+
+    let summary = "";
+
+    if (isDevelopment) {
+      // في وضع التطوير، استخدم تلخيص وه��ي
+      console.log("🔄 Development mode: Using mock document summarization");
+      console.log("Source text length:", text.length);
+      summary = getMockSummary(text);
+      console.log("Mock summary result:", summary.substring(0, 100) + "...");
+    } else {
+      // في الإنتاج، استخدم Ollama
+      const ollamaEndpoint = process.env.LLM_API_ENDPOINT;
+      if (!ollamaEndpoint) throw new Error("متغير LLM_API_ENDPOINT غير محدد");
+
+      const payload = {
+        model: "qwen2:7b",
+        messages: [
+          { role: "system", content: "أنت مساعد خبير في تلخيص النصوص. لخص النص التالي بشكل دقيق وموجز باللغة العربية." },
+          { role: "user", content: `لخص النص التالي:\n\n${text}` }
+        ],
+        stream: false
+      };
+
+      const response = await axios.post(`${ollamaEndpoint}/chat/completions`, payload);
+      summary = response.data.choices[0]?.message?.content || "";
+    }
+
+    res.json({ summary });
+  } catch (error: any) {
+    console.error("[DOC-SUMMARIZE] حدث خطأ:", error.message);
+    res.status(500).json({ error: "حدث خطأ أثناء تلخيص المستند" });
+  } finally {
+    // حذف الملف المؤقت مهما كانت ��لنتيجة
+    try { fs.unlinkSync(filePath); } catch (_) {}
+  }
+}
+
 
 // =================================================================
-// =========== المعالج الخاص بخدمة ترجمة المستندات (النسخة المصححة) =====
+// =========== المعالج الخاص بخدمة ترجم�� المستندات (النسخة المصححة) =====
 // =================================================================
 
 export async function handleTranslateDocument(req: Request, res: Response) {
@@ -543,7 +623,7 @@ export async function handleSentimentAnalysis(req: Request, res: Response) {
 
     const systemPrompt = `أنت محلل مشاعر خبير. قم بتحليل المشاعر في ا��نص التالي وأعط النتيجة بصيغة JSON ��قط:
 {
-  "sentiment": "إيجابية" أو "س��بية" أو "محايدة",
+  "sentiment": "إيجابية" أو "س��بية" أو "محايد��",
   "confidence": 0.0,
   "emotions": [],
   "intensity": "متوسطة",
