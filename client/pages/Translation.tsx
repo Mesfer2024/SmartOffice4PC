@@ -88,7 +88,7 @@ interface TextFormatting {
 }
 
 export default function Translation() {
-  // التحقق من المصادقة - تحديث لإضافة أزرار المسح - v2.0
+  // التحقق من المصادقة - تحديث لإضافة أزرار المسح - v3.0 - removed settings indicators
   const { isAuthenticated, isLoading } = useAuth();
 
   // الحالات الأساسية
