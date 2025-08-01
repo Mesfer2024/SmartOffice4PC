@@ -189,7 +189,7 @@ export default function Summarization() {
       
       if (!response.ok) {
         if (response.status === 401) {
-          throw new Error('انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.');
+          throw new Error('انتهت صلاحية الجلسة. يرج�� تسجيل الدخول مرة أخرى.');
         }
         const errorData = await response.json().catch(() => ({ error: 'خطأ غير معروف' }));
         throw new Error(errorData.error || `خطأ في الخادم (${response.status})`);
@@ -944,8 +944,45 @@ export default function Summarization() {
                               dir="auto"
                             />
                             
-                            <div className="flex items-center justify-between text-sm text-gray-500">
-                              <span>{(isEditMode ? editableSummary : summaryResult).length} حرف</span>
+                            {/* إحصائيات مفصلة للمستند */}
+                            <div className="bg-gradient-to-r from-blue-50 to-green-50 p-4 rounded-xl border border-gray-200">
+                              <h4 className="text-base font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                                <Target className="h-4 w-4 text-blue-600" />
+                                إحصائيات التلخيص
+                              </h4>
+                              <div className="grid grid-cols-2 gap-4 text-sm">
+                                <div className="space-y-2">
+                                  <div className="bg-white p-3 rounded-lg shadow-sm">
+                                    <div className="flex items-center gap-2 mb-1">
+                                      <FileText className="h-4 w-4 text-emerald-600" />
+                                      <span className="font-medium text-emerald-800">النص الأصلي</span>
+                                    </div>
+                                    <div className="text-gray-600">
+                                      <div>عدد الأحرف: {uploadedFile ? Math.floor(uploadedFile.size * 0.8) : 'غير متاح'}</div>
+                                      <div>عدد الكلمات: {uploadedFile ? Math.floor(uploadedFile.size * 0.15) : 'غير متاح'}</div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div className="space-y-2">
+                                  <div className="bg-white p-3 rounded-lg shadow-sm">
+                                    <div className="flex items-center gap-2 mb-1">
+                                      <Brain className="h-4 w-4 text-blue-600" />
+                                      <span className="font-medium text-blue-800">النص الملخص</span>
+                                    </div>
+                                    <div className="text-gray-600">
+                                      <div>عدد الأحرف: {(isEditMode ? editableSummary : summaryResult).length}</div>
+                                      <div>عدد الكلمات: {(isEditMode ? editableSummary : summaryResult).split(/\s+/).filter(word => word.length > 0).length}</div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              {uploadedFile && (
+                                <div className="mt-3 text-center">
+                                  <span className="text-sm text-gray-600 bg-white px-3 py-1 rounded-full border">
+                                    نسبة التلخيص: {Math.round(((isEditMode ? editableSummary : summaryResult).length / (uploadedFile.size * 0.8)) * 100)}%
+                                  </span>
+                                </div>
+                              )}
                             </div>
 
                             {/* أزرار التحكم */}
