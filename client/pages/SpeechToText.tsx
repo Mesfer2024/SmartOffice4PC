@@ -10,7 +10,7 @@ import { Slider } from "@/components/ui/slider";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { 
+import {
   Mic, Upload, Play, Pause, Square, Download, Copy, FileText,
   Users, Volume2, Settings, Eye, Bold, Italic,
   AlignLeft, AlignCenter, AlignRight, Type, Film, Music,
@@ -20,14 +20,14 @@ import {
   SkipForward, SkipBack, Maximize2, Minimize2, Split,
   Palette, Hash, Mic2, Database, Wifi, WifiOff, X, Target,
   Trash2, FileCheck, AlertTriangle, Info, MonitorSpeaker,
-  Wand2, FileInput, ListChecks, TrendingUp, Star
+  Wand2, FileInput, ListChecks, TrendingUp, Star, Share2, History
 } from "lucide-react";
 import { AudioWaveform, ProcessingIndicator, SpeakerVisualizer, FloatingParticles } from "@/components/AudioWaveform";
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
 
-// واجهات البيانات المتقدمة
+// ��اجهات البيانات المتقدمة
 type SystemState =
   | 'idle'           // لا توجد عملية نشطة، كلتا الخدمتين متاحتان
   | 'recording'      // المستخدم يقوم بالتسجيل المباشر
@@ -292,7 +292,7 @@ export default function SpeechToText() {
     },
     { 
       id: 'transcription', 
-      name: 'التحويل إلى نص', 
+      name: 'التحويل إلى ن��', 
       description: 'تحويل الصوت لنص', 
       progress: 0, 
       isActive: false, 
@@ -341,7 +341,7 @@ export default function SpeechToText() {
   const uploadXhrRef = useRef<XMLHttpRequest | null>(null);
   const editableTextRef = useRef<HTMLTextAreaElement>(null);
 
-  // ثوابت التسجيل المحد��ة لدعم 30 دقيقة
+  // ثوابت التسجيل المحدثة لدعم 30 دقيقة
   const MAX_RECORDING_DURATION = 1800; // 30 دقيقة للمستخدم
   const WARNING_TIME = 1740; // 29 دقيقة تحذير
   const CHUNK_DURATION = 300; // 5 دقائق لكل قطعة للخدمة الخارجية
@@ -397,7 +397,7 @@ export default function SpeechToText() {
     { value: "ar-kw", label: "العربية الكويتية", flag: "🇰🇼", code: "ar-KW", category: "arabic" },
     { value: "ar-lb", label: "العربية اللبنانية", flag: "🇱🇧", code: "ar-LB", category: "arabic" },
     { value: "ar-ma", label: "العربية المغربية", flag: "🇲🇦", code: "ar-MA", category: "arabic" },
-    { value: "ar-jo", label: "العربية ا��أردني��", flag: "🇯🇴", code: "ar-JO", category: "arabic" },
+    { value: "ar-jo", label: "العربية ا��أردنية", flag: "🇯🇴", code: "ar-JO", category: "arabic" },
 
     // اللغات العالمية الرئيسية
     { value: "en", label: "الإنجليزية (أمريكية)", flag: "🇺🇸", code: "en-US", category: "international" },
@@ -484,7 +484,7 @@ export default function SpeechToText() {
         statusMessage = activeService === 'recording'
           ? 'جاري معالجة التسجيل...'
           : 'جاري معالجة الملف المرفوع...';
-        actionInProgress = activeService === 'recording' ? 'معالجة التسجيل' : 'م��الجة الملف';
+        actionInProgress = activeService === 'recording' ? 'معالجة التسجيل' : 'معالجة الملف';
         break;
       case 'error':
         statusMessage = 'حدث خطأ - يمكنك ��لمحاولة مرة أخرى';
@@ -778,7 +778,7 @@ export default function SpeechToText() {
       }
 
       return {
-        text: 'يرجى رفع ملف أو إ��راء تسجيل أولاً',
+        text: 'يرجى رفع ملف أو إجراء تسجيل أولاً',
         icon: <AlertTriangle className="h-6 w-6" />,
         disabled: true,
         className: 'bg-gray-400 cursor-not-allowed'
@@ -1008,7 +1008,7 @@ export default function SpeechToText() {
                 onChange={(e) => setEditableText(e.target.value)}
                 className="min-h-[300px] resize-y text-right bg-white dark:bg-gray-800 border-2 border-blue-300 dark:border-blue-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                 dir="rtl"
-                placeholder="ابدأ بكتابة أو تعد��ل النص هنا..."
+                placeholder="ابدأ بكتابة أو تعد��ل ال��ص هنا..."
                 style={{
                   fontSize: `${textFormatting.fontSize}px`,
                   textAlign: textFormatting.textAlign,
@@ -1175,7 +1175,7 @@ export default function SpeechToText() {
       })));
 
       // Set mock result
-      const mockText = "مرحباً بكم في خدمة تحويل الصوت إلى نص المتطورة. هذا النظام يستخدم تقنيات الذكاء الاصطناعي المتقدمة لتحويل المحتوى الصوتي والمرئي إلى نصوص دقيقة وواضحة. يدعم النظام أكثر من 26 لغة ولهجة مختلفة، ويوفر ميزات متقدمة مثل تمييز المتحدثين وإزالة الضوضاء وتحسين جودة الصوت تلقائياً.";
+      const mockText = "مرحباً بكم في خدمة تحويل الصوت إلى نص المتطورة. هذا النظام يستخدم تقنيات الذكاء الاصطناعي المتقدمة لتحويل المحتوى الصوتي والمرئي إلى نصوص دقيقة وواضحة. يدعم النظام أكثر من 26 لغة ولهجة مختلفة، ويوفر ميزات متقدمة مثل تميي�� المتحدثين وإزالة الضوضاء وتحسين جودة الصوت تلقائياً.";
       
       setEditableText(mockText);
       setConvertedText(mockText);
@@ -1377,7 +1377,7 @@ export default function SpeechToText() {
       ];
 
       if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension || '')) {
-        handleError("نوع ال��لف غير مدعوم. الأنواع المدعومة: MP3*, WAV*, FLAC*, AAC*, M4A*, OGG, WMA, AIFF, AMR, APE, Opus, AU, MIDI (للصوت) و MP4*, AVI*, MOV*, MKV*, WMV, FLV, WebM, MPEG, 3GP, TS, VOB (للفيديو). النجمة (*) تشير للأولوية القصوى", "UNSUPPORTED_FORMAT", true);
+        handleError("نوع الملف غير مدعوم. الأنواع المدعومة: MP3*, WAV*, FLAC*, AAC*, M4A*, OGG, WMA, AIFF, AMR, APE, Opus, AU, MIDI (للصوت) و MP4*, AVI*, MOV*, MKV*, WMV, FLV, WebM, MPEG, 3GP, TS, VOB (للفيديو). النجمة (*) تشير للأولوية القصوى", "UNSUPPORTED_FORMAT", true);
         if (event.target) event.target.value = "";
         return;
       }
@@ -1627,7 +1627,7 @@ export default function SpeechToText() {
             title="الخروج من الخدمة"
           >
             <X className="h-4 w-4 mr-1" />
-            خروج
+            خر��ج
           </Button>
         </div>
       </div>
@@ -2273,7 +2273,7 @@ export default function SpeechToText() {
                       }))
                     }
                   />
-                  <Label htmlFor="timestamps">تضمي�� الطوابع الزمنية</Label>
+                  <Label htmlFor="timestamps">تضمين الطوابع الزمنية</Label>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Checkbox
