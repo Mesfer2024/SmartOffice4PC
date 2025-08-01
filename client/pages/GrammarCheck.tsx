@@ -24,7 +24,7 @@ import * as pdfjsLib from 'pdfjs-dist';
 // أنواع الأخطاء اللغوية
 const errorTypes = [
   { id: 'spelling', name: 'الأخطاء الإملائية', color: 'text-red-600 bg-red-50', icon: AlertCircle },
-  { id: 'grammar', name: 'الأخطاء النحوية', color: 'text-orange-600 bg-orange-50', icon: BookOpen },
+  { id: 'grammar', name: 'الأخطاء ال��حوية', color: 'text-orange-600 bg-orange-50', icon: BookOpen },
   { id: 'punctuation', name: 'علامات الترقيم', color: 'text-blue-600 bg-blue-50', icon: Edit3 },
   { id: 'style', name: 'التحسينات الأسلوبية', color: 'text-green-600 bg-green-50', icon: Sparkles },
   { id: 'formatting', name: 'التنسيق والبنية', color: 'text-purple-600 bg-purple-50', icon: Palette }
@@ -631,7 +631,7 @@ export default function GrammarCheck() {
                           <div className="p-2 bg-green-500 rounded-full shadow-md">
                             <Loader2 className="h-6 w-6 text-white animate-spin" />
                           </div>
-                          <span className="text-green-800 font-semibold text-lg">جاري المعالجة والتدقيق بالذكاء الاص����ناعي...</span>
+                          <span className="text-green-800 font-semibold text-lg">جاري المعالجة والتدقيق بالذكاء الاص��ناعي...</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-green-700 font-bold text-2xl">{Math.round(checkingProgress)}%</span>
@@ -978,11 +978,9 @@ export default function GrammarCheck() {
                       ) : (
                         <div>
                           <h3 className="text-lg font-semibold text-gray-700 mb-2">
-                            قم برفع مستندك للتدقي��
+                            قم برفع مستندك للتدقيق
                           </h3>
-                          <p className="text-gray-500 mb-4">
-                            أنواع الملفات المدعومة: PDF, DOCX, TXT
-                          </p>
+
                           <Button
                             onClick={() => fileInputRef.current?.click()}
                             size="lg"
@@ -1285,7 +1283,7 @@ export default function GrammarCheck() {
                       <div className="space-y-4">
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">تدقيق النصوص المباش��ة (ح��ى 10,000 حرف)</span>
+                          <span className="text-sm text-gray-700">تدقيق النصوص المباشرة (ح��ى 10,000 حرف)</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <FileText className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
@@ -1446,7 +1444,7 @@ export default function GrammarCheck() {
                             />
                             <Label htmlFor="checkPunctuation" className="text-base font-medium cursor-pointer flex-1 flex items-center gap-2">
                               <Edit3 className="h-4 w-4 text-blue-600" />
-                              علامات الترقيم
+                              علامات الت��قيم
                             </Label>
                           </div>
                         </div>
