@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Bell, Search, Globe, User, Settings, LogOut, Menu, Brain, Eye, Palette } from 'lucide-react';
+import { Bell, Search, Globe, User, Settings, LogOut, Menu, Brain, Eye, Palette, Lightbulb, X, Trash2 } from 'lucide-react';
 
 interface ModernHeaderProps {
   onMenuToggle: () => void;
@@ -10,6 +10,15 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [currentDate, setCurrentDate] = useState(new Date());
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const saved = localStorage.getItem('darkMode');
+    return saved ? JSON.parse(saved) : false;
+  });
+  const [notificationsList, setNotificationsList] = useState([
+    { id: 1, text: 'تم إكمال تحليل النص بنجاح', time: 'منذ 5 دقائق', type: 'success' },
+    { id: 2, text: 'تحديث جديد متاح للنظام', time: 'منذ ساعة', type: 'info' },
+    { id: 3, text: 'انتهاء صلاحية الجلسة قريباً', time: 'منذ ساعتين', type: 'warning' }
+  ]);
 
   useEffect(() => {
     const updateDate = () => {
@@ -25,11 +34,45 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
     return () => clearInterval(interval);
   }, []);
 
-  const notifications = [
-    { id: 1, text: 'تم إكمال تحليل النص بنجاح', time: 'منذ 5 دقائق', type: 'success' },
-    { id: 2, text: 'تحديث جديد متاح للنظام', time: 'منذ ساعة', type: 'info' },
-    { id: 3, text: 'انتهاء صلاحية الجلسة قريباً', time: 'منذ ساعتين', type: 'warning' }
-  ];
+  useEffect(() => {
+    localStorage.setItem('darkMode', JSON.stringify(isDarkMode));
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [isDarkMode]);
+
+  const handleProfileClick = () => {
+    setUserMenuOpen(false);
+    console.log('تم النقر على الملف ا��شخصي');
+    // يمكن إضافة التنقل إلى صفحة الملف الشخصي هنا
+  };
+
+  const handleSettingsClick = () => {
+    setUserMenuOpen(false);
+    console.log('تم النقر على الإعدادات');
+    // يمكن إضافة التنقل إلى صفحة الإعدادات هنا
+  };
+
+  const handleLanguageToggle = () => {
+    console.log('تم النقر على تبديل اللغة');
+    // يمكن إضافة منطق تبديل اللغة هنا
+  };
+
+  const handleDarkModeToggle = () => {
+    setIsDarkMode(!isDarkMode);
+  };
+
+  const clearAllNotifications = () => {
+    setNotificationsList([]);
+  };
+
+  const removeNotification = (id: number) => {
+    setNotificationsList(prev => prev.filter(notification => notification.id !== id));
+  };
+
+
 
   return (
     <header className="fixed top-0 right-0 left-0 h-16 bg-white border-b border-gray-200/50 z-40 shadow-sm">
@@ -86,8 +129,23 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
 
 
           {/* Language Toggle */}
-          <button className="p-2 rounded-lg hover:bg-gray-100 transition-colors hidden sm:block">
+          <button
+            onClick={handleLanguageToggle}
+            className="p-2 rounded-lg hover:bg-gray-100 transition-colors hidden sm:block"
+            title="تبديل اللغة"
+          >
             <Globe className="h-5 w-5 text-gray-600" />
+          </button>
+
+          {/* Dark Mode Toggle */}
+          <button
+            onClick={handleDarkModeToggle}
+            className="p-2 rounded-lg hover:bg-gray-100 transition-colors hidden sm:block"
+            title={isDarkMode ? 'التبديل للنمط الفاتح' : 'التبديل للنمط الغامق'}
+          >
+            <Lightbulb className={`h-5 w-5 transition-colors ${
+              isDarkMode ? 'text-yellow-500' : 'text-gray-600'
+            }`} />
           </button>
 
           {/* Notifications */}
@@ -97,38 +155,74 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
               className="p-2 rounded-lg hover:bg-gray-100 transition-colors relative"
             >
               <Bell className="h-5 w-5 text-gray-600" />
-              <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full flex items-center justify-center">
-                <span className="text-xs text-white font-bold">{notifications.length}</span>
-              </div>
+              {notificationsList.length > 0 && (
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full flex items-center justify-center">
+                  <span className="text-xs text-white font-bold">{notificationsList.length}</span>
+                </div>
+              )}
             </button>
 
             {notificationsOpen && (
               <div className="absolute left-0 mt-2 w-80 bg-white rounded-xl shadow-2xl border border-gray-100 z-50">
-                <div className="p-4 border-b border-gray-100">
+                <div className="p-4 border-b border-gray-100 flex items-center justify-between">
                   <h3 className="font-semibold text-gray-900">الإشعارات</h3>
+                  <div className="flex items-center space-x-2 space-x-reverse">
+                    {notificationsList.length > 0 && (
+                      <button
+                        onClick={clearAllNotifications}
+                        className="p-1 rounded-lg hover:bg-gray-100 transition-colors"
+                        title="مسح جميع الإشعارات"
+                      >
+                        <Trash2 className="h-4 w-4 text-gray-500" />
+                      </button>
+                    )}
+                    <button
+                      onClick={() => setNotificationsOpen(false)}
+                      className="p-1 rounded-lg hover:bg-gray-100 transition-colors"
+                      title="إغلاق"
+                    >
+                      <X className="h-4 w-4 text-gray-500" />
+                    </button>
+                  </div>
                 </div>
                 <div className="max-h-80 overflow-y-auto">
-                  {notifications.map(notification => (
-                    <div key={notification.id} className="p-4 hover:bg-gray-50 border-b border-gray-50 last:border-0">
-                      <div className="flex items-start space-x-3 space-x-reverse">
-                        <div className={`w-2 h-2 rounded-full mt-2 ${
-                          notification.type === 'success' ? 'bg-green-500' :
-                          notification.type === 'warning' ? 'bg-yellow-500' :
-                          'bg-blue-500'
-                        }`} />
-                        <div className="flex-1">
-                          <p className="text-sm text-gray-900">{notification.text}</p>
-                          <p className="text-xs text-gray-500 mt-1">{notification.time}</p>
+                  {notificationsList.length === 0 ? (
+                    <div className="p-8 text-center">
+                      <Bell className="h-12 w-12 text-gray-300 mx-auto mb-4" />
+                      <p className="text-gray-500">لا توجد إشعارات</p>
+                    </div>
+                  ) : (
+                    notificationsList.map(notification => (
+                      <div key={notification.id} className="p-4 hover:bg-gray-50 border-b border-gray-50 last:border-0">
+                        <div className="flex items-start space-x-3 space-x-reverse">
+                          <div className={`w-2 h-2 rounded-full mt-2 ${
+                            notification.type === 'success' ? 'bg-green-500' :
+                            notification.type === 'warning' ? 'bg-yellow-500' :
+                            'bg-blue-500'
+                          }`} />
+                          <div className="flex-1">
+                            <p className="text-sm text-gray-900">{notification.text}</p>
+                            <p className="text-xs text-gray-500 mt-1">{notification.time}</p>
+                          </div>
+                          <button
+                            onClick={() => removeNotification(notification.id)}
+                            className="p-1 rounded-lg hover:bg-gray-100 transition-colors opacity-0 group-hover:opacity-100"
+                            title="حذف الإشعار"
+                          >
+                            <X className="h-3 w-3 text-gray-400" />
+                          </button>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    ))
+                  )}
                 </div>
-                <div className="p-4 border-t border-gray-100">
-                  <button className="w-full text-center text-sm text-blue-600 hover:text-blue-700 font-medium">
-                    عرض جميع الإشعارات
-                  </button>
-                </div>
+                {notificationsList.length > 0 && (
+                  <div className="p-4 border-t border-gray-100">
+                    <button className="w-full text-center text-sm text-blue-600 hover:text-blue-700 font-medium">
+                      عرض جميع الإشعارات
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -163,11 +257,17 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
                 </div>
                 
                 <div className="p-2">
-                  <button className="w-full flex items-center space-x-3 space-x-reverse p-3 rounded-lg hover:bg-gray-50 transition-colors text-right">
+                  <button
+                    onClick={handleProfileClick}
+                    className="w-full flex items-center space-x-3 space-x-reverse p-3 rounded-lg hover:bg-gray-50 transition-colors text-right"
+                  >
                     <User className="h-4 w-4 text-gray-500" />
                     <span className="text-sm text-gray-700">الملف الشخصي</span>
                   </button>
-                  <button className="w-full flex items-center space-x-3 space-x-reverse p-3 rounded-lg hover:bg-gray-50 transition-colors text-right">
+                  <button
+                    onClick={handleSettingsClick}
+                    className="w-full flex items-center space-x-3 space-x-reverse p-3 rounded-lg hover:bg-gray-50 transition-colors text-right"
+                  >
                     <Settings className="h-4 w-4 text-gray-500" />
                     <span className="text-sm text-gray-700">الإعدادات</span>
                   </button>
