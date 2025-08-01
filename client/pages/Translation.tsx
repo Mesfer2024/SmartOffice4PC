@@ -227,7 +227,7 @@ export default function Translation() {
 
       console.log("Setting translated text to:", data.translation?.substring(0, 100) + "...");
       setTranslatedText(data.translation || 'فشل في الحصول على الترجمة');
-      setEditableTranslation(data.translation || 'فشل في ال��صول على الترجمة');
+      setEditableTranslation(data.translation || 'فشل في ��ل��صول على الترجمة');
       setDetectedLanguage(sourceLang);
       setTranslationConfidence(data.confidence || 95);
       
@@ -451,7 +451,7 @@ export default function Translation() {
         mimeType = 'text/plain;charset=utf-8';
         break;
       case 'docx':
-        // يم��ن إضا��ة ت��دير DOCX لاحقاً
+        // يم��ن إضا��ة ت����دير DOCX لاحقاً
         alert('تصدير DOCX قريباً');
         return;
       default:
@@ -918,28 +918,10 @@ export default function Translation() {
                   <div className="flex items-center justify-between">
                     <CardTitle className="flex items-center gap-3">
                       <FileText className="h-6 w-6 text-green-600" />
-                      <span>ترج��ة المستندات</span>
+                      <span>ترج���� المستندات</span>
                     </CardTitle>
 
-                    {/* مؤشر الإعدادات الحالية للمستندات */}
-                    <div className="flex items-center gap-2">
-                      <div className="text-xs text-gray-600">
-                        جودة: {translationSettings.qualityLevel === 'fast' ? 'سريع' : translationSettings.qualityLevel === 'balanced' ? 'متوازن' : 'عالي'}
-                      </div>
-                      <div className="h-4 w-px bg-gray-400"></div>
-                      <div className="text-xs text-gray-600">
-                        نوع: {translationTypes.find(t => t.id === translationSettings.translationType)?.name}
-                      </div>
-                      <div className="h-4 w-px bg-gray-400"></div>
-                      <div className="flex items-center gap-1 text-xs text-gray-600">
-                        <Settings className="h-3 w-3" />
-                        {(translationSettings.includeAlternatives ? 1 : 0) +
-                         (translationSettings.contextAware ? 1 : 0) +
-                         (translationSettings.showConfidence ? 1 : 0) +
-                         (translationSettings.preserveFormatting ? 1 : 0) +
-                         (translationSettings.culturalAdaptation ? 1 : 0)}/5 خصائص
-                      </div>
-                    </div>
+
                   </div>
                 </CardHeader>
                 <CardContent className="p-6">
@@ -1698,7 +1680,7 @@ export default function Translation() {
                         setShowSettingsModal(false);
 
                         // إظهار رسالة تأكيد
-                        alert("تم حفظ إعدادات الترجمة بنجاح! ستطبق على الترجمات التالية.");
+                        alert("تم حفظ إعدادات الترجمة بنجاح! ستطبق عل�� الترجمات التالية.");
                       }}
                       size="lg"
                       className="bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white px-8"
