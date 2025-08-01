@@ -37,7 +37,7 @@ const languages = [
   { code: "tr", name: "التركية", flag: "🇹🇷", category: "arabic" },
 
   // اللغ��ت العالمية الرئيسية
-  { code: "en", name: "الإنجليزية (أمريكية)", flag: "🇺🇸", category: "international" },
+  { code: "en", name: "الإنجليزية (أمريك��ة)", flag: "🇺🇸", category: "international" },
   { code: "en-gb", name: "���لإنجليزية البريطانية", flag: "🇬🇧", category: "international" },
   { code: "fr", name: "الفرنسية", flag: "🇫🇷", category: "international" },
   { code: "es", name: "ال��سبانية", flag: "🇪��", category: "international" },
@@ -332,7 +332,8 @@ export default function Translation() {
               }, 100);
 
               // إشعار المستخدم بنجاح الترجمة
-              alert("تم ترجمة المستند بنجاح! يم��نك مراجعة النتيجة أدناه.");
+              const targetLanguageName = languages.find(l => l.code === targetLang)?.name || targetLang;
+              alert(`تم ترجمة المستند بنجاح إلى ${targetLanguageName}! يمكنك مراجعة النتيجة أدناه.`);
             } else {
               throw new Error(response.error || 'لم يتم العثور على ترجمة في الاستجابة');
             }
@@ -1253,7 +1254,7 @@ export default function Translation() {
 
               {/* محتوى المودال */}
               <div className="p-8 overflow-y-auto max-h-[calc(90vh-200px)]">
-                {/* قسم الترحيب */}
+                {/* قسم الترحي�� */}
                 <div className="text-center mb-8">
                   <div className="w-20 h-20 bg-gradient-to-br from-emerald-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                     <Languages className="h-10 w-10 text-white" />
@@ -1326,7 +1327,7 @@ export default function Translation() {
                     </div>
                   </div>
 
-                  {/* قيود الاستخدام */}
+                  {/* قيود ��لاستخدام */}
                   <div className="group">
                     <div className="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-6 border border-emerald-200 hover:shadow-lg transition-all duration-300">
                       <div className="flex items-center gap-3 mb-6">
@@ -1550,7 +1551,7 @@ export default function Translation() {
                     </div>
                   </div>
 
-                  {/* نوع الترج��ة */}
+                  {/* نوع الترج����ة */}
                   <div>
                     <div className="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-2xl border border-purple-200 shadow-sm">
                       <div className="flex items-center gap-3 mb-4">
