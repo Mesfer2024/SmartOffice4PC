@@ -1,6 +1,5 @@
-// تم التحديث والتأكيد: ${new Date().toLocaleTimeString('ar-SA')}
 import React, { useState, useEffect } from 'react';
-import { Bell, Search, Globe, User, Settings, LogOut, Menu, Brain, Eye, Palette, Lightbulb, X, Trash2 } from 'lucide-react';
+import { Bell, Search, Globe, User, Settings, LogOut, Menu, Brain, Lightbulb, X, Trash2 } from 'lucide-react';
 
 interface ModernHeaderProps {
   onMenuToggle: () => void;
@@ -18,7 +17,7 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
   const [notificationsList, setNotificationsList] = useState([
     { id: 1, text: 'تم إكمال تحليل النص بنجاح', time: 'منذ 5 دقائق', type: 'success' },
     { id: 2, text: 'تحديث جديد متاح للنظام', time: 'منذ ساعة', type: 'info' },
-    { id: 3, text: 'انتهاء صلاحية الجلسة قريباً', time: '��نذ ساعتين', type: 'warning' }
+    { id: 3, text: 'انتهاء صلاحية الجلسة قريباً', time: 'منذ ساعتين', type: 'warning' }
   ]);
 
   useEffect(() => {
@@ -26,12 +25,8 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
       setCurrentDate(new Date());
     };
 
-    // Update immediately
     updateDate();
-
-    // Update every minute
     const interval = setInterval(updateDate, 60000);
-
     return () => clearInterval(interval);
   }, []);
 
@@ -46,19 +41,19 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
 
   const handleProfileClick = () => {
     setUserMenuOpen(false);
-    console.log('تم النقر على الملف ا��شخصي');
-    // يمكن إضافة التنقل إلى صفحة الملف الشخصي هنا
+    console.log('تم النقر على الملف الشخصي');
+    alert('تم تفعيل الملف الشخصي!');
   };
 
   const handleSettingsClick = () => {
     setUserMenuOpen(false);
     console.log('تم النقر على الإعدادات');
-    // يمكن إضافة التنقل إلى صفحة الإعدادات هنا
+    alert('تم تفعيل الإعدادات!');
   };
 
   const handleLanguageToggle = () => {
     console.log('تم النقر على تبديل اللغة');
-    // يمكن إضافة منطق تبديل اللغة هنا
+    alert('تم تفعيل تبديل اللغة!');
   };
 
   const handleDarkModeToggle = () => {
@@ -73,8 +68,6 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
   const removeNotification = (id: number) => {
     setNotificationsList(prev => prev.filter(notification => notification.id !== id));
   };
-
-
 
   return (
     <header className="fixed top-0 right-0 left-0 h-16 bg-white border-b border-gray-200/50 z-40 shadow-sm">
@@ -127,8 +120,6 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
           <button className="p-2 rounded-lg hover:bg-gray-100 md:hidden">
             <Search className="h-5 w-5 text-gray-600" />
           </button>
-
-
 
           {/* Language Toggle */}
           <button
@@ -195,7 +186,7 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
                     </div>
                   ) : (
                     notificationsList.map(notification => (
-                      <div key={notification.id} className="p-4 hover:bg-gray-50 border-b border-gray-50 last:border-0">
+                      <div key={notification.id} className="p-4 hover:bg-gray-50 border-b border-gray-50 last:border-0 group">
                         <div className="flex items-start space-x-3 space-x-reverse">
                           <div className={`w-2 h-2 rounded-full mt-2 ${
                             notification.type === 'success' ? 'bg-green-500' :
@@ -252,7 +243,7 @@ export const ModernHeader: React.FC<ModernHeaderProps> = ({ onMenuToggle, sideba
                       <User className="h-6 w-6 text-white" />
                     </div>
                     <div>
-                      <p className="font-medium text-gray-900">م��ير النظام</p>
+                      <p className="font-medium text-gray-900">مدير النظام</p>
                       <p className="text-sm text-gray-500">admin@gov.sa</p>
                     </div>
                   </div>
