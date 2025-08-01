@@ -14,7 +14,8 @@ import {
   AlertCircle, HelpCircle, Settings, Eye, BookOpen, Languages,
   Sparkles, Zap, Brain, Loader2, Target, Trash2, X, Info,
   Wand2, FileCheck, ListChecks, TrendingUp, Star, Share2,
-  Palette, Hash, Database, Wifi, WifiOff, RefreshCw, Globe
+  Palette, Hash, Database, Wifi, WifiOff, RefreshCw, Globe,
+  Printer, FileDown
 } from "lucide-react";
 import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
 import mammoth from 'mammoth';
@@ -381,7 +382,7 @@ export default function GrammarCheck() {
       
       // التحقق من حجم الملف
       if (file.size > 50 * 1024 * 1024) {
-        setUploadError("ح��م الملف كبير جداً. الحد الأقصى 50 ميجابايت");
+        setUploadError("حجم الملف كبير جداً. الحد الأقصى 50 ميجابايت");
         return;
       }
       
@@ -458,7 +459,7 @@ export default function GrammarCheck() {
           } else if (xhr.status === 413) {
             errorMsg = 'حجم الملف كبير جداً. يرجى استخدام ملف أصغر.';
           } else if (xhr.status === 500) {
-            errorMsg = 'خط�� في الخادم. يرجى المحاولة لاحقاً.';
+            errorMsg = 'خطأ في الخادم. يرجى المحاولة لاحقاً.';
           }
           reject(new Error(errorMsg));
         }
@@ -536,7 +537,7 @@ export default function GrammarCheck() {
 
   return (
     <div className="min-h-screen bg-slate-50 p-4">
-      {/* وصف الخدمة */}
+      {/* وص�� الخدمة */}
       <div className="text-center mb-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
@@ -562,7 +563,7 @@ export default function GrammarCheck() {
                     تدقيق النصوص
                   </div>
                   <div className="text-sm opacity-80">
-                    تدقيق مباشر ��سريع
+                    تدقيق مباشر وسريع
                   </div>
                 </div>
               </TabsTrigger>
@@ -724,7 +725,7 @@ export default function GrammarCheck() {
                       {isChecking ? (
                         <>
                           <Loader2 className="h-5 w-5 animate-spin ml-2" />
-                          جاري التدقيق...
+                          جاري التدق��ق...
                         </>
                       ) : (
                         <>
@@ -828,7 +829,7 @@ export default function GrammarCheck() {
             </div>
           </TabsContent>
 
-          {/* تبويب تدقيق المستند��ت */}
+          {/* تبويب تدقيق المستندات */}
           <TabsContent value="document-checking" className="space-y-6">
             <div className="grid grid-cols-1 gap-6">
               <Card className="overflow-hidden shadow-xl border-0 backdrop-blur-lg glass-card">
@@ -1143,7 +1144,7 @@ export default function GrammarCheck() {
                       <div className="space-y-4">
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">تدقيق النصوص المباشرة (حتى 10,000 حرف)</span>
+                          <span className="text-sm text-gray-700">تدقيق النصوص المباشرة (ح��ى 10,000 حرف)</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <FileText className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
@@ -1274,7 +1275,7 @@ export default function GrammarCheck() {
                             />
                             <Label htmlFor="checkSpelling" className="text-base font-medium cursor-pointer flex-1 flex items-center gap-2">
                               <AlertCircle className="h-4 w-4 text-green-600" />
-                              تدقيق ا��إملاء
+                              تدقيق الإملاء
                             </Label>
                           </div>
 
