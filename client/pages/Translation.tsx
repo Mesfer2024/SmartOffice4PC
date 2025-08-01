@@ -300,12 +300,13 @@ export default function Translation() {
           
           resolve();
         } else {
-          reject(new Error(`فشل الرفع: ${xhr.status}`));
+          const errorMsg = xhr.status === 401 ? 'انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.' : `فشل الرفع: ${xhr.status}`;
+          reject(new Error(errorMsg));
         }
       });
       
       xhr.addEventListener('error', () => {
-        reject(new Error('فشل في الاتصال بالخادم'));
+        reject(new Error('فشل في الاتصال بالخادم. يرجى التحقق من اتصال الإنترنت.'));
       });
       
       xhr.open('POST', '/api/translate-document');
@@ -565,7 +566,7 @@ export default function Translation() {
       <div className="text-center mb-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
-            خدمة الترجمة ���لذكية للنصوص والمستندات بدقة عالية ودعم جميع اللغات
+            خدمة الترجمة ��لذكية للنصوص والمستندات بدقة عالية ودعم جميع اللغات
           </h2>
         </div>
       </div>
