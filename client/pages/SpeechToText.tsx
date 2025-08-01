@@ -111,6 +111,39 @@ interface TranscriptionSettings {
   detectEmotions: boolean;
   profanityFilter: boolean;
   punctuationMode: 'auto' | 'manual' | 'off';
+  customVocabulary: string[];
+  aiModel: 'fast' | 'accurate' | 'balanced';
+  textFormatting: {
+    addPunctuation: boolean;
+    divideParagraphs: boolean;
+    capitalizeNames: boolean;
+    formatNumbers: boolean;
+  };
+}
+
+interface ConversionHistory {
+  id: string;
+  fileName: string;
+  fileType: string;
+  fileSize: number;
+  timestamp: Date;
+  status: 'pending' | 'processing' | 'completed' | 'error';
+  duration?: number;
+  language: string;
+  confidence: number;
+  textLength: number;
+  originalText?: string;
+  settings: TranscriptionSettings;
+}
+
+interface UserPreferences {
+  defaultLanguage: string;
+  defaultAIModel: 'fast' | 'accurate' | 'balanced';
+  autoSave: boolean;
+  defaultExportFormat: string;
+  emailNotifications: boolean;
+  customVocabulary: string[];
+  favoriteSettings: TranscriptionSettings;
 }
 
 interface ExportSettings {
@@ -206,7 +239,7 @@ export default function SpeechToText() {
     { 
       id: 'preprocessing', 
       name: 'معالجة أولية', 
-      description: 'تحسين جودة الصوت', 
+      description: 'تحسين ��ودة الصوت', 
       progress: 0, 
       isActive: false, 
       isCompleted: false,
@@ -961,7 +994,7 @@ export default function SpeechToText() {
                   onClick={clearError}
                   className="bg-red-600 text-white hover:bg-red-700"
                 >
-                  محاولة مرة أخرى
+                  محاو��ة مرة أخرى
                 </Button>
                 {currentError.recoverable && (
                   <Button
@@ -1444,7 +1477,7 @@ export default function SpeechToText() {
             🎤 خدمة تحويل الصوت إلى نص المتطورة
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300">
-            تحويل التسجيلات الصوتية أ�� مقاطع الفيديو إلى نصوص مكتوبة بدقة عالية باستخدام الذكاء الاصطناعي
+            تحويل التسجيلات الصوتية أ�� مقاطع الفيديو إلى نصوص مكتوبة بدقة ع��لية باستخدام الذكاء الاصطناعي
           </p>
         </div>
 
@@ -2098,7 +2131,7 @@ export default function SpeechToText() {
           <Card className="max-w-4xl w-full max-h-[80vh] overflow-y-auto">
             <CardHeader>
               <CardTitle className="flex items-center justify-between">
-                <span>الإرشادات وشروط الاستخدام</span>
+                <span>الإرشادات وش��وط الاستخدام</span>
                 <Button
                   size="sm"
                   variant="ghost"
