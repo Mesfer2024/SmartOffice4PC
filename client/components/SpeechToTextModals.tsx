@@ -496,14 +496,16 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                   </div>
                 </TabsContent>
 
-                <TabsContent value="format" className="space-y-4">
-                  <div className="space-y-4">
-                    <Label className="text-base font-medium flex items-center gap-2">
-                      <FileText className="h-4 w-4" />
-                      خيارات تنسيق النص
-                    </Label>
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="flex items-center space-x-2">
+                <TabsContent value="format" className="p-6 space-y-6">
+                  <div className="bg-yellow-50 rounded-xl p-4 border border-yellow-200">
+                    <div className="flex items-center gap-2 mb-4">
+                      <div className="w-8 h-8 bg-yellow-600 rounded-lg flex items-center justify-center">
+                        <FileText className="w-4 h-4 text-white" />
+                      </div>
+                      <h3 className="font-semibold text-yellow-800">خيارات تنسيق النص</h3>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="flex items-center space-x-2 p-3 bg-white rounded-lg border">
                         <Checkbox
                           id="add-punctuation"
                           checked={transcriptionSettings.textFormatting.addPunctuation}
@@ -517,9 +519,12 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                             })
                           }
                         />
-                        <Label htmlFor="add-punctuation">إضافة علامات الترقيم تلقائياً</Label>
+                        <div className="flex-1">
+                          <Label htmlFor="add-punctuation" className="font-medium">علامات الترقيم التل��ائية</Label>
+                          <p className="text-xs text-gray-500">إضافة النقاط والفواصل تلقائياً</p>
+                        </div>
                       </div>
-                      <div className="flex items-center space-x-2">
+                      <div className="flex items-center space-x-2 p-3 bg-white rounded-lg border">
                         <Checkbox
                           id="divide-paragraphs"
                           checked={transcriptionSettings.textFormatting.divideParagraphs}
@@ -533,9 +538,12 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                             })
                           }
                         />
-                        <Label htmlFor="divide-paragraphs">تقسيم الفقرات تلقائياً</Label>
+                        <div className="flex-1">
+                          <Label htmlFor="divide-paragraphs" className="font-medium">تقسيم الفقرات</Label>
+                          <p className="text-xs text-gray-500">فصل النص إلى فقرات منطقية</p>
+                        </div>
                       </div>
-                      <div className="flex items-center space-x-2">
+                      <div className="flex items-center space-x-2 p-3 bg-white rounded-lg border">
                         <Checkbox
                           id="capitalize-names"
                           checked={transcriptionSettings.textFormatting.capitalizeNames}
@@ -549,9 +557,12 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                             })
                           }
                         />
-                        <Label htmlFor="capitalize-names">تكبير الأسماء تلقائياً</Label>
+                        <div className="flex-1">
+                          <Label htmlFor="capitalize-names" className="font-medium">تكبير الأسماء</Label>
+                          <p className="text-xs text-gray-500">تكبير أول حرف من الأسماء</p>
+                        </div>
                       </div>
-                      <div className="flex items-center space-x-2">
+                      <div className="flex items-center space-x-2 p-3 bg-white rounded-lg border">
                         <Checkbox
                           id="format-numbers"
                           checked={transcriptionSettings.textFormatting.formatNumbers}
@@ -565,86 +576,151 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                             })
                           }
                         />
-                        <Label htmlFor="format-numbers">تنسيق الأرقام</Label>
+                        <div className="flex-1">
+                          <Label htmlFor="format-numbers" className="font-medium">تنسيق الأرقام</Label>
+                          <p className="text-xs text-gray-500">عرض الأرقام بالتنسيق العربي</p>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </TabsContent>
 
-                <TabsContent value="export" className="space-y-4">
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <Label>صيغة التصدير الافتراضية</Label>
-                      <Select 
-                        value={exportSettings.format} 
-                        onValueChange={(value) => setExportSettings({...exportSettings, format: value})}
-                      >
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="txt">📄 نص عادي (TXT)</SelectItem>
-                          <SelectItem value="pdf">📕 PDF</SelectItem>
-                          <SelectItem value="docx">📘 مستند Word (DOCX)</SelectItem>
-                          <SelectItem value="srt">🎬 ترجمة SRT</SelectItem>
-                          <SelectItem value="vtt">🌐 ترجمة VTT</SelectItem>
-                          <SelectItem value="json">⚙️ بيانات JSON</SelectItem>
-                        </SelectContent>
-                      </Select>
+                <TabsContent value="export" className="p-6 space-y-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {/* Export Format Settings */}
+                    <div className="bg-indigo-50 rounded-xl p-4 border border-indigo-200">
+                      <div className="flex items-center gap-2 mb-4">
+                        <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+                          <Download className="w-4 h-4 text-white" />
+                        </div>
+                        <h3 className="font-semibold text-indigo-800">صيغة التصدير</h3>
+                      </div>
+                      <div className="space-y-4">
+                        <div>
+                          <Label className="text-sm font-medium text-gray-700 mb-2 block">الصيغة الافتراضية</Label>
+                          <Select
+                            value={exportSettings.format}
+                            onValueChange={(value) => setExportSettings({...exportSettings, format: value})}
+                          >
+                            <SelectTrigger className="w-full">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="txt">
+                                <div className="flex items-center gap-2">
+                                  <span>📄</span>
+                                  <span>نص عادي (TXT)</span>
+                                </div>
+                              </SelectItem>
+                              <SelectItem value="pdf">
+                                <div className="flex items-center gap-2">
+                                  <span>📕</span>
+                                  <span>مستند PDF</span>
+                                </div>
+                              </SelectItem>
+                              <SelectItem value="docx">
+                                <div className="flex items-center gap-2">
+                                  <span>📘</span>
+                                  <span>مستند Word (DOCX)</span>
+                                </div>
+                              </SelectItem>
+                              <SelectItem value="srt">
+                                <div className="flex items-center gap-2">
+                                  <span>🎬</span>
+                                  <span>ترجمة SRT</span>
+                                </div>
+                              </SelectItem>
+                              <SelectItem value="vtt">
+                                <div className="flex items-center gap-2">
+                                  <span>🌐</span>
+                                  <span>ترجمة VTT</span>
+                                </div>
+                              </SelectItem>
+                              <SelectItem value="json">
+                                <div className="flex items-center gap-2">
+                                  <span>⚙️</span>
+                                  <span>بيانات JSON</span>
+                                </div>
+                              </SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="flex items-center space-x-2">
-                        <Checkbox
-                          id="export-timestamps"
-                          checked={exportSettings.includeTimestamps}
-                          onCheckedChange={(checked) =>
-                            setExportSettings({
-                              ...exportSettings,
-                              includeTimestamps: checked as boolean
-                            })
-                          }
-                        />
-                        <Label htmlFor="export-timestamps">تضمين الأوقات في التصدير</Label>
+                    {/* Export Options */}
+                    <div className="bg-teal-50 rounded-xl p-4 border border-teal-200">
+                      <div className="flex items-center gap-2 mb-4">
+                        <div className="w-8 h-8 bg-teal-600 rounded-lg flex items-center justify-center">
+                          <span className="text-white text-sm">⚙️</span>
+                        </div>
+                        <h3 className="font-semibold text-teal-800">خيارات التصدير</h3>
                       </div>
-                      <div className="flex items-center space-x-2">
-                        <Checkbox
-                          id="export-speakers"
-                          checked={exportSettings.includeSpeakers}
-                          onCheckedChange={(checked) =>
-                            setExportSettings({
-                              ...exportSettings,
-                              includeSpeakers: checked as boolean
-                            })
-                          }
-                        />
-                        <Label htmlFor="export-speakers">تضمين معلومات المتحدثين</Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <Checkbox
-                          id="export-confidence"
-                          checked={exportSettings.includeConfidence}
-                          onCheckedChange={(checked) =>
-                            setExportSettings({
-                              ...exportSettings,
-                              includeConfidence: checked as boolean
-                            })
-                          }
-                        />
-                        <Label htmlFor="export-confidence">تضمين مستوى الثقة</Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <Checkbox
-                          id="auto-save"
-                          checked={userPreferences.autoSave}
-                          onCheckedChange={(checked) =>
-                            setUserPreferences({
-                              ...userPreferences,
-                              autoSave: checked as boolean
-                            })
-                          }
-                        />
-                        <Label htmlFor="auto-save">الحفظ التلقائي</Label>
+                      <div className="space-y-3">
+                        <div className="flex items-center space-x-2 p-3 bg-white rounded-lg border">
+                          <Checkbox
+                            id="export-timestamps"
+                            checked={exportSettings.includeTimestamps}
+                            onCheckedChange={(checked) =>
+                              setExportSettings({
+                                ...exportSettings,
+                                includeTimestamps: checked as boolean
+                              })
+                            }
+                          />
+                          <div className="flex-1">
+                            <Label htmlFor="export-timestamps" className="font-medium">الطوابع الزمنية</Label>
+                            <p className="text-xs text-gray-500">تضمين أوقات النطق</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-2 p-3 bg-white rounded-lg border">
+                          <Checkbox
+                            id="export-speakers"
+                            checked={exportSettings.includeSpeakers}
+                            onCheckedChange={(checked) =>
+                              setExportSettings({
+                                ...exportSettings,
+                                includeSpeakers: checked as boolean
+                              })
+                            }
+                          />
+                          <div className="flex-1">
+                            <Label htmlFor="export-speakers" className="font-medium">معلومات المتحدثين</Label>
+                            <p className="text-xs text-gray-500">تمييز المتحدثين المختلفين</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-2 p-3 bg-white rounded-lg border">
+                          <Checkbox
+                            id="export-confidence"
+                            checked={exportSettings.includeConfidence}
+                            onCheckedChange={(checked) =>
+                              setExportSettings({
+                                ...exportSettings,
+                                includeConfidence: checked as boolean
+                              })
+                            }
+                          />
+                          <div className="flex-1">
+                            <Label htmlFor="export-confidence" className="font-medium">مستوى الثقة</Label>
+                            <p className="text-xs text-gray-500">نسبة دقة التحويل</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-2 p-3 bg-white rounded-lg border">
+                          <Checkbox
+                            id="auto-save"
+                            checked={userPreferences.autoSave}
+                            onCheckedChange={(checked) =>
+                              setUserPreferences({
+                                ...userPreferences,
+                                autoSave: checked as boolean
+                              })
+                            }
+                          />
+                          <div className="flex-1">
+                            <Label htmlFor="auto-save" className="font-medium">الحفظ التلقائي</Label>
+                            <p className="text-xs text-gray-500">حفظ الإعدادات تلقائياً</p>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
