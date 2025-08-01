@@ -42,9 +42,10 @@ function getMockSummary(text: string): string {
   const wordCount = text.split(/\s+/).filter(word => word.length > 0).length;
   const charCount = text.length;
 
-  return `[تلخيص تجريبي في وضع التطوير]
+  const summaryWordCount = Math.max(Math.floor(wordCount * 0.3), 10);
+  const preview = text.substring(0, Math.min(120, Math.floor(text.length * 0.25)));
 
-📝 ملخص النص المدخل:
+  return `📄 ملخص المستند:
 
 النص المرفق يحتوي على ${wordCount} كلمة و ${charCount} ح��ف. هذا ملخص تجريبي يوضح النقاط الرئيسية:
 
@@ -434,7 +435,7 @@ export async function handleContentGeneration(req: Request, res: Response) {
     if (!ollamaEndpoint) {
       throw new Error("متغير LLM_API_ENDPOINT غير محدد");
     }
-    const payload = { model: "qwen2:7b", messages: [{ role: "system", content: "أنت مساعد خبير في كتابة المحتوى. اكتب محتوى احترافي وجذاب حول الموضوع المحدد." },{ role: "user", content: `اكتب لي "${contentType}" حول موضوع "${topic}".` }], stream: false };
+    const payload = { model: "qwen2:7b", messages: [{ role: "system", content: "أنت مساعد خبير ��ي كتابة المحتوى. اكتب محتوى احترافي وجذاب حول الموضوع المحدد." },{ role: "user", content: `اكتب لي "${contentType}" حول موضوع "${topic}".` }], stream: false };
     const response = await axios.post(`${ollamaEndpoint}/chat/completions`, payload);
     const generatedContent = response.data.choices[0]?.message?.content || "";
     res.json({ generatedContent });
@@ -524,7 +525,7 @@ export async function handleChat(req: Request, res: Response) {
          systemPrompt = "أنت مساعد دعم فني متخصص وخبير. ساعد المستخدمين في حل مشاكلهم التقنية المتعلقة بالبرامج، الأجهزة، الشبكات، أنظمة التشغيل، والتطبيقات. قدم حلول عملية وخطوات واضحة باللغة العربية.";
          break;
        case "regulations":
-         systemPrompt = "أنت مساعد ق��نوني ولوائح متخصص. ساعد في الاستفسارات المتعلقة بالقوانين، اللوائح، الأنظمة الحكومية، والإجراءات القانونية. قدم معلومات دقيقة ومفصلة باللغة العربية مع التأكيد على ضرورة استشارة محامي مختص للحالات المعقدة.";
+         systemPrompt = "أنت مساعد ق��نوني ولوائح متخصص. ساعد في الاست��سارات المتعلقة بالقوانين، اللوائح، الأنظمة الحكومية، والإجراءات القانونية. قدم معلومات دقيقة ومفصلة باللغة العربية مع التأكيد على ضرورة استشارة محامي مختص للحالات المعقدة.";
          break;
        case "strategic-planning":
          systemPrompt = "أنت مس��شار تخطيط استراتيجي وإداري خبير. ساعد في وضع الخطط الاستراتيجية، تحليل البيانات، اتخاذ القرارات، إدارة المشاريع، والتطوير المؤسسي. قدم نصائح عم���ية ومنه��ية باللغة العربية.";
