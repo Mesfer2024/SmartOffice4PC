@@ -174,32 +174,64 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
 
   return (
     <>
-      {/* Advanced Settings Modal */}
+      {/* Professional Settings Modal */}
       {showSettingsModal && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <Card className="max-w-4xl w-full max-h-[85vh] overflow-y-auto">
-            <CardHeader>
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <Card className="max-w-5xl w-full max-h-[90vh] overflow-hidden shadow-2xl border-0">
+            <CardHeader className="bg-gradient-to-r from-blue-600 to-purple-600 text-white">
               <CardTitle className="flex items-center justify-between">
-                <span className="flex items-center gap-2">
-                  <Settings className="h-5 w-5" />
-                  إعدادات التحويل المتقدمة
-                </span>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+                    <Settings className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h2 className="text-xl font-bold">إعدادات التحويل المتقدمة</h2>
+                    <p className="text-blue-100 text-sm">تخصيص تجربة التحويل حسب احتياجاتك</p>
+                  </div>
+                </div>
                 <Button
                   size="sm"
                   variant="ghost"
                   onClick={() => setShowSettingsModal(false)}
+                  className="text-white hover:bg-white/20 rounded-lg"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-5 w-5" />
                 </Button>
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="p-0 max-h-[70vh] overflow-y-auto">
               <Tabs defaultValue="general" className="w-full">
-                <TabsList className="grid w-full grid-cols-4">
-                  <TabsTrigger value="general">عام</TabsTrigger>
-                  <TabsTrigger value="ai">الذكاء الاصطناعي</TabsTrigger>
-                  <TabsTrigger value="format">التنسيق</TabsTrigger>
-                  <TabsTrigger value="export">التصدير</TabsTrigger>
+                <TabsList className="w-full h-auto bg-gray-50 p-2 rounded-none border-b">
+                  <div className="grid w-full grid-cols-4 gap-1">
+                    <TabsTrigger
+                      value="general"
+                      className="flex flex-col items-center gap-2 p-4 rounded-lg data-[state=active]:bg-white data-[state=active]:shadow-sm"
+                    >
+                      <Settings className="h-5 w-5" />
+                      <span className="text-sm font-medium">الإعدادات العامة</span>
+                    </TabsTrigger>
+                    <TabsTrigger
+                      value="ai"
+                      className="flex flex-col items-center gap-2 p-4 rounded-lg data-[state=active]:bg-white data-[state=active]:shadow-sm"
+                    >
+                      <Brain className="h-5 w-5" />
+                      <span className="text-sm font-medium">الذكاء الاصطناعي</span>
+                    </TabsTrigger>
+                    <TabsTrigger
+                      value="format"
+                      className="flex flex-col items-center gap-2 p-4 rounded-lg data-[state=active]:bg-white data-[state=active]:shadow-sm"
+                    >
+                      <FileText className="h-5 w-5" />
+                      <span className="text-sm font-medium">تنسيق النص</span>
+                    </TabsTrigger>
+                    <TabsTrigger
+                      value="export"
+                      className="flex flex-col items-center gap-2 p-4 rounded-lg data-[state=active]:bg-white data-[state=active]:shadow-sm"
+                    >
+                      <Download className="h-5 w-5" />
+                      <span className="text-sm font-medium">خيارات التصدير</span>
+                    </TabsTrigger>
+                  </div>
                 </TabsList>
 
                 <TabsContent value="general" className="space-y-4">
@@ -217,7 +249,7 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                           <SelectItem value="auto">كشف تلقائي</SelectItem>
                           <SelectItem value="ar">العربية</SelectItem>
                           <SelectItem value="en">الإنجليزية</SelectItem>
-                          <SelectItem value="fr">الفرنسية</SelectItem>
+                          <SelectItem value="fr">الفرنس��ة</SelectItem>
                           <SelectItem value="es">الإسبانية</SelectItem>
                           <SelectItem value="de">الألمانية</SelectItem>
                         </SelectContent>
@@ -377,7 +409,7 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                             })
                           }
                         />
-                        <Label htmlFor="add-punctuation">إضافة علامات الترقيم تلقائياً</Label>
+                        <Label htmlFor="add-punctuation">إضافة علامات الت��قيم تلقائياً</Label>
                       </div>
                       <div className="flex items-center space-x-2">
                         <Checkbox
@@ -478,7 +510,7 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                             })
                           }
                         />
-                        <Label htmlFor="export-speakers">تضمين معلومات المتحدثين</Label>
+                        <Label htmlFor="export-speakers">تضمين مع��ومات المتحدثين</Label>
                       </div>
                       <div className="flex items-center space-x-2">
                         <Checkbox
@@ -686,7 +718,7 @@ export const SpeechToTextModals: React.FC<SpeechToTextModalsProps> = ({
                   onClick={() => onShareText('email')}
                 >
                   <Share2 className="h-4 w-4 mr-2" />
-                  مشاركة عبر البريد الإلكتروني
+                  م��اركة عبر البريد الإلكتروني
                 </Button>
                 <Button
                   className="w-full justify-start"
