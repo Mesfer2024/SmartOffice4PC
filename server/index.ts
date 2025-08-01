@@ -9,6 +9,7 @@ import multer from 'multer';
 // --- استيراد كل الدوال من ملفاتها المخصصة ---
 import { handleDemo } from './routes/demo.js';
 import uploadAudioRouter from './routes/upload-audio.js';
+import hrDocumentsRouter from './routes/hr-documents.js';
 import {
   handleSummarize,
   handleTranslate,
