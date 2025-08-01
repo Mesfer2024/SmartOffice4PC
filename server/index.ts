@@ -12,8 +12,10 @@ import uploadAudioRouter from './routes/upload-audio.js';
 import hrDocumentsRouter from './routes/hr-documents.js';
 import {
   handleSummarize,
+  handleSummarizeDocument,
   handleTranslate,
   handleGrammarCheck,
+  handleGrammarCheckDocument,
   handleContentGeneration,
 
   handleSpeechToText,
@@ -126,7 +128,7 @@ export function createServer() {
     if (!req.path.startsWith('/api/')) {
       res.sendFile(path.join(clientBuildPath, 'index.html'));
     } else {
-      // إذا لم يطابق أي مسار API آخر، أرجع 404
+      // إذا لم يطابق أي مسار API آخر�� أرجع 404
       res.status(404).json({ error: `API endpoint not found: ${req.method} ${req.path}` });
     }
   });
