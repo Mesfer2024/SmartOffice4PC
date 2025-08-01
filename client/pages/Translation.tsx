@@ -57,7 +57,7 @@ const languages = [
   { code: "ms", name: "الماليزية", flag: "🇲��", category: "asian" }
 ];
 
-// أنواع ال��رجمة
+// أنواع ال��رجم��
 const translationTypes = [
   { id: 'standard', name: 'ترجمة عادية', description: 'ترجمة سريعة ود��يقة للاستخدام العام' },
   { id: 'formal', name: 'ترجمة رسمية', description: 'مناس��ة لل��ثائق الرسمي�� والمراسلات' },
@@ -88,7 +88,7 @@ interface TextFormatting {
 }
 
 export default function Translation() {
-  // التحقق من المصادقة
+  // التحقق من المصاد��ة
   const { isAuthenticated, isLoading } = useAuth();
 
   // الحالات الأساسية
@@ -195,7 +195,7 @@ export default function Translation() {
 
       const data = await response.json();
       
-      // محاكاة نتائج متقدمة
+      // ��حاكاة نتائج متقدمة
       const mockTranslation = `هذه ترجم�� متقدمة للنص: "${sourceText.substring(0, 50)}..."`;
       const mockAlternatives = [
         `بديل 1: ${mockTranslation}`,
@@ -295,7 +295,7 @@ export default function Translation() {
               setUploadStatus('completed');
 
               // إشعار المستخدم بنجاح الترجمة
-              alert("تم ترجمة المستند بنجاح! يمكنك مراجعة النتيجة أدناه.");
+              alert("تم ترجمة المستند بنجاح! يم��نك مراجعة النتيجة أدناه.");
             } else {
               throw new Error(response.error || 'لم يتم العثور على ترجمة في الاستجابة');
             }
@@ -305,13 +305,36 @@ export default function Translation() {
           
           resolve();
         } else {
-          const errorMsg = xhr.status === 401 ? 'انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.' : `فشل الرفع: ${xhr.status}`;
+          console.error('XHR Error Details:', {
+            status: xhr.status,
+            statusText: xhr.statusText,
+            responseText: xhr.responseText,
+            readyState: xhr.readyState
+          });
+
+          let errorMsg = `فشل في المعالجة (${xhr.status})`;
+
+          if (xhr.status === 401) {
+            errorMsg = 'انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.';
+          } else if (xhr.status === 413) {
+            errorMsg = 'حجم الملف كبير جداً. يرجى استخدام ملف أصغر.';
+          } else if (xhr.status === 500) {
+            errorMsg = 'خطأ في الخادم. يرجى المحاولة لاحقاً.';
+          } else if (xhr.status >= 400) {
+            try {
+              const errorResponse = JSON.parse(xhr.responseText);
+              errorMsg = errorResponse.error || errorMsg;
+            } catch (e) {
+              // إذا فشل parsing فاستخدم الرسالة الافتراضية
+            }
+          }
+
           reject(new Error(errorMsg));
         }
       });
       
       xhr.addEventListener('error', () => {
-        reject(new Error('فشل في الاتصال بالخادم. يرجى التحقق من اتصال الإنترنت.'));
+        reject(new Error('فشل في الاتصال با��خادم. يرجى التحقق من اتصال الإنترنت.'));
       });
       
       xhr.open('POST', '/api/translate-document');
@@ -668,7 +691,7 @@ export default function Translation() {
                           <div className="p-2 bg-blue-500 rounded-full shadow-md">
                             <Loader2 className="h-6 w-6 text-white animate-spin" />
                           </div>
-                          <span className="text-blue-800 font-semibold text-lg">جاري المعالجة والترجمة ب��لذكاء الاصطناعي...</span>
+                          <span className="text-blue-800 font-semibold text-lg">جاري المعالجة و��لترجمة ب��لذكاء الاصطناعي...</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-blue-700 font-bold text-2xl">{Math.round(translationProgress)}%</span>
@@ -697,7 +720,7 @@ export default function Translation() {
                       <div className="flex items-center justify-between text-sm text-gray-500">
                         <span>{sourceText.length} حرف</span>
                         {detectedLanguage && (
-                          <span>ا��لغة المكتشفة: {languages.find(l => l.code === detectedLanguage)?.name}</span>
+                          <span>ا��لغة ��لمكتشفة: {languages.find(l => l.code === detectedLanguage)?.name}</span>
                         )}
                       </div>
                     </div>
