@@ -412,7 +412,7 @@ export default function SpeechToText() {
 
     // اللغات الآسيوية
     { value: "zh", label: "الصينية", flag: "🇨🇳", code: "zh-CN", category: "asian" },
-    { value: "ja", label: "اليابانية", flag: "🇯���", code: "ja-JP", category: "asian" },
+    { value: "ja", label: "اليابانية", flag: "🇯🇵", code: "ja-JP", category: "asian" },
     { value: "ko", label: "الكورية", flag: "���🇷", code: "ko-KR", category: "asian" },
     { value: "hi", label: "الهندية", flag: "🇮🇳", code: "hi-IN", category: "asian" },
     { value: "th", label: "التايلاندية", flag: "🇹🇭", code: "th-TH", category: "asian" },
@@ -485,7 +485,7 @@ export default function SpeechToText() {
         statusMessage = activeService === 'recording'
           ? 'جاري معالجة التسجيل...'
           : 'جاري معالجة الملف المرفوع...';
-        actionInProgress = activeService === 'recording' ? 'معالجة التسجيل' : 'مع��لجة الملف';
+        actionInProgress = activeService === 'recording' ? 'معالج�� التسجيل' : 'معالجة الملف';
         break;
       case 'error':
         statusMessage = 'حدث خطأ - يمكنك ��لمحاولة مرة أخرى';
@@ -779,7 +779,7 @@ export default function SpeechToText() {
       }
 
       return {
-        text: 'يرجى رفع ملف أو ��جراء تسجيل أولاً',
+        text: 'ي��جى رفع ملف أو إجراء تسجيل أولاً',
         icon: <AlertTriangle className="h-6 w-6" />,
         disabled: true,
         className: 'bg-gray-400 cursor-not-allowed'
@@ -893,11 +893,7 @@ export default function SpeechToText() {
             <Button
               size="sm"
               variant="outline"
-              onClick={() => {
-                const textToCopy = editableText || convertedText || '';
-                navigator.clipboard.writeText(textToCopy);
-                alert('تم نسخ النص بنجاح! 📋');
-              }}
+              onClick={() => shareText('copy')}
               className="flex items-center gap-2 border-blue-300 text-blue-600 hover:bg-blue-50"
             >
               <Copy className="h-4 w-4" />
@@ -1377,7 +1373,7 @@ export default function SpeechToText() {
         if (navigator.share) {
           try {
             await navigator.share({
-              title: 'نتيجة ت��ويل الصوت إلى نص',
+              title: 'نتيجة تحويل الصوت إلى نص',
               text: textToShare
             });
           } catch (error) {
@@ -1791,7 +1787,7 @@ export default function SpeechToText() {
             🎤 خدمة تحويل الصوت إلى نص المتطورة
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300">
-            تحويل التسجيلات الصوتية أ�� مقاطع الفيديو إلى نصوص مكتوبة بدقة عالية باستخدام الذكاء الاصطناعي
+            تحويل التسجيلات الصوتية أ�� مقاطع الفيديو إلى نصوص ��كتوبة بدقة عالية باستخدام الذكاء الاصطناعي
           </p>
         </div>
 
@@ -2547,7 +2543,7 @@ export default function SpeechToText() {
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
-                      تجنب الضوضاء والأص��ات الخلفية
+                      تجنب الضوضاء والأصوات الخلفية
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
