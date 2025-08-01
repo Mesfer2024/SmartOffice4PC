@@ -30,7 +30,7 @@ const contentTypes = [
 // أطوال المحتوى
 const contentLengths = [
   { id: 'short', name: 'قصير', description: '100-300 كلمة', words: 200 },
-  { id: 'medium', name: 'متوسط', description: '300-600 كلمة', words: 450 },
+  { id: 'medium', name: 'مت��سط', description: '300-600 كلمة', words: 450 },
   { id: 'long', name: 'طويل', description: '600-1000 كلمة', words: 800 },
   { id: 'extensive', name: 'مفصل', description: '1000+ كلمة', words: 1200 }
 ];
@@ -104,7 +104,7 @@ export default function ContentGeneration() {
   const [generationProgress, setGenerationProgress] = useState(0);
   const [currentTab, setCurrentTab] = useState("text-generation");
   
-  // إعدادات إنتاج المحتوى
+  // إعدادات إنتاج ��لمحتوى
   const [generationSettings, setGenerationSettings] = useState<GenerationSettings>(loadSavedSettings);
   
   // حالات الواجهة
@@ -356,7 +356,7 @@ export default function ContentGeneration() {
 تناول هذا الموضوع من خلال النقاط التالية:
 
 • النقطة الأولى: تحليل شامل للموضوع المطروح
-• النقطة الثانية: استعراض الجوانب المختلف�� والمتنوعة
+• النقطة الثانية: استعراض الجوانب المختلفة والمتنوعة
 • النقطة الثالثة: تقديم رؤى عملية وقابلة للتطبيق
 
 ## التفاصيل المهمة
@@ -378,13 +378,13 @@ ${generationSettings.includeIntro ? `مقدمة:
 هذا نص متميز تم إنشاؤه باستخدام تقنيات الذكاء الاصطناعي المتقدمة. يتميز بـ:
 
 ✓ جودة عالية في التعبير
-✓ مراعاة الن��رة ${writingTones.find(t => t.id === generationSettings.writingTone)?.name}
+✓ مراعاة النبرة ${writingTones.find(t => t.id === generationSettings.writingTone)?.name}
 ✓ طول مناسب (${lengthInfo?.description})
 ✓ محتوى منظم ومترابط
 
 ${generationSettings.includeConclusion ? `
 الخاتمة:
-ف�� الختام، نؤكد على جودة هذا المحتوى وملاءمته للغرض المطلوب.` : ''}
+في الختام، نؤكد على جودة هذا المحتوى وملاءمته للغرض المطلوب.` : ''}
 
 ---
 تم إنتاج هذا المحتوى بطول ${targetWordCount} كلمة تقريباً باللغة ${generationSettings.language === 'ar' ? 'العربية' : 'الإنجليزية'}.`;
@@ -413,15 +413,23 @@ ${generationSettings.includeConclusion ? `
       const file = event.target.files[0];
       
       // التحقق من نوع الملف
-      const allowedTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
-      if (!allowedTypes.includes(file.type)) {
-        setUploadError("نوع الملف غير مدعوم. الأنواع المدعومة: PDF, DOCX, TXT");
+      const allowedTypes = [
+        'application/pdf',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'application/msword',
+        'text/plain'
+      ];
+      const allowedExtensions = ['.pdf', '.docx', '.doc', '.txt'];
+      const fileExtension = file.name.toLowerCase().substr(file.name.lastIndexOf('.'));
+
+      if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension)) {
+        setUploadError("نوع الملف غير مدعوم. الأنواع المدعومة: PDF, DOCX, DOC, TXT");
         return;
       }
       
       // التحقق من حجم الملف (100 ميجابايت)
       if (file.size > 100 * 1024 * 1024) {
-        setUploadError("حجم الملف كبير جداً. الحد الأقصى 100 ميجابايت");
+        setUploadError("حجم الملف كبير جدا��. الحد الأقصى 100 ميجابايت");
         return;
       }
       
@@ -501,7 +509,7 @@ ${generationSettings.includeConclusion ? `
       });
       
       xhr.open('POST', '/api/generate-content-document');
-      xhr.withCredentials = true; // إرسال cookies للمصادقة
+      xhr.withCredentials = true; // إ��سال cookies للمصادقة
       xhr.timeout = 300000; // 5 دقائق timeout
 
       xhr.send(formData);
@@ -633,7 +641,7 @@ ${generationSettings.includeConclusion ? `
                           <div className="p-2 bg-purple-500 rounded-full shadow-md">
                             <Loader2 className="h-6 w-6 text-white animate-spin" />
                           </div>
-                          <span className="text-purple-800 font-semibold text-lg">جاري إنتاج المحتوى بالذكاء الاصطناعي...</span>
+                          <span className="text-purple-800 font-semibold text-lg">جاري إ��تاج المحتوى بالذكاء الاصطناعي...</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-purple-700 font-bold text-2xl">{Math.round(generationProgress)}%</span>
@@ -1087,7 +1095,7 @@ ${generationSettings.includeConclusion ? `
         {showGuidelinesModal && (
           <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
-              {/* رأس المودال */}
+              {/* رأس ا��مودال */}
               <div className="relative bg-gradient-to-br from-purple-600 via-pink-600 to-orange-700 text-white p-8">
                 <div className="absolute inset-0 bg-black/10"></div>
                 <div className="relative flex items-center justify-between">
@@ -1097,7 +1105,7 @@ ${generationSettings.includeConclusion ? `
                     </div>
                     <div>
                       <h2 className="text-2xl font-bold">إرشادات استخدام خدمة إنتاج المحتوى</h2>
-                      <p className="text-pink-100 mt-1">دلي�� شامل للاستخدام الأمثل لخدمة إنتاج المحتوى</p>
+                      <p className="text-pink-100 mt-1">دليل شامل للاستخدام الأمثل لخدمة إنتاج المحتوى</p>
                     </div>
                   </div>
                   <button
@@ -1191,7 +1199,7 @@ ${generationSettings.includeConclusion ? `
                     <CheckCircle className="h-5 w-5 text-green-600" />
                     <span className="font-semibold text-gray-800">بقراءة هذه الإر��ادات، أنت تؤكد فهمك لشروط الاستخدام</span>
                   </div>
-                  <p className="text-sm text-gray-600">استخدم الخدمة بإبداع ومسؤولي��</p>
+                  <p className="text-sm text-gray-600">استخدم الخدمة بإبداع ومسؤولية</p>
                 </div>
               </div>
             </div>
