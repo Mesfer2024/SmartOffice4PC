@@ -165,7 +165,7 @@ interface ErrorInfo {
 }
 
 export default function SpeechToText() {
-  // ✨ نظام إدارة الحالة الشام�� الجديد
+  // ✨ نظام إدارة الحالة الشامل الجديد
   const [systemState, setSystemState] = useState<SystemState>('idle');
   const [activeService, setActiveService] = useState<'none' | 'recording' | 'upload'>('none');
 
@@ -222,7 +222,7 @@ export default function SpeechToText() {
     }
   });
 
-  // إعدادات المستخدم المحفوظة
+  // إعدادات المس��خدم المحفوظة
   const [userPreferences, setUserPreferences] = useState<UserPreferences>({
     defaultLanguage: 'ar',
     defaultAIModel: 'balanced',
@@ -312,7 +312,7 @@ export default function SpeechToText() {
     }
   ]);
   
-  // حالات التحرير المحسنة
+  // ح��لات التحرير المحسنة
   const [isEditMode, setIsEditMode] = useState(false);
   const [selectedSegment, setSelectedSegment] = useState<string | null>(null);
   const [editingSegmentId, setEditingSegmentId] = useState<string | null>(null);
@@ -356,6 +356,14 @@ export default function SpeechToText() {
   const [showGuidelinesModal, setShowGuidelinesModal] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showExportModal, setShowExportModal] = useState(false);
+  const [showAdvancedSettingsModal, setShowAdvancedSettingsModal] = useState(false);
+  const [showVocabularyModal, setShowVocabularyModal] = useState(false);
+  const [showShareModal, setShowShareModal] = useState(false);
+
+  // حالات المعالجة المتقدمة
+  const [isRealTimeProcessing, setIsRealTimeProcessing] = useState(false);
+  const [processingQuality, setProcessingQuality] = useState<'fast' | 'balanced' | 'accurate'>('balanced');
+  const [currentConversionId, setCurrentConversionId] = useState<string>('');
 
   // حالات التسجيل المتقدمة
   const [recordingStatus, setRecordingStatus] = useState<'ready' | 'recording' | 'paused' | 'stopped' | 'processing'>('ready');
@@ -536,7 +544,7 @@ export default function SpeechToText() {
       case 'PROCESSING_FAILED':
         return 'فشل في معالجة الملف. يرجى المحاولة مع ملف آخر أو التواصل مع الدعم.';
       default:
-        return 'يرجى المحاولة مرة أخرى أو التواصل مع الدعم الف��ي إذا استمرت المشكلة.';
+        return 'يرجى المحاولة مرة أخرى أو التواصل مع الدعم الفني إذا استمرت المشكلة.';
     }
   };
 
@@ -1104,7 +1112,7 @@ export default function SpeechToText() {
       })));
 
       // Set mock result
-      const mockText = "مرحباً بكم في خدمة تحويل الصوت إلى نص المتطورة. هذا النظام يستخدم تقنيات الذكاء الاصطناعي المتقدمة لتحويل المح��وى الصوتي والمرئي إلى نصوص دقيقة وواضحة. يدعم النظام أكثر من 26 لغة ولهجة مختلفة، ويوفر ميزات متقدمة مثل تمييز المتحدثين وإزالة الضوضاء وتحسين جودة الصوت تلقائياً.";
+      const mockText = "مرحباً بكم في خدمة تحويل الصوت إلى نص المتطورة. هذا النظام يستخدم تقنيات الذكاء الاصطناعي المتقدمة لتحويل المحتوى الصوتي والمرئي إلى نصوص دقيقة وواضحة. يدعم النظام أكثر من 26 لغة ولهجة مختلفة، ويوفر ميزات متقدمة مثل تمييز المتحدثين وإزالة الضوضاء وتحسين جودة الصوت تلقائياً.";
       
       setEditableText(mockText);
       setConvertedText(mockText);
@@ -1858,7 +1866,7 @@ export default function SpeechToText() {
                     <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200">
                       <AlertCircle className="h-8 w-8 text-red-500 mx-auto mb-2" />
                       <p className="text-red-700 dark:text-red-300 font-medium">تم رفض الإذن للوصول إلى الميكروفون</p>
-                      <p className="text-sm text-red-600 dark:text-red-400 mt-1">يُرجى السماح بالوصول من إعدادات المتصفح وإعادة المحاولة</p>
+                      <p className="text-sm text-red-600 dark:text-red-400 mt-1">يُرجى السماح بالوصول من إعدادات المتصفح وإعادة المحاو��ة</p>
                     </div>
                   )}
 
@@ -2139,7 +2147,7 @@ export default function SpeechToText() {
                 </Button>
                 <Button onClick={() => {
                   setShowSettingsModal(false);
-                  alert('تم حفظ الإعدادات!');
+                  alert('تم حفظ ا��إعدادات!');
                 }}>
                   حفظ الإعدادات
                 </Button>
