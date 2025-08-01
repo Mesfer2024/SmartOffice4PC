@@ -97,7 +97,7 @@ export default function ContentGeneration() {
     };
   };
   
-  // الحالات الأساسية
+  // الحالات ا��أساسية
   const [promptText, setPromptText] = useState("");
   const [generatedContent, setGeneratedContent] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
@@ -366,7 +366,7 @@ export default function ContentGeneration() {
 في الختام، نؤكد على أهمية الموضوع وتأثيره الإيجابي. تم إنتاج هذا المحتوى بعناية فائقة ليحقق أفضل النتائج.
 
 ---
-تم إنتاج هذا المحتوى باستخدام تقنيات الذكاء الاصطناعي المتطورة.
+تم إنتاج هذا المحتوى باستخد��م تقنيات الذكاء الاصطناعي المتطورة.
 العدد المقدر للكلمات: ${targetWordCount} كلمة`;
       } else {
         mockContent = `محتوى متميز من نوع ${contentTypeInfo?.name} حول "${promptText}"
@@ -546,7 +546,7 @@ ${generationSettings.includeConclusion ? `
 
   return (
     <div className="min-h-screen bg-slate-50 p-4">
-      {/* وصف الخدمة */}
+      {/* وصف ال��دمة */}
       <div className="text-center mb-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
@@ -1059,13 +1059,45 @@ ${generationSettings.includeConclusion ? `
                         <CardContent className="p-6">
                           <div className="space-y-4">
                             <Label className="text-base font-medium">المحتوى الإبداعي الجديد</Label>
-                            <Textarea
-                              value={isEditMode ? editableContent : generatedContent}
-                              onChange={(e) => setEditableContent(e.target.value)}
-                              readOnly={!isEditMode}
-                              className={`min-h-[300px] text-lg resize-none ${!isEditMode ? 'bg-gray-50' : ''}`}
-                              dir="auto"
-                            />
+                            <div className="relative">
+                              <Textarea
+                                value={isEditMode ? editableContent : generatedContent}
+                                onChange={(e) => setEditableContent(e.target.value)}
+                                readOnly={!isEditMode}
+                                className={`min-h-[300px] text-lg resize-none pr-16 ${!isEditMode ? 'bg-gray-50' : ''}`}
+                                dir="auto"
+                                style={{ direction: 'auto' }}
+                              />
+                              <div className="absolute top-3 right-3 flex flex-col gap-2">
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  onClick={() => {
+                                    const content = isEditMode ? editableContent : generatedContent;
+                                    if (content.trim()) {
+                                      navigator.clipboard.writeText(content);
+                                    }
+                                  }}
+                                  className="h-8 w-8 p-0 hover:bg-green-100 text-green-600"
+                                  title="نسخ المحتوى"
+                                >
+                                  <Copy className="h-4 w-4" />
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  onClick={() => {
+                                    setGeneratedContent("");
+                                    setEditableContent("");
+                                    setIsEditMode(false);
+                                  }}
+                                  className="h-8 w-8 p-0 hover:bg-red-100 text-red-600"
+                                  title="مسح المحتوى"
+                                >
+                                  <X className="h-4 w-4" />
+                                </Button>
+                              </div>
+                            </div>
                             
                             <div className="flex items-center justify-between text-sm text-gray-500">
                               <span>{(isEditMode ? editableContent : generatedContent).length} حرف</span>
@@ -1193,7 +1225,7 @@ ${generationSettings.includeConclusion ? `
                         <div className="w-10 h-10 bg-purple-600 rounded-xl flex items-center justify-center">
                           <Sparkles className="h-5 w-5 text-white" />
                         </div>
-                        <h4 className="text-xl font-bold text-purple-800">نصائح للحصول على أفضل النتائج</h4>
+                        <h4 className="text-xl font-bold text-purple-800">نصائ�� للحصول على أفضل النتائج</h4>
                       </div>
 
                       <div className="space-y-4">
@@ -1230,7 +1262,7 @@ ${generationSettings.includeConclusion ? `
                       <div className="space-y-4">
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <BookOpen className="h-4 w-4 text-orange-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">مقالات شاملة ومتخصصة</span>
+                          <span className="text-sm text-gray-700">مق��لات شاملة ومتخصصة</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Mail className="h-4 w-4 text-orange-600 mt-0.5 flex-shrink-0" />
