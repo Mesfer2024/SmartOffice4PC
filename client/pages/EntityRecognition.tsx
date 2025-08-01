@@ -771,6 +771,49 @@ ${entityResults.entities.map(entity =>
 
                   {/* أزرار التحكم */}
                   <div className="bg-gradient-to-r from-gray-50 to-cyan-50 p-6 rounded-2xl border border-gray-200">
+                    {/* أزرار البيانات التجريبية - بيئة التطوير */}
+                    {process.env.NODE_ENV === 'development' && (
+                      <div className="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-xl">
+                        <h4 className="text-sm font-semibold text-blue-800 mb-3 flex items-center gap-2">
+                          <Target className="h-4 w-4" />
+                          بيانات تجريبية - بيئة التطوير
+                        </h4>
+                        <div className="flex flex-wrap gap-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setSourceText("التقى الرئيس محمد أحمد مع وزير الخارجية في الرياض يوم الأحد الماضي لمناقشة العلاقات الدبلوماسية. حضر الاجتماع أيضاً سفير المملكة المتحدة جون سميث وممثلون من شركة أرامكو السعودية.")}
+                            className="text-xs border-blue-300 text-blue-700 hover:bg-blue-100"
+                          >
+                            نص سياسي
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setSourceText("أعلنت شركة مايكروسوفت عن استثمار بقيمة 2.5 مليار دولار في تطوير تقنيات الذكاء الاصطناعي. سيتم توقيع الاتفاقية في مدينة سياتل بحضور الرئيس التنفيذي ساتيا ناديلا يوم 15 مارس 2024.")}
+                            className="text-xs border-blue-300 text-blue-700 hover:bg-blue-100"
+                          >
+                            نص تجاري
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setSourceText("للتواصل مع خدمة العملاء، يرجى الاتصال على ��لرقم +966-11-1234567 أو إرسال بريد إلكتروني إلى info@example.com. مقر الشركة الرئيسي يقع في شارع الملك فهد، جدة، المملكة العربية السعودية.")}
+                            className="text-xs border-blue-300 text-blue-700 hover:bg-blue-100"
+                          >
+                            معلومات اتصال
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setSourceText("ولد أحمد محمد عبدالله في الكويت عام 1985، وتخرج من جامعة الملك سعود في الرياض. عمل في شركة سابك لمدة 10 سنوات قبل أن ينتقل للعمل في أرامكو السعودية في الظهران.")}
+                            className="text-xs border-blue-300 text-blue-700 hover:bg-blue-100"
+                          >
+                            نص شخصي
+                          </Button>
+                        </div>
+                      </div>
+                    )}
                     <div className="flex flex-wrap items-center justify-center gap-4">
                       <Button
                         onClick={handleRecognition}
@@ -1237,7 +1280,7 @@ ${entityResults.entities.map(entity =>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">راجع النتائج وصفيها حسب الحاجة</span>
+                          <span className="text-sm text-gray-700">راجع ��لنتائج وصفيها حسب الحاجة</span>
                         </div>
                       </div>
                     </div>
