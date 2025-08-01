@@ -36,7 +36,7 @@ import MeetingManagement from "./pages/MeetingManagement";
 import CommitteeManagement from "./pages/CommitteeManagement";
 import SmartClassification from "./pages/SmartClassification";
 import EntityRecognition from "./pages/EntityRecognition";
-import UserManagement from "./pages/UserManagement";
+import UserManagementUpdated from "./pages/UserManagementUpdated";
 import Reports from "./pages/Reports";
 import Support from "./pages/Support";
 import ProfileSettings from "./pages/ProfileSettings";
