@@ -1269,7 +1269,7 @@ export default function SpeechToText() {
       setUploadedFile(file);
       setAudioUrl(URL.createObjectURL(file));
       updateSystemState('idle', 'upload');
-      alert(`تم رفع الملف بنجاح! 📁\nاسم الملف: ${file.name}\nالحجم: ${(file.size / 1024 / 1024).toFixed(2)} MB`);
+      alert(`تم ��فع الملف بنجاح! 📁\nاسم الملف: ${file.name}\nالحجم: ${(file.size / 1024 / 1024).toFixed(2)} MB`);
     }
   };
 
@@ -1844,9 +1844,75 @@ export default function SpeechToText() {
           <TabsContent value="results" className="space-y-6" role="tabpanel">
             <Card className="shadow-xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg">
               <CardHeader className="text-center">
-                <CardTitle className="flex items-center justify-center gap-3">
-                  <FileText className="h-6 w-6 text-blue-600" />
-                  النتائج والتحرير
+                <CardTitle className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <FileText className="h-6 w-6 text-blue-600" />
+                    النتائج والتحرير
+                  </div>
+
+                  {/* Service Control Buttons */}
+                  {(editableText || convertedText) && (
+                    <div className="flex items-center gap-2">
+                      <Button
+                        onClick={() => {
+                          setEditableText('');
+                          setConvertedText('');
+                          setUploadedFile(null);
+                          setRecordedBlob(null);
+                          setFileInfo(null);
+                          if (audioUrl) {
+                            URL.revokeObjectURL(audioUrl);
+                            setAudioUrl('');
+                          }
+                          if (fileInputRef.current) {
+                            fileInputRef.current.value = '';
+                          }
+                          updateSystemState('idle');
+                          setCurrentTab('upload');
+                        }}
+                        variant="outline"
+                        size="sm"
+                        className="text-orange-600 border-orange-300 hover:bg-orange-50"
+                        title="بدء عملية جديدة"
+                      >
+                        <RotateCcw className="h-4 w-4 mr-1" />
+                        جديد
+                      </Button>
+
+                      <Button
+                        onClick={() => {
+                          if (uploadedFile || recordedBlob) {
+                            processTranscription();
+                          }
+                        }}
+                        variant="outline"
+                        size="sm"
+                        className="text-blue-600 border-blue-300 hover:bg-blue-50"
+                        title="إعادة معالجة الملف"
+                        disabled={!uploadedFile && !recordedBlob}
+                      >
+                        <Wand2 className="h-4 w-4 mr-1" />
+                        إعادة معالجة
+                      </Button>
+
+                      <Button
+                        onClick={() => {
+                          setEditableText('');
+                          setConvertedText('');
+                          setOverallConfidence(0);
+                          setSpeakers([]);
+                          setTranscriptionSegments([]);
+                        }}
+                        variant="outline"
+                        size="sm"
+                        className="text-red-600 border-red-300 hover:bg-red-50"
+                        title="حذف النتائج"
+                      >
+                        <Trash2 className="h-4 w-4 mr-1" />
+                        حذف النتائج
+                      </Button>
+                    </div>
+                  )}
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-6">
@@ -1982,7 +2048,7 @@ export default function SpeechToText() {
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
-                  <h4 className="font-semibold text-blue-700">نصائح للحصول على أفضل النتائج</h4>
+                  <h4 className="font-semibold text-blue-700">نصائح للحصول على أ��ضل النتائج</h4>
                   <ul className="space-y-2 text-sm">
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
