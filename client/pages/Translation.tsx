@@ -25,7 +25,7 @@ import { useAuth } from '@/contexts/AuthContext';
 const languages = [
   { code: "auto", name: "الكش�� التلقائي للغة", flag: "🌐", category: "auto" },
   
-  // ا��لغات الع��بية والشرق أوسطية
+  // ا����غات الع��بية والشرق أوسطية
   { code: "ar", name: "العربية (فصحى)", flag: "🇸🇦", category: "arabic" },
   { code: "ar-eg", name: "العربية المصر��ة", flag: "🇪🇬", category: "arabic" },
   { code: "ar-ae", name: "ال��ربية الإماراتية", flag: "🇦🇪", category: "arabic" },
@@ -357,7 +357,7 @@ export default function Translation() {
           } else if (xhr.status === 413) {
             errorMsg = 'حجم الملف كبير جداً. يرجى استخدام ملف أصغر.';
           } else if (xhr.status === 500) {
-            errorMsg = 'خطأ في الخادم. يرجى المحاولة لاحقاً.';
+            errorMsg = 'خطأ في الخادم. يرجى الم��اولة لاحقاً.';
           } else if (xhr.status >= 400) {
             try {
               const errorResponse = JSON.parse(xhr.responseText);
@@ -718,25 +718,7 @@ export default function Translation() {
                       <span>ترجمة النصوص</span>
                     </CardTitle>
 
-                    {/* مؤشر الإعدادات الحالية */}
-                    <div className="flex items-center gap-2">
-                      <div className="text-xs text-gray-500">
-                        جودة: {translationSettings.qualityLevel === 'fast' ? 'سريع' : translationSettings.qualityLevel === 'balanced' ? 'متوازن' : 'عالي'}
-                      </div>
-                      <div className="h-4 w-px bg-gray-300"></div>
-                      <div className="text-xs text-gray-500">
-                        نوع: {translationTypes.find(t => t.id === translationSettings.translationType)?.name}
-                      </div>
-                      <div className="h-4 w-px bg-gray-300"></div>
-                      <div className="flex items-center gap-1 text-xs text-gray-500">
-                        <Settings className="h-3 w-3" />
-                        {(translationSettings.includeAlternatives ? 1 : 0) +
-                         (translationSettings.contextAware ? 1 : 0) +
-                         (translationSettings.showConfidence ? 1 : 0) +
-                         (translationSettings.preserveFormatting ? 1 : 0) +
-                         (translationSettings.culturalAdaptation ? 1 : 0)}/5 خصائص
-                      </div>
-                    </div>
+
                   </div>
                 </CardHeader>
                 <CardContent className="p-8 space-y-8">
