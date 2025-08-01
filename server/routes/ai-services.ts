@@ -31,7 +31,7 @@ function getMockTranslation(text: string, targetLanguage: string): string {
     'he': `[תרגום דמה לעברית]\n\nזהו תרגום במצב פיתוח של הטקסט הערבי שלכם:\n\n"${text}"\n\n[זהו תרגום דמה שיוחלף בתרגום AI אמיתי בייצור]`
   };
 
-  // אם اللغة غير موجودة، استخدم الإنجليزية كافتراضي
+  // אם اللغة غير موجودة، ��ستخدم الإنجليزية كافتراضي
   return translations[targetLanguage] || translations['en'] || `[Mock Translation to ${targetLanguage}]\n\n${text}\n\n[Development mode mock translation]`;
 }
 
@@ -101,7 +101,10 @@ export async function handleTranslateDocument(req: Request, res: Response) {
     if (isDevelopment) {
       // في وضع التطوير، استخ��م ترجمة وهمية
       console.log("🔄 Development mode: Using mock translation");
+      console.log("Target Language:", targetLanguage);
+      console.log("Source text length:", text.length);
       translatedText = getMockTranslation(text, targetLanguage);
+      console.log("Mock translation result:", translatedText.substring(0, 100) + "...");
     } else {
       // في الإنتاج، استخدم Ollama
       const ollamaEndpoint = process.env.LLM_API_ENDPOINT;
@@ -168,7 +171,7 @@ export async function handleTranslate(req: Request, res: Response) {
 
 
 // =================================================================
-// =========== المعالج الخاص بخدمة ال��دقيق اللغوي ===================
+// =========== المعالج الخ��ص بخدمة ال��دقيق اللغوي ===================
 // =================================================================
 export async function handleGrammarCheck(req: Request, res: Response) {
   try {
@@ -191,7 +194,7 @@ export async function handleGrammarCheck(req: Request, res: Response) {
 }
 
 // =================================================================
-// =========== المعالج الخاص بخدمة توليد المحتوى ====================
+// =========== المعالج الخاص بخدمة تو��يد المحتوى ====================
 // =================================================================
 export async function handleContentGeneration(req: Request, res: Response) {
   try {
@@ -290,7 +293,7 @@ export async function handleChat(req: Request, res: Response) {
          systemPrompt = "أنت خبير أمن سيبراني ومعلومات متخصص. قدم نصائح وإرشادات دقيقة حول أمن المعلومات، الحماية ��ن الفيروسات، الممارسات الآمنة، حماية البيانات، والأمن الرقمي. أجب فقط على الأسئل�� المتعلقة بالأمن السيبراني باللغة العربية.";
          break;
        case "tech-support":
-         systemPrompt = "أنت مساعد دعم فني متخصص وخبير. ساعد المستخدمين في حل مشاكلهم التقنية المتعلقة بالبرامج، الأجهزة، الشبكات، أنظمة التشغيل، والتطبيقات. قدم حلول عملية وخطوات واضحة باللغة العربية.";
+         systemPrompt = "أنت مساعد دعم فني متخصص و��بير. ساعد المستخدمين في حل مشاكلهم التقنية المتعلقة بالبرامج، الأجهزة، الشبكات، أنظمة التشغيل، والتطبيقات. قدم حلول عملية وخطوات واضحة باللغة العربية.";
          break;
        case "regulations":
          systemPrompt = "أنت مساعد ق��نوني ولوائح متخصص. ساعد في الاستفسارات المتعلقة بالقوانين، اللوائح، الأنظمة الحكومية، والإجراءات القانونية. قدم معلومات دقيقة ومفصلة باللغة العربية مع التأكيد على ضرورة استشارة محامي مختص للحالات المعقدة.";
@@ -431,7 +434,7 @@ export async function handleEntityRecognition(req: Request, res: Response) {
 - "text": النص الفعلي للكيان.
 - "type": نوع الكيان (PERSON, ORGANIZATION, LOCATION, DATE, MONEY, ...).
 
-م��ال للرد:
+م���ال للرد:
 {
   "entities": [
     { "text": "أحمد محمد", "type": "PERSON" },
