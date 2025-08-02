@@ -580,6 +580,13 @@ export async function generateContent(
   const validator = new InputValidator();
 
   try {
+    // Validate settings using centralized validator
+    const combinedSettings = { topic, contentType, ...options };
+    if (!validateSettings('contentGeneration', combinedSettings)) {
+      const error = new Error('Invalid settings for content generation service');
+      return handleServiceError('contentGeneration', error);
+    }
+
     const topicValidation = validator.validateText(topic, {
       minLength: 3,
       maxLength: 200,
@@ -587,7 +594,8 @@ export async function generateContent(
     });
 
     if (!topicValidation.isValid) {
-      throw new Error(`Topic validation failed: ${topicValidation.errors.join(', ')}`);
+      const error = new Error(`Topic validation failed: ${topicValidation.errors.join(', ')}`);
+      return handleServiceError('contentGeneration', error);
     }
 
     if (!contentType) {
@@ -610,7 +618,10 @@ export async function generateContent(
     return await flexibleAPI.executeRequest(request);
 
   } catch (error) {
-    errorHandler.handleError(error as Error, 'generateContent');
+    const result = handleServiceError('contentGeneration', error);
+    if (!result.success && result.canRetry) {
+      console.info(`💡 ${result.recoveryAction}`);
+    }
     throw error;
   }
 }
