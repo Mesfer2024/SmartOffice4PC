@@ -103,7 +103,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
                 <Brain className="h-5 w-5 text-white" />
               </div>
               <div className="hidden md:block">
-                <h2 className="text-lg font-bold text-gray-900">المكتب الذكي - محدث بنجاح ✅</h2>
+                <h2 className="text-lg font-bold text-gray-900">المكتب الذكي</h2>
                 <div className="text-sm text-gray-700">
                   <span className="font-medium">{formatDate(currentDate)}</span>
                 </div>
@@ -111,7 +111,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
             </div>
           </div>
 
-          {/* الجانب الأيسر - الأدوات والإعدادات */}
+          {/* الجانب الأيسر - ا��أدوات والإعدادات */}
           <div className="flex items-center gap-3">
 
 
