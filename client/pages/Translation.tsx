@@ -44,7 +44,7 @@ const languages = [
   { code: "es", name: "ال��سبانية", flag: "🇪��", category: "international" },
   { code: "de", name: "��لألمانية", flag: "🇩🇪", category: "international" },
   { code: "it", name: "الإيطالية", flag: "🇮����", category: "international" },
-  { code: "pt", name: "البر��غالية", flag: "🇧����", category: "international" },
+  { code: "pt", name: "البر����غالية", flag: "🇧����", category: "international" },
   { code: "ru", name: "الروسية", flag: "🇷🇺", category: "international" },
 
   // اللغات الآسيوية
@@ -369,7 +369,7 @@ export default function Translation() {
               const targetLanguageName = languages.find(l => l.code === targetLang)?.name || targetLang;
               alert(`تم ترجمة المستند بنجاح إلى ${targetLanguageName}! يمكنك مراجعة النتيجة أدناه.`);
             } else {
-              throw new Error(response.error || 'لم يتم العثور على ترجمة في الاستجابة');
+              throw new Error(response.error || 'لم يتم العثو�� على ترجمة في الاستجابة');
             }
           } catch (error) {
             reject(error);
@@ -672,7 +672,7 @@ export default function Translation() {
       <div className="text-center mb-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
-            خدمة الترجمة ��لذكية للنصوص والمستندات بدقة عالية ودعم جميع اللغات
+            خدمة الترجم�� ��لذكية للنصوص والمستندات بدقة عالية ودعم جميع اللغات
           </h2>
         </div>
       </div>
@@ -733,7 +733,16 @@ export default function Translation() {
                 title="الإعدادا��"
               >
                 <Settings className="h-4 w-4 text-blue-500" />
-                <span className="text-blue-700 text-xs">الإعدادات</span>
+                <span className="text-blue-700 text-xs">إعدادات الخدمة</span>
+              </div>
+
+              <div
+                onClick={() => setShowLLMSettingsModal(true)}
+                className="bg-gradient-to-r from-violet-500 to-purple-600 border border-violet-400 rounded-lg px-3 py-2 shadow-sm flex items-center gap-2 hover:from-violet-600 hover:to-purple-700 cursor-pointer transition-all duration-200 transform hover:scale-105"
+                title="إعدادات النماذج اللغوية"
+              >
+                <Languages className="h-4 w-4 text-white" />
+                <span className="text-white text-xs font-medium">النماذج اللغوية</span>
               </div>
 
               <InlineFavoriteButton />
@@ -1271,7 +1280,7 @@ export default function Translation() {
 
                 {/* الأقسام الرئيسية */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-                  {/* إرشادات الاستخدام */}
+                  {/* إرشادات ��لاستخدام */}
                   <div className="group">
                     <div className="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-6 border border-blue-200 hover:shadow-lg transition-all duration-300">
                       <div className="flex items-center gap-3 mb-6">
