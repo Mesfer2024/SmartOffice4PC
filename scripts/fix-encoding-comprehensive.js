@@ -48,7 +48,7 @@ const ENCODING_FIXES = {
   'Ù…': 'م',
   'Ù†': 'ن',
   'Ù‡': 'ه',
-  'Ùˆ': 'و',
+  'Ùˆ': '��',
   'ÙŠ': 'ي',
   'Ø©': 'ة',
   'Ø¡': 'ء',
@@ -85,7 +85,7 @@ const ENCODING_FIXES = {
 const BROKEN_PATTERNS = [
   /[Ø-Ù][^a-zA-Z0-9\s\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF][\x80-\xFF]/g,
   /â€[œ""]/g,
-  /Ã[€-ÿ]/g,
+  /Ã[\u0080-\u00FF]/g,
   /[���]+/g,
   /[\uFFFD\uFEFF]/g,
 ];
@@ -127,7 +127,7 @@ class EncodingFixer {
     console.log('🔧 بدء عملية إصلاح ترميز الأحرف...\n');
     
     try {
-      // فحص وإصلاح الملفات
+      // فحص ��إصلاح الملفات
       for (const dir of DIRECTORIES_TO_CHECK) {
         if (fs.existsSync(dir)) {
           await this.processDirectory(dir);
