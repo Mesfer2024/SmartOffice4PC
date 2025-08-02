@@ -176,8 +176,8 @@ export default function AnalyticsUpdated() {
         <div className="bg-white rounded-xl shadow-sm p-6 mb-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">📊 التقارير والتحليلات - تم التحديث بنجاح! 📊</h1>
-              <p className="text-gray-600">تتبع استخدام الخدمات وتحليل البيانات • آخر تحديث: الآن</p>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">📊 التقارير والتحليلات 📊</h1>
+              <p className="text-gray-600">تتبع استخدام الخدمات وتحليل البيانات</p>
             </div>
             <div className="flex items-center gap-3">
               <button
@@ -372,7 +372,7 @@ export default function AnalyticsUpdated() {
                   <AlertCircle className="h-5 w-5 text-orange-600 flex-shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-gray-900">تحديث النظام مطلوب</p>
-                    <p className="text-xs text-gray-500">منذ يوم واحد</p>
+                    <p className="text-xs text-gray-500">منذ ��وم واحد</p>
                   </div>
                 </div>
               </div>
