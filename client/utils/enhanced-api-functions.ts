@@ -780,6 +780,12 @@ export async function classifyText(
   const validator = new InputValidator();
 
   try {
+    // Validate settings using centralized validator
+    if (!validateSettings('classification', options)) {
+      const error = new Error('Invalid settings for classification service');
+      return handleServiceError('classification', error);
+    }
+
     const textValidation = validator.validateText(text, {
       minLength: 10,
       maxLength: 50000,
@@ -787,7 +793,8 @@ export async function classifyText(
     });
 
     if (!textValidation.isValid) {
-      throw new Error(`Text validation failed: ${textValidation.errors.join(', ')}`);
+      const error = new Error(`Text validation failed: ${textValidation.errors.join(', ')}`);
+      return handleServiceError('classification', error);
     }
 
     const request: APIRequest = {
@@ -805,7 +812,10 @@ export async function classifyText(
     return await flexibleAPI.executeRequest(request);
 
   } catch (error) {
-    errorHandler.handleError(error as Error, 'classifyText');
+    const result = handleServiceError('classification', error);
+    if (!result.success && result.canRetry) {
+      console.info(`💡 ${result.recoveryAction}`);
+    }
     throw error;
   }
 }
