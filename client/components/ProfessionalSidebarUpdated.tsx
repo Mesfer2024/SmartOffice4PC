@@ -14,6 +14,7 @@ interface ProfessionalSidebarUpdatedProps {
 }
 
 export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProps> = ({ isCollapsed, onToggle }) => {
+  console.log('🎯 ProfessionalSidebarUpdated with Tabs loaded successfully!');
   const location = useLocation();
   const [activeTab, setActiveTab] = useState('الرئيسية');
   const [searchQuery, setSearchQuery] = useState('');
@@ -56,7 +57,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
     });
   };
 
-  // جميع الخدمات المتاحة
+  // جميع الخدمات المتا��ة
   const allServices = [
     { 
       id: 'speech-to-text', 
@@ -111,7 +112,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       name: 'التعرف على الكيانات', 
       icon: Search, 
       path: '/entity-recognition',
-      description: '��حديد وتصنيف الكيانات في النصوص',
+      description: 'تحديد وتصنيف الكيانات في النصوص',
       category: 'تحليل'
     },
     { 
@@ -153,7 +154,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
     return allServices.filter(service => pinnedServices.includes(service.id));
   };
 
-  // الحصول ع��ى الخدمات الأخرى غير المثبتة وغير المفضلة
+  // الحصول على الخدمات الأخرى غير المثبتة وغير المفضلة
   const getOtherServices = () => {
     return allServices.filter(service => 
       !pinnedServices.includes(service.id) && !isFavorite(service.id)
@@ -270,7 +271,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
               </div>
             </div>
 
-            {/* محتوى التبويبات */}
+            {/* محتوى التبويب��ت */}
             {activeTab === 'الرئيسية' && (
               <div className="mb-6">
               <div className="flex items-center justify-between mb-3">
