@@ -1,4 +1,4 @@
-// الشريط الجانبي المحدث مع التبويبات - نسخة جديدة ${new Date().toISOString()}
+// الشريط الجانبي المحدث مع التب��يبات - نسخة جديدة ${new Date().toISOString()}
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
@@ -29,7 +29,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       const saved = localStorage.getItem('pinnedServices');
       return saved ? JSON.parse(saved) : ['speech-to-text', 'translation', 'summarization', 'ocr', 'grammar-check', 'digital-assistant'];
     } catch {
-      return ['speech-to-text', 'translation', 'summarization', 'ocr', 'grammar-check'];
+      return ['speech-to-text', 'translation', 'summarization', 'ocr', 'grammar-check', 'digital-assistant'];
     }
   });
 
@@ -97,7 +97,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       name: 'المدقق اللغوي', 
       icon: FileText, 
       path: '/grammar-check',
-      description: 'تصحيح ال��خطاء النحوية والإملائية',
+      description: 'تصحيح الأخطاء النحوية والإملائية',
       category: 'معالجة'
     },
     { 
@@ -145,7 +145,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       name: 'الإعدا��ات',
       icon: Grid3X3,
       path: '/settings',
-      description: 'إعدادات النظام والتخصيص',
+      description: 'إعدادات النظام ��التخصيص',
       category: 'إدارة'
     },
     // الخدمات الإدارية والإحصائية الجديدة
@@ -227,7 +227,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       name: 'مساعد الدعم الفني',
       icon: User,
       path: '/digital-assistant/tech-support',
-      description: 'مساعد للمشاكل التقنية',
+      description: 'مساعد للمشاكل التقني��',
       category: 'مساع��ة'
     },
     {
@@ -673,7 +673,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
                 <div className="text-center py-8">
                   <Search className="h-12 w-12 text-gray-300 mx-auto mb-4" />
                   <h3 className="text-lg font-medium text-gray-900 mb-2">لا توجد نتائج</h3>
-                  <p className="text-gray-600">جرب البحث بكلمات مختل��ة</p>
+                  <p className="text-gray-600">��رب البحث بكلمات مختل��ة</p>
                 </div>
               )}
             </div>
