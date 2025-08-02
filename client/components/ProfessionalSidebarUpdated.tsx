@@ -275,7 +275,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
             {activeTab === 'الرئيسية' && (
               <div className="mb-6">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wider">الخدمات الرئيسية</h3>
+                <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wider">الخدمات الرئيسي��</h3>
                 <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
                   {getMainServices().length}/5
                 </span>
@@ -403,7 +403,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
               >
                 <Grid3X3 className="h-4 w-4 text-gray-600 group-hover:text-blue-600 ml-2" />
                 <span className="text-sm font-medium text-red-600 group-hover:text-red-700 arabic-text font-bold">
-                  🎯 عرض بقية الخدمات المتوفرة - محدث بنجاح! 🎯
+                  بقية الخدمات المتوفرة
                 </span>
                 <span className="bg-red-100 text-red-600 text-xs font-semibold px-2 py-1 rounded-full mr-2">
                   {getOtherServices().length}
