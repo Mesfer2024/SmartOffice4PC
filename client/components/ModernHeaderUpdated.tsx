@@ -20,7 +20,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
   });
   const [notificationsList, setNotificationsList] = useState([
     { id: 1, text: 'تم إكمال تحليل النص بنجاح', time: 'منذ 5 دقائق', type: 'success' },
-    { id: 2, text: 'تحديث ��ديد متاح للنظام', time: 'منذ ساعة', type: 'info' },
+    { id: 2, text: 'تحديث جديد متاح للنظام', time: 'منذ ساعة', type: 'info' },
     { id: 3, text: 'انتهاء صلاحية الجلسة قريباً', time: 'منذ ساعتين', type: 'warning' }
   ]);
 
@@ -183,14 +183,18 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
                     ? 'bg-gray-800 border-gray-600'
                     : 'bg-white border-gray-200'
                 }`}>
-                  <div className="p-4 border-b border-gray-200">
+                  <div className={`p-4 border-b transition-colors ${
+                    isDarkMode ? 'border-gray-600' : 'border-gray-200'
+                  }`}>
                     <div className="flex items-center justify-between">
-                      <h3 className="font-semibold text-gray-900">الإشعارات</h3>
+                      <h3 className={`font-semibold transition-colors ${
+                        isDarkMode ? 'text-white' : 'text-gray-900'
+                      }`}>الإشعارات</h3>
                       <div className="flex gap-2">
                         <button
                           onClick={handleClearNotifications}
                           className="p-1 rounded hover:bg-gray-100 transition-colors"
-                          title="مسح جميع الإشعار��ت"
+                          title="مسح جميع الإشعارات"
                         >
                           <Trash2 className="h-4 w-4 text-gray-500" />
                         </button>
@@ -258,7 +262,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
                   <div className="p-2">
                     <button className="w-full flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 transition-colors text-right">
                       <User className="h-4 w-4 text-gray-500" />
-                      <span className="text-sm text-gray-700">الملف الشخصي</span>
+                      <span className="text-sm text-gray-700">الملف الشخ��ي</span>
                     </button>
                     <button className="w-full flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 transition-colors text-right">
                       <Settings className="h-4 w-4 text-gray-500" />
