@@ -8,7 +8,7 @@ interface ModernLayoutUpdatedProps {
 }
 
 export const ModernLayoutUpdated: React.FC<ModernLayoutUpdatedProps> = ({ children }) => {
-  console.log('🎯 ModernLayoutUpdated loaded successfully with updated components');
+  console.log('🎯 ModernLayoutUpdated with Tabbed Sidebar loaded successfully! - ' + new Date().toISOString());
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
