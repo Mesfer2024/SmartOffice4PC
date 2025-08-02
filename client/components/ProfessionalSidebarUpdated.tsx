@@ -1,4 +1,4 @@
-// الشريط الجانبي المحدث مع التبويبات - نسخة جديدة ${new Date().toISOString()}
+// ا��شريط الجانبي المحدث مع التبويبات - نسخة جديدة ${new Date().toISOString()}
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
@@ -314,11 +314,6 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
                   }`}
                 >
                   المفضلة
-                  {favoriteServices.length > 0 && (
-                    <span className="mr-1 bg-yellow-100 text-yellow-600 text-xs px-1.5 py-0.5 rounded-full">
-                      {favoriteServices.length}
-                    </span>
-                  )}
                 </button>
               </div>
             </div>
