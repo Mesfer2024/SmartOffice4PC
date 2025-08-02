@@ -22,23 +22,35 @@ export default function SettingsUpdated() {
     notifications: true,
     theme: 'light',
     autoSave: true,
-    
+
     // إعدادات الأداء
     processingQuality: 'high',
     cacheSize: '512',
     maxUploadSize: '100',
     autoOptimize: true,
-    
+
     // إعدادات الأمان
     twoFactorEnabled: false,
     sessionTimeout: '60',
     passwordMinLength: '8',
-    
+
     // النسخ الاحتياطي
     autoBackup: true,
     backupFrequency: 'weekly',
-    backupLocation: 'cloud'
+    backupLocation: 'cloud',
+
+    // إعدادات النماذج اللغوية
+    ragPreference: 'hybrid',
+    autoModelUpdate: true,
+    knowledgeIndexing: true,
+    performanceTracking: true
   });
+
+  // حالات إضافية لإدارة النماذج اللغوية
+  const [activeModelsTab, setActiveModelsTab] = useState('overview');
+  const [expandedKnowledgeBase, setExpandedKnowledgeBase] = useState<string | null>(null);
+  const [showDocumentModal, setShowDocumentModal] = useState(false);
+  const [selectedAssistant, setSelectedAssistant] = useState<string | null>(null);
 
   const sections = [
     {
@@ -217,7 +229,7 @@ export default function SettingsUpdated() {
                           <Bell className="h-5 w-5 text-gray-600" />
                           <div>
                             <h4 className="font-medium text-gray-900">الإشعارات</h4>
-                            <p className="text-sm text-gray-600">تلقي إشعار��ت النظام والتحديثات</p>
+                            <p className="text-sm text-gray-600">تلقي إشعارات النظام والتحديثات</p>
                           </div>
                         </div>
                         <label className="relative inline-flex items-center cursor-pointer">
@@ -260,7 +272,7 @@ export default function SettingsUpdated() {
                       <div className="flex items-center gap-2">
                         <AlertTriangle className="h-5 w-5 text-yellow-600" />
                         <p className="text-sm text-yellow-800">
-                          <strong>تنبيه:</strong> تطبيق إعد��دات الأداء قد يؤثر على استجابة النظام. يُنصح بالحذر عند التعديل.
+                          <strong>��نبيه:</strong> تطبيق إعد��دات الأداء قد يؤثر على استجابة النظام. يُنصح بالحذر عند التعديل.
                         </p>
                       </div>
                     </div>
@@ -473,7 +485,7 @@ export default function SettingsUpdated() {
                           className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
                         >
                           <option value="cloud">التخزين السحابي</option>
-                          <option value="local">التخزين المحلي</option>
+                          <option value="local">التخزين ��لمحلي</option>
                         </select>
                       </div>
                     </div>
