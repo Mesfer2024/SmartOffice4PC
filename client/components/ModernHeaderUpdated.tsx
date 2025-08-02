@@ -290,20 +290,36 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
 
               {/* قائمة المستخدم المنسدلة */}
               {userMenuOpen && (
-                <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
+                <div className={`absolute top-full left-0 mt-2 w-48 rounded-lg shadow-lg border z-50 transition-colors ${
+                  isDarkMode
+                    ? 'bg-gray-800 border-gray-600'
+                    : 'bg-white border-gray-200'
+                }`}>
                   <div className="p-2">
-                    <button className="w-full flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 transition-colors text-right">
-                      <User className="h-4 w-4 text-gray-500" />
-                      <span className="text-sm text-gray-700">الملف الشخصي</span>
+                    <button className={`w-full flex items-center gap-2 p-2 rounded-lg transition-colors text-right ${
+                      isDarkMode
+                        ? 'hover:bg-gray-700 text-gray-300'
+                        : 'hover:bg-gray-100 text-gray-700'
+                    }`}>
+                      <User className={`h-4 w-4 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`} />
+                      <span className="text-sm">الملف الشخصي</span>
                     </button>
-                    <button className="w-full flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 transition-colors text-right">
-                      <Settings className="h-4 w-4 text-gray-500" />
-                      <span className="text-sm text-gray-700">الإعدادات</span>
+                    <button className={`w-full flex items-center gap-2 p-2 rounded-lg transition-colors text-right ${
+                      isDarkMode
+                        ? 'hover:bg-gray-700 text-gray-300'
+                        : 'hover:bg-gray-100 text-gray-700'
+                    }`}>
+                      <Settings className={`h-4 w-4 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`} />
+                      <span className="text-sm">الإعدادات</span>
                     </button>
-                    <hr className="my-2" />
-                    <button className="w-full flex items-center gap-2 p-2 rounded-lg hover:bg-red-50 transition-colors text-right">
+                    <hr className={`my-2 ${isDarkMode ? 'border-gray-600' : 'border-gray-200'}`} />
+                    <button className={`w-full flex items-center gap-2 p-2 rounded-lg transition-colors text-right ${
+                      isDarkMode
+                        ? 'hover:bg-red-900/50 text-red-400'
+                        : 'hover:bg-red-50 text-red-700'
+                    }`}>
                       <LogOut className="h-4 w-4 text-red-500" />
-                      <span className="text-sm text-red-700">تسجيل الخروج</span>
+                      <span className="text-sm">تسجيل الخروج</span>
                     </button>
                   </div>
                 </div>
