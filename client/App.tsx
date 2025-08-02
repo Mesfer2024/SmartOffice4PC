@@ -14,6 +14,7 @@ import { FavoritesProvider } from "./contexts/FavoritesContext";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { setupAutoTextCleaning } from "./utils/arabic-typography-enhancer";
+import "./utils/instant-cache-clear";
 
 // استيراد المكونات والصفحات
 import MainLayout from "./components/MainLayout";
