@@ -33,7 +33,7 @@ const contentLengths = [
   { id: 'short', name: 'قصير', description: '100-300 كلمة', words: 200 },
   { id: 'medium', name: 'متوسط', description: '300-600 كلمة', words: 450 },
   { id: 'long', name: 'طويل', description: '600-1000 كلمة', words: 800 },
-  { id: 'extensive', name: 'مفصل', description: '1000+ كلمة', words: 1200 }
+  { id: 'extensive', name: 'مف��ل', description: '1000+ كلمة', words: 1200 }
 ];
 
 // نب��ات الكتابة
@@ -153,6 +153,19 @@ export default function ContentGeneration() {
     } catch (error) {
       console.error('خطأ في حفظ الإعدادات:', error);
       alert('حدث خطأ أثناء حفظ الإعدا��ات');
+    }
+  };
+
+  // دالة حفظ إعدادات النماذج اللغوية
+  const handleLLMSettingsSave = (newSettings: LLMSettings) => {
+    try {
+      setLLMSettings(newSettings);
+      localStorage.setItem('contentGeneration_LLMSettings', JSON.stringify(newSettings));
+      setShowLLMSettingsModal(false);
+      alert('تم حفظ إعدادات النماذج اللغوية بنجاح!');
+    } catch (error) {
+      console.error('خطأ في حفظ إعدادات النماذج اللغوية:', error);
+      alert('حدث خطأ أثناء حفظ إعدادات النماذج اللغوية');
     }
   };
 
@@ -878,7 +891,7 @@ ${generationSettings.includeConclusion ? `
                           <Button
                             size="sm"
                             variant="outline"
-                            onClick={() => setPromptText("اكتب تقرير تحليلي مفصل حول اتجاهات السوق في عام 2024")}
+                            onClick={() => setPromptText("اكتب ��قرير تحليلي مفصل حول اتجاهات السوق في عام 2024")}
                             className="text-xs border-yellow-300 text-yellow-700 hover:bg-yellow-100"
                           >
                             تقرير تحليلي
@@ -1330,7 +1343,7 @@ ${generationSettings.includeConclusion ? `
                     <PenTool className="h-10 w-10 text-white" />
                   </div>
                   <h3 className="text-xl font-bold text-gray-800 mb-2">مرحباً بك في نظام إنتاج المحتوى الذكي</h3>
-                  <p className="text-gray-600">اتبع هذه الإرشادات للحصول على أفضل محتوى إبداعي</p>
+                  <p className="text-gray-600">اتب�� هذه الإرشادات للحصول على أفضل محتوى إبداعي</p>
                 </div>
 
                 {/* الأقسام الرئيسية */}
@@ -1425,7 +1438,7 @@ ${generationSettings.includeConclusion ? `
                     </div>
                     <div>
                       <h2 className="text-2xl font-bold">إعدادات إنتاج المحتوى</h2>
-                      <p className="text-pink-100 mt-1">تخصيص إعدادات الإنتاج والمعالجة</p>
+                      <p className="text-pink-100 mt-1">تخصيص إعدادات الإنتاج والم��الجة</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
