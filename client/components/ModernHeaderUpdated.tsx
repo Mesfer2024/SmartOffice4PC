@@ -21,7 +21,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
   const [notificationsList, setNotificationsList] = useState([
     { id: 1, text: 'تم إكمال تحليل النص بنجاح', time: 'منذ 5 دقائق', type: 'success' },
     { id: 2, text: 'تحديث جديد متاح للنظام', time: 'منذ ساعة', type: 'info' },
-    { id: 3, text: 'انتهاء صلاحية الجلسة قريباً', time: 'منذ ساعتين', type: 'warning' }
+    { id: 3, text: 'انتهاء صلاحية الجلسة قريباً', time: '��نذ ساعتين', type: 'warning' }
   ]);
 
   useEffect(() => {
@@ -86,7 +86,11 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
   return (
     <>
       {/* Header الرئيسي */}
-      <header className="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-lg shadow-sm border-b border-gray-100 z-50" dir="rtl">
+      <header className={`fixed top-0 left-0 right-0 backdrop-blur-lg shadow-sm border-b z-50 transition-colors duration-200 ${
+        isDarkMode
+          ? 'bg-gray-900/95 border-gray-700'
+          : 'bg-white/95 border-gray-100'
+      }`} dir="rtl">
         <div className="flex items-center justify-between h-16 px-4">
           {/* الجانب الأيمن - القائمة والشعار */}
           <div className="flex items-center gap-4">
