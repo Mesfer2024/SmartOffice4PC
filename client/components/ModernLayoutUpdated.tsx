@@ -12,6 +12,7 @@ export const ModernLayoutUpdated: React.FC<ModernLayoutUpdatedProps> = ({ childr
   console.log('🎯 ModernLayoutUpdated with Tabbed Sidebar loaded successfully! - ' + new Date().toISOString());
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [showVerificationPanel, setShowVerificationPanel] = useState(false);
 
   useEffect(() => {
     const checkMobile = () => {
