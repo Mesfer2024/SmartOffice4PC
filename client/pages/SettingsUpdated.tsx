@@ -60,6 +60,12 @@ export default function SettingsUpdated() {
       color: 'blue'
     },
     {
+      id: 'llm-management',
+      title: 'إدارة النماذج اللغوية',
+      icon: Brain,
+      color: 'violet'
+    },
+    {
       id: 'performance',
       title: 'إعدادات الأداء',
       icon: Cpu,
@@ -272,7 +278,7 @@ export default function SettingsUpdated() {
                       <div className="flex items-center gap-2">
                         <AlertTriangle className="h-5 w-5 text-yellow-600" />
                         <p className="text-sm text-yellow-800">
-                          <strong>��نبيه:</strong> تطبيق إعد��دات الأداء قد يؤثر على استجابة النظام. يُنصح بالحذر عند التعديل.
+                          <strong>تنبيه:</strong> تطبيق إعد��دات الأداء قد يؤثر على استجابة النظام. يُنصح بالحذر عند التعديل.
                         </p>
                       </div>
                     </div>
@@ -485,7 +491,7 @@ export default function SettingsUpdated() {
                           className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
                         >
                           <option value="cloud">التخزين السحابي</option>
-                          <option value="local">التخزين ��لمحلي</option>
+                          <option value="local">التخزين المحلي</option>
                         </select>
                       </div>
                     </div>
