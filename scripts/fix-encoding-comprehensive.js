@@ -14,19 +14,14 @@ const { execSync } = require('child_process');
 // خريطة إصلاح الأحرف التالفة
 const ENCODING_FIXES = {
   // رموز UTF-8 المعطوبة الشائعة
-  'Ã¢â‚¬â€œ': '–',
-  'Ã¢â‚¬â€': '"',
-  'Ã¢â‚¬Â': '"',
-  'Ã¢â‚¬Å"': '"',
-  'Ã¢â‚¬': "'",
-  'â€™': "'",
   'â€œ': '"',
   'â€': '"',
+  'â€™': "'",
   'â€"': '–',
   'â€"': '—',
   'â€¢': '•',
   
-  // أحرف عربية معطوبة
+  // أحرف عربية معطوبة شائعة
   'Ø§': 'ا',
   'Ø¨': 'ب', 
   'Øª': 'ت',
@@ -38,7 +33,7 @@ const ENCODING_FIXES = {
   'Ø°': 'ذ',
   'Ø±': 'ر',
   'Ø²': 'ز',
-  'Ø³': '��',
+  'Ø³': 'س',
   'Ø´': 'ش',
   'Øµ': 'ص',
   'Ø¶': 'ض',
@@ -46,7 +41,7 @@ const ENCODING_FIXES = {
   'Ø¸': 'ظ',
   'Ø¹': 'ع',
   'Øº': 'غ',
-  'Ù': 'ف',
+  'Ù ': 'ف',
   'Ù‚': 'ق',
   'Ùƒ': 'ك',
   'Ù„': 'ل',
@@ -63,16 +58,6 @@ const ENCODING_FIXES = {
   'Ø¦': 'ئ',
   'Ù‰': 'ى',
   
-  // علامات التشكيل المعطوبة
-  'ÙŽ': 'َ', // فتحة
-  'Ù': 'ِ', // كسرة  
-  'Ù'': 'ُ', // ضمة
-  'Ù'': 'ّ', // شدة
-  'Ù†': 'ْ', // سكون
-  'Ù‹': 'ً', // تنوين فتح
-  'Ù': 'ٍ', // تنوين كسر
-  'Ù'': 'ٌ', // تنوين ضم
-  
   // أرقام عربية معطوبة
   'Ù ': '٠',
   'Ù¡': '١',
@@ -88,24 +73,12 @@ const ENCODING_FIXES = {
   // علامات ترقيم عربية
   'ØŒ': '،', // فاصلة عربية
   'Ø›': '؛', // فاصلة منقوطة عربية
-  'Ø؟': '؟', // علامة استفهام عربية
   
   // رموز غريبة أخرى
   '���': '',
   'ï»¿': '', // BOM
-  'â€Ž': '', // Left-to-right mark
-  'â€': '', // Right-to-left mark
-  'â€ª': '', // Right-to-left embedding
-  'â€¬': '', // Pop directional formatting
-  
-  // أحرف لاتينية مختلطة
-  'Ã': 'أ',
-  'Ã ': 'à',
-  'Ã¡': 'á',
-  'Ã¢': 'â',
-  'Ã£': 'ã',
-  'Ã¤': 'ä',
-  'Ã¥': 'å',
+  '\uFFFD': '', // Replacement character
+  '\uFEFF': '', // Zero width no-break space
 };
 
 // أنماط لاكتشاف النصوص المعطوبة
@@ -120,7 +93,7 @@ const BROKEN_PATTERNS = [
 // مجلدات للفحص
 const DIRECTORIES_TO_CHECK = [
   'client',
-  'server',
+  'server', 
   'shared',
   'public'
 ];
@@ -227,7 +200,7 @@ class EncodingFixer {
       // إصلاح النصوص المعطوبة
       for (const [broken, fixed] of Object.entries(ENCODING_FIXES)) {
         if (content.includes(broken)) {
-          content = content.replace(new RegExp(broken, 'g'), fixed);
+          content = content.replace(new RegExp(broken.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'), fixed);
           hasIssues = true;
           issueCount++;
         }
@@ -241,7 +214,12 @@ class EncodingFixer {
       }
       
       // تطبيع النصوص العربية
-      content = this.normalizeArabicText(content);
+      const normalizedContent = this.normalizeArabicText(content);
+      if (normalizedContent !== content) {
+        content = normalizedContent;
+        hasIssues = true;
+        issueCount++;
+      }
       
       // حفظ الملف إذا تم إجراء تغييرات
       if (content !== originalContent) {
@@ -276,23 +254,14 @@ class EncodingFixer {
     // إزالة الرموز غير المرئية
     text = text.replace(/[\u200B-\u200F\u202A-\u202E]/g, '');
     
-    // تطبيع الهمزات
-    text = text.replace(/[أإآ]/g, 'ا');
-    text = text.replace(/[ؤ]/g, 'و');
-    text = text.replace(/[ئ]/g, 'ي');
-    text = text.replace(/[ى]/g, 'ي');
-    
-    // تطبيع التاء المربوطة والهاء
-    text = text.replace(/[ة]/g, 'ة');
-    
-    // إزالة التشكيل الزائد
-    text = text.replace(/[\u064B-\u0652\u0670\u0640]/g, '');
+    // إزالة التشكيل الزائد (اختياري - يمكن تعطيله)
+    // text = text.replace(/[\u064B-\u0652\u0670\u0640]/g, '');
     
     return text;
   }
 
   /**
-   * إنش��ء تقرير النتائج
+   * إنشاء تقرير النتائج
    */
   generateReport() {
     const report = {
