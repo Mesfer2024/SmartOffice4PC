@@ -102,7 +102,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
     },
     { 
       id: 'content-generation', 
-      name: 'إنتاج المحتوى', 
+      name: 'إنتاج ال��حتوى', 
       icon: Copy, 
       path: '/content-generation',
       description: 'إنشاء محتوى مكتوب باستخدام الذكاء الاصطناعي',
@@ -140,13 +140,54 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       description: 'إدارة حسابات المستخدمين والصلاحيات',
       category: 'إدارة'
     },
-    { 
-      id: 'settings', 
-      name: 'الإعدادات', 
-      icon: Grid3X3, 
+    {
+      id: 'settings',
+      name: 'الإعدادات',
+      icon: Grid3X3,
       path: '/settings',
       description: 'إعدادات النظام والتخصيص',
       category: 'إدارة'
+    },
+    // الخدمات الإدارية والإحصائية الجديدة
+    {
+      id: 'faq',
+      name: 'الأسئلة الشائعة',
+      icon: HelpCircle,
+      path: '/faq',
+      description: 'الأسئلة المتكررة وإجاباتها',
+      category: 'مساعدة'
+    },
+    {
+      id: 'interface-customization',
+      name: 'تخصيص الواجهة',
+      icon: Settings,
+      path: '/interface-customization',
+      description: 'تخصيص مظهر وإعدادات الواجهة',
+      category: 'إعدادات'
+    },
+    {
+      id: 'my-statistics',
+      name: 'إحصائياتي',
+      icon: TrendingUp,
+      path: '/my-statistics',
+      description: 'إحصائيات استخدامك الشخصية',
+      category: 'إحصائيات'
+    },
+    {
+      id: 'user-guide',
+      name: 'دليل المستخدم',
+      icon: BookOpen,
+      path: '/user-guide',
+      description: 'دليل شامل لاستخدام المنصة',
+      category: 'مساعدة'
+    },
+    {
+      id: 'support',
+      name: 'الدعم الفني',
+      icon: MessageSquare,
+      path: '/support',
+      description: 'تواصل مع فريق الدعم الفني',
+      category: 'مساعدة'
     }
   ];
 
