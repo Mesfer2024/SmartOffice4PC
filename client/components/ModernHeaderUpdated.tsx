@@ -219,29 +219,45 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
                   <div className="max-h-64 overflow-y-auto">
                     {notificationsList.length > 0 ? (
                       notificationsList.map((notification) => (
-                        <div key={notification.id} className="p-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                        <div key={notification.id} className={`p-3 border-b transition-colors group ${
+                          isDarkMode
+                            ? 'border-gray-700 hover:bg-gray-700'
+                            : 'border-gray-100 hover:bg-gray-50'
+                        }`}>
                           <div className="flex items-start gap-3">
                             <span className="text-lg flex-shrink-0">
                               {getNotificationIcon(notification.type)}
                             </span>
                             <div className="flex-1 min-w-0">
-                              <p className="text-sm text-gray-900">{notification.text}</p>
-                              <p className="text-xs text-gray-500 mt-1">{notification.time}</p>
+                              <p className={`text-sm transition-colors ${
+                                isDarkMode ? 'text-gray-100' : 'text-gray-900'
+                              }`}>{notification.text}</p>
+                              <p className={`text-xs mt-1 transition-colors ${
+                                isDarkMode ? 'text-gray-400' : 'text-gray-500'
+                              }`}>{notification.time}</p>
                             </div>
                             <button
                               onClick={() => handleDeleteNotification(notification.id)}
-                              className="p-1 rounded hover:bg-gray-200 transition-colors opacity-0 group-hover:opacity-100"
+                              className={`p-1 rounded transition-colors opacity-0 group-hover:opacity-100 ${
+                                isDarkMode
+                                  ? 'hover:bg-gray-600 text-gray-400'
+                                  : 'hover:bg-gray-200 text-gray-400'
+                              }`}
                               title="حذف"
                             >
-                              <X className="h-3 w-3 text-gray-400" />
+                              <X className="h-3 w-3" />
                             </button>
                           </div>
                         </div>
                       ))
                     ) : (
-                      <div className="p-6 text-center text-gray-500">
-                        <Bell className="h-8 w-8 mx-auto mb-2 text-gray-300" />
-                        <p>��ا توجد إشعارات جديدة</p>
+                      <div className={`p-6 text-center transition-colors ${
+                        isDarkMode ? 'text-gray-400' : 'text-gray-500'
+                      }`}>
+                        <Bell className={`h-8 w-8 mx-auto mb-2 transition-colors ${
+                          isDarkMode ? 'text-gray-600' : 'text-gray-300'
+                        }`} />
+                        <p>لا توجد إشعارات جديدة</p>
                       </div>
                     )}
                   </div>
@@ -289,7 +305,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
         </div>
       </header>
 
-      {/* النسخة المصغرة للشاشات الصغيرة */}
+      {/* النسخة المصغرة للشاشات الصغي��ة */}
       <div className="md:hidden fixed top-16 left-0 right-0 bg-white border-b border-gray-100 z-40">
         <div className="text-center py-2">
           <h2 className="text-lg font-bold text-gray-900">المكتب الذكي ✅</h2>
