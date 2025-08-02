@@ -33,7 +33,7 @@ const contentLengths = [
   { id: 'short', name: 'قصير', description: '100-300 كلمة', words: 200 },
   { id: 'medium', name: 'متوسط', description: '300-600 كلمة', words: 450 },
   { id: 'long', name: 'طويل', description: '600-1000 كلمة', words: 800 },
-  { id: 'extensive', name: 'مف��ل', description: '1000+ كلمة', words: 1200 }
+  { id: 'extensive', name: 'مفصل', description: '1000+ كلمة', words: 1200 }
 ];
 
 // نب��ات الكتابة
@@ -368,7 +368,7 @@ export default function ContentGeneration() {
           throw new Error('انتهت صلاحي�� الجلسة. يرجى تسجيل الدخول مرة أخرى.');
         }
         const errorData = await response.json().catch(() => ({ error: 'خطأ غير معروف' }));
-        throw new Error(errorData.error || `خطأ في الخادم (${response.status})`);
+        throw new Error(errorData.error || `خطأ في ��لخادم (${response.status})`);
       }
       
       const data = await response.json();
@@ -418,7 +418,7 @@ ${generationSettings.includeIntro ? `مقدمة:
 مرحباً، هذا ${contentTypeInfo?.name} تم إنتاجه خصيصاً لموضوع "${promptText}".
 
 ` : ''}المحتوى الرئيسي:
-هذا نص متميز تم إنشاؤه باستخدام تقنيات الذكاء الاصطناعي المتقدمة. يتميز بـ:
+هذا نص متميز تم إنشاؤه باستخدام تقنيات الذكاء الاصطناعي المت��دمة. يتميز بـ:
 
 ✓ جودة عالية في التعبير
 ✓ مراعاة النبرة ${writingTones.find(t => t.id === generationSettings.writingTone)?.name}
@@ -658,10 +658,19 @@ ${generationSettings.includeConclusion ? `
               <div
                 onClick={() => setShowSettingsModal(true)}
                 className="bg-white border border-purple-300 rounded-lg px-3 py-2 shadow-sm flex items-center gap-2 hover:bg-purple-50 cursor-pointer transition-colors"
-                title="الإعدادات"
+                title="إعدادات الخدمة"
               >
                 <Settings className="h-4 w-4 text-purple-500" />
-                <span className="text-purple-700 text-xs">الإعدادات</span>
+                <span className="text-purple-700 text-xs">إعدادات الخدمة</span>
+              </div>
+
+              <div
+                onClick={() => setShowLLMSettingsModal(true)}
+                className="bg-gradient-to-r from-violet-500 to-purple-600 border border-violet-400 rounded-lg px-3 py-2 shadow-sm flex items-center gap-2 hover:from-violet-600 hover:to-purple-700 cursor-pointer transition-all duration-200 transform hover:scale-105"
+                title="إعدادات النماذج اللغوية"
+              >
+                <Brain className="h-4 w-4 text-white" />
+                <span className="text-white text-xs font-medium">النماذج اللغوية</span>
               </div>
 
               <InlineFavoriteButton />
@@ -891,7 +900,7 @@ ${generationSettings.includeConclusion ? `
                           <Button
                             size="sm"
                             variant="outline"
-                            onClick={() => setPromptText("اكتب ��قرير تحليلي مفصل حول اتجاهات السوق في عام 2024")}
+                            onClick={() => setPromptText("اكتب تقرير تحليلي مفصل حول اتجاهات السوق في عام 2024")}
                             className="text-xs border-yellow-300 text-yellow-700 hover:bg-yellow-100"
                           >
                             تقرير تحليلي
@@ -1343,7 +1352,7 @@ ${generationSettings.includeConclusion ? `
                     <PenTool className="h-10 w-10 text-white" />
                   </div>
                   <h3 className="text-xl font-bold text-gray-800 mb-2">مرحباً بك في نظام إنتاج المحتوى الذكي</h3>
-                  <p className="text-gray-600">اتب�� هذه الإرشادات للحصول على أفضل محتوى إبداعي</p>
+                  <p className="text-gray-600">اتبع هذه الإرشادات للحصول على أفضل محتوى إبداعي</p>
                 </div>
 
                 {/* الأقسام الرئيسية */}
@@ -1373,7 +1382,7 @@ ${generationSettings.includeConclusion ? `
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">راجع المحتوى وعدله حسب الحاجة</span>
+                          <span className="text-sm text-gray-700">راجع المحتو�� وعدله حسب الحاجة</span>
                         </div>
                       </div>
                     </div>
@@ -1438,7 +1447,7 @@ ${generationSettings.includeConclusion ? `
                     </div>
                     <div>
                       <h2 className="text-2xl font-bold">إعدادات إنتاج المحتوى</h2>
-                      <p className="text-pink-100 mt-1">تخصيص إعدادات الإنتاج والم��الجة</p>
+                      <p className="text-pink-100 mt-1">تخصيص إعدادات الإنتاج والمعالجة</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
