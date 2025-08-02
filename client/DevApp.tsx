@@ -59,6 +59,7 @@ import SettingsUpdated from "./pages/SettingsUpdated";
 import TranslationRequirementsReport from "./pages/TranslationRequirementsReport";
 import ProfessionalThemeDemo from "./pages/ProfessionalThemeDemo";
 import TypographyDemo from "./pages/TypographyDemo";
+import InstantTest from "./pages/InstantTest";
 import NotFound from "./pages/NotFound";
 
 // Development app with original MainLayout and all functionality
@@ -116,6 +117,7 @@ export const DevApp: React.FC = () => {
               <Route path="/requirements-report" element={<TranslationRequirementsReport />} />
               <Route path="/professional-theme-demo" element={<ProfessionalThemeDemo />} />
               <Route path="/typography-demo" element={<TypographyDemo />} />
+              <Route path="/instant-test" element={<InstantTest />} />
               <Route path="/test-report" element={<div style={{ padding: '20px', direction: 'rtl' }}>
                 <h1>تجربة المسار</h1>
                 <p>هذا مسار تجريبي للتأكد من عمل الروتر</p>
