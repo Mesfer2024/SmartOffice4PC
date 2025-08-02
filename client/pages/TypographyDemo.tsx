@@ -56,7 +56,7 @@ const TypographyDemo: React.FC = () => {
           <ProfessionalCardContent className="space-y-4">
             <Heading1>عنوان من المستوى الأول</Heading1>
             <Heading2>عنوان من المستوى الثاني</Heading2>
-            <Heading3>��نوان من المستوى الثالث</Heading3>
+            <Heading3>عنوان من المستوى الثالث</Heading3>
             <Heading4>عنوان من المستوى الرابع</Heading4>
             <Heading5>عنوان من المستوى الخامس</Heading5>
             <Heading6>عنوان من المستوى السادس</Heading6>
@@ -86,7 +86,7 @@ const TypographyDemo: React.FC = () => {
           </ProfessionalCardHeader>
           <ProfessionalCardContent className="space-y-4">
             <MixedTextLayout>
-              <BodyText>مرحباً Welcome في المكتب الذكي Smart Office</BodyText>
+              <BodyText>مرحباً Welcome في المكتب ��لذكي Smart Office</BodyText>
             </MixedTextLayout>
             <MixedTextLayout>
               <BodyText>البريد الإلكتروني: user@example.com والهاتف: +966501234567</BodyText>
@@ -184,7 +184,7 @@ const TypographyDemo: React.FC = () => {
               </div>
               
               <div className="space-y-2">
-                <Heading5>التوافق</AmilySmallText>
+                <Heading5>التوافق</Heading5>
                 <SmallText>• جميع المتصفحات الحديثة</SmallText>
                 <SmallText>• الأجهزة المحمولة</SmallText>
                 <SmallText>• قارئات الشاشة</SmallText>
