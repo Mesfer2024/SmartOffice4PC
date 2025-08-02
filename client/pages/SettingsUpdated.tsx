@@ -96,8 +96,8 @@ export default function SettingsUpdated() {
         <div className="bg-white rounded-xl shadow-sm p-6 mb-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">⚙️ إعدادات النظام - تم التحديث بنجاح! ⚙️</h1>
-              <p className="text-gray-600">إدارة وتخصيص إعدادات المكتب الذكي • آخر تحديث: الآن</p>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">⚙️ إعدادات النظام ⚙️</h1>
+              <p className="text-gray-600">إدارة وتخصيص إعدادات المكتب الذكي</p>
             </div>
             <div className="text-left">
               <Settings2 className="h-12 w-12 text-blue-600" />
