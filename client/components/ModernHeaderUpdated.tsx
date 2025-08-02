@@ -330,10 +330,18 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
       </header>
 
       {/* النسخة المصغرة للشاشات الصغيرة */}
-      <div className="md:hidden fixed top-16 left-0 right-0 bg-white border-b border-gray-100 z-40">
+      <div className={`md:hidden fixed top-16 left-0 right-0 border-b z-40 transition-colors ${
+        isDarkMode
+          ? 'bg-gray-900 border-gray-700'
+          : 'bg-white border-gray-100'
+      }`}>
         <div className="text-center py-2">
-          <h2 className="text-lg font-bold text-gray-900">المكتب الذكي ✅</h2>
-          <p className="text-xs text-gray-600">نظام الخدمات الذكية</p>
+          <h2 className={`text-lg font-bold transition-colors ${
+            isDarkMode ? 'text-white' : 'text-gray-900'
+          }`}>المكتب الذكي ✅</h2>
+          <p className={`text-xs transition-colors ${
+            isDarkMode ? 'text-gray-400' : 'text-gray-600'
+          }`}>نظام ا��خدمات الذكية</p>
         </div>
       </div>
 
