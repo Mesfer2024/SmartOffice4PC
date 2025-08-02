@@ -11,7 +11,7 @@ import {
 export default function TranslationRequirementsReport() {
   console.log('🚀 Detailed Requirements Report loaded with complete content');
   
-  const [activeReport, setActiveReport] = useState('translation');
+  const [activeReport, setActiveReport] = useState('updates-report');
 
   const downloadReport = (serviceName: string, content: string) => {
     const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
@@ -48,7 +48,7 @@ export default function TranslationRequirementsReport() {
           'الطباعة الاحترافية مع خيارات التخصيص'
         ],
         nonFunctional: [
-          'الأداء: زمن استجابة أقل من 3 ثوانِ للنصوص القصيرة',
+          'الأداء: زمن استجابة أقل من 3 ثوان�� للنصوص القصيرة',
           'قابلية الاستخدام: واجهة سهلة الاستخدام مع دعم RTL كامل',
           'الموثوقية: دقة ترجمة 95% للنصوص العامة',
           'الأمان: تشفير البيانات وحماية المحتوى الحساس',
@@ -118,7 +118,7 @@ export default function TranslationRequirementsReport() {
           'دقة التلخيص: الحفاظ على 90% من المعاني الأساسية',
           'السرعة: تلخيص 1000 كلمة في أقل من 10 ثوانِ',
           'جودة اللغة: نصوص ملخصة خالية من الأخطاء اللغوية',
-          'التوافق: دعم النصوص بأي ترميز (UTF-8, ASCII)',
+          'التوافق: ��عم النصوص بأي ترميز (UTF-8, ASCII)',
           'الحد الأقصى: نصوص حتى 50,000 كلمة'
         ]
       }
@@ -171,7 +171,7 @@ export default function TranslationRequirementsReport() {
           'كتابة أوصاف المنتجات والخدمات',
           'إنشاء محتوى إخباري وصحفي',
           'كتابة نصوص إبداعية وقصصية',
-          'تخصيص نبرة الكتابة (رسمية، ودية، تقنية)',
+          'تخصيص نبرة ا��كتابة (رسمية، ودية، تقنية)',
           'تحديد طول المحتوى المطلوب',
           'إضافة كلمات مفتاحية محددة',
           'مراجعة وتحرير المحتوى المنتج',
@@ -245,7 +245,7 @@ export default function TranslationRequirementsReport() {
         ],
         nonFunctional: [
           'دقة الاستخراج: 89% للأسماء العربية',
-          'التغطية: التعرف على 15+ نوع من الكيانات',
+          'التغطي��: التعرف على 15+ نوع من الكيانات',
           'السرعة: معالجة 1000 كلمة في 5 ثوانِ',
           'الدقة الثقافية: فهم السياق العربي والمحلي',
           'التحديث: قاعدة بيانات محدثة باستمرار للكيانات'
@@ -319,7 +319,7 @@ export default function TranslationRequirementsReport() {
           'دعم العمل الجماعي والتعاون'
         ],
         nonFunctional: [
-          'زمن الاستجابة: أقل من 2 ثانية للاستفسارات البسيطة',
+          'زمن الاستجابة: أقل من 2 ث��نية للاستفسارات البسيطة',
           'الدقة: 95% في فهم الطلبات العربية',
           'التوفر: خدمة 24/7 بدون انقطاع',
           'الأمان: حماية كاملة لبيانات المحادثات',
@@ -462,7 +462,7 @@ export default function TranslationRequirementsReport() {
           'تقديم ملخصات للتعاميم الجديدة',
           'مساعدة في إعداد التقارير الرسمية',
           'إرشاد حول حقوق والتزامات المواطنين',
-          'دعم فهم الإجراءات القضائية',
+          'دعم فهم ال��جراءات القضائية',
           'تقديم معلومات عن الخدمات الحكومية',
           'مساعدة في إجراءات التظلم والاعتراض'
         ],
@@ -619,7 +619,7 @@ export default function TranslationRequirementsReport() {
             </div>
           </div>
 
-          {/* المتطلبات الوظيفية التفصيلية */}
+          {/* المتطلبات الوظيفية التفص��لية */}
           <div className={`bg-gradient-to-r from-${service.color}-100 via-${service.color}-50 to-white p-6 rounded-xl border border-${service.color}-300 mb-8`}>
             <h3 className={`text-xl font-bold ${colors.text} mb-6 flex items-center gap-2`}>
               <Code className="h-6 w-6" />
