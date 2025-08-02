@@ -3,8 +3,9 @@
 import React, { useState, useEffect } from "react";
 import {
   Bell, Search, User, Settings, HelpCircle, Globe, LogOut, Brain, ChevronDown,
-  Lightbulb, X, Trash2
+  Lightbulb, X, Trash2, Sun, Moon
 } from "lucide-react";
+import { useTheme } from "../../contexts/ThemeContext";
 
 interface SmartOfficeHeaderProps {
   title?: string;
@@ -32,10 +33,7 @@ export const SmartOfficeHeader: React.FC<SmartOfficeHeaderProps> = ({
   const [language, setLanguage] = useState('ar');
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const saved = localStorage.getItem('darkMode');
-    return saved ? JSON.parse(saved) : false;
-  });
+  const { isDarkMode, toggleDarkMode } = useTheme();
   const [notificationsList, setNotificationsList] = useState([
     { id: 1, text: 'تم إكمال تحليل النص بنجاح', time: 'منذ 5 دقائق', type: 'success' },
     { id: 2, text: 'تحديث جديد متاح للنظام', time: 'منذ ساعة', type: 'info' },
@@ -92,7 +90,7 @@ export const SmartOfficeHeader: React.FC<SmartOfficeHeaderProps> = ({
   const handleProfileClick = () => {
     setUserMenuOpen(false);
     console.log('تم النقر على الملف الشخصي');
-    alert('تم تفعيل الملف الشخصي!');
+    alert('تم تفع��ل الملف الشخصي!');
   };
 
   const handleSettingsClick = () => {
@@ -108,10 +106,8 @@ export const SmartOfficeHeader: React.FC<SmartOfficeHeaderProps> = ({
   };
 
   const handleDarkModeToggle = () => {
-    const newMode = !isDarkMode;
-    setIsDarkMode(newMode);
-    localStorage.setItem('darkMode', JSON.stringify(newMode));
-    console.log('تم تغيير النمط إلى:', newMode ? 'غامق' : 'فاتح');
+    toggleDarkMode();
+    console.log('تم تغيير النمط إلى:', !isDarkMode ? 'غامق' : 'فاتح');
   };
 
   const clearAllNotifications = () => {
