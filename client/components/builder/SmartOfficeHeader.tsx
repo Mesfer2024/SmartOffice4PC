@@ -90,7 +90,7 @@ export const SmartOfficeHeader: React.FC<SmartOfficeHeaderProps> = ({
   const handleProfileClick = () => {
     setUserMenuOpen(false);
     console.log('تم النقر على الملف الشخصي');
-    alert('تم تفع��ل الملف الشخصي!');
+    alert('تم تفعيل الملف الشخصي!');
   };
 
   const handleSettingsClick = () => {
@@ -214,12 +214,18 @@ export const SmartOfficeHeader: React.FC<SmartOfficeHeaderProps> = ({
           {/* Dark Mode Toggle */}
           <button
             onClick={handleDarkModeToggle}
-            className={`p-3 rounded-lg ${theme === "dark" ? "hover:bg-gray-700 text-white" : "hover:bg-gray-100 text-gray-700"} transition-colors duration-200`}
-            title={isDarkMode ? 'التبديل للنمط الفاتح' : 'التبديل للنمط الغامق'}
+            className={`p-3 rounded-lg transition-all duration-200 ${
+              isDarkMode
+                ? 'bg-orange-100 hover:bg-orange-200 text-orange-600 dark:bg-orange-900/20 dark:hover:bg-orange-900/30 dark:text-orange-400'
+                : 'hover:bg-gray-100 text-gray-700 dark:hover:bg-gray-700 dark:text-gray-300'
+            }`}
+            title={isDarkMode ? 'التبديل للوضع المضيء' : 'التبديل للوضع المظلم'}
           >
-            <Lightbulb className={`h-5 w-5 transition-colors ${
-              isDarkMode ? 'text-yellow-500' : 'text-current'
-            }`} />
+            {isDarkMode ? (
+              <Sun className="h-5 w-5" />
+            ) : (
+              <Moon className="h-5 w-5" />
+            )}
           </button>
 
           {/* Notifications */}
