@@ -1,10 +1,10 @@
-// الشريط الجانبي المحدث مع التب��يبات - نسخة جديدة ${new Date().toISOString()}
+// الشريط الجانبي المحدث مع التبويبات - نسخة جديدة ${new Date().toISOString()}
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   Search, User, Mic, Languages, FileText, Copy,
   Star, Clock, Grid3X3, ChevronDown, MoreHorizontal, X, Pin,
-  BarChart3, HelpCircle, Settings, TrendingUp, BookOpen, MessageSquare
+  BarChart3, HelpCircle, Settings, TrendingUp, BookOpen, MessageSquare, Bot
 } from 'lucide-react';
 import { useFavorites } from '../contexts/FavoritesContext';
 import '../styles/professional-sidebar.css';
@@ -145,7 +145,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       name: 'الإعدا��ات',
       icon: Grid3X3,
       path: '/settings',
-      description: 'إعدادات النظام ��التخصيص',
+      description: 'إعدادات النظام والتخصيص',
       category: 'إدارة'
     },
     // الخدمات الإدارية والإحصائية الجديدة
@@ -227,7 +227,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       name: 'مساعد الدعم الفني',
       icon: User,
       path: '/digital-assistant/tech-support',
-      description: 'مساعد للمشاكل التقني��',
+      description: 'مساعد للمشاكل التقنية',
       category: 'مساع��ة'
     },
     {
@@ -673,7 +673,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
                 <div className="text-center py-8">
                   <Search className="h-12 w-12 text-gray-300 mx-auto mb-4" />
                   <h3 className="text-lg font-medium text-gray-900 mb-2">لا توجد نتائج</h3>
-                  <p className="text-gray-600">��رب البحث بكلمات مختل��ة</p>
+                  <p className="text-gray-600">جرب البحث بكلمات مختل��ة</p>
                 </div>
               )}
             </div>
