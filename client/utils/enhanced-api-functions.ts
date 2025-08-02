@@ -12,6 +12,7 @@
 import { flexibleAPI, APIRequest, APIResponse } from './flexible-api-layer';
 import { ErrorHandler } from './error-handling';
 import { InputValidator } from './input-validation';
+import { handleServiceError, validateSettings } from './errorHandler';
 
 // ============================================================================
 // SPEECH TO TEXT SERVICE
@@ -82,6 +83,12 @@ export async function speechToText(
   const validator = new InputValidator();
 
   try {
+    // Validate settings first using centralized validator
+    if (!validateSettings('speechToText', settings)) {
+      const error = new Error('Invalid settings for speech-to-text service');
+      return handleServiceError('speechToText', error);
+    }
+
     // Validate input file
     const fileValidation = validator.validateFile(file, {
       allowedTypes: ['audio/wav', 'audio/mp3', 'audio/m4a', 'audio/flac'],
@@ -90,7 +97,8 @@ export async function speechToText(
     });
 
     if (!fileValidation.isValid) {
-      throw new Error(`File validation failed: ${fileValidation.errors.join(', ')}`);
+      const error = new Error(`File validation failed: ${fileValidation.errors.join(', ')}`);
+      return handleServiceError('speechToText', error);
     }
 
     // Prepare request
@@ -118,7 +126,11 @@ export async function speechToText(
     return response;
 
   } catch (error) {
-    errorHandler.handleError(error as Error, 'speechToText');
+    const result = handleServiceError('speechToText', error);
+    if (!result.success && result.canRetry) {
+      // Log retry suggestion
+      console.info(`💡 ${result.recoveryAction}`);
+    }
     throw error;
   }
 }
@@ -414,7 +426,7 @@ export async function summarizeDocument(
  * 
  * @example
  * ```typescript
- * const textWithErrors = "هذا نص يحتوي على اخطاء املائية ونحوية";
+ * const textWithErrors = "هذا نص يحتوي على اخطاء املائية و��حوية";
  * const result = await checkGrammar(textWithErrors, {
  *   autoCorrect: true,
  *   includeSuggestions: true,
