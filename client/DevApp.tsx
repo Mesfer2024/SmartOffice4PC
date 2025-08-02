@@ -4,6 +4,7 @@ import { LanguageProvider } from "./contexts/LanguageContext";
 import { FavoritesProvider } from "./contexts/FavoritesContext";
 import { AuthProvider } from "./contexts/AuthContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import "./utils/instant-encoding-fix";
 import { ModernLayoutUpdated } from "./components/ModernLayoutUpdated";
 import { ChatBot } from "./components/ChatBot";
 
