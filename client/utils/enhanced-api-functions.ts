@@ -474,6 +474,12 @@ export async function checkGrammar(
   const validator = new InputValidator();
 
   try {
+    // Validate settings using centralized validator
+    if (!validateSettings('grammarCheck', options)) {
+      const error = new Error('Invalid settings for grammar check service');
+      return handleServiceError('grammarCheck', error);
+    }
+
     const textValidation = validator.validateText(text, {
       minLength: 1,
       maxLength: 10000,
@@ -481,7 +487,8 @@ export async function checkGrammar(
     });
 
     if (!textValidation.isValid) {
-      throw new Error(`Text validation failed: ${textValidation.errors.join(', ')}`);
+      const error = new Error(`Text validation failed: ${textValidation.errors.join(', ')}`);
+      return handleServiceError('grammarCheck', error);
     }
 
     const request: APIRequest = {
@@ -500,7 +507,10 @@ export async function checkGrammar(
     return await flexibleAPI.executeRequest(request);
 
   } catch (error) {
-    errorHandler.handleError(error as Error, 'checkGrammar');
+    const result = handleServiceError('grammarCheck', error);
+    if (!result.success && result.canRetry) {
+      console.info(`💡 ${result.recoveryAction}`);
+    }
     throw error;
   }
 }
