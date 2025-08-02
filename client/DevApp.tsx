@@ -56,6 +56,7 @@ import StrategicPlanningAssistant from "./pages/StrategicPlanningAssistant";
 import MyStatistics from "./pages/MyStatistics";
 import SettingsUpdated from "./pages/SettingsUpdated";
 import TranslationRequirementsReport from "./pages/TranslationRequirementsReport";
+import ProfessionalThemeDemo from "./pages/ProfessionalThemeDemo";
 import NotFound from "./pages/NotFound";
 
 // Development app with original MainLayout and all functionality
