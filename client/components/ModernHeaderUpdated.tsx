@@ -106,8 +106,6 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
                 <h2 className="text-lg font-bold text-gray-900">المكتب الذكي - محدث بنجاح ✅</h2>
                 <div className="text-sm text-gray-700">
                   <span className="font-medium">{formatDate(currentDate)}</span>
-                  <span className="mx-2">•</span>
-                  <span className="font-mono">{formatTime(currentDate)}</span>
                 </div>
               </div>
             </div>
@@ -255,7 +253,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
         </div>
       </div>
 
-      {/* Backdrop لإ��لاق القوائم */}
+      {/* Backdrop لإغلاق القوائم */}
       {(userMenuOpen || notificationsOpen) && (
         <div
           className="fixed inset-0 z-30"
