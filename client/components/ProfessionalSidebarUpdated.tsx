@@ -15,7 +15,7 @@ interface ProfessionalSidebarUpdatedProps {
 }
 
 export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProps> = ({ isCollapsed, onToggle }) => {
-  console.log('🎯 ProfessionalSidebarUpdated with Tabs loaded successfully!');
+  console.log('🎯 ProfessionalSidebarUpdated with Administrative Services - Version 2024.03.15.14:30');
   const location = useLocation();
   const [activeTab, setActiveTab] = useState('الرئيسية');
   const [searchQuery, setSearchQuery] = useState('');
@@ -102,7 +102,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
     },
     { 
       id: 'content-generation', 
-      name: 'إنتاج ال��حتوى', 
+      name: 'إنتاج المحتوى', 
       icon: Copy, 
       path: '/content-generation',
       description: 'إنشاء محتوى مكتوب باستخدام الذكاء الاصطناعي',
@@ -142,7 +142,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
     },
     {
       id: 'settings',
-      name: 'الإعدادات',
+      name: 'الإعدا��ات',
       icon: Grid3X3,
       path: '/settings',
       description: 'إعدادات النظام والتخصيص',
