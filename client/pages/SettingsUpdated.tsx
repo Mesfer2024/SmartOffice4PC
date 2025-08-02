@@ -111,6 +111,102 @@ export default function SettingsUpdated() {
     }
   };
 
+  // بيانات النماذج اللغوية
+  const modelsData = [
+    {
+      service: 'توليد المحتوى',
+      activeModel: 'عَلّام - الإصدار 1.2',
+      provider: 'محلي',
+      lastUpdate: '2024-01-15',
+      status: 'نشط',
+      statusColor: 'green'
+    },
+    {
+      service: 'الترجمة',
+      activeModel: 'Google Translate API',
+      provider: 'خارجي',
+      lastUpdate: '2024-01-10',
+      status: 'نشط',
+      statusColor: 'green'
+    },
+    {
+      service: 'التدقيق اللغوي',
+      activeModel: 'عَلّام - محرر النصوص',
+      provider: 'محلي',
+      lastUpdate: '2024-01-08',
+      status: 'قيد الصيانة',
+      statusColor: 'yellow'
+    },
+    {
+      service: 'تحويل الصوت إلى نص',
+      activeModel: 'Azure Speech Services',
+      provider: 'خارجي',
+      lastUpdate: '2024-01-05',
+      status: 'يتطلب تحديث',
+      statusColor: 'red'
+    },
+    {
+      service: 'المحادثة الذكية',
+      activeModel: 'عَلّام - المحاور',
+      provider: 'محلي',
+      lastUpdate: '2024-01-12',
+      status: 'نشط',
+      statusColor: 'green'
+    }
+  ];
+
+  // بيانات قواعد المعرفة
+  const knowledgeBasesData = [
+    {
+      assistantName: 'مساعد الموارد البشرية',
+      documentsCount: 47,
+      lastUpdate: '2024-01-14',
+      indexingStatus: 'جاهز للاستخدام',
+      statusColor: 'green',
+      gradient: 'from-blue-500 to-purple-600'
+    },
+    {
+      assistantName: 'مساعد الدعم الفني',
+      documentsCount: 23,
+      lastUpdate: '2024-01-12',
+      indexingStatus: 'قيد المعالجة',
+      statusColor: 'yellow',
+      gradient: 'from-green-500 to-blue-600'
+    },
+    {
+      assistantName: 'مساعد المالية',
+      documentsCount: 15,
+      lastUpdate: '2024-01-10',
+      indexingStatus: 'جاهز للاستخدام',
+      statusColor: 'green',
+      gradient: 'from-purple-500 to-pink-600'
+    },
+    {
+      assistantName: 'مساعد القانوني',
+      documentsCount: 8,
+      lastUpdate: '2024-01-08',
+      indexingStatus: 'توجد أخطاء',
+      statusColor: 'red',
+      gradient: 'from-red-500 to-orange-600'
+    }
+  ];
+
+  const getStatusIcon = (status: string) => {
+    switch (status) {
+      case 'نشط':
+      case 'جاهز للاستخدام':
+        return <CheckCircle2 className="h-4 w-4 text-green-600" />;
+      case 'قيد الصيانة':
+      case 'قيد المعالجة':
+        return <Clock3 className="h-4 w-4 text-yellow-600" />;
+      case 'يتطلب تحديث':
+      case 'توجد أخطاء':
+        return <AlertCircle className="h-4 w-4 text-red-600" />;
+      default:
+        return <Clock3 className="h-4 w-4 text-gray-600" />;
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 p-6" dir="rtl">
       <div className="max-w-7xl mx-auto">
