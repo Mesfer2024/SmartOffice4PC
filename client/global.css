@@ -1,10 +1,13 @@
 /* استيراد أنماط التخطيط الموحدة */
 @import "./styles/layout-spacing.css";
 
-/* استيراد نظام الألوان الاحترافي الجديد */
+/* استيراد نظام ال��لوان الاحترافي الجديد */
 @import "./styles/professional-color-system.css";
 
-/* استيراد الخطوط المحلية */
+/* استيراد نظام الطباعة الموحد والشامل */
+@import "./styles/unified-typography-system.css";
+
+/* استيراد الخطوط المحلية (احتياطية) */
 @import "./assets/fonts/inter.css";
 @import "./assets/fonts/noto-sans-arabic.css";
 
@@ -188,15 +191,18 @@ html, body {
 
   body {
     @apply bg-background text-foreground;
-    font-family: "Inter", "Segoe UI", "Tahoma", "Arial", sans-serif;
+    /* النظام الموحد يتولى إدارة الخطوط تلقائياً */
   }
 
-  /* Arabic font support */
+  /* تحسينات إضافية للعربية */
   [lang="ar"],
   [dir="rtl"],
-  .arabic {
-    font-family: "Noto Sans Arabic", "Tahoma", "Arial", sans-serif;
-    direction: rtl;
+  .arabic,
+  .arabic-text {
+    /* النظام الموحد يتولى إدارة الخطوط والاتجاه */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    hyphens: none;
   }
 
   /* Auto-direction for mixed content */
