@@ -16,6 +16,7 @@ import {
   Hash, Target, Globe, BookOpen, Mail, Users, Briefcase, Zap
 } from "lucide-react";
 import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
+import ServiceLLMSettings, { LLMSettings } from '@/components/ServiceLLMSettings';
 
 // أنواع المحتوى
 const contentTypes = [
@@ -880,7 +881,7 @@ ${generationSettings.includeConclusion ? `
 يمكن للذكاء الاصطناعي تحليل أداء الطلاب وتقديم محتوى تعليمي مخصص يناسب احتياجات كل طالب على حدة.
 
 ### 2. التقييم الذكي
-تساعد أنظمة التقييم الذكية في تقديم تغذية راجعة فورية ودقيقة للطلاب والمعلمين.
+تساعد أ��ظمة التقييم الذكية في تقديم تغذية راجعة فورية ودقيقة للطلاب والمعلمين.
 
 ### 3. المساعدة التلقائية
 توفر أنظمة المساعدة الذكية دعماً على مدار الساعة للإجابة على استفسارات الطلاب.
@@ -955,7 +956,7 @@ ${generationSettings.includeConclusion ? `
                             {isEditMode ? (
                               <>
                                 <Save className="h-5 w-5 ml-2" />
-                                حفظ التعديلات
+                                حفظ التعديل��ت
                               </>
                             ) : (
                               <>
@@ -1135,7 +1136,7 @@ ${generationSettings.includeConclusion ? `
                           className="bg-gradient-to-r from-orange-500 to-pink-600 hover:from-orange-600 hover:to-pink-700"
                         >
                           <FileText className="h-5 w-5 ml-2" />
-                          اختر مستند
+                          اخ��ر مستند
                         </Button>
                       )}
                     </div>
@@ -1492,7 +1493,7 @@ ${generationSettings.includeConclusion ? `
                     </div>
                   </div>
 
-                  {/* نبرة الكتابة */}
+                  {/* نبرة الك��ابة */}
                   <div>
                     <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-2xl border border-blue-200 shadow-sm">
                       <div className="flex items-center gap-3 mb-4">
