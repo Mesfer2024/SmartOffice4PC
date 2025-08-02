@@ -1,539 +1,600 @@
-import React, { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
+import React, { useState, useEffect } from 'react';
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  Palette,
-  Sun,
-  Moon,
-  Monitor,
-  Languages,
-  Bell,
-  Eye,
-  Zap,
-  Volume2,
-  VolumeX,
-  Settings,
-  Smartphone,
-  Laptop,
-  Tablet,
-  Save,
-  RefreshCw,
-  Download,
-  Upload,
-} from "lucide-react";
+  Settings, Palette, Eye, Monitor, Smartphone, Tablet,
+  Sun, Moon, Type, Grid, Layout, Save, RotateCcw, CheckCircle,
+  Sliders, Globe, Bell, Volume2, Zap, Download, Upload
+} from 'lucide-react';
 
 export default function InterfaceCustomization() {
-  const [darkMode, setDarkMode] = useState(false);
-  const [language, setLanguage] = useState("ar");
-  const [notifications, setNotifications] = useState(true);
-  const [selectedTheme, setSelectedTheme] = useState("blue");
-  const [compactMode, setCompactMode] = useState(false);
-  const [animations, setAnimations] = useState(true);
+  const [activeSection, setActiveSection] = useState('theme');
+  const [hasChanges, setHasChanges] = useState(false);
+  const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
 
-  const themes = [
-    { id: "blue", name: "أزرق", color: "bg-blue-500" },
-    { id: "purple", name: "بنفسجي", color: "bg-purple-500" },
-    { id: "green", name: "أخضر", color: "bg-green-500" },
-    { id: "red", name: "أحمر", color: "bg-red-500" },
-    { id: "orange", name: "برتقالي", color: "bg-orange-500" },
-    { id: "pink", name: "وردي", color: "bg-pink-500" },
-    { id: "indigo", name: "نيلي", color: "bg-indigo-500" },
-    { id: "teal", name: "أزرق مخضر", color: "bg-teal-500" },
+  const [customization, setCustomization] = useState({
+    // إعدادات المظهر
+    theme: 'light', // light, dark, auto
+    primaryColor: '#3B82F6',
+    fontSize: 'medium', // small, medium, large, extra-large
+    fontFamily: 'system', // system, arabic, custom
+    
+    // إعدادات التخطيط
+    sidebarPosition: 'right', // right, left
+    sidebarWidth: 'normal', // compact, normal, wide
+    headerStyle: 'fixed', // fixed, sticky, static
+    contentSpacing: 'normal', // compact, normal, comfortable
+    
+    // إعدادات العرض
+    showAnimations: true,
+    showIcons: true,
+    showDescriptions: true,
+    compactMode: false,
+    
+    // إعدادات التفاعل
+    quickActions: true,
+    keyboardShortcuts: true,
+    tooltips: true,
+    notifications: true,
+    
+    // إعدادات اللغة والنص
+    language: 'ar',
+    textDirection: 'rtl',
+    numberFormat: 'arabic', // arabic, english
+    dateFormat: 'hijri' // hijri, gregorian
+  });
+
+  const sections = [
+    {
+      id: 'theme',
+      title: 'المظهر والألوان',
+      icon: Palette,
+      description: 'تخصيص ألوان ومظهر الواجهة'
+    },
+    {
+      id: 'layout',
+      title: 'تخطيط الواجهة',
+      icon: Layout,
+      description: 'تنسيق ترتيب عناصر الواجهة'
+    },
+    {
+      id: 'display',
+      title: 'إعدادات العرض',
+      icon: Eye,
+      description: 'التحكم في طريقة عرض المحتوى'
+    },
+    {
+      id: 'interaction',
+      title: 'التفاعل والتنقل',
+      icon: Zap,
+      description: 'تخصيص طريقة التفاعل مع الواجهة'
+    },
+    {
+      id: 'language',
+      title: 'اللغة والنص',
+      icon: Globe,
+      description: 'إعدادات اللغة وتنسيق النص'
+    }
   ];
 
+  const colorPalettes = [
+    { name: 'الأزرق الافتراضي', value: '#3B82F6', bg: 'bg-blue-500' },
+    { name: 'الأخضر', value: '#10B981', bg: 'bg-green-500' },
+    { name: 'الأرجواني', value: '#8B5CF6', bg: 'bg-purple-500' },
+    { name: 'الأحمر', value: '#EF4444', bg: 'bg-red-500' },
+    { name: 'الأصفر', value: '#F59E0B', bg: 'bg-yellow-500' },
+    { name: 'الوردي', value: '#EC4899', bg: 'bg-pink-500' }
+  ];
+
+  const updateSetting = (section: string, key: string, value: any) => {
+    setCustomization(prev => ({
+      ...prev,
+      [key]: value
+    }));
+    setHasChanges(true);
+  };
+
+  const saveSettings = async () => {
+    setSaveStatus('saving');
+    // محاكاة حفظ الإعدادات
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    // حفظ في localStorage
+    localStorage.setItem('interfaceCustomization', JSON.stringify(customization));
+    
+    setSaveStatus('saved');
+    setHasChanges(false);
+    
+    setTimeout(() => setSaveStatus('idle'), 2000);
+  };
+
+  const resetSettings = () => {
+    setCustomization({
+      theme: 'light',
+      primaryColor: '#3B82F6',
+      fontSize: 'medium',
+      fontFamily: 'system',
+      sidebarPosition: 'right',
+      sidebarWidth: 'normal',
+      headerStyle: 'fixed',
+      contentSpacing: 'normal',
+      showAnimations: true,
+      showIcons: true,
+      showDescriptions: true,
+      compactMode: false,
+      quickActions: true,
+      keyboardShortcuts: true,
+      tooltips: true,
+      notifications: true,
+      language: 'ar',
+      textDirection: 'rtl',
+      numberFormat: 'arabic',
+      dateFormat: 'hijri'
+    });
+    setHasChanges(true);
+  };
+
+  const exportSettings = () => {
+    const dataStr = JSON.stringify(customization, null, 2);
+    const dataBlob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(dataBlob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'interface_settings.json';
+    link.click();
+  };
+
+  const importSettings = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const settings = JSON.parse(e.target?.result as string);
+          setCustomization(settings);
+          setHasChanges(true);
+        } catch (error) {
+          alert('خطأ في قراءة ملف الإعدادات');
+        }
+      };
+      reader.readAsText(file);
+    }
+  };
+
+  useEffect(() => {
+    // تحميل الإعدادات المحفوظة
+    const savedSettings = localStorage.getItem('interfaceCustomization');
+    if (savedSettings) {
+      try {
+        setCustomization(JSON.parse(savedSettings));
+      } catch (error) {
+        console.error('خطأ في تحميل الإعدادات:', error);
+      }
+    }
+  }, []);
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 p-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="mb-8">
-          <div className="flex items-center space-x-4 space-x-reverse rtl:space-x-reverse mb-4">
-            <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center">
-              <Palette className="h-8 w-8 text-white" />
+    <div className="min-h-screen bg-gray-50" dir="rtl">
+      {/* العنوان الرئيسي */}
+      <div className="bg-white border-b border-gray-200">
+        <div className="max-w-6xl mx-auto px-6 py-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className="p-2 bg-purple-100 rounded-lg">
+                <Settings className="h-6 w-6 text-purple-600" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold text-gray-900">تخصيص الواجهة</h1>
+                <p className="text-gray-600">خصص مظهر وتخطيط المنصة حسب تفضيلاتك</p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900">
-                تخصيص الواجهة
-              </h1>
-              <p className="text-gray-600">
-                اضبط المظهر والإعدادات لتجربة مثالية
-              </p>
+
+            <div className="flex gap-3">
+              <button
+                onClick={resetSettings}
+                className="flex items-center gap-2 px-4 py-2 text-gray-600 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+              >
+                <RotateCcw className="h-4 w-4" />
+                إعادة تعيين
+              </button>
+              <button
+                onClick={saveSettings}
+                disabled={!hasChanges || saveStatus === 'saving'}
+                className="flex items-center gap-2 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              >
+                {saveStatus === 'saving' ? (
+                  <>
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                    جاري الحفظ...
+                  </>
+                ) : saveStatus === 'saved' ? (
+                  <>
+                    <CheckCircle className="h-4 w-4" />
+                    تم الحفظ
+                  </>
+                ) : (
+                  <>
+                    <Save className="h-4 w-4" />
+                    حفظ التغييرات
+                  </>
+                )}
+              </button>
             </div>
           </div>
         </div>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Theme and Appearance */}
-          <div className="space-y-6">
-            <Card className="shadow-xl border-0">
-              <CardHeader className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-t-lg">
-                <CardTitle className="flex items-center space-x-2 space-x-reverse rtl:space-x-reverse">
-                  <Palette className="h-5 w-5" />
-                  <span>السمة والمظهر</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-6 space-y-8">
-                {/* Dark Mode Toggle */}
+      <div className="max-w-6xl mx-auto px-6 py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          {/* قائمة الأقسام */}
+          <div className="lg:col-span-1">
+            <div className="bg-white rounded-lg shadow-sm p-4 sticky top-6">
+              <h3 className="font-semibold text-gray-900 mb-4">أقسام التخصيص</h3>
+              <nav className="space-y-2">
+                {sections.map((section) => (
+                  <button
+                    key={section.id}
+                    onClick={() => setActiveSection(section.id)}
+                    className={`w-full text-right p-3 rounded-lg transition-colors ${
+                      activeSection === section.id
+                        ? 'bg-blue-50 text-blue-700 border-l-4 border-blue-500'
+                        : 'text-gray-600 hover:bg-gray-50'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <section.icon className="h-5 w-5" />
+                      <div>
+                        <p className="font-medium">{section.title}</p>
+                        <p className="text-xs text-gray-500">{section.description}</p>
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </nav>
+
+              {/* استيراد وتصدير الإعدادات */}
+              <div className="mt-6 pt-6 border-t border-gray-200">
+                <h4 className="font-medium text-gray-900 mb-3">نسخ احتياطي</h4>
+                <div className="space-y-2">
+                  <button
+                    onClick={exportSettings}
+                    className="w-full flex items-center gap-2 p-2 text-sm text-gray-600 hover:bg-gray-50 rounded"
+                  >
+                    <Download className="h-4 w-4" />
+                    تصدير الإعدادات
+                  </button>
+                  <label className="w-full flex items-center gap-2 p-2 text-sm text-gray-600 hover:bg-gray-50 rounded cursor-pointer">
+                    <Upload className="h-4 w-4" />
+                    استيراد الإعدادات
+                    <input
+                      type="file"
+                      accept=".json"
+                      onChange={importSettings}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* محتوى القسم المحدد */}
+          <div className="lg:col-span-3">
+            <div className="bg-white rounded-lg shadow-sm p-6">
+              {/* قسم المظهر والألوان */}
+              {activeSection === 'theme' && (
                 <div>
-                  <Label className="text-lg font-bold mb-4 block">
-                    وضع العرض
-                  </Label>
-                  <div className="grid grid-cols-3 gap-4">
-                    <Button
-                      variant={!darkMode ? "default" : "outline"}
-                      className="flex flex-col items-center p-6 h-auto space-y-2"
-                      onClick={() => setDarkMode(false)}
-                    >
-                      <Sun className="h-8 w-8" />
-                      <span className="font-semibold">فاتح</span>
-                    </Button>
-                    <Button
-                      variant={darkMode ? "default" : "outline"}
-                      className="flex flex-col items-center p-6 h-auto space-y-2"
-                      onClick={() => setDarkMode(true)}
-                    >
-                      <Moon className="h-8 w-8" />
-                      <span className="font-semibold">داكن</span>
-                    </Button>
-                    <Button
-                      variant="outline"
-                      className="flex flex-col items-center p-6 h-auto space-y-2"
-                    >
-                      <Monitor className="h-8 w-8" />
-                      <span className="font-semibold">تلقائي</span>
-                    </Button>
+                  <h2 className="text-xl font-semibold text-gray-900 mb-6">المظهر والألوان</h2>
+                  
+                  {/* وضع المظهر */}
+                  <div className="mb-8">
+                    <label className="block text-sm font-medium text-gray-700 mb-3">وضع المظهر</label>
+                    <div className="grid grid-cols-3 gap-4">
+                      {[
+                        { value: 'light', label: 'فاتح', icon: Sun },
+                        { value: 'dark', label: 'داكن', icon: Moon },
+                        { value: 'auto', label: 'تلقائي', icon: Monitor }
+                      ].map(({ value, label, icon: Icon }) => (
+                        <button
+                          key={value}
+                          onClick={() => updateSetting('theme', 'theme', value)}
+                          className={`p-4 rounded-lg border-2 transition-colors ${
+                            customization.theme === value
+                              ? 'border-blue-500 bg-blue-50'
+                              : 'border-gray-200 hover:border-gray-300'
+                          }`}
+                        >
+                          <Icon className="h-6 w-6 mx-auto mb-2 text-gray-600" />
+                          <p className="text-sm font-medium">{label}</p>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* اللون الأساسي */}
+                  <div className="mb-8">
+                    <label className="block text-sm font-medium text-gray-700 mb-3">اللون الأساسي</label>
+                    <div className="grid grid-cols-6 gap-3">
+                      {colorPalettes.map((color) => (
+                        <button
+                          key={color.value}
+                          onClick={() => updateSetting('theme', 'primaryColor', color.value)}
+                          className={`relative p-4 rounded-lg border-2 transition-colors ${
+                            customization.primaryColor === color.value
+                              ? 'border-gray-400'
+                              : 'border-gray-200 hover:border-gray-300'
+                          }`}
+                        >
+                          <div className={`w-8 h-8 ${color.bg} rounded-full mx-auto mb-2`}></div>
+                          <p className="text-xs">{color.name}</p>
+                          {customization.primaryColor === color.value && (
+                            <CheckCircle className="absolute top-1 left-1 h-4 w-4 text-green-600" />
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* حجم الخط */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-3">حجم الخط</label>
+                    <div className="grid grid-cols-4 gap-4">
+                      {[
+                        { value: 'small', label: 'صغير', size: 'text-sm' },
+                        { value: 'medium', label: 'متوسط', size: 'text-base' },
+                        { value: 'large', label: 'كبير', size: 'text-lg' },
+                        { value: 'extra-large', label: 'كبير جداً', size: 'text-xl' }
+                      ].map(({ value, label, size }) => (
+                        <button
+                          key={value}
+                          onClick={() => updateSetting('theme', 'fontSize', value)}
+                          className={`p-4 rounded-lg border-2 transition-colors ${
+                            customization.fontSize === value
+                              ? 'border-blue-500 bg-blue-50'
+                              : 'border-gray-200 hover:border-gray-300'
+                          }`}
+                        >
+                          <Type className="h-6 w-6 mx-auto mb-2 text-gray-600" />
+                          <p className={`${size} font-medium`}>{label}</p>
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
+              )}
 
-                {/* Color Theme */}
+              {/* قسم تخطيط الواجهة */}
+              {activeSection === 'layout' && (
                 <div>
-                  <Label className="text-lg font-bold mb-4 block">
-                    لون السمة الأساسي
-                  </Label>
-                  <div className="grid grid-cols-4 gap-4">
-                    {themes.map((theme) => (
-                      <Button
-                        key={theme.id}
-                        variant="outline"
-                        className={`flex flex-col items-center p-4 h-auto space-y-2 ${
-                          selectedTheme === theme.id
-                            ? "ring-2 ring-blue-500 border-blue-500"
-                            : ""
-                        }`}
-                        onClick={() => setSelectedTheme(theme.id)}
-                      >
-                        <div
-                          className={`w-8 h-8 rounded-full ${theme.color} shadow-lg`}
-                        />
-                        <span className="text-sm font-medium">
-                          {theme.name}
-                        </span>
-                      </Button>
+                  <h2 className="text-xl font-semibold text-gray-900 mb-6">تخطيط الواجهة</h2>
+                  
+                  {/* موقع الشريط الجانبي */}
+                  <div className="mb-8">
+                    <label className="block text-sm font-medium text-gray-700 mb-3">موقع الشريط الجانبي</label>
+                    <div className="grid grid-cols-2 gap-4">
+                      {[
+                        { value: 'right', label: 'يمين', description: 'الشريط الجانبي على اليمين' },
+                        { value: 'left', label: 'يسار', description: 'الشريط الجانبي على اليسار' }
+                      ].map(({ value, label, description }) => (
+                        <button
+                          key={value}
+                          onClick={() => updateSetting('layout', 'sidebarPosition', value)}
+                          className={`p-4 rounded-lg border-2 transition-colors text-right ${
+                            customization.sidebarPosition === value
+                              ? 'border-blue-500 bg-blue-50'
+                              : 'border-gray-200 hover:border-gray-300'
+                          }`}
+                        >
+                          <h4 className="font-medium mb-1">{label}</h4>
+                          <p className="text-sm text-gray-600">{description}</p>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* عرض الشريط الجانبي */}
+                  <div className="mb-8">
+                    <label className="block text-sm font-medium text-gray-700 mb-3">عرض الشريط الجانبي</label>
+                    <div className="grid grid-cols-3 gap-4">
+                      {[
+                        { value: 'compact', label: 'مضغوط', width: 'w-16' },
+                        { value: 'normal', label: 'عادي', width: 'w-20' },
+                        { value: 'wide', label: 'عريض', width: 'w-24' }
+                      ].map(({ value, label, width }) => (
+                        <button
+                          key={value}
+                          onClick={() => updateSetting('layout', 'sidebarWidth', value)}
+                          className={`p-4 rounded-lg border-2 transition-colors ${
+                            customization.sidebarWidth === value
+                              ? 'border-blue-500 bg-blue-50'
+                              : 'border-gray-200 hover:border-gray-300'
+                          }`}
+                        >
+                          <div className={`${width} h-16 bg-gray-300 rounded mx-auto mb-2`}></div>
+                          <p className="text-sm font-medium">{label}</p>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* تباعد المحتوى */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-3">تباعد المحتوى</label>
+                    <div className="grid grid-cols-3 gap-4">
+                      {[
+                        { value: 'compact', label: 'مضغوط', description: 'مساحات أقل بين العناصر' },
+                        { value: 'normal', label: 'عادي', description: 'تباعد متوازن' },
+                        { value: 'comfortable', label: 'مريح', description: 'مساحات أكبر بين العناصر' }
+                      ].map(({ value, label, description }) => (
+                        <button
+                          key={value}
+                          onClick={() => updateSetting('layout', 'contentSpacing', value)}
+                          className={`p-4 rounded-lg border-2 transition-colors text-center ${
+                            customization.contentSpacing === value
+                              ? 'border-blue-500 bg-blue-50'
+                              : 'border-gray-200 hover:border-gray-300'
+                          }`}
+                        >
+                          <h4 className="font-medium mb-1">{label}</h4>
+                          <p className="text-xs text-gray-600">{description}</p>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* قسم إعدادات العرض */}
+              {activeSection === 'display' && (
+                <div>
+                  <h2 className="text-xl font-semibold text-gray-900 mb-6">إعدادات العرض</h2>
+                  
+                  <div className="space-y-6">
+                    {[
+                      { key: 'showAnimations', label: 'تفعيل الحركات', description: 'عرض الحركات والانتقالات البصرية' },
+                      { key: 'showIcons', label: 'عرض الأيقونات', description: 'إظهار الأيقونات بجانب النصوص' },
+                      { key: 'showDescriptions', label: 'عرض الأوصاف', description: 'إظهار أوصاف الخدمات والعناصر' },
+                      { key: 'compactMode', label: 'الوضع المضغوط', description: 'واجهة أكثر إحكاماً لعرض المزيد من المحتوى' }
+                    ].map(({ key, label, description }) => (
+                      <div key={key} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                        <div>
+                          <h4 className="font-medium text-gray-900">{label}</h4>
+                          <p className="text-sm text-gray-600">{description}</p>
+                        </div>
+                        <button
+                          onClick={() => updateSetting('display', key, !customization[key as keyof typeof customization])}
+                          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${
+                            customization[key as keyof typeof customization] ? 'bg-blue-600' : 'bg-gray-300'
+                          }`}
+                        >
+                          <span
+                            className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                              customization[key as keyof typeof customization] ? 'translate-x-6' : 'translate-x-1'
+                            }`}
+                          />
+                        </button>
+                      </div>
                     ))}
                   </div>
                 </div>
+              )}
 
-                {/* Advanced Options */}
-                <div className="space-y-6">
-                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
-                    <div>
-                      <Label className="font-semibold">الوضع المضغوط</Label>
-                      <p className="text-sm text-gray-600">
-                        واجهة أكثر كثافة مع مساحات أقل
-                      </p>
-                    </div>
-                    <Switch
-                      checked={compactMode}
-                      onCheckedChange={setCompactMode}
-                    />
-                  </div>
-
-                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
-                    <div>
-                      <Label className="font-semibold">الرسوم المتحركة</Label>
-                      <p className="text-sm text-gray-600">
-                        تأثيرات الانتقال والحركة
-                      </p>
-                    </div>
-                    <Switch
-                      checked={animations}
-                      onCheckedChange={setAnimations}
-                    />
-                  </div>
-
-                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
-                    <div>
-                      <Label className="font-semibold">خطوط عالية الدقة</Label>
-                      <p className="text-sm text-gray-600">
-                        تحسين عرض النصوص للشاشات عالية الدقة
-                      </p>
-                    </div>
-                    <Switch defaultChecked />
-                  </div>
-
-                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
-                    <div>
-                      <Label className="font-semibold">تأثيرات الظلال</Label>
-                      <p className="text-sm text-gray-600">
-                        إظهار ظلال العناصر والبطاقات
-                      </p>
-                    </div>
-                    <Switch defaultChecked />
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Language and Localization */}
-            <Card className="shadow-xl border-0">
-              <CardHeader className="bg-gradient-to-r from-green-500 to-teal-600 text-white rounded-t-lg">
-                <CardTitle className="flex items-center space-x-2 space-x-reverse rtl:space-x-reverse">
-                  <Languages className="h-5 w-5" />
-                  <span>اللغة والتوطين</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-6 space-y-6">
-                <div className="space-y-2">
-                  <Label className="font-semibold">لغة الواجهة</Label>
-                  <Select value={language} onValueChange={setLanguage}>
-                    <SelectTrigger className="text-right">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="ar">العربية</SelectItem>
-                      <SelectItem value="en">English</SelectItem>
-                      <SelectItem value="fr">Français</SelectItem>
-                      <SelectItem value="es">Español</SelectItem>
-                      <SelectItem value="de">Deutsch</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="space-y-2">
-                  <Label className="font-semibold">المنطقة الزمنية</Label>
-                  <Select defaultValue="riyadh">
-                    <SelectTrigger className="text-right">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="riyadh">الرياض (UTC+3)</SelectItem>
-                      <SelectItem value="dubai">دبي (UTC+4)</SelectItem>
-                      <SelectItem value="cairo">القاهرة (UTC+2)</SelectItem>
-                      <SelectItem value="london">لندن (UTC+0)</SelectItem>
-                      <SelectItem value="newyork">نيويورك (UTC-5)</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="space-y-2">
-                  <Label className="font-semibold">تنسيق التاريخ</Label>
-                  <Select defaultValue="hijri">
-                    <SelectTrigger className="text-right">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="hijri">هجري</SelectItem>
-                      <SelectItem value="gregorian">ميلادي</SelectItem>
-                      <SelectItem value="both">كلاهما</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="space-y-2">
-                  <Label className="font-semibold">العملة المفضلة</Label>
-                  <Select defaultValue="sar">
-                    <SelectTrigger className="text-right">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="sar">ريال سعودي (SAR)</SelectItem>
-                      <SelectItem value="usd">دولار أمريكي (USD)</SelectItem>
-                      <SelectItem value="eur">يورو (EUR)</SelectItem>
-                      <SelectItem value="gbp">جنيه إسترليني (GBP)</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="space-y-2">
-                  <Label className="font-semibold">نظام الأرقام</Label>
-                  <Select defaultValue="arabic">
-                    <SelectTrigger className="text-right">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="arabic">أرقام عربية (١٢٣)</SelectItem>
-                      <SelectItem value="western">أرقام غربية (123)</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Notifications and Accessibility */}
-          <div className="space-y-6">
-            {/* Notifications */}
-            <Card className="shadow-xl border-0">
-              <CardHeader className="bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-t-lg">
-                <CardTitle className="flex items-center space-x-2 space-x-reverse rtl:space-x-reverse">
-                  <Bell className="h-5 w-5" />
-                  <span>الإشعارات</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-6 space-y-6">
-                <div className="flex items-center justify-between p-4 bg-blue-50 rounded-xl">
-                  <div>
-                    <Label className="font-semibold text-blue-900">
-                      جميع الإشعارات
-                    </Label>
-                    <p className="text-sm text-blue-700">
-                      تفعيل/إيقاف الإشعارات العامة
-                    </p>
-                  </div>
-                  <Switch
-                    checked={notifications}
-                    onCheckedChange={setNotifications}
-                  />
-                </div>
-
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
-                    <div>
-                      <Label className="font-semibold">إكمال المعالجة</Label>
-                      <p className="text-sm text-gray-600">
-                        عند انتهاء معالجة الملفات
-                      </p>
-                    </div>
-                    <Switch defaultChecked disabled={!notifications} />
-                  </div>
-
-                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
-                    <div>
-                      <Label className="font-semibold">
-                        رسائل البريد الإلكتروني
-                      </Label>
-                      <p className="text-sm text-gray-600">
-                        تقارير وتحديثات هامة
-                      </p>
-                    </div>
-                    <Switch defaultChecked disabled={!notifications} />
-                  </div>
-
-                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
-                    <div>
-                      <Label className="font-semibold">رسائل SMS</Label>
-                      <p className="text-sm text-gray-600">تنبيهات عاجلة فقط</p>
-                    </div>
-                    <Switch disabled={!notifications} />
-                  </div>
-
-                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
-                    <div>
-                      <Label className="font-semibold">إشعارات المتصفح</Label>
-                      <p className="text-sm text-gray-600">
-                        تنبيهات فورية على سطح المكتب
-                      </p>
-                    </div>
-                    <Switch defaultChecked disabled={!notifications} />
-                  </div>
-
-                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
-                    <div>
-                      <Label className="font-semibold">الأصوات</Label>
-                      <p className="text-sm text-gray-600">أصوات التنبيه</p>
-                    </div>
-                    <div className="flex items-center space-x-2 space-x-reverse rtl:space-x-reverse">
-                      <Volume2 className="h-4 w-4 text-gray-600" />
-                      <Switch disabled={!notifications} />
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Accessibility */}
-            <Card className="shadow-xl border-0">
-              <CardHeader className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white rounded-t-lg">
-                <CardTitle className="flex items-center space-x-2 space-x-reverse rtl:space-x-reverse">
-                  <Eye className="h-5 w-5" />
-                  <span>إمكانية الوصول</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-6 space-y-6">
+              {/* قسم التفاعل والتنقل */}
+              {activeSection === 'interaction' && (
                 <div>
-                  <Label className="text-base font-bold mb-4 block">
-                    حجم النص
-                  </Label>
-                  <div className="grid grid-cols-3 gap-3">
-                    <Button variant="outline" className="text-sm p-4">
-                      صغير
-                    </Button>
-                    <Button className="text-base p-4">متوسط</Button>
-                    <Button variant="outline" className="text-lg p-4">
-                      كبير
-                    </Button>
+                  <h2 className="text-xl font-semibold text-gray-900 mb-6">التفاعل والتنقل</h2>
+                  
+                  <div className="space-y-6">
+                    {[
+                      { key: 'quickActions', label: 'الإجراءات السريعة', description: 'عرض أزرار الإجراءات السريعة' },
+                      { key: 'keyboardShortcuts', label: 'اختصارات لوحة المفاتيح', description: 'تفعيل اختصارات لو��ة المفاتيح' },
+                      { key: 'tooltips', label: 'تلميحات الأدوات', description: 'عرض تلميحات توضيحية عند التمرير' },
+                      { key: 'notifications', label: 'الإشعارات', description: 'تلقي إشعارات حول العمليات والتحديثات' }
+                    ].map(({ key, label, description }) => (
+                      <div key={key} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                        <div>
+                          <h4 className="font-medium text-gray-900">{label}</h4>
+                          <p className="text-sm text-gray-600">{description}</p>
+                        </div>
+                        <button
+                          onClick={() => updateSetting('interaction', key, !customization[key as keyof typeof customization])}
+                          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${
+                            customization[key as keyof typeof customization] ? 'bg-blue-600' : 'bg-gray-300'
+                          }`}
+                        >
+                          <span
+                            className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                              customization[key as keyof typeof customization] ? 'translate-x-6' : 'translate-x-1'
+                            }`}
+                          />
+                        </button>
+                      </div>
+                    ))}
                   </div>
                 </div>
+              )}
 
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+              {/* قسم اللغة والنص */}
+              {activeSection === 'language' && (
+                <div>
+                  <h2 className="text-xl font-semibold text-gray-900 mb-6">اللغة والنص</h2>
+                  
+                  <div className="space-y-8">
+                    {/* اللغة */}
                     <div>
-                      <Label className="font-semibold">التباين العالي</Label>
-                      <p className="text-sm text-gray-600">
-                        لضعاف البصر وكبار السن
-                      </p>
+                      <label className="block text-sm font-medium text-gray-700 mb-3">لغة الواجهة</label>
+                      <div className="grid grid-cols-2 gap-4">
+                        {[
+                          { value: 'ar', label: 'العربية', flag: '🇸🇦' },
+                          { value: 'en', label: 'English', flag: '🇺🇸' }
+                        ].map(({ value, label, flag }) => (
+                          <button
+                            key={value}
+                            onClick={() => updateSetting('language', 'language', value)}
+                            className={`p-4 rounded-lg border-2 transition-colors text-center ${
+                              customization.language === value
+                                ? 'border-blue-500 bg-blue-50'
+                                : 'border-gray-200 hover:border-gray-300'
+                            }`}
+                          >
+                            <span className="text-2xl mb-2 block">{flag}</span>
+                            <p className="font-medium">{label}</p>
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                    <Switch />
-                  </div>
 
-                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                    {/* تنسيق الأرقام */}
                     <div>
-                      <Label className="font-semibold">تقليل الحركة</Label>
-                      <p className="text-sm text-gray-600">
-                        إيقاف الرسوم المتحركة للحساسين للحركة
-                      </p>
+                      <label className="block text-sm font-medium text-gray-700 mb-3">تنسيق الأرقام</label>
+                      <div className="grid grid-cols-2 gap-4">
+                        {[
+                          { value: 'arabic', label: 'الأرقام العربية', example: '١٢٣٤' },
+                          { value: 'english', label: 'الأرقام الإنجليزية', example: '1234' }
+                        ].map(({ value, label, example }) => (
+                          <button
+                            key={value}
+                            onClick={() => updateSetting('language', 'numberFormat', value)}
+                            className={`p-4 rounded-lg border-2 transition-colors text-center ${
+                              customization.numberFormat === value
+                                ? 'border-blue-500 bg-blue-50'
+                                : 'border-gray-200 hover:border-gray-300'
+                            }`}
+                          >
+                            <p className="font-medium mb-1">{label}</p>
+                            <p className="text-sm text-gray-600">{example}</p>
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                    <Switch />
-                  </div>
 
-                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                    {/* تنسيق التاريخ */}
                     <div>
-                      <Label className="font-semibold">قارئ الشاشة</Label>
-                      <p className="text-sm text-gray-600">
-                        دعم التقنيات المساعدة
-                      </p>
+                      <label className="block text-sm font-medium text-gray-700 mb-3">تنسيق التاريخ</label>
+                      <div className="grid grid-cols-2 gap-4">
+                        {[
+                          { value: 'hijri', label: 'التاريخ الهجري', example: '١٤٤٥/٠٣/١٥' },
+                          { value: 'gregorian', label: 'التاريخ الميلادي', example: '2024/03/15' }
+                        ].map(({ value, label, example }) => (
+                          <button
+                            key={value}
+                            onClick={() => updateSetting('language', 'dateFormat', value)}
+                            className={`p-4 rounded-lg border-2 transition-colors text-center ${
+                              customization.dateFormat === value
+                                ? 'border-blue-500 bg-blue-50'
+                                : 'border-gray-200 hover:border-gray-300'
+                            }`}
+                          >
+                            <p className="font-medium mb-1">{label}</p>
+                            <p className="text-sm text-gray-600">{example}</p>
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                    <Switch />
-                  </div>
-
-                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
-                    <div>
-                      <Label className="font-semibold">
-                        اختصارات لوحة المفاتيح
-                      </Label>
-                      <p className="text-sm text-gray-600">
-                        تفعيل التنقل بالكيبورد
-                      </p>
-                    </div>
-                    <Switch defaultChecked />
-                  </div>
-
-                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
-                    <div>
-                      <Label className="font-semibold">تركيز المؤشر</Label>
-                      <p className="text-sm text-gray-600">
-                        إبراز العنصر المحدد بوضوح
-                      </p>
-                    </div>
-                    <Switch defaultChecked />
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-
-            {/* Performance */}
-            <Card className="shadow-xl border-0">
-              <CardHeader className="bg-gradient-to-r from-yellow-500 to-orange-600 text-white rounded-t-lg">
-                <CardTitle className="flex items-center space-x-2 space-x-reverse rtl:space-x-reverse">
-                  <Zap className="h-5 w-5" />
-                  <span>الأداء والسرعة</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-6 space-y-4">
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
-                  <div>
-                    <Label className="font-semibold">توفير البيانات</Label>
-                    <p className="text-sm text-gray-600">
-                      ضغط المحتوى لتوفير استهلاك الإنترنت
-                    </p>
-                  </div>
-                  <Switch />
-                </div>
-
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
-                  <div>
-                    <Label className="font-semibold">
-                      تحميل تلقائي للملفات
-                    </Label>
-                    <p className="text-sm text-gray-600">
-                      معاينة فورية للملفات المرفوعة
-                    </p>
-                  </div>
-                  <Switch defaultChecked />
-                </div>
-
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
-                  <div>
-                    <Label className="font-semibold">التخزين المؤقت</Label>
-                    <p className="text-sm text-gray-600">
-                      حفظ البيانات محلياً لسرعة أكبر
-                    </p>
-                  </div>
-                  <Switch defaultChecked />
-                </div>
-
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
-                  <div>
-                    <Label className="font-semibold">ضغط الصور</Label>
-                    <p className="text-sm text-gray-600">
-                      تحسين الصور لتحميل أسرع
-                    </p>
-                  </div>
-                  <Switch defaultChecked />
-                </div>
-              </CardContent>
-            </Card>
+              )}
+            </div>
           </div>
         </div>
-
-        {/* Action Buttons */}
-        <div className="mt-8 flex flex-wrap gap-4 justify-center">
-          <Button className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 px-8 py-3">
-            <Save className="h-5 w-5 ml-2 rtl:mr-2 rtl:ml-0" />
-            حفظ الإعدادات
-          </Button>
-          <Button variant="outline" className="px-8 py-3">
-            <RefreshCw className="h-5 w-5 ml-2 rtl:mr-2 rtl:ml-0" />
-            إعادة تعيين
-          </Button>
-          <Button variant="outline" className="px-8 py-3">
-            <Download className="h-5 w-5 ml-2 rtl:mr-2 rtl:ml-0" />
-            تصدير الإعدادات
-          </Button>
-          <Button variant="outline" className="px-8 py-3">
-            <Upload className="h-5 w-5 ml-2 rtl:mr-2 rtl:ml-0" />
-            استيراد إعدادات
-          </Button>
-        </div>
-
-        {/* Device Compatibility Info */}
-        <Card className="mt-8 shadow-xl border-0 bg-gradient-to-r from-gray-50 to-blue-50">
-          <CardContent className="p-6">
-            <div className="text-center">
-              <div className="flex items-center justify-center space-x-6 space-x-reverse rtl:space-x-reverse mb-4">
-                <Smartphone className="h-8 w-8 text-blue-600" />
-                <Tablet className="h-8 w-8 text-green-600" />
-                <Laptop className="h-8 w-8 text-purple-600" />
-                <Monitor className="h-8 w-8 text-orange-600" />
-              </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">
-                متوافق مع جميع الأجهزة
-              </h3>
-              <p className="text-gray-600 max-w-2xl mx-auto">
-                إعداداتك محفوظة في السحابة وتتزامن تلقائياً عبر جميع أجهزتك -
-                الهاتف والجهاز اللوحي وسطح المكتب
-              </p>
-            </div>
-          </CardContent>
-        </Card>
       </div>
     </div>
   );
