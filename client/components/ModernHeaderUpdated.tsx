@@ -193,17 +193,25 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
                       <div className="flex gap-2">
                         <button
                           onClick={handleClearNotifications}
-                          className="p-1 rounded hover:bg-gray-100 transition-colors"
+                          className={`p-1 rounded transition-colors ${
+                            isDarkMode
+                              ? 'hover:bg-gray-700 text-gray-400'
+                              : 'hover:bg-gray-100 text-gray-500'
+                          }`}
                           title="مسح جميع الإشعارات"
                         >
-                          <Trash2 className="h-4 w-4 text-gray-500" />
+                          <Trash2 className="h-4 w-4" />
                         </button>
                         <button
                           onClick={() => setNotificationsOpen(false)}
-                          className="p-1 rounded hover:bg-gray-100 transition-colors"
+                          className={`p-1 rounded transition-colors ${
+                            isDarkMode
+                              ? 'hover:bg-gray-700 text-gray-400'
+                              : 'hover:bg-gray-100 text-gray-500'
+                          }`}
                           title="إغلاق"
                         >
-                          <X className="h-4 w-4 text-gray-500" />
+                          <X className="h-4 w-4" />
                         </button>
                       </div>
                     </div>
@@ -233,7 +241,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
                     ) : (
                       <div className="p-6 text-center text-gray-500">
                         <Bell className="h-8 w-8 mx-auto mb-2 text-gray-300" />
-                        <p>لا توجد إشعارات جديدة</p>
+                        <p>��ا توجد إشعارات جديدة</p>
                       </div>
                     )}
                   </div>
@@ -262,7 +270,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
                   <div className="p-2">
                     <button className="w-full flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 transition-colors text-right">
                       <User className="h-4 w-4 text-gray-500" />
-                      <span className="text-sm text-gray-700">الملف الشخ��ي</span>
+                      <span className="text-sm text-gray-700">الملف الشخصي</span>
                     </button>
                     <button className="w-full flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 transition-colors text-right">
                       <Settings className="h-4 w-4 text-gray-500" />
