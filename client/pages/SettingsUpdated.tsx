@@ -1,11 +1,15 @@
 // صفحة الإعدادات المحدثة - إصدار جديد
 import React, { useState } from 'react';
 import {
-  Settings2, User, Shield, Database, Save, X, RefreshCw, 
-  Globe, Bell, Clock, Cpu, HardDrive, Wifi, Key, 
+  Settings2, User, Shield, Database, Save, X, RefreshCw,
+  Globe, Bell, Clock, Cpu, HardDrive, Wifi, Key,
   Smartphone, FileText, Download, Upload, Calendar,
   CheckCircle, AlertTriangle, Info, Monitor, Volume2,
-  Eye, EyeOff, Lock, Unlock, History, UserCheck
+  Eye, EyeOff, Lock, Unlock, History, UserCheck, Brain,
+  Bot, Zap, Users, Search, Trash2, Plus, Cloud, ExternalLink,
+  BarChart3, Settings, ChevronDown, ChevronRight, Filter,
+  FileIcon, Folder, FolderOpen, CheckCircle2, Clock3,
+  AlertCircle, Wrench, Star, Sparkles, MessageSquare
 } from 'lucide-react';
 
 export default function SettingsUpdated() {
@@ -213,7 +217,7 @@ export default function SettingsUpdated() {
                           <Bell className="h-5 w-5 text-gray-600" />
                           <div>
                             <h4 className="font-medium text-gray-900">الإشعارات</h4>
-                            <p className="text-sm text-gray-600">تلقي إشعارات النظام والتحديثات</p>
+                            <p className="text-sm text-gray-600">تلقي إشعار��ت النظام والتحديثات</p>
                           </div>
                         </div>
                         <label className="relative inline-flex items-center cursor-pointer">
