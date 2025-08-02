@@ -65,11 +65,17 @@ export const ModernLayoutUpdated: React.FC<ModernLayoutUpdatedProps> = ({ childr
 
       {/* Mobile Sidebar Overlay */}
       {isMobile && !sidebarCollapsed && (
-        <div 
+        <div
           className="fixed inset-0 bg-black/30 backdrop-blur-sm z-20"
           onClick={() => setSidebarCollapsed(true)}
         />
       )}
+
+      {/* Functional Verification Panel */}
+      <FunctionalVerificationPanel
+        isVisible={showVerificationPanel}
+        onToggle={() => setShowVerificationPanel(!showVerificationPanel)}
+      />
 
       {/* Global Styles */}
       <style jsx="true" global="true">{`
