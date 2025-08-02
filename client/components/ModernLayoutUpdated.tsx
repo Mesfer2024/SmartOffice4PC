@@ -30,7 +30,7 @@ export const ModernLayoutUpdated: React.FC<ModernLayoutUpdatedProps> = ({ childr
   };
 
   return (
-    <div className="min-h-screen bg-gray-50" dir="rtl">
+    <div className="min-h-screen bg-bg-primary theme-transition text-primary" dir="auto">
       
       {/* Modern Header Updated */}
       <ModernHeaderUpdated 
