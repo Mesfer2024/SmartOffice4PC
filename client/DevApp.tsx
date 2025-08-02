@@ -14,6 +14,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./styles/modern-navigation.css";
 import "./styles/balanced-anti-flicker.css";
 import "./styles/layout-fix.css";
+import "./styles/dark-theme.css";
 
 const queryClient = new QueryClient();
 
