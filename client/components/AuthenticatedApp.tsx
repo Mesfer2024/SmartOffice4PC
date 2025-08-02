@@ -44,6 +44,7 @@ import InstantTest from "../pages/InstantTest";
 import ProfessionalLogin from "../pages/ProfessionalLogin";
 import ActivityLogs from "../pages/ActivityLogs";
 import SystemAdmin from "../pages/SystemAdmin";
+import FunctionalVerificationReport from "../pages/FunctionalVerificationReport";
 import NotFound from "../pages/NotFound";
 
 const AuthenticatedApp: React.FC = () => {
