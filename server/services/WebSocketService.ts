@@ -42,6 +42,7 @@ export interface StatusData {
   eventType: 'statusUpdate' | 'progress' | 'completion';
   service: string;
   data?: any;
+  timestamp?: number;
 }
 
 // ============================================================================
