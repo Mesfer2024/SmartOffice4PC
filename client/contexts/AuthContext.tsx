@@ -1,32 +1,19 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-
-interface User {
-  id: number;
-  name: string;
-  employeeId: string;
-  role: string;
-}
+import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { authSystem, User, AuthSession, ActivityLog } from '../utils/auth-system';
 
 interface AuthContextType {
-  isAuthenticated: boolean;
   user: User | null;
+  session: AuthSession | null;
+  isAuthenticated: boolean;
   isLoading: boolean;
-  login: (employeeId: string, password: string) => Promise<boolean>;
+  login: (username: string, password: string) => Promise<{
+    success: boolean;
+    message: string;
+  }>;
   logout: () => Promise<void>;
-  checkAuth: () => Promise<void>;
-  isDevelopmentMode: boolean;
+  logActivity: (action: string, details: string, metadata?: Record<string, any>) => Promise<void>;
+  getActivityLogs: (limit?: number) => ActivityLog[];
 }
-
-import {
-  isDevelopmentMode,
-  MOCK_USER_DATA,
-  DEV_CREDENTIALS,
-  logDevMode,
-  mockApiCall
-} from '@/utils/dev-utils';
-
-// Convert mock data to array format
-const MOCK_USERS = Object.values(MOCK_USER_DATA);
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -43,208 +30,138 @@ interface AuthProviderProps {
 }
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
-  const devMode = isDevelopmentMode();
+  const [user, setUser] = useState<User | null>(null);
+  const [session, setSession] = useState<AuthSession | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-  // In development mode, immediately set authenticated state
-  const [isAuthenticated, setIsAuthenticated] = useState(devMode);
-  const [user, setUser] = useState<User | null>(devMode ? MOCK_USERS[0] : null);
-  const [isLoading, setIsLoading] = useState(!devMode);
-  const [initializationComplete, setInitializationComplete] = useState(devMode); // في وضع التطوير، إكمال فوري
-
-  const checkAuth = async () => {
-    console.log('🔍 checkAuth called, devMode:', devMode);
-
-    // منع استدعاءات متعددة غير ضرورية
-    if (isLoading) {
-      console.log('⚠️ checkAuth already in progress, skipping');
-      return;
-    }
-
-    if (devMode) {
-      // In development mode, immediately authenticate without any API calls
-      console.log('🚀 Development mode: Immediate authentication');
-      const mockUser = MOCK_USERS[0]; // Admin user
-      setUser(mockUser);
-      setIsAuthenticated(true);
-      setIsLoading(false);
-      localStorage.setItem('dev_mock_user', JSON.stringify(mockUser));
-      console.log('✅ Auto-authenticated:', mockUser.name);
-      return;
-    }
-
-    try {
-
-      // Production API calls
-      const response = await fetch('/api/auth/status', {
-        credentials: 'include',
-        method: 'GET',
-        headers: {
-          'Accept': 'application/json',
-          'Content-Type': 'application/json'
-        }
-      });
-
-      console.log('Auth status response:', response.status);
-
-      if (response.ok) {
-        const data = await response.json();
-        if (data.isAuthenticated) {
-          setIsAuthenticated(true);
-          // Get user details
-          try {
-            const userResponse = await fetch('/api/auth/me', {
-              credentials: 'include',
-              method: 'GET',
-              headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json'
-              }
-            });
-
-            if (userResponse.ok) {
-              const userData = await userResponse.json();
-              setUser(userData);
-              console.log('User authenticated:', userData.name);
-            }
-          } catch (error) {
-            console.error('Error fetching user data:', error);
-          }
-        } else {
-          setIsAuthenticated(false);
-          setUser(null);
-        }
-      } else {
-        setIsAuthenticated(false);
-        setUser(null);
-      }
-    } catch (error) {
-      console.error('Error checking auth:', error);
-
-      // If we get here and API is failing, force development mode
-      const hostname = window.location.hostname;
-      if (hostname.includes('fly.dev') || hostname.includes('builder.io')) {
-        console.log('🚨 API failing on development domain - forcing mock mode');
-        const mockUser = MOCK_USERS[0]; // Default admin user
-        setUser(mockUser);
-        setIsAuthenticated(true);
-        localStorage.setItem('dev_mock_user', JSON.stringify(mockUser));
-      } else {
-        setIsAuthenticated(false);
-        setUser(null);
-      }
-    } finally {
-      setIsLoading(false);
-    }
+  // الحصول على معلومات IP والمتصفح
+  const getClientInfo = () => {
+    const userAgent = navigator.userAgent || 'unknown';
+    // في الإنتاج، يمكن الحصول على IP الحقيقي من الخادم
+    const ip = 'client-ip';
+    return { userAgent, ip };
   };
 
-  const login = async (employeeId: string, password: string): Promise<boolean> => {
-    try {
-      console.log('Attempting login for:', employeeId, 'Development mode:', devMode);
-
-      if (devMode) {
-        // Mock login for development - accept any credentials
-        console.log('🚀 Development mode: Mock login (any credentials accepted)');
-
-        // Simulate API delay
-        await new Promise(resolve => setTimeout(resolve, 500));
-
-        // Find user by employeeId or default to admin
-        let mockUser = MOCK_USERS.find(u => u.employeeId === employeeId);
-        if (!mockUser) {
-          // Default to admin user if ID not found
-          mockUser = MOCK_USERS[0]; // Admin user
+  // استعادة الجلسة من localStorage
+  useEffect(() => {
+    const initializeAuth = async () => {
+      try {
+        await authSystem.initialize();
+        
+        const sessionToken = localStorage.getItem('authToken');
+        if (sessionToken) {
+          const result = await authSystem.validateSession(sessionToken);
+          if (result.valid && result.user && result.session) {
+            setUser(result.user);
+            setSession(result.session);
+          } else {
+            localStorage.removeItem('authToken');
+          }
         }
-
-        console.log('🎭 Mock login successful for:', mockUser.name);
-        setUser(mockUser);
-        setIsAuthenticated(true);
-
-        // Save to localStorage for persistence
-        localStorage.setItem('dev_mock_user', JSON.stringify(mockUser));
-
-        return true;
+      } catch (error) {
+        console.error('خطأ في تهيئة المصادقة:', error);
+        localStorage.removeItem('authToken');
+      } finally {
+        setIsLoading(false);
       }
+    };
 
-      // Production API calls
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        credentials: 'include',
-        body: JSON.stringify({ employeeId, password }),
-      });
+    initializeAuth();
+  }, []);
 
-      if (response.ok) {
-        const data = await response.json();
-        console.log('Login successful:', data.message);
+  // التحقق الدوري من صحة الجلسة
+  useEffect(() => {
+    if (!session) return;
 
-        setUser(data.user);
-        setIsAuthenticated(true);
-
-        // Wait a moment for session to be fully saved
-        await new Promise(resolve => setTimeout(resolve, 500));
-
-        return true;
-      } else {
-        const errorData = await response.json().catch(() => ({}));
-        console.error('Login failed:', errorData.error || 'Unknown error');
-        throw new Error(errorData.error || 'فشل تسجيل الدخول');
+    const interval = setInterval(async () => {
+      const sessionToken = localStorage.getItem('authToken');
+      if (sessionToken) {
+        const result = await authSystem.validateSession(sessionToken);
+        if (!result.valid) {
+          await logout();
+        }
       }
+    }, 5 * 60 * 1000); // كل 5 دقائق
+
+    return () => clearInterval(interval);
+  }, [session]);
+
+  const login = async (username: string, password: string) => {
+    setIsLoading(true);
+    try {
+      const { userAgent, ip } = getClientInfo();
+      const result = await authSystem.login(username, password, ip, userAgent);
+      
+      if (result.success && result.user && result.session) {
+        setUser(result.user);
+        setSession(result.session);
+        localStorage.setItem('authToken', result.session.token);
+      }
+      
+      return {
+        success: result.success,
+        message: result.message
+      };
     } catch (error) {
-      console.error('Login error:', error);
-      setIsAuthenticated(false);
-      setUser(null);
-      throw error;
+      console.error('خطأ في تسجيل الدخول:', error);
+      return {
+        success: false,
+        message: 'حدث خطأ في النظام. يرجى المحاولة مرة أخرى'
+      };
+    } finally {
+      setIsLoading(false);
     }
   };
 
   const logout = async () => {
     try {
-      if (devMode) {
-        // Mock logout for development
-        console.log('🚀 Development mode: Mock logout');
-        localStorage.removeItem('dev_mock_user');
-      } else {
-        // Production API call
-        await fetch('/api/auth/logout', {
-          method: 'POST',
-          credentials: 'include'
-        });
+      const sessionToken = localStorage.getItem('authToken');
+      if (sessionToken) {
+        const { userAgent, ip } = getClientInfo();
+        await authSystem.logout(sessionToken, ip, userAgent);
       }
     } catch (error) {
-      console.error('Error during logout:', error);
+      console.error('خطأ في تسجيل الخروج:', error);
     } finally {
-      setIsAuthenticated(false);
+      localStorage.removeItem('authToken');
       setUser(null);
+      setSession(null);
     }
   };
 
-  useEffect(() => {
-    // في وضع التطوير، عدم تشغيل أي شيء
-    if (devMode) {
-      console.log('🎭 Development mode: Auth already initialized, no need for effects');
-      return;
+  const logActivity = async (action: string, details: string, metadata?: Record<string, any>) => {
+    if (!user || !session) return;
+    
+    try {
+      const { userAgent, ip } = getClientInfo();
+      await authSystem.logActivity(
+        user.id,
+        action,
+        details,
+        ip,
+        userAgent,
+        session.id,
+        metadata
+      );
+    } catch (error) {
+      console.error('خطأ في تسجيل النشاط:', error);
     }
+  };
 
-    // في الإنتاج، تشغيل checkAuth مرة واحدة فقط
-    if (!initializationComplete && !isAuthenticated) {
-      console.log('🔐 Production mode: Calling checkAuth once');
-      checkAuth().finally(() => {
-        setInitializationComplete(true);
-      });
-    }
-  }, []); // إبقاء التبعيات فارغة لتشغيل مرة واحدة فقط
+  const getActivityLogs = (limit: number = 100): ActivityLog[] => {
+    if (!user) return [];
+    return authSystem.getActivityLogs(user.id, limit);
+  };
 
   const value: AuthContextType = {
-    isAuthenticated,
     user,
+    session,
+    isAuthenticated: !!user && !!session,
     isLoading,
     login,
     logout,
-    checkAuth,
-    isDevelopmentMode: devMode
+    logActivity,
+    getActivityLogs
   };
 
   return (
