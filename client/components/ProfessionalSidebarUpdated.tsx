@@ -178,7 +178,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       name: 'دليل المستخدم',
       icon: BookOpen,
       path: '/user-guide',
-      description: 'دليل شامل لاستخدام المنصة',
+      description: 'دليل شامل لاس��خدام المنصة',
       category: 'مساعدة'
     },
     {
@@ -192,10 +192,10 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
     // صفحات المساعد الرقمي
     {
       id: 'digital-assistant',
-      name: 'المساعد الرقمي',
-      icon: User,
+      name: 'المساعد الرقمي الموحد',
+      icon: Bot,
       path: '/digital-assistant',
-      description: 'مساعد ذكي لاحتياجاتك المتنوعة',
+      description: 'مساعد ذكي موحد لجميع احتياجاتك المتخصصة',
       category: 'مساعدة'
     },
     {
@@ -502,7 +502,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
                   ).length === 0 ? (
                     <div className="text-center py-8">
                       <Search className="h-8 w-8 mx-auto mb-2 text-gray-300" />
-                      <p className="text-sm text-gray-500">لا توجد خدمات مفضلة مطابقة للبحث</p>
+                      <p className="text-sm text-gray-500">لا توجد خدما�� مفضلة مطابقة للبحث</p>
                       <p className="text-xs text-gray-400 mt-1">جرب مصطلحات بحث أخرى</p>
                     </div>
                   ) : (
