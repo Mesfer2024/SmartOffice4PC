@@ -27,7 +27,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
   const [pinnedServices, setPinnedServices] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('pinnedServices');
-      return saved ? JSON.parse(saved) : ['speech-to-text', 'translation', 'summarization', 'ocr', 'grammar-check'];
+      return saved ? JSON.parse(saved) : ['speech-to-text', 'translation', 'summarization', 'ocr', 'grammar-check', 'digital-assistant'];
     } catch {
       return ['speech-to-text', 'translation', 'summarization', 'ocr', 'grammar-check'];
     }
@@ -97,7 +97,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       name: 'المدقق اللغوي', 
       icon: FileText, 
       path: '/grammar-check',
-      description: 'تصحيح الأخطاء النحوية والإملائية',
+      description: 'تصحيح ال��خطاء النحوية والإملائية',
       category: 'معالجة'
     },
     { 
