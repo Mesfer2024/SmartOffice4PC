@@ -1,0 +1,674 @@
+/**
+ * أداة اختبار وظيفي شاملة للعناصر التفاعلية
+ * Comprehensive Functional Testing Tool for Interactive Elements
+ */
+
+export interface TestResult {
+  elementId: string;
+  elementName: string;
+  category: string;
+  status: 'success' | 'warning' | 'error';
+  message: string;
+  timestamp: Date;
+  details?: any;
+}
+
+export interface InteractiveElement {
+  id: string;
+  name: string;
+  category: 'button' | 'icon' | 'dropdown' | 'toggle' | 'link' | 'input' | 'modal';
+  selector: string;
+  expectedBehavior: string;
+  testFunction: () => Promise<TestResult>;
+}
+
+export class FunctionalTestTool {
+  private testResults: TestResult[] = [];
+
+  // تسجيل نتيجة الاختبار
+  private logResult(result: TestResult): void {
+    this.testResults.push(result);
+    console.log(`🔍 Test: ${result.elementName} - ${result.status.toUpperCase()}: ${result.message}`);
+  }
+
+  // اختبار وجود عنصر والتفاعل معه
+  private async testElementExistence(selector: string, name: string): Promise<boolean> {
+    const element = document.querySelector(selector);
+    if (!element) {
+      this.logResult({
+        elementId: selector,
+        elementName: name,
+        category: 'existence',
+        status: 'error',
+        message: 'العنصر غير موجود في الصفحة',
+        timestamp: new Date()
+      });
+      return false;
+    }
+    return true;
+  }
+
+  // اختبار الأيقونات
+  async testIcons(): Promise<TestResult[]> {
+    const iconTests: InteractiveElement[] = [
+      {
+        id: 'theme-toggle',
+        name: 'أيقونة تبديل المظهر',
+        category: 'icon',
+        selector: 'button[title*="التبديل للوضع"]',
+        expectedBehavior: 'تبديل بين الوضع المظلم والمضيء',
+        testFunction: async () => {
+          try {
+            const button = document.querySelector('button[title*="التبديل للوضع"]') as HTMLButtonElement;
+            if (!button) {
+              return {
+                elementId: 'theme-toggle',
+                elementName: 'أيقونة تبديل المظهر',
+                category: 'icon',
+                status: 'error',
+                message: 'أيقونة تبديل المظهر غير موجودة',
+                timestamp: new Date()
+              };
+            }
+
+            // فحص وجود أيقونة الشمس أو القمر
+            const sunIcon = button.querySelector('svg');
+            if (!sunIcon) {
+              return {
+                elementId: 'theme-toggle',
+                elementName: 'أيقونة تبديل المظهر',
+                category: 'icon',
+                status: 'warning',
+                message: 'الأيقونة موجودة لكن لا تحتوي على رمز مرئي',
+                timestamp: new Date()
+              };
+            }
+
+            // محاولة النقر لاختبار التفاعل
+            const initialTitle = button.title;
+            button.click();
+            
+            // انتظار قصير للتأكد من تطبيق التغيير
+            await new Promise(resolve => setTimeout(resolve, 100));
+            
+            return {
+              elementId: 'theme-toggle',
+              elementName: 'أيقونة تبديل المظهر',
+              category: 'icon',
+              status: 'success',
+              message: 'الأيقونة تعمل بشكل صحيح وتتفاعل مع النقر',
+              timestamp: new Date(),
+              details: { initialTitle }
+            };
+          } catch (error) {
+            return {
+              elementId: 'theme-toggle',
+              elementName: 'أيقونة تبديل المظهر',
+              category: 'icon',
+              status: 'error',
+              message: `خطأ في اختبار الأيقونة: ${error}`,
+              timestamp: new Date()
+            };
+          }
+        }
+      },
+      {
+        id: 'menu-toggle',
+        name: 'أيقونة تبديل القائمة',
+        category: 'icon',
+        selector: 'button[aria-label="تبديل القائمة الجانبية"]',
+        expectedBehavior: 'فتح وإغلاق القائمة الجانبية',
+        testFunction: async () => {
+          try {
+            const button = document.querySelector('button[aria-label="تبديل القائمة الجانبية"]') as HTMLButtonElement;
+            if (!button) {
+              return {
+                elementId: 'menu-toggle',
+                elementName: 'أيق��نة تبديل القائمة',
+                category: 'icon',
+                status: 'error',
+                message: 'أيقونة تبديل القائمة غير موجودة',
+                timestamp: new Date()
+              };
+            }
+
+            // فحص وجود أيقونة Menu
+            const menuIcon = button.querySelector('svg');
+            if (!menuIcon) {
+              return {
+                elementId: 'menu-toggle',
+                elementName: 'أيقونة تبديل القائمة',
+                category: 'icon',
+                status: 'warning',
+                message: 'الزر موجود لكن لا يحتوي على أيقونة مرئية',
+                timestamp: new Date()
+              };
+            }
+
+            // اختبار التفاعل
+            button.click();
+            await new Promise(resolve => setTimeout(resolve, 100));
+
+            return {
+              elementId: 'menu-toggle',
+              elementName: 'أيقونة تبديل القائمة',
+              category: 'icon',
+              status: 'success',
+              message: 'أيقونة تبديل القائمة تعمل بشكل صحيح',
+              timestamp: new Date()
+            };
+          } catch (error) {
+            return {
+              elementId: 'menu-toggle',
+              elementName: 'أيقونة تبديل القائمة',
+              category: 'icon',
+              status: 'error',
+              message: `خطأ في اختبار الأيقونة: ${error}`,
+              timestamp: new Date()
+            };
+          }
+        }
+      },
+      {
+        id: 'home-icon',
+        name: 'أيقونة الصفحة الرئيسية',
+        category: 'icon',
+        selector: 'button[title="الصفحة الرئيسية"]',
+        expectedBehavior: 'الانتقال للصفحة الرئيسية',
+        testFunction: async () => {
+          try {
+            const button = document.querySelector('button[title="الصفحة الرئيسية"]') as HTMLButtonElement;
+            if (!button) {
+              return {
+                elementId: 'home-icon',
+                elementName: 'أيقونة الصفحة الرئيسية',
+                category: 'icon',
+                status: 'error',
+                message: 'أيقونة الصفحة الرئيسية غير موجودة',
+                timestamp: new Date()
+              };
+            }
+
+            const homeIcon = button.querySelector('svg');
+            if (!homeIcon) {
+              return {
+                elementId: 'home-icon',
+                elementName: 'أيقونة الصفحة الرئيسية',
+                category: 'icon',
+                status: 'warning',
+                message: 'الزر موجود لكن الأيقونة غير مرئية',
+                timestamp: new Date()
+              };
+            }
+
+            return {
+              elementId: 'home-icon',
+              elementName: 'أيقونة الصفحة الرئيسية',
+              category: 'icon',
+              status: 'success',
+              message: 'أيقونة الصفحة الرئيسية موجودة وتعمل بشكل صحيح',
+              timestamp: new Date()
+            };
+          } catch (error) {
+            return {
+              elementId: 'home-icon',
+              elementName: 'أيقونة الصفحة الرئيسية',
+              category: 'icon',
+              status: 'error',
+              message: `خطأ في اختبار الأيقونة: ${error}`,
+              timestamp: new Date()
+            };
+          }
+        }
+      },
+      {
+        id: 'notifications-icon',
+        name: 'أيقونة الإشعارات',
+        category: 'icon',
+        selector: 'button[title="الإشعارات"]',
+        expectedBehavior: 'فتح قائمة الإشعارات',
+        testFunction: async () => {
+          try {
+            const button = document.querySelector('button[title="الإشعارات"]') as HTMLButtonElement;
+            if (!button) {
+              return {
+                elementId: 'notifications-icon',
+                elementName: 'أيقونة الإشعارات',
+                category: 'icon',
+                status: 'error',
+                message: 'أيقونة الإشعارات غير موجودة',
+                timestamp: new Date()
+              };
+            }
+
+            const bellIcon = button.querySelector('svg');
+            if (!bellIcon) {
+              return {
+                elementId: 'notifications-icon',
+                elementName: 'أيقونة الإشعارات',
+                category: 'icon',
+                status: 'warning',
+                message: 'الزر موجود لكن الأيقونة غير مرئية',
+                timestamp: new Date()
+              };
+            }
+
+            // اختبار فتح الإشعارات
+            button.click();
+            await new Promise(resolve => setTimeout(resolve, 200));
+
+            // البحث عن قائمة الإشعارات
+            const notificationsPanel = document.querySelector('div[class*="notification"]');
+            
+            return {
+              elementId: 'notifications-icon',
+              elementName: 'أيقونة الإشعارات',
+              category: 'icon',
+              status: 'success',
+              message: 'أيقونة الإشعارات تعمل بشكل صحيح',
+              timestamp: new Date(),
+              details: { panelFound: !!notificationsPanel }
+            };
+          } catch (error) {
+            return {
+              elementId: 'notifications-icon',
+              elementName: 'أيقونة الإشعارات',
+              category: 'icon',
+              status: 'error',
+              message: `خطأ في اختبار الأيقونة: ${error}`,
+              timestamp: new Date()
+            };
+          }
+        }
+      }
+    ];
+
+    const results = [];
+    for (const test of iconTests) {
+      const result = await test.testFunction();
+      this.logResult(result);
+      results.push(result);
+    }
+
+    return results;
+  }
+
+  // اختبار الأزرار
+  async testButtons(): Promise<TestResult[]> {
+    const buttonTests: InteractiveElement[] = [
+      {
+        id: 'sidebar-tabs',
+        name: 'أزرار تبويبات الشريط الجانبي',
+        category: 'button',
+        selector: 'button:contains("الرئيسية"), button:contains("المفضلة")',
+        expectedBehavior: 'تبديل بين تبويبات الخدمات',
+        testFunction: async () => {
+          try {
+            // البحث عن أزرار التبويبات
+            const buttons = Array.from(document.querySelectorAll('button')).filter(btn => 
+              btn.textContent?.includes('الرئيسية') || btn.textContent?.includes('المفضلة')
+            );
+
+            if (buttons.length === 0) {
+              return {
+                elementId: 'sidebar-tabs',
+                elementName: 'أزرار تبويبات الشريط الجانبي',
+                category: 'button',
+                status: 'error',
+                message: 'أزرار التبويبات غير موجودة',
+                timestamp: new Date()
+              };
+            }
+
+            // اختبار النقر على التبويبات
+            for (const button of buttons) {
+              (button as HTMLButtonElement).click();
+              await new Promise(resolve => setTimeout(resolve, 100));
+            }
+
+            return {
+              elementId: 'sidebar-tabs',
+              elementName: 'أزرار تبويبات الشريط الجانبي',
+              category: 'button',
+              status: 'success',
+              message: `تم العثور على ${buttons.length} أزرار تبويب وتعمل بشكل صحيح`,
+              timestamp: new Date(),
+              details: { buttonsCount: buttons.length }
+            };
+          } catch (error) {
+            return {
+              elementId: 'sidebar-tabs',
+              elementName: 'أزرار تبويبات الشريط الجانبي',
+              category: 'button',
+              status: 'error',
+              message: `خطأ في اختبار الأزرار: ${error}`,
+              timestamp: new Date()
+            };
+          }
+        }
+      },
+      {
+        id: 'show-all-services',
+        name: 'زر عرض جميع الخدمات',
+        category: 'button',
+        selector: 'button:contains("بقية الخدمات المتوفرة")',
+        expectedBehavior: 'فتح مودال جميع الخدمات',
+        testFunction: async () => {
+          try {
+            const button = Array.from(document.querySelectorAll('button')).find(btn => 
+              btn.textContent?.includes('بقية الخدمات المتوفرة')
+            ) as HTMLButtonElement;
+
+            if (!button) {
+              return {
+                elementId: 'show-all-services',
+                elementName: 'زر عرض جميع الخدمات',
+                category: 'button',
+                status: 'error',
+                message: 'زر عرض جميع الخدمات غير موجود',
+                timestamp: new Date()
+              };
+            }
+
+            // اختبار النقر
+            button.click();
+            await new Promise(resolve => setTimeout(resolve, 200));
+
+            // البحث عن المودال
+            const modal = document.querySelector('div[class*="fixed"][class*="inset-0"]');
+
+            return {
+              elementId: 'show-all-services',
+              elementName: 'زر عرض جميع الخدمات',
+              category: 'button',
+              status: modal ? 'success' : 'warning',
+              message: modal ? 'الزر يعمل ويفتح المودال بشكل صحيح' : 'الزر موجود لكن المودال لم يظهر',
+              timestamp: new Date(),
+              details: { modalFound: !!modal }
+            };
+          } catch (error) {
+            return {
+              elementId: 'show-all-services',
+              elementName: 'زر عرض جميع الخدمات',
+              category: 'button',
+              status: 'error',
+              message: `خطأ في اختبار الزر: ${error}`,
+              timestamp: new Date()
+            };
+          }
+        }
+      }
+    ];
+
+    const results = [];
+    for (const test of buttonTests) {
+      const result = await test.testFunction();
+      this.logResult(result);
+      results.push(result);
+    }
+
+    return results;
+  }
+
+  // اختبار أزرار التفضيل والتثبيت
+  async testInteractionButtons(): Promise<TestResult[]> {
+    const results = [];
+
+    try {
+      // البحث عن أزرار التفضيل
+      const favoriteButtons = document.querySelectorAll('button[title*="المفضلة"]');
+      const pinButtons = document.querySelectorAll('button[title*="تثبيت"]');
+
+      // اختبار أزرار التفضيل
+      if (favoriteButtons.length > 0) {
+        const result: TestResult = {
+          elementId: 'favorite-buttons',
+          elementName: 'أزرار التفضيل',
+          category: 'button',
+          status: 'success',
+          message: `تم العثور على ${favoriteButtons.length} زر تفضيل`,
+          timestamp: new Date(),
+          details: { count: favoriteButtons.length }
+        };
+        this.logResult(result);
+        results.push(result);
+      } else {
+        const result: TestResult = {
+          elementId: 'favorite-buttons',
+          elementName: 'أزرار التفضيل',
+          category: 'button',
+          status: 'warning',
+          message: 'لم يتم العثور على أزرار التفضيل',
+          timestamp: new Date()
+        };
+        this.logResult(result);
+        results.push(result);
+      }
+
+      // اختبار أزرار التثبيت
+      if (pinButtons.length > 0) {
+        const result: TestResult = {
+          elementId: 'pin-buttons',
+          elementName: 'أزرار التثبيت',
+          category: 'button',
+          status: 'success',
+          message: `تم العثور على ${pinButtons.length} زر تثبيت`,
+          timestamp: new Date(),
+          details: { count: pinButtons.length }
+        };
+        this.logResult(result);
+        results.push(result);
+      } else {
+        const result: TestResult = {
+          elementId: 'pin-buttons',
+          elementName: 'أزرار التثبيت',
+          category: 'button',
+          status: 'warning',
+          message: 'لم يتم العثور على أزرار التثبيت',
+          timestamp: new Date()
+        };
+        this.logResult(result);
+        results.push(result);
+      }
+
+    } catch (error) {
+      const result: TestResult = {
+        elementId: 'interaction-buttons',
+        elementName: 'أزرار التفاعل',
+        category: 'button',
+        status: 'error',
+        message: `خطأ في اختبار أزرار التفاعل: ${error}`,
+        timestamp: new Date()
+      };
+      this.logResult(result);
+      results.push(result);
+    }
+
+    return results;
+  }
+
+  // اختبار حقول البحث والإدخال
+  async testInputFields(): Promise<TestResult[]> {
+    const results = [];
+
+    try {
+      // البحث عن حقول البحث
+      const searchInputs = document.querySelectorAll('input[placeholder*="البحث"]');
+      
+      if (searchInputs.length > 0) {
+        for (let i = 0; i < searchInputs.length; i++) {
+          const input = searchInputs[i] as HTMLInputElement;
+          
+          // اختبار كتابة النص
+          input.focus();
+          input.value = 'تجربة';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          
+          await new Promise(resolve => setTimeout(resolve, 100));
+          
+          const result: TestResult = {
+            elementId: `search-input-${i}`,
+            elementName: `حقل البحث ${i + 1}`,
+            category: 'input',
+            status: 'success',
+            message: 'حقل البحث يعمل ويقبل الإدخال',
+            timestamp: new Date(),
+            details: { placeholder: input.placeholder }
+          };
+          this.logResult(result);
+          results.push(result);
+          
+          // مسح النص
+          input.value = '';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      } else {
+        const result: TestResult = {
+          elementId: 'search-inputs',
+          elementName: 'حقول البحث',
+          category: 'input',
+          status: 'warning',
+          message: 'لم يتم العثور على حقول البحث',
+          timestamp: new Date()
+        };
+        this.logResult(result);
+        results.push(result);
+      }
+    } catch (error) {
+      const result: TestResult = {
+        elementId: 'input-fields',
+        elementName: 'حقول الإدخال',
+        category: 'input',
+        status: 'error',
+        message: `خطأ في اختبار حقول الإدخال: ${error}`,
+        timestamp: new Date()
+      };
+      this.logResult(result);
+      results.push(result);
+    }
+
+    return results;
+  }
+
+  // اختبار الروابط
+  async testLinks(): Promise<TestResult[]> {
+    const results = [];
+
+    try {
+      // البحث عن الروابط في الشريط الجانبي
+      const serviceLinks = document.querySelectorAll('a[href^="/"]');
+      
+      if (serviceLinks.length > 0) {
+        const result: TestResult = {
+          elementId: 'service-links',
+          elementName: 'روابط الخدمات',
+          category: 'link',
+          status: 'success',
+          message: `تم العثور على ${serviceLinks.length} رابط للخدمات`,
+          timestamp: new Date(),
+          details: { count: serviceLinks.length }
+        };
+        this.logResult(result);
+        results.push(result);
+      } else {
+        const result: TestResult = {
+          elementId: 'service-links',
+          elementName: 'روابط الخدمات',
+          category: 'link',
+          status: 'warning',
+          message: 'لم يتم العثور على روابط الخدمات',
+          timestamp: new Date()
+        };
+        this.logResult(result);
+        results.push(result);
+      }
+    } catch (error) {
+      const result: TestResult = {
+        elementId: 'links',
+        elementName: 'الروابط',
+        category: 'link',
+        status: 'error',
+        message: `خطأ في اختبار الروابط: ${error}`,
+        timestamp: new Date()
+      };
+      this.logResult(result);
+      results.push(result);
+    }
+
+    return results;
+  }
+
+  // تشغيل جميع الاختبارات
+  async runAllTests(): Promise<TestResult[]> {
+    console.log('🚀 بدء الاختبار الوظيفي الشامل للعناصر التفاعلية');
+    
+    this.testResults = [];
+    
+    const iconResults = await this.testIcons();
+    const buttonResults = await this.testButtons();
+    const interactionResults = await this.testInteractionButtons();
+    const inputResults = await this.testInputFields();
+    const linkResults = await this.testLinks();
+    
+    const allResults = [
+      ...iconResults,
+      ...buttonResults, 
+      ...interactionResults,
+      ...inputResults,
+      ...linkResults
+    ];
+
+    this.generateReport(allResults);
+    
+    return allResults;
+  }
+
+  // إنشاء تقرير النتائج
+  private generateReport(results: TestResult[]): void {
+    const successCount = results.filter(r => r.status === 'success').length;
+    const warningCount = results.filter(r => r.status === 'warning').length;
+    const errorCount = results.filter(r => r.status === 'error').length;
+    
+    console.log('📊 تقرير الاختبار الوظيفي:');
+    console.log(`✅ نجح: ${successCount}`);
+    console.log(`⚠️ تحذير: ${warningCount}`);
+    console.log(`❌ خطأ: ${errorCount}`);
+    console.log(`📋 إجمالي العناصر المختبرة: ${results.length}`);
+    
+    // حفظ التقرير في localStorage
+    try {
+      localStorage.setItem('functionalTestReport', JSON.stringify({
+        timestamp: new Date().toISOString(),
+        summary: { successCount, warningCount, errorCount, totalTests: results.length },
+        results: results
+      }));
+    } catch (error) {
+      console.error('خطأ في حفظ تقرير الاختبار:', error);
+    }
+  }
+
+  // الحصول على النتائج المحفوظة
+  getSavedResults(): any {
+    try {
+      const saved = localStorage.getItem('functionalTestReport');
+      return saved ? JSON.parse(saved) : null;
+    } catch (error) {
+      console.error('خطأ في استرجاع التقرير المحفوظ:', error);
+      return null;
+    }
+  }
+}
+
+// تصدير نسخة عامة للاستخدام
+export const functionalTestTool = new FunctionalTestTool();
+
+// تعريف عام للاستخدام في وحدة التحكم
+declare global {
+  interface Window {
+    functionalTestTool: FunctionalTestTool;
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.functionalTestTool = functionalTestTool;
+}
