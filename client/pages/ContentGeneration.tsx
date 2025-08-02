@@ -111,8 +111,28 @@ export default function ContentGeneration() {
   // حالات الواجهة
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showGuidelinesModal, setShowGuidelinesModal] = useState(false);
+  const [showLLMSettingsModal, setShowLLMSettingsModal] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
   const [editableContent, setEditableContent] = useState("");
+
+  // إعدادات النماذج اللغوية
+  const [llmSettings, setLLMSettings] = useState<LLMSettings>({
+    primaryModel: 'hybrid',
+    auxiliaryModels: {
+      allamLocalReview: true,
+      globalCreativity: false,
+      dialectRecognition: false,
+      technicalTerms: false,
+      domainSpecific: true,
+      multiLanguage: false,
+    },
+    advancedOptions: {
+      responseSpeed: 'balanced',
+      confidenceThreshold: 0.8,
+      contextAwareness: true,
+      adaptiveLearning: true,
+    }
+  });
   
   // ملفات المستندات
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
@@ -409,7 +429,7 @@ ${generationSettings.includeConclusion ? `
       console.log('المحتوى المنتج:', finalContent.substring(0, 100) + '...');
       
     } catch (error: any) {
-      console.error("فشل طلب إنتاج المحتوى:", error);
+      console.error("فشل طلب إنتاج الم��توى:", error);
       alert(`عذراً، حدث خطأ أثناء إنتاج المحت��ى: ${error.message}`);
     } finally {
       setIsGenerating(false);
@@ -881,7 +901,7 @@ ${generationSettings.includeConclusion ? `
 يمكن للذكاء الاصطناعي تحليل أداء الطلاب وتقديم محتوى تعليمي مخصص يناسب احتياجات كل طالب على حدة.
 
 ### 2. التقييم الذكي
-تساعد أ��ظمة التقييم الذكية في تقديم تغذية راجعة فورية ودقيقة للطلاب والمعلمين.
+تساعد أنظمة التقييم الذكية في تقديم تغذية راجعة فورية ودقيقة للطلاب والمعلمين.
 
 ### 3. المساعدة التلقائية
 توفر أنظمة المساعدة الذكية دعماً على مدار الساعة للإجابة على استفسارات الطلاب.
@@ -956,7 +976,7 @@ ${generationSettings.includeConclusion ? `
                             {isEditMode ? (
                               <>
                                 <Save className="h-5 w-5 ml-2" />
-                                حفظ التعديل��ت
+                                حفظ التعديلات
                               </>
                             ) : (
                               <>
@@ -1136,7 +1156,7 @@ ${generationSettings.includeConclusion ? `
                           className="bg-gradient-to-r from-orange-500 to-pink-600 hover:from-orange-600 hover:to-pink-700"
                         >
                           <FileText className="h-5 w-5 ml-2" />
-                          اخ��ر مستند
+                          اختر مستند
                         </Button>
                       )}
                     </div>
@@ -1493,7 +1513,7 @@ ${generationSettings.includeConclusion ? `
                     </div>
                   </div>
 
-                  {/* نبرة الك��ابة */}
+                  {/* نبرة الكتابة */}
                   <div>
                     <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-2xl border border-blue-200 shadow-sm">
                       <div className="flex items-center gap-3 mb-4">
