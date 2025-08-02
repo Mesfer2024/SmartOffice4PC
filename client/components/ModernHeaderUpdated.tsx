@@ -1,4 +1,4 @@
-// رأس الصفحة المحدث - نسخة جديدة
+// رأس الصفحة المحدث - نسخة جديدة - محدث 2024
 import React, { useState, useEffect } from 'react';
 import {
   Bell, Search, Globe, User, Settings, LogOut, Menu, Brain,
@@ -111,7 +111,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
             </div>
           </div>
 
-          {/* الجانب الأيسر - ا��أدوات والإعدادات */}
+          {/* الجانب الأيسر - الأدوات والإعدادات */}
           <div className="flex items-center gap-3">
 
 
