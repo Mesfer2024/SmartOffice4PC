@@ -7,6 +7,130 @@ import path from "path";
 import mammoth from 'mammoth'; // <<< أضف هذا الاستيراد في الأعلى
 import pdf from 'pdf-parse'; // <<< وأضف هذا أيضاً
 
+// ============================================================================
+// CENTRALIZED ERROR HANDLING FOR SERVER ROUTES
+// ============================================================================
+
+interface ServiceError {
+  service: string;
+  code: string;
+  message: string;
+  severity: 'low' | 'medium' | 'high' | 'critical';
+  userMessage: string;
+}
+
+function handleServiceError(service: string, error: any, res: Response): void {
+  let serviceError: ServiceError;
+
+  if (typeof error === 'string') {
+    serviceError = {
+      service,
+      code: 'GENERAL_ERROR',
+      message: error,
+      severity: 'medium',
+      userMessage: error
+    };
+  } else {
+    serviceError = {
+      service,
+      code: error.code || 'UNKNOWN_ERROR',
+      message: error.message || 'Unknown error occurred',
+      severity: determineSeverity(error.message || error),
+      userMessage: getUserMessage(service, error.message || error)
+    };
+  }
+
+  // Log error with structured format
+  console.error(`[${serviceError.severity.toUpperCase()}] ${service}:`, {
+    code: serviceError.code,
+    message: serviceError.message,
+    timestamp: new Date().toISOString()
+  });
+
+  // Send appropriate response
+  const statusCode = getStatusCode(serviceError.severity);
+  res.status(statusCode).json({
+    error: serviceError.userMessage,
+    code: serviceError.code,
+    service: serviceError.service,
+    timestamp: new Date().toISOString()
+  });
+}
+
+function determineSeverity(message: string): ServiceError['severity'] {
+  const lowerMessage = message.toLowerCase();
+
+  if (lowerMessage.includes('critical') || lowerMessage.includes('security')) return 'critical';
+  if (lowerMessage.includes('network') || lowerMessage.includes('timeout')) return 'high';
+  if (lowerMessage.includes('validation') || lowerMessage.includes('format')) return 'medium';
+  return 'low';
+}
+
+function getUserMessage(service: string, message: string): string {
+  const serviceMessages: Record<string, Record<string, string>> = {
+    speechToText: {
+      'file': 'خطأ في ملف الصوت المرفوع',
+      'network': 'خطأ في الشبكة أثناء معالجة الصوت',
+      'timeout': 'انتهت مهلة معالجة الملف الصوتي',
+      'format': 'تنسيق الملف الصوتي غير مدعوم'
+    },
+    translation: {
+      'text': 'خطأ في النص المراد ترجمته',
+      'language': 'اللغة المحددة غير مدعومة',
+      'network': 'خطأ في الشبكة أثناء الترجمة'
+    },
+    textAnalysis: {
+      'analysis': 'فشل في تحليل النص',
+      'confidence': 'مستوى الثقة في النتائج منخفض'
+    }
+  };
+
+  const serviceMap = serviceMessages[service] || {};
+  const lowerMessage = message.toLowerCase();
+
+  for (const [key, userMsg] of Object.entries(serviceMap)) {
+    if (lowerMessage.includes(key)) {
+      return userMsg;
+    }
+  }
+
+  return `حدث خطأ في خدمة ${service}`;
+}
+
+function getStatusCode(severity: ServiceError['severity']): number {
+  switch (severity) {
+    case 'critical': return 500;
+    case 'high': return 500;
+    case 'medium': return 400;
+    case 'low': return 400;
+    default: return 500;
+  }
+}
+
+function validateServiceSettings(service: string, settings: any): { isValid: boolean; errors: string[] } {
+  const errors: string[] = [];
+
+  switch (service) {
+    case 'speechToText':
+      if (settings.language && !['ar', 'en', 'fr', 'es', 'de'].includes(settings.language)) {
+        errors.push('Unsupported language');
+      }
+      break;
+    case 'translation':
+      if (!settings.targetLanguage) {
+        errors.push('Target language is required');
+      }
+      break;
+    case 'textAnalysis':
+      if (!settings.analysisType) {
+        errors.push('Analysis type is required');
+      }
+      break;
+  }
+
+  return { isValid: errors.length === 0, errors };
+}
+
 // =================================================================
 // ============== دالة الترجمة ��لوهمية لوضع التطوير ================
 // =================================================================
@@ -24,7 +148,7 @@ function getMockTranslation(text: string, targetLanguage: string): string {
     'zh': `[模拟中文翻译]\n\n这是您阿拉伯语文本的开发模式翻译：\n\n"${text}"\n\n[这是一个模拟翻���，在生产环境中将被真正的AI翻译所替代]`,
     'ja': `[日本語模擬翻訳]\n\nこれはあなたのアラビア語テキストの開発モード翻訳です：\n\n"${text}"\n\n[これは模擬翻訳であり、本番環境では実際のAI翻訳に置き換えられます]`,
     'ko': `[한국어 모의 번역]\n\n이것은 귀하의 아랍어 텍스트의 개발 모드 번역입니다:\n\n"${text}"\n\n[이것은 프로덕션에서 실제 AI 번역으로 대체될 모의 번역입니다]`,
-    'hi': `[हिंदी में मॉक अनुवाद]\n\nयह आपके अरबी पाठ का विकास मोड अनुवाद है:\n\n"${text}"\n\n[यह एक मॉक अनुवाद है जो उत्पादन में ���ास्तविक AI अनुवाद से बदल दिया जाएगा]`,
+    'hi': `[हिंदी में मॉक अनुवाद]\n\nयह आपके अरबी पाठ का वि��ास मोड अनुवाद है:\n\n"${text}"\n\n[यह एक मॉक अनुवाद है जो उत्पादन में ���ास्तविक AI अनुवाद से बदल दिया जाएगा]`,
     'tr': `[Türkçe Sahte Çeviri]\n\nBu, Arapça metninizin geliştirme modu çevirisidir:\n\n"${text}"\n\n[Bu, üretimde gerçek AI çevirisi ile değiştirilecek sahte bir çeviridir]`,
     'fa': `[ترجمه آزمایشی به فارسی]\n\nاین ترجمه حالت توسعه متن عربی شماست:\n\n"${text}"\n\n[این یک ترجمه آزمایشی است که در تولید با ت��جمه واقعی هوش مصنوعی جایگزین می‌شود]`,
     'ur': `[اردو میں نقلی ترجمہ]\n\nیہ آپ کے عربی متن کا ڈیولپمنٹ موڈ ترجمہ ہے:\n\n"${text}"\n\n[یہ ایک نقلی ترجمہ ہے جو پروڈکشن میں حقیقی AI ترجمے سے بدل دیا جائے گا]`,
@@ -56,7 +180,7 @@ function getMockSummary(text: string): string {
 🎯 النقاط الرئيسية:
 - هذا تلخيص وهمي للعرض في وضع التطوير
 - سيتم استبداله بتلخيص ذكي حقيقي في الإنتاج
-- يحافظ على بنية التلخيص المطلوبة
+- يحافظ على بنية ا��تلخيص المطلوبة
 
 [سيتم استبدال هذا التلخيص بنتائج الذكاء الاصطناعي الفعلية عند التشغيل الإنتاجي]`;
 }
@@ -744,7 +868,7 @@ export async function handleEntityRecognition(req: Request, res: Response) {
 
     } catch (parseError: any) {
       console.error("[JSON-PARSE-ERROR]", rawResponseText, parseError.message);
-      res.status(500).json({ error: "فشل الخادم في تحليل رد النموذج." });
+      res.status(500).json({ error: "فشل ا��خادم في تحليل رد النموذج." });
     }
 
   } catch (error: any) {
