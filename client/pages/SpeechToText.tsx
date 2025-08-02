@@ -406,7 +406,7 @@ export default function SpeechToText() {
     { value: "en-gb", label: "الإنجليزية البريطانية", flag: "��🇧", code: "en-GB", category: "international" },
     { value: "fr", label: "الفرنسية", flag: "🇫🇷", code: "fr-FR", category: "international" },
     { value: "es", label: "الإسبانية", flag: "🇪🇸", code: "es-ES", category: "international" },
-    { value: "de", label: "الألمان��ة", flag: "🇩🇪", code: "de-DE", category: "international" },
+    { value: "de", label: "ال��لمان��ة", flag: "🇩🇪", code: "de-DE", category: "international" },
     { value: "it", label: "الإيطالية", flag: "🇮🇹", code: "it-IT", category: "international" },
     { value: "pt", label: "البرتغالية", flag: "🇧🇷", code: "pt-BR", category: "international" },
     { value: "ru", label: "الروسية", flag: "🇷🇺", code: "ru-RU", category: "international" },
@@ -471,7 +471,7 @@ export default function SpeechToText() {
         if (uploadedFile || recordedBlob) {
           statusMessage = 'جا��ز - يمكنك بدء ال��حويل';
         } else {
-          statusMessage = 'جاه�� - يمكنك بدء التسجيل أو رفع ملف';
+          statusMessage = 'جاه���� - يمكنك بدء التسجيل أو رفع ملف';
         }
         break;
       case 'recording':
@@ -607,7 +607,7 @@ export default function SpeechToText() {
       case 'NETWORK_ERROR':
         return 'يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى.';
       case 'PROCESSING_FAILED':
-        return 'فشل في معالجة الملف. يرجى المحاولة مع ملف آخر أو التواصل مع الدعم.';
+        return 'فشل في معالجة الملف. يرجى المحاولة ��ع ملف آخر أو التواصل مع الدعم.';
       default:
         return 'يرجى المحاولة مرة أخرى أو التواصل مع الدعم الفني إذا استمرت المشكلة.';
     }
@@ -2029,8 +2029,14 @@ export default function SpeechToText() {
                 aria-label="فتح الإعدادات"
               >
                 <Settings className="h-4 w-4" />
-                <span className="text-xs">الإعدادات</span>
+                <span className="text-xs">إعدادات الخدمة</span>
               </Button>
+
+              <LLMSettingsButton
+                serviceName="تحويل الصوت إلى نص"
+                serviceType="speech-to-text"
+                variant="compact"
+              />
 
               <InlineFavoriteButton />
             </div>
