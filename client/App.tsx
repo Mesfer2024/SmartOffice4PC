@@ -12,6 +12,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { FavoritesProvider } from "./contexts/FavoritesContext";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
+import { ThemeProvider } from "./contexts/ThemeContext";
 
 // استيراد المكونات والصفحات
 import MainLayout from "./components/MainLayout";
@@ -165,7 +166,11 @@ const App = () => {
   try {
     // Force DevApp usage for all environments to ensure updates are visible
     console.log('✅ Using DevApp with ModernLayout and ProfessionalSidebarV2');
-    return <DevApp />;
+    return (
+      <ThemeProvider>
+        <DevApp />
+      </ThemeProvider>
+    );
   } catch (error) {
     console.error('❌ App error:', error);
     return (
@@ -187,7 +192,7 @@ const App = () => {
 document.documentElement.classList.add('js');
 document.documentElement.classList.remove('no-js');
 
-// منع الوميض أثناء التحميل
+// من�� الوميض أثناء التحميل
 document.documentElement.style.visibility = 'visible';
 document.body.style.visibility = 'visible';
 
