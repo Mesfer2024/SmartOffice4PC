@@ -1,0 +1,128 @@
+/**
+ * تطبيق فوري لنظام الطباعة الموحد - أولوية عالية
+ * Immediate application of unified typography system - High priority
+ */
+
+/* تطبيق على جميع العناصر */
+* {
+  font-family: 'Cairo', 'Noto Sans Arabic', 'Segoe UI Arabic', 'Tahoma', sans-serif !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  text-rendering: optimizeLegibility !important;
+}
+
+/* العناوين */
+h1, h2, h3, h4, h5, h6,
+.heading-1, .heading-2, .heading-3, .heading-4, .heading-5, .heading-6 {
+  font-family: 'Cairo', 'Noto Sans Arabic', 'Segoe UI Arabic', 'Tahoma', sans-serif !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  color: var(--text-primary, #1a1a1a) !important;
+  direction: rtl !important;
+}
+
+/* النصوص العربية */
+.arabic-text, .text-arabic, [lang="ar"], [dir="rtl"] {
+  font-family: 'Cairo', 'Noto Sans Arabic', 'Segoe UI Arabic', 'Tahoma', sans-serif !important;
+  direction: rtl !important;
+  text-align: right !important;
+  word-break: keep-all !important;
+  overflow-wrap: break-word !important;
+}
+
+/* الفقرات */
+p, .text-body, .body-text {
+  font-family: 'Cairo', 'Noto Sans Arabic', 'Segoe UI Arabic', 'Tahoma', sans-serif !important;
+  line-height: 1.6 !important;
+  color: var(--text-primary, #1a1a1a) !important;
+}
+
+/* الأزرار */
+button, .btn {
+  font-family: 'Cairo', 'Noto Sans Arabic', 'Segoe UI Arabic', 'Tahoma', sans-serif !important;
+  font-weight: 500 !important;
+}
+
+/* المدخلات */
+input, textarea, select {
+  font-family: 'Cairo', 'Noto Sans Arabic', 'Segoe UI Arabic', 'Tahoma', sans-serif !important;
+  direction: rtl !important;
+}
+
+/* التسميات */
+label {
+  font-family: 'Cairo', 'Noto Sans Arabic', 'Segoe UI Arabic', 'Tahoma', sans-serif !important;
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* إصلاح النصوص المعطوبة تلقائياً */
+*:before, *:after {
+  content: none !important;
+}
+
+/* تحسينات خاصة للعربية */
+.arabic-text {
+  letter-spacing: 0.01em !important;
+  word-spacing: 0.05em !important;
+}
+
+/* إزالة أي رموز معطوبة */
+*:contains("���"),
+*:contains("â€œ"),
+*:contains("â€"),
+*:contains("Ø§") {
+  font-family: 'Cairo', 'Noto Sans Arabic', 'Segoe UI Arabic', 'Tahoma', sans-serif !important;
+}
+
+/* الخلفيات الموحدة */
+body {
+  background-color: var(--bg-primary, #fafafa) !important;
+  color: var(--text-primary, #1a1a1a) !important;
+}
+
+.bg-white {
+  background-color: var(--bg-secondary, #ffffff) !important;
+}
+
+.bg-gray-50 {
+  background-color: var(--bg-primary, #fafafa) !important;
+}
+
+.bg-gray-100 {
+  background-color: var(--bg-tertiary, #f5f5f5) !important;
+}
+
+/* انتقالات سلسة */
+.theme-transition, .transition-colors {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+}
+
+/* تصحيح مشاكل الترميز الفورية */
+.broken-text {
+  font-family: 'Cairo', 'Noto Sans Arabic', 'Segoe UI Arabic', 'Tahoma', sans-serif !important;
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* الوضع المظلم */
+.dark body {
+  background-color: var(--bg-primary, #1a1a1a) !important;
+  color: var(--text-primary, #fafafa) !important;
+}
+
+.dark .bg-white {
+  background-color: var(--bg-secondary, #2a2a2a) !important;
+}
+
+.dark .bg-gray-50 {
+  background-color: var(--bg-primary, #1a1a1a) !important;
+}
+
+.dark .text-gray-900 {
+  color: var(--text-primary, #fafafa) !important;
+}
+
+.dark .text-gray-600 {
+  color: var(--text-secondary, #cccccc) !important;
+}
