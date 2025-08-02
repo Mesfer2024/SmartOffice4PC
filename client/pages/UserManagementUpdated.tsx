@@ -47,7 +47,7 @@ export default function UserManagementUpdated() {
     { id: 'entity-recognition', name: 'التعرف على الكيانات', icon: Search, category: 'processing' },
     { id: 'smart-classification', name: 'التصنيف الذكي', icon: Grid3X3, category: 'processing' },
     { id: 'analytics', name: 'التحليلات والتقارير', icon: BarChart3, category: 'management' },
-    { id: 'user-management', name: 'إدارة المستخدمين', icon: Users, category: 'management' },
+    { id: 'user-management', name: '��دارة المستخدمين', icon: Users, category: 'management' },
     { id: 'settings', name: 'الإعدادات', icon: Settings, category: 'management' },
     { id: 'backup', name: 'النسخ الاحتياطي', icon: Database, category: 'management' }
   ];
@@ -224,8 +224,8 @@ export default function UserManagementUpdated() {
         <div className="bg-white rounded-xl shadow-sm p-6 mb-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">👥 إدارة المستخدمين - تم التحديث بنجاح! 👥</h1>
-              <p className="text-gray-600">إدارة المستخدمين والصلاحيات والوحدات الإدارية • آخر تحديث: الآن</p>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">👥 إدارة المستخدمين 👥</h1>
+              <p className="text-gray-600">إدارة المستخدمين والصلاحيات والوحدات الإدارية</p>
             </div>
             <div className="flex items-center gap-3">
               <button
@@ -377,7 +377,7 @@ export default function UserManagementUpdated() {
                       </div>
                     </div>
 
-                    {/* إدارة صلاحيات المستخدم */}
+                    {/* إدارة ��لاحيات المستخدم */}
                     {showPermissions === user.id && (
                       <div className="mt-4 pt-4 border-t border-gray-200">
                         <div className="flex items-center justify-between mb-4">
