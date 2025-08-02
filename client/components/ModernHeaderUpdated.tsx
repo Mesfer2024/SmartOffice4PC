@@ -123,16 +123,20 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
             </div>
           </div>
 
-          {/* الجانب الأيسر - الأدوات والإعدادات */}
+          {/* الجانب الأيسر - الأد��ات والإعدادات */}
           <div className="flex items-center gap-3">
 
 
             {/* تبديل اللغة */}
             <button
-              className="p-2 rounded-lg hover:bg-gray-100 transition-colors relative group"
+              className={`p-2 rounded-lg transition-colors relative group ${
+                isDarkMode
+                  ? 'hover:bg-gray-700 text-gray-300'
+                  : 'hover:bg-gray-100 text-gray-600'
+              }`}
               title="تغيير اللغة"
             >
-              <Globe className="h-5 w-5 text-gray-600" />
+              <Globe className="h-5 w-5" />
               <span className="absolute -top-1 -right-1 bg-green-500 text-white text-xs rounded-full h-3 w-3 flex items-center justify-center">AR</span>
             </button>
 
