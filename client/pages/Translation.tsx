@@ -24,7 +24,7 @@ import ServiceLLMSettings, { LLMSettings } from '@/components/ServiceLLMSettings
 
 // تعريفات اللغات المتقدمة
 const languages = [
-  { code: "auto", name: "��لكش�� التلقائي للغة", flag: "🌐", category: "auto" },
+  { code: "auto", name: "الكش�� التلقائي للغة", flag: "🌐", category: "auto" },
   
   // ا����غات الع��بية والشرق أوسطية
   { code: "ar", name: "العربية (فصحى)", flag: "🇸🇦", category: "arabic" },
@@ -39,7 +39,7 @@ const languages = [
 
   // اللغ��ت العالمية الرئيسية
   { code: "en", name: "الإنجليزية (أمريك��ة)", flag: "🇺🇸", category: "international" },
-  { code: "en-gb", name: "���لإنجليزية البريطانية", flag: "🇬��", category: "international" },
+  { code: "en-gb", name: "���لإنجليزية البريطانية", flag: "🇬🇧", category: "international" },
   { code: "fr", name: "الفرنسية", flag: "🇫🇷", category: "international" },
   { code: "es", name: "ال��سبانية", flag: "🇪��", category: "international" },
   { code: "de", name: "��لألمانية", flag: "🇩🇪", category: "international" },
@@ -184,6 +184,19 @@ export default function Translation() {
     } catch (error) {
       console.warn('Failed to save translation settings to localStorage');
       setTranslationSettings(newSettings);
+    }
+  };
+
+  // دالة حفظ إعدادات النماذج اللغوية
+  const handleLLMSettingsSave = (newSettings: LLMSettings) => {
+    try {
+      setLLMSettings(newSettings);
+      localStorage.setItem('translation_LLMSettings', JSON.stringify(newSettings));
+      setShowLLMSettingsModal(false);
+      alert('تم حفظ إعدادات النماذج اللغوية بنجاح!');
+    } catch (error) {
+      console.error('خطأ في حفظ إعدادات النماذج اللغوية:', error);
+      alert('حدث خطأ أثناء حفظ إعدادات النماذج اللغوية');
     }
   };
   
@@ -412,7 +425,7 @@ export default function Translation() {
   // دالة النسخ للحافظة
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
-    alert("تم ن��خ النص بنجاح!");
+    alert("تم ن����خ النص بنجاح!");
   };
 
   // دالة إلغاء ال��فع
@@ -549,7 +562,7 @@ export default function Translation() {
           ${content.replace(/\n/g, '<br>')}
         </div>
         <div class="footer">
-          <p>تم إنشاء هذا المستند باستخدام خدمة الترجمة الذكية</p>
+          <p>تم إنشاء هذا المستند باستخدام خدمة الت��جمة الذكية</p>
         </div>
       </body>
       </html>
@@ -1314,7 +1327,7 @@ export default function Translation() {
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Globe className="h-4 w-4 text-purple-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">دعم أكثر من 50 لغة عالمية</span>
+                          <span className="text-sm text-gray-700">دعم أكثر م�� 50 لغة عالمية</span>
                         </div>
                       </div>
                     </div>
@@ -1668,7 +1681,7 @@ export default function Translation() {
                   </div>
                 </div>
 
-                {/* شريط أزرار الحفظ والإلغاء */}
+                {/* شريط أزرار الحف�� والإلغاء */}
                 <div className="flex items-center justify-between gap-4 pt-8 border-t border-gray-200 mt-8">
                   <div className="text-sm text-gray-600">
                     <span className="flex items-center gap-2">
