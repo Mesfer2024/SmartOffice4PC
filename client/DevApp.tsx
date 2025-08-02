@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { FavoritesProvider } from "./contexts/FavoritesContext";
 import { AuthProvider } from "./contexts/AuthContext";
+import { ThemeProvider } from "./contexts/ThemeContext";
 import { ModernLayoutUpdated } from "./components/ModernLayoutUpdated";
 import { ChatBot } from "./components/ChatBot";
 
@@ -64,13 +65,14 @@ export const DevApp: React.FC = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <div className="main-app layout-container page-container">
-      <BrowserRouter>
-        <AuthProvider>
-          <FavoritesProvider>
-          <LanguageProvider>
+        <ThemeProvider>
+          <Toaster />
+          <Sonner />
+          <div className="main-app layout-container page-container theme-transition">
+        <BrowserRouter>
+          <AuthProvider>
+            <FavoritesProvider>
+            <LanguageProvider>
             <ModernLayoutUpdated>
               <Routes>
               <Route path="/" element={<Homepage />} />
@@ -117,11 +119,12 @@ export const DevApp: React.FC = () => {
             </Routes>
             <ChatBot />
           </ModernLayoutUpdated>
-          </LanguageProvider>
-        </FavoritesProvider>
-        </AuthProvider>
-      </BrowserRouter>
-        </div>
+            </LanguageProvider>
+          </FavoritesProvider>
+          </AuthProvider>
+        </BrowserRouter>
+          </div>
+        </ThemeProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );
