@@ -152,7 +152,7 @@ function getMockTranslation(text: string, targetLanguage: string): string {
     'tr': `[Türkçe Sahte Çeviri]\n\nBu, Arapça metninizin geliştirme modu çevirisidir:\n\n"${text}"\n\n[Bu, üretimde gerçek AI çevirisi ile değiştirilecek sahte bir çeviridir]`,
     'fa': `[ترجمه آزمایشی به فارسی]\n\nاین ترجمه حالت توسعه متن عربی شماست:\n\n"${text}"\n\n[این یک ترجمه آزمایشی است که در تولید با ت��جمه واقعی هوش مصنوعی جایگزین می‌شود]`,
     'ur': `[اردو میں نقلی ترجمہ]\n\nیہ آپ کے عربی متن کا ڈیولپمنٹ موڈ ترجمہ ہے:\n\n"${text}"\n\n[یہ ایک نقلی ترجمہ ہے جو پروڈکشن میں حقیقی AI ترجمے سے بدل دیا جائے گا]`,
-    'he': `[תרגום דמה לעברית]\n\nזהו תרגום במצב פיתוח של הטקסט הערבי שלכם:\n\n"${text}"\n\n[זהו תרגום דמה שיוחלף בתרגום AI אמיתי בייצור]`
+    'he': `[תרגום דמה לעברית]\n\nזהו תרגום במצ�� פיתוח של הטקסט הערבי שלכם:\n\n"${text}"\n\n[זהו תרגום דמה שיוחלף בתרגום AI אמיתי בייצור]`
   };
 
   // אם اللغة غير موجودة، استخدم الإنجليزية كافتراضي
@@ -180,7 +180,7 @@ function getMockSummary(text: string): string {
 🎯 النقاط الرئيسية:
 - هذا تلخيص وهمي للعرض في وضع التطوير
 - سيتم استبداله بتلخيص ذكي حقيقي في الإنتاج
-- يحافظ على بنية ا��تلخيص المطلوبة
+- يح��فظ على بنية ا��تلخيص المطلوبة
 
 [سيتم استبدال هذا التلخيص بنتائج الذكاء الاصطناعي الفعلية عند التشغيل الإنتاجي]`;
 }
@@ -428,7 +428,7 @@ export async function handleTranslate(req: Request, res: Response) {
       if (!ollamaEndpoint) {
         throw new Error("متغير LLM_API_ENDPOINT غير محدد");
       }
-      const payload = { model: "qwen2:7b", messages: [{ role: "system", content: "أنت مترجم فوري محترف. قم بترجمة النص التالي بدقة واحترافية." },{ role: "user", content: `ترجم النص التالي إلى اللغة "${targetLanguage}":\n\n${text}` }], stream: false };
+      const payload = { model: "qwen2:7b", messages: [{ role: "system", content: "أنت مترجم فوري محترف. قم بت��جمة النص التالي بدقة واحترافية." },{ role: "user", content: `ترجم النص التالي إلى اللغة "${targetLanguage}":\n\n${text}` }], stream: false };
       const response = await axios.post(`${ollamaEndpoint}/chat/completions`, payload);
       translatedText = response.data.choices[0]?.message?.content || "";
     }
@@ -575,52 +575,63 @@ export async function handleContentGeneration(req: Request, res: Response) {
 // =========== المعالج الخاص بخدمة تحويل الصوت إلى نص ==============
 // =================================================================
 export async function handleSpeechToText(req: Request, res: Response) {
-  if (!req.file) {
-    return res.status(400).json({ error: "لم يتم رفع أي ملف صوتي" });
+  try {
+    if (!req.file) {
+      return handleServiceError('speechToText', 'لم يتم رفع أي ملف صوتي', res);
+    }
+
+    // Validate settings if provided
+    const settings = req.body.settings ? JSON.parse(req.body.settings) : {};
+    const validation = validateServiceSettings('speechToText', settings);
+    if (!validation.isValid) {
+      return handleServiceError('speechToText', `Settings validation failed: ${validation.errors.join(', ')}`, res);
+    }
+
+    const originalPath = path.resolve(req.file.path);
+    const convertedPath = path.resolve(`${req.file.path}.wav`);
+
+    const command = `./convert.sh "${originalPath}" "${convertedPath}"`;
+
+    exec(command, { timeout: 60000 }, async (error, stdout, stderr) => {
+      if (error) {
+        console.error(`[CONVERT-SCRIPT-ERROR]`, error.message);
+        try { fs.unlinkSync(originalPath); } catch (_) {}
+        return handleServiceError('speechToText', 'فشل في معالجة الملف الصوتي', res);
+      }
+
+      if (!fs.existsSync(convertedPath) || fs.statSync(convertedPath).size < 1024) {
+        console.error("[FFMPEG-ERROR] الملف المحول غير موجود أو فارغ!");
+        try { fs.unlinkSync(originalPath); } catch (_) {}
+        try { fs.unlinkSync(convertedPath); } catch (_) {}
+        return handleServiceError('speechToText', 'فشل في تحويل الملف الصوتي', res);
+      }
+
+      try {
+        const whisperEndpoint = process.env.WHISPER_API_ENDPOINT;
+        if (!whisperEndpoint) throw new Error("متغير WHISPER_API_ENDPOINT غير محدد");
+
+        const formData = new FormData();
+        formData.append("file", fs.createReadStream(convertedPath), "converted.wav");
+
+        const response = await axios.post(whisperEndpoint, formData, {
+          headers: { ...formData.getHeaders() },
+          timeout: 300000,
+        });
+
+        const transcribedText = response.data.text.trim();
+        res.json({ transcribedText });
+
+      } catch (e: any) {
+        console.error("[AI-SERVICE-STT]", e.message);
+        handleServiceError('speechToText', 'حدث خطأ في الخادم أثناء تحويل الصوت', res);
+      } finally {
+        try { fs.unlinkSync(originalPath); } catch (_) {}
+        try { fs.unlinkSync(convertedPath); } catch (_) {}
+      }
+    });
+  } catch (error: any) {
+    handleServiceError('speechToText', error.message || 'خطأ عام في خدمة تحويل الصوت إلى نص', res);
   }
-
-  const originalPath = path.resolve(req.file.path);
-  const convertedPath = path.resolve(`${req.file.path}.wav`);
-
-  const command = `./convert.sh "${originalPath}" "${convertedPath}"`;
-
-  exec(command, { timeout: 60000 }, async (error, stdout, stderr) => {
-    if (error) {
-      console.error(`[CONVERT-SCRIPT-ERROR]`, error.message);
-      try { fs.unlinkSync(originalPath); } catch (_) {}
-      return res.status(500).json({ error: "فشل في معالجة الملف الصوتي" });
-    }
-
-    if (!fs.existsSync(convertedPath) || fs.statSync(convertedPath).size < 1024) {
-      console.error("[FFMPEG-ERROR] الملف المحول غير موجود أو فارغ!");
-      try { fs.unlinkSync(originalPath); } catch (_) {}
-      try { fs.unlinkSync(convertedPath); } catch (_) {}
-      return res.status(500).json({ error: "فشل في تحويل الملف الصوتي" });
-    }
-
-    try {
-      const whisperEndpoint = process.env.WHISPER_API_ENDPOINT;
-      if (!whisperEndpoint) throw new Error("متغير WHISPER_API_ENDPOINT غير محدد");
-      
-      const formData = new FormData();
-      formData.append("file", fs.createReadStream(convertedPath), "converted.wav");
-
-      const response = await axios.post(whisperEndpoint, formData, {
-        headers: { ...formData.getHeaders() },
-        timeout: 300000,
-      });
-      
-      const transcribedText = response.data.text.trim();
-      res.json({ transcribedText });
-
-    } catch (e: any) {
-      console.error("[AI-SERVICE-STT]", e.message);
-      res.status(500).json({ error: "حدث خطأ في الخادم أثناء تحويل الصوت" });
-    } finally {
-      try { fs.unlinkSync(originalPath); } catch (_) {}
-      try { fs.unlinkSync(convertedPath); } catch (_) {}
-    }
-  });
 }
 
 // =================================================================
@@ -643,7 +654,7 @@ export async function handleChat(req: Request, res: Response) {
          systemPrompt = "أنت مساعد موارد بشرية خبير ومتخصص. أجب فقط على الأسئلة المتعلقة بسياسات الموارد البشرية، الإجازات، الرواتب، التوظيف، التدريب، والشؤون الإدارية بشكل احترافي ودقيق. استخدم اللغة العربية الفصحى وكن مفيداً ومفصلاً في إجاباتك.";
          break;
        case "cybersecurity":
-         systemPrompt = "أنت خبير أمن سيبراني ومعلومات متخصص. قدم نصائح وإرشادات دقيقة حول أمن المعلومات، الحماية ��ن الفيروسات، الممارسات الآمنة، حماية البيانات، والأمن الرقمي. أجب فقط على الأسئل�� المتعلقة بالأمن السيبراني باللغة العربية.";
+         systemPrompt = "أن�� خبير أمن سيبراني ومعلومات متخصص. قدم نصائح وإرشادات دقيقة حول أمن المعلومات، الحماية ��ن الفيروسات، الممارسات الآمنة، حماية البيانات، والأمن الرقمي. أجب فقط على الأسئل�� المتعلقة بالأمن السيبراني باللغة العربية.";
          break;
        case "tech-support":
          systemPrompt = "أنت مساعد دعم فني متخصص وخبير. ساعد المستخدمين في حل مشاكلهم التقنية المتعلقة بالبرامج، الأجهزة، الشبكات، أنظمة التشغيل، والتطبيقات. قدم حلول عملية وخطوات واضحة باللغة العربية.";
@@ -779,7 +790,7 @@ export async function handleEntityRecognition(req: Request, res: Response) {
       throw new Error("متغير LLM_API_ENDPOINT غير محدد");
     }
 
-    // ✅ =====  الخطوة 1: تبسيط الـ Prompt بشكل كبير  =====
+    // ✅ =====  الخطوة 1: تبس��ط الـ Prompt بشكل كبير  =====
     const systemPrompt = `مهمتك هي استخراج الكيانات المسماة من النص التالي.
 أرجع قائمة بالكيانات بصيغة JSON فقط.
 يجب أن يحتوي الـ JSON على مفتاح "entities".
