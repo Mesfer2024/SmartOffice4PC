@@ -57,7 +57,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
     });
   };
 
-  // جميع الخدمات المتا��ة
+  // جميع الخدمات المتاحة
   const allServices = [
     { 
       id: 'speech-to-text', 
@@ -222,7 +222,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
         <div className="h-full flex flex-col">
           {/* رأس الشريط الجانبي */}
           <div className="p-4 border-b border-gray-200">
-            <h2 className="text-lg font-bold text-gray-900 mb-3">الخدمات الذكية</h2>
+            <h2 className="text-lg font-bold text-gray-900 mb-3">🎯 الخدمات الذكية - محدث بتبويبات 🎯</h2>
             
             {/* شريط البحث */}
             <div className="relative">
@@ -271,7 +271,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
               </div>
             </div>
 
-            {/* محتوى التبويب��ت */}
+            {/* محتوى التبويبات */}
             {activeTab === 'الرئيسية' && (
               <div className="mb-6">
               <div className="flex items-center justify-between mb-3">
