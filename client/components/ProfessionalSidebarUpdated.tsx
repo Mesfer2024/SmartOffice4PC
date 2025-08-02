@@ -268,7 +268,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       name: 'التقارير',
       icon: FileText,
       path: '/reports',
-      description: 'إنشاء وإدارة التقارير',
+      description: 'إ��شاء وإدارة التقارير',
       category: 'إدارة'
     },
     {
@@ -309,7 +309,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
     );
   };
 
-  // تطبيق البحث والفلترة
+  // تطبيق البحث والفلتر��
   const normalizeArabicText = (text: string) => {
     return text
       .replace(/أ|إ|آ/g, 'ا')
@@ -334,7 +334,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
 
   if (isCollapsed) {
     return (
-      <aside className="fixed right-0 top-16 h-[calc(100vh-4rem)] w-16 bg-white border-l border-gray-200 shadow-sm z-30">
+      <aside className="fixed right-0 top-16 h-[calc(100vh-4rem)] w-16 bg-bg-sidebar border-l border-border-primary shadow-sm z-30 sidebar-professional theme-transition">
         <div className="p-2 space-y-2">
           {getMainServices().slice(0, 4).map((service) => (
             <Link
@@ -366,7 +366,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
   return (
     <>
       {/* الشريط الجانبي الرئيسي */}
-      <aside className="fixed right-0 top-16 h-[calc(100vh-4rem)] w-80 bg-white border-l border-gray-200 shadow-sm z-30 overflow-hidden">
+      <aside className="fixed right-0 top-16 h-[calc(100vh-4rem)] w-80 bg-bg-sidebar border-l border-border-primary shadow-sm z-30 overflow-hidden sidebar-professional theme-transition">
         <div className="h-full flex flex-col">
           {/* رأس الشريط الجانبي */}
           <div className="p-4 border-b border-gray-200">
@@ -503,7 +503,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
                     <div className="text-center py-8">
                       <Search className="h-8 w-8 mx-auto mb-2 text-gray-300" />
                       <p className="text-sm text-gray-500">لا توجد خدما�� مفضلة مطابقة للبحث</p>
-                      <p className="text-xs text-gray-400 mt-1">جرب مصطلحات بحث أخرى</p>
+                      <p className="text-xs text-gray-400 mt-1">جرب مصطلحات بحث أخر��</p>
                     </div>
                   ) : (
                     filterServices(
