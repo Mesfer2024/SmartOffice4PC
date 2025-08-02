@@ -14,10 +14,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [currentDate, setCurrentDate] = useState(new Date());
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const saved = localStorage.getItem('darkMode');
-    return saved ? JSON.parse(saved) : false;
-  });
+  const { isDarkMode, toggleDarkMode } = useTheme();
   const [notificationsList, setNotificationsList] = useState([
     { id: 1, text: 'تم إكمال تحليل النص بنجاح', time: 'منذ 5 دقائق', type: 'success' },
     { id: 2, text: 'تحديث جديد متاح للنظام', time: 'منذ ساعة', type: 'info' },
@@ -34,17 +31,8 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
     return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    localStorage.setItem('darkMode', JSON.stringify(isDarkMode));
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [isDarkMode]);
-
-  const toggleDarkMode = () => {
-    setIsDarkMode(!isDarkMode);
+  const handleToggleDarkMode = () => {
+    toggleDarkMode();
   };
 
   const handleClearNotifications = () => {
@@ -157,7 +145,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
               )}
             </button>
 
-            {/* الإشعارات */}
+            {/* ا��إشعارات */}
             <div className="relative">
               <button
                 onClick={() => setNotificationsOpen(!notificationsOpen)}
@@ -341,7 +329,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
           }`}>المكتب الذكي ✅</h2>
           <p className={`text-xs transition-colors ${
             isDarkMode ? 'text-gray-400' : 'text-gray-600'
-          }`}>نظام ا��خدمات الذكية</p>
+          }`}>نظام الخدمات الذكية</p>
         </div>
       </div>
 
