@@ -144,7 +144,7 @@ export default function Translation() {
   const [isEditMode, setIsEditMode] = useState(false);
   const [editableTranslation, setEditableTranslation] = useState("");
 
-  // إعدادات النماذج اللغوية للترجمة
+  // إعدادات النماذج اللغوية للتر��مة
   const [llmSettings, setLLMSettings] = useState<LLMSettings>({
     primaryModel: 'hybrid',
     auxiliaryModels: {
@@ -1382,7 +1382,7 @@ export default function Translation() {
                       <div className="space-y-4">
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Target className="h-4 w-4 text-yellow-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">استخدم الإعدادات المناسبة ل��وع النص</span>
+                          <span className="text-sm text-gray-700">ا��تخدم الإعدادات المناسبة ل��وع النص</span>
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <Eye className="h-4 w-4 text-yellow-600 mt-0.5 flex-shrink-0" />
@@ -1695,7 +1695,7 @@ export default function Translation() {
                   <div className="text-sm text-gray-600">
                     <span className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      ��لتغييرات سيتم تطبيقها فوراً عند الحفظ
+                      ��لتغييرات سيتم تطبيقها فورا�� عند الحفظ
                     </span>
                   </div>
 
@@ -1737,6 +1737,16 @@ export default function Translation() {
             </div>
           </div>
         )}
+
+        {/* مودال إعدادات النماذج اللغوية */}
+        <ServiceLLMSettings
+          serviceName="الترجمة الذكية"
+          serviceType="translation"
+          isOpen={showLLMSettingsModal}
+          onClose={() => setShowLLMSettingsModal(false)}
+          onSave={handleLLMSettingsSave}
+          currentSettings={llmSettings}
+        />
       </div>
     </div>
   );
