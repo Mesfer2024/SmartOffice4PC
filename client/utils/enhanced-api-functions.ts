@@ -688,17 +688,25 @@ export async function chatWithAssistant(
   const errorHandler = new ErrorHandler();
 
   try {
+    // Validate settings using centralized validator
+    if (!validateSettings('chat', options)) {
+      const error = new Error('Invalid settings for chat service');
+      return handleServiceError('chat', error);
+    }
+
     if (!Array.isArray(messages) || messages.length === 0) {
-      throw new Error('Messages array is required and cannot be empty');
+      const error = new Error('Messages array is required and cannot be empty');
+      return handleServiceError('chat', error);
     }
 
     // Validate message format
-    const invalidMessage = messages.find(msg => 
+    const invalidMessage = messages.find(msg =>
       !msg.role || !msg.content || !['user', 'assistant', 'system'].includes(msg.role)
     );
-    
+
     if (invalidMessage) {
-      throw new Error('Invalid message format');
+      const error = new Error('Invalid message format');
+      return handleServiceError('chat', error);
     }
 
     const request: APIRequest = {
@@ -715,7 +723,10 @@ export async function chatWithAssistant(
     return await flexibleAPI.executeRequest(request);
 
   } catch (error) {
-    errorHandler.handleError(error as Error, 'chatWithAssistant');
+    const result = handleServiceError('chat', error);
+    if (!result.success && result.canRetry) {
+      console.info(`💡 ${result.recoveryAction}`);
+    }
     throw error;
   }
 }
