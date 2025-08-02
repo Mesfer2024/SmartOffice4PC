@@ -222,7 +222,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
         <div className="h-full flex flex-col">
           {/* رأس الشريط الجانبي */}
           <div className="p-4 border-b border-gray-200">
-            <h2 className="text-lg font-bold text-gray-900 mb-3">🎯 الخدمات الذكية - محدث بتبويبات 🎯</h2>
+            <h2 className="text-lg font-bold text-gray-900 mb-3">خدمات المكتب</h2>
             
             {/* شريط البحث */}
             <div className="relative">
@@ -275,7 +275,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
             {activeTab === 'الرئيسية' && (
               <div className="mb-6">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wider">الخدمات الرئيسي��</h3>
+                <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wider">الخدمات الرئ��سية</h3>
                 <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
                   {getMainServices().length}/5
                 </span>
