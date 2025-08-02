@@ -105,7 +105,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       name: 'إنتاج المحتوى', 
       icon: Copy, 
       path: '/content-generation',
-      description: 'إنشاء محتوى مكتوب باستخدام الذكاء الاصطناعي',
+      description: 'إنشاء محتوى مكتوب باستخدا�� الذكاء الاصطناعي',
       category: 'إبداع'
     },
     { 
@@ -228,7 +228,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       icon: User,
       path: '/digital-assistant/tech-support',
       description: 'مساعد للمشاكل التقنية',
-      category: 'مساعدة'
+      category: 'مساع��ة'
     },
     {
       id: 'strategic-planning-assistant',
@@ -236,7 +236,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       icon: User,
       path: '/digital-assistant/strategic-planning',
       description: 'مساعد في التخطيط والاستراتيجية',
-      category: 'م��اعدة'
+      category: 'مساعدة'
     },
     // صفحات أخرى
     {
@@ -558,7 +558,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
               </div>
             )}
 
-            {/* حالة عدم وجود مفضلات */}
+            {/* حالة عدم وجود م��ضلات */}
             {activeTab === 'المفضلة' && favoriteServices.length === 0 && (
               <div className="mb-6 text-center py-8">
                 <Star className="h-12 w-12 text-gray-300 mx-auto mb-3" />
@@ -593,7 +593,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
             {/* رأس المودال */}
             <div className="flex items-center justify-between p-6 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-purple-50">
               <div>
-                <h2 className="text-2xl font-bold text-gray-900">الخدمات المتوفرة - محدث!</h2>
+                <h2 className="text-2xl font-bold text-gray-900">الخدمات المتوفرة</h2>
                 <p className="text-sm text-gray-600 mt-1">اختر من مجموعة شاملة من الخدمات الذكية</p>
               </div>
               <button
@@ -673,7 +673,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
                 <div className="text-center py-8">
                   <Search className="h-12 w-12 text-gray-300 mx-auto mb-4" />
                   <h3 className="text-lg font-medium text-gray-900 mb-2">لا توجد نتائج</h3>
-                  <p className="text-gray-600">جرب البحث بكلمات مختلفة</p>
+                  <p className="text-gray-600">جرب البحث بكلمات مختل��ة</p>
                 </div>
               )}
             </div>
