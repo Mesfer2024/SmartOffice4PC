@@ -3,6 +3,7 @@ import { Bell, Menu, User, Settings, Sun, Moon, Lightbulb, X, ChevronDown } from
 import { useTheme } from '../contexts/ThemeContext';
 import { useAuth } from '../contexts/AuthContext';
 import { EnhancedNavigation } from './EnhancedNavigation';
+import { CacheClearButton } from './CacheClearButton';
 
 interface ModernHeaderUpdatedProps {
   onMenuToggle: () => void;
@@ -68,7 +69,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({
                   ? 'hover:bg-gray-700 text-gray-300'
                   : 'hover:bg-gray-100 text-gray-600'
               }`}
-              aria-label="تبديل القائمة الجانبية"
+              aria-label="تبديل ا��قائمة الجانبية"
             >
               <Menu className="h-6 w-6" />
             </button>
