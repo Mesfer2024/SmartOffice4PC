@@ -1,0 +1,486 @@
+/**
+ * نظام الطباعة الموحد للمكتب الذكي
+ * Unified Typography System for Smart Office
+ * 
+ * يوفر نظام خطوط متناسق وقابل للقياس مع دعم كامل للعربية
+ * Provides consistent and scalable font system with full Arabic support
+ */
+
+/* ===============================
+   تحديد الخطوط الأساسية
+   Font Face Definitions
+   =============================== */
+
+/* استيراد خطوط جوجل المحسنة */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+/* ===============================
+   نظام متغيرات الخطوط
+   Font Variables System
+   =============================== */
+
+:root {
+  /* عائلات الخطوط - Font Families */
+  --font-primary-arabic: 'Cairo', 'Noto Sans Arabic', 'Segoe UI Arabic', 'Tahoma', sans-serif;
+  --font-primary-latin: 'Inter', 'Segoe UI', 'system-ui', -apple-system, sans-serif;
+  --font-secondary-arabic: 'Noto Sans Arabic', 'Cairo', 'Tahoma', sans-serif;
+  --font-monospace: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Consolas', monospace;
+  
+  /* أحجام الخطوط - Font Sizes */
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  --text-3xl: 1.875rem;   /* 30px */
+  --text-4xl: 2.25rem;    /* 36px */
+  --text-5xl: 3rem;       /* 48px */
+  --text-6xl: 3.75rem;    /* 60px */
+  --text-7xl: 4.5rem;     /* 72px */
+  --text-8xl: 6rem;       /* 96px */
+  --text-9xl: 8rem;       /* 128px */
+  
+  /* أوزان الخطوط - Font Weights */
+  --font-thin: 100;
+  --font-extralight: 200;
+  --font-light: 300;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+  --font-black: 900;
+  
+  /* ارتفاعات الأسطر - Line Heights */
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+  
+  /* المسافات بين الأحرف - Letter Spacing */
+  --tracking-tighter: -0.05em;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-widest: 0.1em;
+}
+
+/* ===============================
+   قواعد الطباعة الأساسية
+   Base Typography Rules
+   =============================== */
+
+* {
+  /* تحسين عرض الخطوط */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+}
+
+html {
+  /* ضبط الخط الأساسي */
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  font-family: var(--font-primary-latin);
+}
+
+body {
+  /* الخط الافتراضي للصفحة */
+  font-family: var(--font-primary-latin);
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  transition: font-family 0.2s ease;
+}
+
+/* ===============================
+   دعم النصوص العربية
+   Arabic Text Support
+   =============================== */
+
+/* اكتشاف تلقائي للنصوص العربية */
+:lang(ar),
+[lang="ar"],
+[dir="rtl"],
+.arabic-text,
+.text-arabic {
+  font-family: var(--font-primary-arabic) !important;
+  direction: rtl;
+  text-align: right;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1, 'ss01' 1;
+}
+
+/* تحسين عرض النصوص المختلطة */
+.mixed-content {
+  font-family: var(--font-primary-arabic), var(--font-primary-latin);
+  direction: auto;
+  text-align: start;
+}
+
+/* ===============================
+   نظام العناوين الموحد
+   Unified Heading System
+   =============================== */
+
+h1, .heading-1 {
+  font-family: var(--font-primary-arabic);
+  font-size: var(--text-4xl);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  margin: 0 0 1rem 0;
+  color: var(--text-primary);
+}
+
+h2, .heading-2 {
+  font-family: var(--font-primary-arabic);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  margin: 0 0 0.875rem 0;
+  color: var(--text-primary);
+}
+
+h3, .heading-3 {
+  font-family: var(--font-primary-arabic);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-normal);
+  margin: 0 0 0.75rem 0;
+  color: var(--text-primary);
+}
+
+h4, .heading-4 {
+  font-family: var(--font-primary-arabic);
+  font-size: var(--text-xl);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-normal);
+  margin: 0 0 0.625rem 0;
+  color: var(--text-primary);
+}
+
+h5, .heading-5 {
+  font-family: var(--font-primary-arabic);
+  font-size: var(--text-lg);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
+  margin: 0 0 0.5rem 0;
+  color: var(--text-secondary);
+}
+
+h6, .heading-6 {
+  font-family: var(--font-primary-arabic);
+  font-size: var(--text-base);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-wide);
+  margin: 0 0 0.5rem 0;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+/* ===============================
+   أنماط النصوص المتخصصة
+   Specialized Text Styles
+   =============================== */
+
+/* النص الأساسي */
+.text-body, p {
+  font-family: var(--font-primary-arabic);
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-relaxed);
+  letter-spacing: var(--tracking-normal);
+  margin: 0 0 1rem 0;
+  color: var(--text-primary);
+}
+
+/* النص الصغير */
+.text-small, small {
+  font-family: var(--font-primary-arabic);
+  font-size: var(--text-sm);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
+  color: var(--text-tertiary);
+}
+
+/* النص الكبير */
+.text-large {
+  font-family: var(--font-primary-arabic);
+  font-size: var(--text-lg);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-relaxed);
+  letter-spacing: var(--tracking-normal);
+  color: var(--text-primary);
+}
+
+/* النص التوضيحي */
+.text-caption {
+  font-family: var(--font-primary-arabic);
+  font-size: var(--text-xs);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* النص أحادي المسافة */
+.text-mono, code, pre {
+  font-family: var(--font-monospace);
+  font-size: var(--text-sm);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-normal);
+}
+
+/* ===============================
+   أحجام النصوص المساعدة
+   Helper Text Sizes
+   =============================== */
+
+.text-xs { font-size: var(--text-xs); }
+.text-sm { font-size: var(--text-sm); }
+.text-base { font-size: var(--text-base); }
+.text-lg { font-size: var(--text-lg); }
+.text-xl { font-size: var(--text-xl); }
+.text-2xl { font-size: var(--text-2xl); }
+.text-3xl { font-size: var(--text-3xl); }
+.text-4xl { font-size: var(--text-4xl); }
+.text-5xl { font-size: var(--text-5xl); }
+.text-6xl { font-size: var(--text-6xl); }
+
+/* ===============================
+   أوزان الخطوط المساعدة
+   Helper Font Weights
+   =============================== */
+
+.font-thin { font-weight: var(--font-thin); }
+.font-extralight { font-weight: var(--font-extralight); }
+.font-light { font-weight: var(--font-light); }
+.font-normal { font-weight: var(--font-normal); }
+.font-medium { font-weight: var(--font-medium); }
+.font-semibold { font-weight: var(--font-semibold); }
+.font-bold { font-weight: var(--font-bold); }
+.font-extrabold { font-weight: var(--font-extrabold); }
+.font-black { font-weight: var(--font-black); }
+
+/* ===============================
+   ارتفاعات الأسطر المساعدة
+   Helper Line Heights
+   =============================== */
+
+.leading-none { line-height: var(--leading-none); }
+.leading-tight { line-height: var(--leading-tight); }
+.leading-snug { line-height: var(--leading-snug); }
+.leading-normal { line-height: var(--leading-normal); }
+.leading-relaxed { line-height: var(--leading-relaxed); }
+.leading-loose { line-height: var(--leading-loose); }
+
+/* ===============================
+   تخصيصات المكونات
+   Component Customizations
+   =============================== */
+
+/* الأزرار */
+button, .btn {
+  font-family: var(--font-primary-arabic);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-wide);
+}
+
+/* حقول الإدخال */
+input, textarea, select {
+  font-family: var(--font-primary-arabic);
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
+}
+
+/* التسميات */
+label {
+  font-family: var(--font-primary-arabic);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
+  color: var(--text-secondary);
+}
+
+/* الروابط */
+a {
+  font-family: inherit;
+  font-weight: var(--font-medium);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ===============================
+   تحسينات التجاوب
+   Responsive Enhancements
+   =============================== */
+
+/* الشاشات الصغيرة */
+@media (max-width: 640px) {
+  :root {
+    --text-xs: 0.7rem;
+    --text-sm: 0.8rem;
+    --text-base: 0.9rem;
+    --text-lg: 1rem;
+    --text-xl: 1.1rem;
+    --text-2xl: 1.3rem;
+    --text-3xl: 1.6rem;
+    --text-4xl: 2rem;
+  }
+  
+  h1, .heading-1 { font-size: var(--text-3xl); }
+  h2, .heading-2 { font-size: var(--text-2xl); }
+  h3, .heading-3 { font-size: var(--text-xl); }
+}
+
+/* الشاشات الكبيرة */
+@media (min-width: 1024px) {
+  :root {
+    --text-base: 1.125rem; /* 18px أكبر قليلاً للشاشات الكبيرة */
+  }
+}
+
+/* ===============================
+   تحسينات الطباعة
+   Print Optimizations
+   =============================== */
+
+@media print {
+  * {
+    font-family: 'Times New Roman', 'Arial Unicode MS', serif !important;
+    color: #000 !important;
+    background: transparent !important;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+    font-weight: bold;
+  }
+  
+  p, blockquote, ul, ol {
+    orphans: 3;
+    widows: 3;
+  }
+  
+  blockquote, ul, ol {
+    page-break-inside: avoid;
+  }
+}
+
+/* ===============================
+   تحسينات إمكانية الوصول
+   Accessibility Enhancements
+   =============================== */
+
+/* تباين عالي */
+@media (prefers-contrast: high) {
+  :root {
+    --font-weight-normal: var(--font-medium);
+    --font-weight-bold: var(--font-extrabold);
+  }
+}
+
+/* حركة مخفضة */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* حجم خط مفضل */
+@media (prefers-color-scheme: no-preference) {
+  html {
+    font-size: 18px; /* حجم خط أكبر قليلاً للوضوح */
+  }
+}
+
+/* ===============================
+   فئات مساعدة للتوجيه
+   Direction Helper Classes
+   =============================== */
+
+.rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+.ltr {
+  direction: ltr;
+  text-align: left;
+}
+
+.dir-auto {
+  direction: auto;
+  text-align: start;
+}
+
+/* ===============================
+   إصلاحات خاصة بالعربية
+   Arabic-Specific Fixes
+   =============================== */
+
+/* منع تقطيع الكلمات العربية */
+.arabic-text, [lang="ar"], [dir="rtl"] {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  hyphens: none;
+}
+
+/* تحسين التباعد للنصوص العربية */
+.arabic-text {
+  letter-spacing: 0.01em;
+  word-spacing: 0.05em;
+}
+
+/* تحسين عرض الأرقام العربية */
+.arabic-numerals {
+  font-variant-numeric: lining-nums;
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+/* ===============================
+   فئات الأداء
+   Performance Classes
+   =============================== */
+
+.text-optimize {
+  text-rendering: optimizeSpeed;
+  font-smooth: never;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+.text-quality {
+  text-rendering: optimizeLegibility;
+  font-smooth: always;
+  -webkit-font-smoothing: antialiased;
+}
