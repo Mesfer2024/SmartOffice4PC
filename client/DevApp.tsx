@@ -64,78 +64,28 @@ import InstantTest from "./pages/InstantTest";
 import ProfessionalLogin from "./pages/ProfessionalLogin";
 import ActivityLogs from "./pages/ActivityLogs";
 import NotFound from "./pages/NotFound";
+import AuthenticatedApp from "./components/AuthenticatedApp";
 
 // Development app with original MainLayout and all functionality
 export const DevApp: React.FC = () => {
-  console.log('🚀 DevApp rendering with original MainLayout');
+  console.log('🚀 DevApp rendering with Authentication System');
 
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <ThemeProvider>
-          <Toaster />
-          <Sonner />
-          <div className="main-app layout-container page-container theme-transition">
-        <BrowserRouter>
           <AuthProvider>
             <FavoritesProvider>
-            <LanguageProvider>
-            <ModernLayoutUpdated>
-              <Routes>
-              <Route path="/" element={<Homepage />} />
-              <Route path="/homepage" element={<Homepage />} />
-              <Route path="/my-statistics" element={<MyStatistics />} />
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/translation" element={<Translation />} />
-
-
-              <Route path="/analytics" element={<AnalyticsUpdated />} />
-              <Route path="/speech-to-text" element={<SpeechToText />} />
-              <Route path="/summarization" element={<Summarization />} />
-              <Route path="/service-evaluation" element={<ServiceEvaluation />} />
-              <Route path="/ocr" element={<OCR />} />
-
-              <Route path="/grammar-check" element={<GrammarCheck />} />
-              <Route path="/content-generation" element={<ContentGeneration />} />
-              <Route path="/presentation-creator" element={<PresentationCreator />} />
-              <Route path="/meeting-management" element={<MeetingManagement />} />
-              <Route path="/committee-management" element={<CommitteeManagement />} />
-              <Route path="/smart-classification" element={<SmartClassification />} />
-              <Route path="/entity-recognition" element={<EntityRecognition />} />
-              <Route path="/user-management" element={<UserManagementUpdated />} />
-              <Route path="/reports" element={<Reports />} />
-              <Route path="/support" element={<Support />} />
-              <Route path="/settings" element={<SettingsUpdated />} />
-              <Route path="/profile-settings" element={<ProfileSettings />} />
-              <Route path="/security-privacy" element={<SecurityPrivacy />} />
-              <Route path="/interface-customization" element={<InterfaceCustomization />} />
-              <Route path="/faq" element={<FAQ />} />
-              <Route path="/user-guide" element={<UserGuide />} />
-              <Route path="/digital-assistant" element={<UnifiedDigitalAssistant />} />
-              <Route path="/digital-assistant/hr" element={<HRAssistant />} />
-              <Route path="/digital-assistant/cybersecurity" element={<CybersecurityAssistant />} />
-              <Route path="/digital-assistant/regulations" element={<RegulationsAssistant />} />
-              <Route path="/digital-assistant/tech-support" element={<TechSupportAssistant />} />
-              <Route path="/digital-assistant/strategic-planning" element={<StrategicPlanningAssistant />} />
-              <Route path="/requirements-report" element={<TranslationRequirementsReport />} />
-              <Route path="/professional-theme-demo" element={<ProfessionalThemeDemo />} />
-              <Route path="/typography-demo" element={<TypographyDemo />} />
-              <Route path="/instant-test" element={<InstantTest />} />
-              <Route path="/login" element={<ProfessionalLogin />} />
-              <Route path="/activity-logs" element={<ActivityLogs />} />
-              <Route path="/test-report" element={<div style={{ padding: '20px', direction: 'rtl' }}>
-                <h1>تجربة المسار</h1>
-                <p>هذا مسار تجريبي للتأكد من عمل الروتر</p>
-              </div>} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-            <ChatBot />
-          </ModernLayoutUpdated>
-            </LanguageProvider>
-          </FavoritesProvider>
+              <LanguageProvider>
+                <div className="main-app layout-container page-container theme-transition">
+                  <Toaster />
+                  <Sonner />
+                  <AuthenticatedApp />
+                  <ChatBot />
+                </div>
+              </LanguageProvider>
+            </FavoritesProvider>
           </AuthProvider>
-        </BrowserRouter>
-          </div>
         </ThemeProvider>
       </TooltipProvider>
     </QueryClientProvider>
