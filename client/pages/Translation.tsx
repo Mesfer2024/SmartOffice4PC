@@ -24,7 +24,7 @@ import ServiceLLMSettings, { LLMSettings } from '@/components/ServiceLLMSettings
 
 // تعريفات اللغات المتقدمة
 const languages = [
-  { code: "auto", name: "الكش�� التلقائي للغة", flag: "🌐", category: "auto" },
+  { code: "auto", name: "��لكش�� التلقائي للغة", flag: "🌐", category: "auto" },
   
   // ا����غات الع��بية والشرق أوسطية
   { code: "ar", name: "العربية (فصحى)", flag: "🇸🇦", category: "arabic" },
@@ -39,7 +39,7 @@ const languages = [
 
   // اللغ��ت العالمية الرئيسية
   { code: "en", name: "الإنجليزية (أمريك��ة)", flag: "🇺🇸", category: "international" },
-  { code: "en-gb", name: "���لإنجليزية البريطانية", flag: "🇬🇧", category: "international" },
+  { code: "en-gb", name: "���لإنجليزية البريطانية", flag: "🇬��", category: "international" },
   { code: "fr", name: "الفرنسية", flag: "🇫🇷", category: "international" },
   { code: "es", name: "ال��سبانية", flag: "🇪��", category: "international" },
   { code: "de", name: "��لألمانية", flag: "🇩🇪", category: "international" },
@@ -140,8 +140,28 @@ export default function Translation() {
   const [showAdvancedSettings, setShowAdvancedSettings] = useState(false);
   const [showGuidelinesModal, setShowGuidelinesModal] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
+  const [showLLMSettingsModal, setShowLLMSettingsModal] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
   const [editableTranslation, setEditableTranslation] = useState("");
+
+  // إعدادات النماذج اللغوية للترجمة
+  const [llmSettings, setLLMSettings] = useState<LLMSettings>({
+    primaryModel: 'hybrid',
+    auxiliaryModels: {
+      allamLocalReview: true,
+      globalCreativity: false,
+      dialectRecognition: true,
+      technicalTerms: true,
+      domainSpecific: false,
+      multiLanguage: true,
+    },
+    advancedOptions: {
+      responseSpeed: 'balanced',
+      confidenceThreshold: 0.85,
+      contextAwareness: true,
+      adaptiveLearning: true,
+    }
+  });
   
   // ملفات المستندات
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
