@@ -124,7 +124,7 @@ export class FunctionalTestTool {
             if (!button) {
               return {
                 elementId: 'menu-toggle',
-                elementName: 'أيق��نة تبديل القائمة',
+                elementName: 'أيقونة تبديل القائمة',
                 category: 'icon',
                 status: 'error',
                 message: 'أيقونة تبديل القائمة غير موجودة',
@@ -137,7 +137,7 @@ export class FunctionalTestTool {
             if (!menuIcon) {
               return {
                 elementId: 'menu-toggle',
-                elementName: 'أيقونة تبديل القائمة',
+                elementName: 'أيقو��ة تبديل القائمة',
                 category: 'icon',
                 status: 'warning',
                 message: 'الزر موجود لكن لا يحتوي على أيقونة مرئية',
@@ -177,7 +177,7 @@ export class FunctionalTestTool {
         expectedBehavior: 'الانتقال للصفحة الرئيسية',
         testFunction: async () => {
           try {
-            const button = document.querySelector('button[title="الصفحة الرئيسية"]') as HTMLButtonElement;
+            const button = document.querySelector('button[title="��لصفحة الرئيسية"]') as HTMLButtonElement;
             if (!button) {
               return {
                 elementId: 'home-icon',
@@ -598,28 +598,220 @@ export class FunctionalTestTool {
     return results;
   }
 
+  // اختبار نظام المصادقة
+  async testAuthenticationSystem(): Promise<TestResult[]> {
+    const results = [];
+
+    try {
+      // فحص وجود قائمة المستخدم
+      const userMenu = document.querySelector('button[class*="user"], div[class*="user-menu"]');
+
+      if (userMenu) {
+        const result: TestResult = {
+          elementId: 'user-menu',
+          elementName: 'قائمة المستخدم',
+          category: 'button',
+          status: 'success',
+          message: 'قائمة المستخدم موجودة ومتاحة',
+          timestamp: new Date()
+        };
+        this.logResult(result);
+        results.push(result);
+
+        // اختبار فتح قائمة المستخدم
+        (userMenu as HTMLButtonElement).click();
+        await new Promise(resolve => setTimeout(resolve, 200));
+
+        // البحث عن خيارات القائمة
+        const logoutButton = Array.from(document.querySelectorAll('button, a')).find(el =>
+          el.textContent?.includes('تسجيل الخروج')
+        );
+
+        const profileButton = Array.from(document.querySelectorAll('button, a')).find(el =>
+          el.textContent?.includes('إعدادات الحساب') || el.textContent?.includes('الملف الشخصي')
+        );
+
+        const activityButton = Array.from(document.querySelectorAll('button, a')).find(el =>
+          el.textContent?.includes('سجل الأنشطة')
+        );
+
+        if (logoutButton) {
+          const result: TestResult = {
+            elementId: 'logout-button',
+            elementName: 'زر تسجيل الخروج',
+            category: 'button',
+            status: 'success',
+            message: 'زر تسجيل الخروج موجود وقابل للوصول',
+            timestamp: new Date()
+          };
+          this.logResult(result);
+          results.push(result);
+        } else {
+          const result: TestResult = {
+            elementId: 'logout-button',
+            elementName: 'زر تسجيل الخروج',
+            category: 'button',
+            status: 'error',
+            message: 'زر تسجيل الخروج غير موجود',
+            timestamp: new Date()
+          };
+          this.logResult(result);
+          results.push(result);
+        }
+
+        if (profileButton) {
+          const result: TestResult = {
+            elementId: 'profile-button',
+            elementName: 'زر إعدادات الحساب',
+            category: 'button',
+            status: 'success',
+            message: 'زر إعدادات الحساب موجود',
+            timestamp: new Date()
+          };
+          this.logResult(result);
+          results.push(result);
+        }
+
+        if (activityButton) {
+          const result: TestResult = {
+            elementId: 'activity-button',
+            elementName: 'زر سجل الأنشطة',
+            category: 'button',
+            status: 'success',
+            message: 'زر سجل الأنشطة موجود',
+            timestamp: new Date()
+          };
+          this.logResult(result);
+          results.push(result);
+        }
+
+      } else {
+        const result: TestResult = {
+          elementId: 'user-menu',
+          elementName: 'قائمة المستخدم',
+          category: 'button',
+          status: 'error',
+          message: 'قائمة المستخدم غير موجودة',
+          timestamp: new Date()
+        };
+        this.logResult(result);
+        results.push(result);
+      }
+
+    } catch (error) {
+      const result: TestResult = {
+        elementId: 'auth-system',
+        elementName: 'نظام المصادقة',
+        category: 'button',
+        status: 'error',
+        message: `خطأ في اختبار نظام المصادقة: ${error}`,
+        timestamp: new Date()
+      };
+      this.logResult(result);
+      results.push(result);
+    }
+
+    return results;
+  }
+
+  // اختبار العناصر التفاعلية المتقدمة
+  async testAdvancedInteractions(): Promise<TestResult[]> {
+    const results = [];
+
+    try {
+      // اختبار التفاعل مع التمرير
+      const hoverElements = document.querySelectorAll('[class*="hover"], [class*="group"]');
+
+      if (hoverElements.length > 0) {
+        const result: TestResult = {
+          elementId: 'hover-elements',
+          elementName: 'العناصر التفاعلية مع التمرير',
+          category: 'button',
+          status: 'success',
+          message: `تم العثور على ${hoverElements.length} عنصر تفاعلي مع التمرير`,
+          timestamp: new Date(),
+          details: { count: hoverElements.length }
+        };
+        this.logResult(result);
+        results.push(result);
+      }
+
+      // اختبار حالات التحميل
+      const loadingElements = document.querySelectorAll('[class*="loading"], [class*="spinner"], [class*="animate"]');
+
+      if (loadingElements.length > 0) {
+        const result: TestResult = {
+          elementId: 'loading-elements',
+          elementName: 'مؤشرات التحميل',
+          category: 'button',
+          status: 'success',
+          message: `تم العثور على ${loadingElements.length} مؤشر تحميل`,
+          timestamp: new Date(),
+          details: { count: loadingElements.length }
+        };
+        this.logResult(result);
+        results.push(result);
+      }
+
+      // اختبار الاستجابة للوحة المفاتيح
+      const focusableElements = document.querySelectorAll('button, input, a, select, textarea, [tabindex]');
+
+      if (focusableElements.length > 0) {
+        const result: TestResult = {
+          elementId: 'keyboard-navigation',
+          elementName: 'التنقل بلوحة المفاتيح',
+          category: 'button',
+          status: 'success',
+          message: `تم العثور على ${focusableElements.length} عنصر قابل للتركيز`,
+          timestamp: new Date(),
+          details: { count: focusableElements.length }
+        };
+        this.logResult(result);
+        results.push(result);
+      }
+
+    } catch (error) {
+      const result: TestResult = {
+        elementId: 'advanced-interactions',
+        elementName: 'التفاعلات المتقدمة',
+        category: 'button',
+        status: 'error',
+        message: `خطأ في اختبار التفاعلات المتقدمة: ${error}`,
+        timestamp: new Date()
+      };
+      this.logResult(result);
+      results.push(result);
+    }
+
+    return results;
+  }
+
   // تشغيل جميع الاختبارات
   async runAllTests(): Promise<TestResult[]> {
     console.log('🚀 بدء الاختبار الوظيفي الشامل للعناصر التفاعلية');
-    
+
     this.testResults = [];
-    
+
     const iconResults = await this.testIcons();
     const buttonResults = await this.testButtons();
     const interactionResults = await this.testInteractionButtons();
     const inputResults = await this.testInputFields();
     const linkResults = await this.testLinks();
-    
+    const authResults = await this.testAuthenticationSystem();
+    const advancedResults = await this.testAdvancedInteractions();
+
     const allResults = [
       ...iconResults,
-      ...buttonResults, 
+      ...buttonResults,
       ...interactionResults,
       ...inputResults,
-      ...linkResults
+      ...linkResults,
+      ...authResults,
+      ...advancedResults
     ];
 
     this.generateReport(allResults);
-    
+
     return allResults;
   }
 
