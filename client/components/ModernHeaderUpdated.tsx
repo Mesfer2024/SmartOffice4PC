@@ -123,7 +123,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
             </div>
           </div>
 
-          {/* الجانب الأيسر - الأد��ات والإعدادات */}
+          {/* الجانب الأيسر - الأدوات والإعدادات */}
           <div className="flex items-center gap-3">
 
 
@@ -161,10 +161,14 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
             <div className="relative">
               <button
                 onClick={() => setNotificationsOpen(!notificationsOpen)}
-                className="p-2 rounded-lg hover:bg-gray-100 transition-colors relative"
+                className={`p-2 rounded-lg transition-colors relative ${
+                  isDarkMode
+                    ? 'hover:bg-gray-700 text-gray-300'
+                    : 'hover:bg-gray-100 text-gray-600'
+                }`}
                 title="الإشعارات"
               >
-                <Bell className="h-5 w-5 text-gray-600" />
+                <Bell className="h-5 w-5" />
                 {notificationsList.length > 0 && (
                   <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
                     {notificationsList.length}
