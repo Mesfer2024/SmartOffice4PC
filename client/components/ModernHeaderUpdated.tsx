@@ -111,8 +111,12 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
                 <Brain className="h-5 w-5 text-white" />
               </div>
               <div className="hidden md:block">
-                <h2 className="text-lg font-bold text-gray-900">المكتب الذكي</h2>
-                <div className="text-sm text-gray-700">
+                <h2 className={`text-lg font-bold transition-colors ${
+                  isDarkMode ? 'text-white' : 'text-gray-900'
+                }`}>المكتب الذكي</h2>
+                <div className={`text-sm transition-colors ${
+                  isDarkMode ? 'text-gray-300' : 'text-gray-700'
+                }`}>
                   <span className="font-medium">{formatDate(currentDate)}</span>
                 </div>
               </div>
