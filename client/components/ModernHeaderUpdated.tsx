@@ -18,7 +18,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
   const [notificationsList, setNotificationsList] = useState([
     { id: 1, text: 'تم إكمال تحليل النص بنجاح', time: 'منذ 5 دقائق', type: 'success' },
     { id: 2, text: 'تحديث جديد متاح للنظام', time: 'منذ ساعة', type: 'info' },
-    { id: 3, text: 'انتهاء صلاحية ا��جلسة قريباً', time: 'منذ ساعتين', type: 'warning' }
+    { id: 3, text: 'انتهاء صلاحية الجلسة قريباً', time: 'منذ ساعتين', type: 'warning' }
   ]);
 
   useEffect(() => {
@@ -99,11 +99,11 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
                 <Brain className="h-5 w-5 text-white" />
               </div>
               <div className="hidden md:block">
-                <h2 className={`text-lg font-bold transition-colors ${
-                  isDarkMode ? 'text-white' : 'text-gray-900'
+                <h2 className={`text-lg font-bold theme-transition heading-4 arabic-text ${
+                  isDarkMode ? 'text-text-primary' : 'text-text-primary'
                 }`}>المكتب الذكي</h2>
-                <div className={`text-sm transition-colors ${
-                  isDarkMode ? 'text-gray-300' : 'text-gray-700'
+                <div className={`text-sm theme-transition text-small arabic-text ${
+                  isDarkMode ? 'text-text-secondary' : 'text-text-secondary'
                 }`}>
                   <span className="font-medium">{formatDate(currentDate)}</span>
                 </div>
