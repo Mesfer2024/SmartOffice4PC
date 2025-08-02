@@ -69,7 +69,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({
                   ? 'hover:bg-gray-700 text-gray-300'
                   : 'hover:bg-gray-100 text-gray-600'
               }`}
-              aria-label="تبديل ا��قائمة الجانبية"
+              aria-label="تبديل القائمة الجانبية"
             >
               <Menu className="h-6 w-6" />
             </button>
@@ -112,6 +112,11 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({
 
           {/* الجانب الأيسر - الأدوات والمستخدم */}
           <div className="flex items-center gap-2">
+            {/* زر مسح الذاكرة المؤقتة */}
+            <div className="hidden md:block">
+              <CacheClearButton variant="inline" size="sm" showStatus={false} />
+            </div>
+
             {/* تبديل الوضع المظلم/المضيء */}
             <button
               onClick={handleToggleDarkMode}
