@@ -144,7 +144,7 @@ export default function ContentGeneration() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const uploadXhrRef = useRef<XMLHttpRequest | null>(null);
 
-  // دالة حفظ الإعدادات في localStorage
+  // دالة حفظ ال��عدادات في localStorage
   const saveSettings = () => {
     try {
       localStorage.setItem('contentGenerationSettings', JSON.stringify(generationSettings));
@@ -178,7 +178,7 @@ export default function ContentGeneration() {
     setGenerationProgress(0);
   };
 
-  // دالة مسح كل شيء في تبويب المستندات
+  // دالة م��ح كل شيء في تبويب المستندات
   const clearDocumentTab = () => {
     setUploadedFile(null);
     setUploadStatus('ready');
@@ -368,7 +368,7 @@ export default function ContentGeneration() {
           throw new Error('انتهت صلاحي�� الجلسة. يرجى تسجيل الدخول مرة أخرى.');
         }
         const errorData = await response.json().catch(() => ({ error: 'خطأ غير معروف' }));
-        throw new Error(errorData.error || `خطأ في ��لخادم (${response.status})`);
+        throw new Error(errorData.error || `خطأ في الخادم (${response.status})`);
       }
       
       const data = await response.json();
@@ -393,7 +393,7 @@ export default function ContentGeneration() {
         mockContent = `# ${promptText.charAt(0).toUpperCase() + promptText.slice(1)}
 
 ## مقدمة
-هذا مقال شامل تم إنتاج�� بواسطة تقنيات الذكاء الاصطناعي المتطورة حول موضوع "${promptText}". يتميز المحتوى بالجودة العالية والدقة في التعبير.
+هذا مقال شامل تم إنتاج�� بواسطة تقنيات الذكاء الاصطناعي المتطورة حو�� موضوع "${promptText}". يتميز المحتوى بالجودة العالية والدقة في التعبير.
 
 ## المحتوى الأساسي
 تناول هذا الموضوع من خلال النقاط التالية:
@@ -418,7 +418,7 @@ ${generationSettings.includeIntro ? `مقدمة:
 مرحباً، هذا ${contentTypeInfo?.name} تم إنتاجه خصيصاً لموضوع "${promptText}".
 
 ` : ''}المحتوى الرئيسي:
-هذا نص متميز تم إنشاؤه باستخدام تقنيات الذكاء الاصطناعي المت��دمة. يتميز بـ:
+هذا نص متميز تم إنشاؤه باستخدام تقنيات الذكاء الاصطناعي المتقدمة. يتميز بـ:
 
 ✓ جودة عالية في التعبير
 ✓ مراعاة النبرة ${writingTones.find(t => t.id === generationSettings.writingTone)?.name}
@@ -799,7 +799,7 @@ ${generationSettings.includeConclusion ? `
                               ? 'bg-gradient-to-br from-orange-50 to-pink-50 border-orange-200'
                               : 'bg-white border-orange-400 hover:border-orange-500'
                           }`}
-                          placeholder="سيظهر المحتوى المُن��ج هنا بعد الضغط على زر الإنتاج..."
+                          placeholder="سيظهر ��لمحتوى المُن��ج هنا بعد الضغط على زر الإنتاج..."
                           dir="auto"
                         />
                         {generatedContent && (
@@ -932,7 +932,7 @@ ${generationSettings.includeConclusion ? `
 يعد الذكاء الاصطناعي ثورة حقيقية في التعليم، ومن المتوقع أن تزداد فوائده في المستقبل القريب.
 
 ---
-تم إنتاج هذا المحتوى باستخدام تقنيات الذكاء الاصطناعي المتطورة.
+تم إنتاج هذا المحتوى باستخدام تقنيات الذكاء الاصطناعي ��لمتطورة.
 العدد المقدر للكلمات: ${lengthInfo?.words || 450} كلمة`;
                                 setGeneratedContent(demoContent);
                                 setEditableContent(demoContent);
@@ -1191,7 +1191,7 @@ ${generationSettings.includeConclusion ? `
                       
                       <div className="flex items-center gap-3">
                         <CheckCircle className="h-6 w-6 text-orange-600" />
-                        <h3 className="text-lg font-semibold text-gray-800">المحتوى المُنتج</h3>
+                        <h3 className="text-lg font-semibold text-gray-800">المحتوى ��لمُنتج</h3>
                       </div>
 
                       <Card className="bg-gradient-to-br from-orange-50 to-pink-50 border-2 border-orange-200">
@@ -1382,7 +1382,7 @@ ${generationSettings.includeConclusion ? `
                         </div>
                         <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
                           <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">راجع المحتو�� وعدله حسب الحاجة</span>
+                          <span className="text-sm text-gray-700">راجع المحتوى وعدله حسب الحاجة</span>
                         </div>
                       </div>
                     </div>
@@ -1701,6 +1701,16 @@ ${generationSettings.includeConclusion ? `
             </div>
           </div>
         )}
+
+        {/* مودال إعدادات النماذج اللغوية */}
+        <ServiceLLMSettings
+          serviceName="توليد المحتوى"
+          serviceType="content-generation"
+          isOpen={showLLMSettingsModal}
+          onClose={() => setShowLLMSettingsModal(false)}
+          onSave={handleLLMSettingsSave}
+          currentSettings={llmSettings}
+        />
       </div>
     </div>
   );
