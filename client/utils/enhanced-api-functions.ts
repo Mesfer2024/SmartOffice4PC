@@ -360,6 +360,12 @@ export async function summarizeText(
   const validator = new InputValidator();
 
   try {
+    // Validate settings using centralized validator
+    if (!validateSettings('summarization', options)) {
+      const error = new Error('Invalid settings for summarization service');
+      return handleServiceError('summarization', error);
+    }
+
     // Validate input
     const textValidation = validator.validateText(text, {
       minLength: 100,
@@ -368,7 +374,8 @@ export async function summarizeText(
     });
 
     if (!textValidation.isValid) {
-      throw new Error(`Text validation failed: ${textValidation.errors.join(', ')}`);
+      const error = new Error(`Text validation failed: ${textValidation.errors.join(', ')}`);
+      return handleServiceError('summarization', error);
     }
 
     const request: APIRequest = {
@@ -386,7 +393,10 @@ export async function summarizeText(
     return await flexibleAPI.executeRequest(request);
 
   } catch (error) {
-    errorHandler.handleError(error as Error, 'summarizeText');
+    const result = handleServiceError('summarization', error);
+    if (!result.success && result.canRetry) {
+      console.info(`💡 ${result.recoveryAction}`);
+    }
     throw error;
   }
 }
@@ -716,7 +726,7 @@ export async function chatWithAssistant(
  * 
  * // Custom categories
  * const customResult = await classifyText(documentText, {
- *   categories: ['عقود', 'فواتير', 'تق��رير', 'مراسلات'],
+ *   categories: ['عقود', 'فواتير', 'تقارير', 'مراسلات'],
  *   confidenceThreshold: 0.9,
  *   includeSubCategories: true
  * });
