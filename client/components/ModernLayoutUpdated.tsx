@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ModernHeaderUpdated } from './ModernHeaderUpdated';
 import { ProfessionalSidebarUpdated } from './ProfessionalSidebarUpdated';
+import { FunctionalVerificationPanel } from './FunctionalVerificationPanel';
 import '../styles/professional-sidebar.css';
 
 interface ModernLayoutUpdatedProps {
