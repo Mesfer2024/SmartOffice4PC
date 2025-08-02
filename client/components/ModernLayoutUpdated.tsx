@@ -50,6 +50,7 @@ export const ModernLayoutUpdated: React.FC<ModernLayoutUpdatedProps> = ({ childr
         ${sidebarCollapsed ? 'mr-16' : 'mr-80'}
         ${isMobile ? '!mr-0' : ''}
         min-h-[calc(100vh-4rem)]
+        bg-bg-secondary theme-transition font-arabic text-arabic
       `}>
         
         {/* Content Container */}
