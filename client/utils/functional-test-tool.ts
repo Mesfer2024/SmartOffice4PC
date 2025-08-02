@@ -71,7 +71,7 @@ export class FunctionalTestTool {
               };
             }
 
-            // فحص وجود أيقونة الشم�� أو القمر
+            // فحص وجود أيقونة الشمس أو القمر
             const sunIcon = button.querySelector('svg');
             if (!sunIcon) {
               return {
@@ -103,7 +103,7 @@ export class FunctionalTestTool {
           } catch (error) {
             return {
               elementId: 'theme-toggle',
-              elementName: 'أيقو��ة تبديل المظهر',
+              elementName: 'أيقونة تبديل المظهر',
               category: 'icon',
               status: 'error',
               message: `خطأ في اختبار الأيقونة: ${error}`,
@@ -171,7 +171,7 @@ export class FunctionalTestTool {
       },
       {
         id: 'home-icon',
-        name: 'أيقونة الصفحة الرئيسية',
+        name: 'أيقونة ال��فحة الرئيسية',
         category: 'icon',
         selector: 'button[title="الصفحة الرئيسية"]',
         expectedBehavior: 'الانتقال للصفحة الرئيسية',
@@ -203,7 +203,7 @@ export class FunctionalTestTool {
 
             return {
               elementId: 'home-icon',
-              elementName: 'أيقونة الصفحة الرئيسية',
+              elementName: 'أيق��نة الصفحة الرئيسية',
               category: 'icon',
               status: 'success',
               message: 'أيقونة الصفحة الرئيسية موجودة وتعمل بشكل صحيح',
@@ -349,7 +349,7 @@ export class FunctionalTestTool {
       },
       {
         id: 'show-all-services',
-        name: 'زر عرض ��ميع الخدمات',
+        name: 'زر عرض جميع الخدمات',
         category: 'button',
         selector: 'button:contains("بقية الخدمات المتوفرة")',
         expectedBehavior: 'فتح مودال جميع الخدمات',
@@ -419,7 +419,7 @@ export class FunctionalTestTool {
       const favoriteButtons = document.querySelectorAll('button[title*="المفضلة"]');
       const pinButtons = document.querySelectorAll('button[title*="تثبيت"]');
 
-      // اختبار أزرار التفض��ل
+      // اختبار أزرار التفضيل
       if (favoriteButtons.length > 0) {
         const result: TestResult = {
           elementId: 'favorite-buttons',
@@ -902,7 +902,7 @@ export class FunctionalTestTool {
           elementName: 'التنقل بلوحة المفاتيح',
           category: 'button',
           status: 'success',
-          message: `تم العثور على ${focusableElements.length} عنصر قابل للتر��يز`,
+          message: `تم الع��ور على ${focusableElements.length} عنصر قابل للتركيز`,
           timestamp: new Date(),
           details: { count: focusableElements.length }
         };
@@ -937,6 +937,7 @@ export class FunctionalTestTool {
     const interactionResults = await this.testInteractionButtons();
     const inputResults = await this.testInputFields();
     const linkResults = await this.testLinks();
+    const dropdownResults = await this.testDropdownsAndSettings();
     const authResults = await this.testAuthenticationSystem();
     const advancedResults = await this.testAdvancedInteractions();
 
@@ -946,6 +947,7 @@ export class FunctionalTestTool {
       ...interactionResults,
       ...inputResults,
       ...linkResults,
+      ...dropdownResults,
       ...authResults,
       ...advancedResults
     ];
@@ -979,7 +981,7 @@ export class FunctionalTestTool {
     }
   }
 
-  // الحصول على النتائج المحفو��ة
+  // الحصول على النتائج المحفوظة
   getSavedResults(): any {
     try {
       const saved = localStorage.getItem('functionalTestReport');
