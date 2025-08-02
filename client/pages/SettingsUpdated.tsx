@@ -46,7 +46,7 @@ export default function SettingsUpdated() {
     performanceTracking: true
   });
 
-  // حالات إضافية لإدارة النماذج اللغوية
+  // حالات إضافية لإدارة النماذج اللغوي��
   const [activeModelsTab, setActiveModelsTab] = useState('overview');
   const [expandedKnowledgeBase, setExpandedKnowledgeBase] = useState<string | null>(null);
   const [showDocumentModal, setShowDocumentModal] = useState(false);
@@ -269,6 +269,7 @@ export default function SettingsUpdated() {
                       </h2>
                       <p className="text-sm text-gray-600 mt-1">
                         {activeSection === 'general' && 'إعدادات النظام الأساسية واللغة والمظهر'}
+                        {activeSection === 'llm-management' && 'إدارة النماذج اللغوية وقواعد المعرفة والذكاء الاصطناعي المتقدم'}
                         {activeSection === 'performance' && 'تحسين أداء النظام وإدارة الموارد'}
                         {activeSection === 'security' && 'حماية وأمان حسابك والنظام'}
                         {activeSection === 'backup' && 'إدارة النسخ الاحتياطية واستعادة البيانات'}
@@ -310,7 +311,7 @@ export default function SettingsUpdated() {
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
                           <Clock className="h-4 w-4 inline ml-2" />
-                          المنطقة الزمنية
+                          المن��قة الزمنية
                         </label>
                         <select
                           value={settings.timezone}
@@ -331,7 +332,7 @@ export default function SettingsUpdated() {
                           <Bell className="h-5 w-5 text-gray-600" />
                           <div>
                             <h4 className="font-medium text-gray-900">الإشعارات</h4>
-                            <p className="text-sm text-gray-600">تلقي إشعارات النظام والتحديثات</p>
+                            <p className="text-sm text-gray-600">تلقي إشعارات النظا�� والتحديثات</p>
                           </div>
                         </div>
                         <label className="relative inline-flex items-center cursor-pointer">
