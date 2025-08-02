@@ -72,7 +72,7 @@ const AuthenticatedApp: React.FC = () => {
       if (isAuthenticated) {
         logActivity(
           'session_end',
-          'نهاية جلسة العمل',
+          'نهاية جلسة الع��ل',
           {
             timestamp: new Date().toISOString()
           }
@@ -147,6 +147,11 @@ const AuthenticatedApp: React.FC = () => {
                 <Route path="/system-admin" element={
                   <ProtectedRoute allowedRoles={['Admin']}>
                     <SystemAdmin />
+                  </ProtectedRoute>
+                } />
+                <Route path="/functional-verification" element={
+                  <ProtectedRoute allowedRoles={['Admin']}>
+                    <FunctionalVerificationReport />
                   </ProtectedRoute>
                 } />
 
