@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
 import { useAuth } from '@/contexts/AuthContext';
+import ServiceLLMSettings, { LLMSettings } from '@/components/ServiceLLMSettings';
 
 // تعريفات اللغات المتقدمة
 const languages = [
@@ -78,7 +79,7 @@ interface TranslationSettings {
   culturalAdaptation: boolean;
 }
 
-// إعدادات النص والتنسيق
+// إعدادات النص وال��نسيق
 interface TextFormatting {
   fontSize: number;
   textAlign: 'left' | 'center' | 'right';
@@ -323,7 +324,7 @@ export default function Translation() {
               setTranslatedText('');
               setEditableTranslation('');
 
-              // ثم اضبط النص الجديد
+              // ثم اضبط ��لنص الجديد
               setTimeout(() => {
                 setTranslatedText(response.translation);
                 setEditableTranslation(response.translation);
@@ -353,7 +354,7 @@ export default function Translation() {
           let errorMsg = `فشل في المعالجة (${xhr.status})`;
 
           if (xhr.status === 401) {
-            errorMsg = 'انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.';
+            errorMsg = 'انتهت صلاحية الجلسة. يرجى تسج��ل الدخول مرة أخرى.';
           } else if (xhr.status === 413) {
             errorMsg = 'حجم الملف كبير جداً. يرجى استخدام ملف أصغر.';
           } else if (xhr.status === 500) {
@@ -1576,7 +1577,7 @@ export default function Translation() {
                             />
                             <Label htmlFor="includeAlternatives" className="text-base font-medium cursor-pointer flex-1 flex items-center gap-2">
                               <MessageCircle className="h-4 w-4 text-blue-600" />
-                              ��ظهار بدائل الترجمة
+                              ����ظهار بدائل الترجمة
                             </Label>
                           </div>
 
