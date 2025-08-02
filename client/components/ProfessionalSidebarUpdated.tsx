@@ -238,8 +238,41 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
 
           {/* محتوى ��لشريط الجانبي */}
           <div className="flex-1 overflow-y-auto p-4">
-            {/* الخدمات الرئيسية */}
-            <div className="mb-6">
+
+            {/* نظام التبويبات */}
+            <div className="mb-4">
+              <div className="flex bg-gray-100 rounded-lg p-1">
+                <button
+                  onClick={() => setActiveTab('الرئيسية')}
+                  className={`flex-1 py-2 px-3 rounded-md text-sm font-medium transition-all duration-200 ${
+                    activeTab === 'الرئيسية'
+                      ? 'bg-white text-blue-600 shadow-sm'
+                      : 'text-gray-600 hover:text-gray-800'
+                  }`}
+                >
+                  الرئيسية
+                </button>
+                <button
+                  onClick={() => setActiveTab('المفضلة')}
+                  className={`flex-1 py-2 px-3 rounded-md text-sm font-medium transition-all duration-200 ${
+                    activeTab === 'المفضلة'
+                      ? 'bg-white text-yellow-600 shadow-sm'
+                      : 'text-gray-600 hover:text-gray-800'
+                  }`}
+                >
+                  المفضلة
+                  {favoriteServices.length > 0 && (
+                    <span className="mr-1 bg-yellow-100 text-yellow-600 text-xs px-1.5 py-0.5 rounded-full">
+                      {favoriteServices.length}
+                    </span>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* محتوى التبويبات */}
+            {activeTab === 'الرئيسية' && (
+              <div className="mb-6">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wider">الخدمات الرئيسية</h3>
                 <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
@@ -293,10 +326,11 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
                   </div>
                 ))}
               </div>
-            </div>
+              </div>
+            )}
 
-            {/* الخدمات المفضلة */}
-            {favoriteServices.length > 0 && (
+            {/* تبويب المفضلة */}
+            {activeTab === 'المفضلة' && favoriteServices.length > 0 && (
               <div className="mb-6">
                 <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wider mb-3">المفضلة</h3>
                 <div className="space-y-1">
