@@ -13,6 +13,7 @@ import { LanguageProvider } from "./contexts/LanguageContext";
 import { FavoritesProvider } from "./contexts/FavoritesContext";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { setupAutoTextCleaning } from "./utils/arabic-typography-enhancer";
 
 // استيراد المكونات والصفحات
 import MainLayout from "./components/MainLayout";
@@ -192,7 +193,7 @@ const App = () => {
 document.documentElement.classList.add('js');
 document.documentElement.classList.remove('no-js');
 
-// من�� الوميض أثناء التحميل
+// منع الوميض أثناء التحميل
 document.documentElement.style.visibility = 'visible';
 document.body.style.visibility = 'visible';
 
@@ -200,6 +201,11 @@ const container = document.getElementById("root");
 if (container) {
   const root = createRoot(container);
   root.render(<App />);
+
+  // تفعيل نظام تنظيف النصوص التلقائي
+  setupAutoTextCleaning();
+  console.log('✅ Auto text cleaning system activated');
+
   // تم تعطيل Service Worker مؤقتاً لحل مشكلة إعادة التحميل
   // registerServiceWorker();
   // initializePWA();
