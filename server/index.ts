@@ -30,7 +30,7 @@ import WebSocketService from "./services/WebSocketService";
 // ============================================================================
 
 const app = express();
-const server = createServer(app);
+const server = createHttpServer(app);
 const PORT = process.env.PORT || 3000;
 
 // Initialize WebSocket service for real-time communication
