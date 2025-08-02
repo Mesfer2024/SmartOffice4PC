@@ -106,7 +106,7 @@ export class FunctionalTestTool {
               elementName: 'أيقونة تبديل المظهر',
               category: 'icon',
               status: 'error',
-              message: `خطأ في اختبار الأيقونة: ${error}`,
+              message: `خطأ في اختبار الأ��قونة: ${error}`,
               timestamp: new Date()
             };
           }
@@ -171,7 +171,7 @@ export class FunctionalTestTool {
       },
       {
         id: 'home-icon',
-        name: 'أيقونة ال��فحة الرئيسية',
+        name: 'أيقونة الصفحة الرئيسية',
         category: 'icon',
         selector: 'button[title="الصفحة الرئيسية"]',
         expectedBehavior: 'الانتقال للصفحة الرئيسية',
@@ -203,7 +203,7 @@ export class FunctionalTestTool {
 
             return {
               elementId: 'home-icon',
-              elementName: 'أيق��نة الصفحة الرئيسية',
+              elementName: 'أيقونة الصفحة الرئيسية',
               category: 'icon',
               status: 'success',
               message: 'أيقونة الصفحة الرئيسية موجودة وتعمل بشكل صحيح',
@@ -382,7 +382,7 @@ export class FunctionalTestTool {
               elementName: 'زر عرض جميع الخدمات',
               category: 'button',
               status: modal ? 'success' : 'warning',
-              message: modal ? 'الزر يعمل ويفتح المودال بشكل صحيح' : 'الزر موجود لكن المودال لم يظهر',
+              message: modal ? 'الزر يعمل ويفتح المودال بشكل صحيح' : 'الزر مو��ود لكن المودال لم يظهر',
               timestamp: new Date(),
               details: { modalFound: !!modal }
             };
@@ -410,28 +410,75 @@ export class FunctionalTestTool {
     return results;
   }
 
-  // اختبار أزرار التفضيل والتثبيت
+  // اختبار أزرار التفضيل والتثبيت والتفاعل
   async testInteractionButtons(): Promise<TestResult[]> {
     const results = [];
 
     try {
-      // البحث عن أزرار التفضيل
-      const favoriteButtons = document.querySelectorAll('button[title*="المفضلة"]');
-      const pinButtons = document.querySelectorAll('button[title*="تثبيت"]');
+      // البحث عن أزرار التفضيل (نجمة)
+      const favoriteButtons = document.querySelectorAll('button[title*="المفضلة"], button[title*="إضافة للمفضلة"], button[title*="إزالة من المفضلة"]');
+      const starIcons = document.querySelectorAll('svg[class*="star"], [class*="star"]');
 
       // اختبار أزرار التفضيل
-      if (favoriteButtons.length > 0) {
-        const result: TestResult = {
-          elementId: 'favorite-buttons',
-          elementName: 'أزرار التفضيل',
-          category: 'button',
-          status: 'success',
-          message: `تم العثور على ${favoriteButtons.length} زر تفضيل`,
-          timestamp: new Date(),
-          details: { count: favoriteButtons.length }
-        };
-        this.logResult(result);
-        results.push(result);
+      if (favoriteButtons.length > 0 || starIcons.length > 0) {
+        const totalFavoriteElements = favoriteButtons.length + starIcons.length;
+
+        // اختبار التفاعل مع أول زر تفضيل
+        if (favoriteButtons.length > 0) {
+          try {
+            const firstFavBtn = favoriteButtons[0] as HTMLButtonElement;
+            const initialState = firstFavBtn.getAttribute('title') || firstFavBtn.textContent || '';
+
+            firstFavBtn.click();
+            await new Promise(resolve => setTimeout(resolve, 200));
+
+            // التحقق من تغيير الحالة
+            const newState = firstFavBtn.getAttribute('title') || firstFavBtn.textContent || '';
+            const stateChanged = initialState !== newState;
+
+            const result: TestResult = {
+              elementId: 'favorite-buttons-functionality',
+              elementName: 'وظيفة أزرار التفضيل',
+              category: 'button',
+              status: stateChanged ? 'success' : 'warning',
+              message: stateChanged
+                ? `أزرار التفضيل تعمل وتغير الحالة (${totalFavoriteElements} عنصر)`
+                : `أزرار التفضيل موجودة لكن لا تتفاعل (${totalFavoriteElements} عنصر)`,
+              timestamp: new Date(),
+              details: {
+                count: totalFavoriteElements,
+                stateChanged,
+                initialState: initialState.substring(0, 50),
+                newState: newState.substring(0, 50)
+              }
+            };
+            this.logResult(result);
+            results.push(result);
+          } catch (error) {
+            const result: TestResult = {
+              elementId: 'favorite-buttons-functionality',
+              elementName: 'وظيفة أزرار التفضيل',
+              category: 'button',
+              status: 'error',
+              message: `خطأ في اختبار وظيفة التفضيل: ${error}`,
+              timestamp: new Date()
+            };
+            this.logResult(result);
+            results.push(result);
+          }
+        } else {
+          const result: TestResult = {
+            elementId: 'favorite-buttons',
+            elementName: 'أزرار التفضيل',
+            category: 'button',
+            status: 'success',
+            message: `تم العثور على ${totalFavoriteElements} عنصر تفضيل`,
+            timestamp: new Date(),
+            details: { count: totalFavoriteElements }
+          };
+          this.logResult(result);
+          results.push(result);
+        }
       } else {
         const result: TestResult = {
           elementId: 'favorite-buttons',
@@ -445,19 +492,69 @@ export class FunctionalTestTool {
         results.push(result);
       }
 
-      // اختبار أزرار التثبيت
-      if (pinButtons.length > 0) {
-        const result: TestResult = {
-          elementId: 'pin-buttons',
-          elementName: 'أزرار التثبيت',
-          category: 'button',
-          status: 'success',
-          message: `تم العثور على ${pinButtons.length} زر تثبيت`,
-          timestamp: new Date(),
-          details: { count: pinButtons.length }
-        };
-        this.logResult(result);
-        results.push(result);
+      // البحث عن أزرار التثبيت
+      const pinButtons = document.querySelectorAll('button[title*="تثبيت"], button[title*="إلغاء التثبيت"]');
+      const pinIcons = document.querySelectorAll('svg[class*="pin"], [class*="pin"]');
+
+      if (pinButtons.length > 0 || pinIcons.length > 0) {
+        const totalPinElements = pinButtons.length + pinIcons.length;
+
+        // اختبار التفاعل مع أول زر تثبيت
+        if (pinButtons.length > 0) {
+          try {
+            const firstPinBtn = pinButtons[0] as HTMLButtonElement;
+            const initialTitle = firstPinBtn.getAttribute('title') || '';
+
+            firstPinBtn.click();
+            await new Promise(resolve => setTimeout(resolve, 200));
+
+            // التحقق من تغيير العنوان/الحالة
+            const newTitle = firstPinBtn.getAttribute('title') || '';
+            const stateChanged = initialTitle !== newTitle;
+
+            const result: TestResult = {
+              elementId: 'pin-buttons-functionality',
+              elementName: 'وظيفة أزرار التثبيت',
+              category: 'button',
+              status: stateChanged ? 'success' : 'warning',
+              message: stateChanged
+                ? `أزرار التثبيت تعمل وتغير الحالة (${totalPinElements} عنصر)`
+                : `أزرار التثبيت موجودة لكن لا تتفاعل (${totalPinElements} عنصر)`,
+              timestamp: new Date(),
+              details: {
+                count: totalPinElements,
+                stateChanged,
+                initialTitle,
+                newTitle
+              }
+            };
+            this.logResult(result);
+            results.push(result);
+          } catch (error) {
+            const result: TestResult = {
+              elementId: 'pin-buttons-functionality',
+              elementName: 'وظيفة أزرار التثبيت',
+              category: 'button',
+              status: 'error',
+              message: `خطأ في اختبار وظيفة التثبيت: ${error}`,
+              timestamp: new Date()
+            };
+            this.logResult(result);
+            results.push(result);
+          }
+        } else {
+          const result: TestResult = {
+            elementId: 'pin-buttons',
+            elementName: 'أزرار التثبيت',
+            category: 'button',
+            status: 'success',
+            message: `تم العثور على ${totalPinElements} عنصر تثبيت`,
+            timestamp: new Date(),
+            details: { count: totalPinElements }
+          };
+          this.logResult(result);
+          results.push(result);
+        }
       } else {
         const result: TestResult = {
           elementId: 'pin-buttons',
@@ -466,6 +563,25 @@ export class FunctionalTestTool {
           status: 'warning',
           message: 'لم يتم العثور على أزرار التثبيت',
           timestamp: new Date()
+        };
+        this.logResult(result);
+        results.push(result);
+      }
+
+      // اختبار أزرار الإعجاب وردود الفعل الأخرى
+      const likeButtons = document.querySelectorAll('button[title*="إعجاب"], button[title*="like"], [class*="like"]');
+      const heartIcons = document.querySelectorAll('svg[class*="heart"], [class*="heart"]');
+
+      if (likeButtons.length > 0 || heartIcons.length > 0) {
+        const totalLikeElements = likeButtons.length + heartIcons.length;
+        const result: TestResult = {
+          elementId: 'like-buttons',
+          elementName: 'أزرار الإعجاب',
+          category: 'button',
+          status: 'success',
+          message: `تم العثور على ${totalLikeElements} عنصر إعجاب`,
+          timestamp: new Date(),
+          details: { count: totalLikeElements }
         };
         this.logResult(result);
         results.push(result);
@@ -624,7 +740,7 @@ export class FunctionalTestTool {
 
         // البحث عن خيارات القائمة
         const logoutButton = Array.from(document.querySelectorAll('button, a')).find(el =>
-          el.textContent?.includes('تسجيل الخروج')
+          el.textContent?.includes('تسجي�� الخروج')
         );
 
         const profileButton = Array.from(document.querySelectorAll('button, a')).find(el =>
@@ -902,7 +1018,7 @@ export class FunctionalTestTool {
           elementName: 'التنقل بلوحة المفاتيح',
           category: 'button',
           status: 'success',
-          message: `تم الع��ور على ${focusableElements.length} عنصر قابل للتركيز`,
+          message: `تم العثور على ${focusableElements.length} عنصر قابل للتركيز`,
           timestamp: new Date(),
           details: { count: focusableElements.length }
         };
