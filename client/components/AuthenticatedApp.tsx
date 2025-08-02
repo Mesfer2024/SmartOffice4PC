@@ -43,6 +43,7 @@ import TypographyDemo from "../pages/TypographyDemo";
 import InstantTest from "../pages/InstantTest";
 import ProfessionalLogin from "../pages/ProfessionalLogin";
 import ActivityLogs from "../pages/ActivityLogs";
+import SystemAdmin from "../pages/SystemAdmin";
 import NotFound from "../pages/NotFound";
 
 const AuthenticatedApp: React.FC = () => {
@@ -142,7 +143,12 @@ const AuthenticatedApp: React.FC = () => {
                 <Route path="/digital-assistant/strategic-planning" element={<StrategicPlanningAssistant />} />
                 <Route path="/requirements-report" element={<TranslationRequirementsReport />} />
                 <Route path="/activity-logs" element={<ActivityLogs />} />
-                
+                <Route path="/system-admin" element={
+                  <ProtectedRoute allowedRoles={['Admin']}>
+                    <SystemAdmin />
+                  </ProtectedRoute>
+                } />
+
                 {/* صفحات العرض والتجريب */}
                 <Route path="/professional-theme-demo" element={<ProfessionalThemeDemo />} />
                 <Route path="/typography-demo" element={<TypographyDemo />} />
