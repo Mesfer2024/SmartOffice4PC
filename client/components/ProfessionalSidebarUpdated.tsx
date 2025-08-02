@@ -1,4 +1,4 @@
-// الشريط الجانبي المحدث - نسخة جديدة
+// الشريط الجانبي المحدث مع التبويبات - نسخة جديدة ${new Date().toISOString()}
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
@@ -111,7 +111,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       name: 'التعرف على الكيانات', 
       icon: Search, 
       path: '/entity-recognition',
-      description: 'تحديد وتصنيف الكيانات في النصوص',
+      description: '��حديد وتصنيف الكيانات في النصوص',
       category: 'تحليل'
     },
     { 
@@ -132,7 +132,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
     },
     { 
       id: 'user-management', 
-      name: 'إدارة المستخدم����', 
+      name: 'إدارة المستخدمي��', 
       icon: User, 
       path: '/user-management',
       description: 'إدارة حسابات المستخدمين والصلاحيات',
@@ -153,7 +153,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
     return allServices.filter(service => pinnedServices.includes(service.id));
   };
 
-  // الحصول على الخدمات الأخرى غير المثبتة وغير المفضلة
+  // الحصول ع��ى الخدمات الأخرى غير المثبتة وغير المفضلة
   const getOtherServices = () => {
     return allServices.filter(service => 
       !pinnedServices.includes(service.id) && !isFavorite(service.id)
@@ -417,7 +417,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       {showAllServices && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[80vh] overflow-hidden">
-            {/* رأس المو��ال */}
+            {/* رأس المودال */}
             <div className="flex items-center justify-between p-6 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-purple-50">
               <div>
                 <h2 className="text-2xl font-bold text-gray-900">الخدمات المتوفرة - محدث!</h2>
