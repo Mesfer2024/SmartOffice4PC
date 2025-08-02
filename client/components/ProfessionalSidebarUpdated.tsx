@@ -132,7 +132,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
     },
     { 
       id: 'user-management', 
-      name: 'إدارة المستخدمي��', 
+      name: 'إدارة المستخدم����', 
       icon: User, 
       path: '/user-management',
       description: 'إدارة حسابات المستخدمين والصلاحيات',
@@ -385,6 +385,15 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
               </div>
             )}
 
+            {/* حالة عدم وجود مفضلات */}
+            {activeTab === 'المفضلة' && favoriteServices.length === 0 && (
+              <div className="mb-6 text-center py-8">
+                <Star className="h-12 w-12 text-gray-300 mx-auto mb-3" />
+                <h3 className="text-sm font-medium text-gray-500 mb-2">لا توجد خدمات مفضلة</h3>
+                <p className="text-xs text-gray-400">اضغط على ⭐ بجانب أي خدمة لإضافتها للمفضلة</p>
+              </div>
+            )}
+
             {/* زر عرض جميع الخدمات */}
             <div className="pt-4 border-t border-gray-200">
               <button
@@ -408,7 +417,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       {showAllServices && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[80vh] overflow-hidden">
-            {/* رأس المودال */}
+            {/* رأس المو��ال */}
             <div className="flex items-center justify-between p-6 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-purple-50">
               <div>
                 <h2 className="text-2xl font-bold text-gray-900">الخدمات المتوفرة - محدث!</h2>
