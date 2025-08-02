@@ -1,8 +1,8 @@
-// رأس الصفحة المحدث - نسخة جديدة - محدث 2024.03.15.14:30
+// رأس الصفحة المحدث - نس��ة جديدة - محدث 2024.03.15.14:30
 import React, { useState, useEffect } from 'react';
 import {
   Bell, Search, Globe, User, Settings, LogOut, Menu, Brain,
-  Lightbulb, X, Trash2
+  Lightbulb, X, Trash2, Sun, Moon
 } from 'lucide-react';
 
 interface ModernHeaderUpdatedProps {
