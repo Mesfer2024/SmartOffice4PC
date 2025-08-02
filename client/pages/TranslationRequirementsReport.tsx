@@ -26,11 +26,34 @@ export default function TranslationRequirementsReport() {
   };
 
   const services = [
-    { 
-      id: 'translation', 
-      label: 'خدمة الترجمة', 
-      icon: Languages, 
-      color: 'emerald', 
+    {
+      id: 'updates-report',
+      label: 'تقرير التحديثات الشامل',
+      icon: FileCheck,
+      color: 'red',
+      requirements: 15,
+      details: {
+        functional: [
+          'تقرير شامل لجميع محاولات التحديث (15 محاولة)',
+          'تفاصيل تقنية لكل مكون محدث',
+          'تحليل سبب فشل ظهور التحديثات',
+          'جداول مقارنة الحالة التقنية vs المرئية',
+          '1,792+ سطر كود موثق',
+          'توصيات للمطورين المختصين'
+        ],
+        nonFunctional: [
+          'مشكلة Cache مستعصي',
+          'تضارب في الاستيراد',
+          'مشكلة في Build Process',
+          'فشل في Module Resolution'
+        ]
+      }
+    },
+    {
+      id: 'translation',
+      label: 'خدمة الترجمة',
+      icon: Languages,
+      color: 'emerald',
       requirements: 19,
       details: {
         functional: [
@@ -66,7 +89,7 @@ export default function TranslationRequirementsReport() {
       requirements: 31,
       details: {
         functional: [
-          'تسجيل الصوت المباشر من المايكروفون',
+          'تسجيل الصو�� المباشر من المايكروفون',
           'رفع ملفات صوتية متعددة الصيغ (MP3, WAV, OGG, M4A)',
           'دعم اللغة العربية والإنجليزية مع التعرف التلقائي',
           'تحويل الفيديو إلى نص مع استخراج المسار الصوتي',
@@ -85,7 +108,7 @@ export default function TranslationRequirementsReport() {
         nonFunctional: [
           'دقة التحويل: 92% للغة العربية، 95% للإنجليزية',
           'السرعة: معالجة دقيقة واحدة من الصوت في 30 ثانية',
-          'الحد الأقصى: ملفات حتى 500 ميجابايت',
+          'الحد الأقصى: ملفات حتى 500 ميجا��ايت',
           'الأمان: تشفير البيانات الصوتية أثناء المعالجة',
           'التوافق: دعم جميع أنواع ملفات الصوت الشائعة',
           'إمكانية الوصول: واجهة قابلة للاستخدام بدون فأرة'
@@ -165,7 +188,7 @@ export default function TranslationRequirementsReport() {
           'كتابة رسائل رسمية وتجارية باللغة العربية',
           'إنتاج محتوى تسويقي وإعلاني إبداعي',
           'كتابة تقارير ومذكرات عمل احترافية',
-          'إنشاء محتوى وسائل التواصل الاجتماعي',
+          'إ��شاء محتوى وسائل التواصل الاجتماعي',
           'كتابة عروض تقديمية وخطابات',
           'إنتاج محتوى تعليمي ومواد تدريبية',
           'كتابة أوصاف المنتجات والخدمات',
@@ -241,7 +264,7 @@ export default function TranslationRequirementsReport() {
           'ربط الكيانات بقواعد بيانات خارجية',
           'تصدير قوائم الكيانات المستخرجة',
           'تمييز الكيانات بألوان مختلفة في النص',
-          'إحصائيات تفصيلية للكيانات المكتشفة'
+          'إحص��ئيات تفصيلية للكيانات المكتشفة'
         ],
         nonFunctional: [
           'دقة الاستخراج: 89% للأسماء العربية',
@@ -266,7 +289,7 @@ export default function TranslationRequirementsReport() {
           'معالجة الصور منخفضة الجودة وتحسينها',
           'استخراج النصوص من المستندات الممسوحة ضوئياً',
           'التعرف على جداول البيانات والحفاظ على تنسيقها',
-          'استخراج النصوص من لوحات الإعلانات واللافتات',
+          'استخراج النصوص من لوحات الإعلا��ات واللافتات',
           'التعامل مع خطوط مختلفة وأحجام متنوعة',
           'تصحيح اتجاه النص المائل أو المقلوب',
           'دعم الصور متعددة الصفحات (PDF)',
@@ -285,7 +308,7 @@ export default function TranslationRequirementsReport() {
           'السرعة: معالجة صفح�� A4 في أقل من 10 ثوانِ',
           'الحد الأقصى: صور حتى 20 ميجابايت',
           'التوافق: دعم جميع الخطوط العربية الشائعة',
-          'الدقة اللغوية: تمييز الخط العربي من اللاتيني تلقائياً'
+          'الدقة اللغوية: تمييز الخط العربي من اللاتيني تلقائ��اً'
         ]
       }
     },
@@ -483,7 +506,7 @@ export default function TranslationRequirementsReport() {
       requirements: 21,
       details: {
         functional: [
-          'مساعدة في وضع الأهداف الاستراتيجية',
+          'مساعد�� في وضع الأهداف الاستراتيجية',
           'تحليل البيانات والمؤشرات الرئيسية',
           'دعم إعداد الخطط قصيرة وطويلة المدى',
           'تقديم قوالب للتخطيط الاستراتيجي',
@@ -539,7 +562,7 @@ export default function TranslationRequirementsReport() {
         <CardHeader className={`bg-gradient-to-r from-${service.color}-500 to-${service.color}-600 text-white`}>
           <CardTitle className="flex items-center gap-3 text-xl">
             <service.icon className="h-8 w-8" />
-            تقرير متطلبات {service.label}
+            ��قرير متطلبات {service.label}
           </CardTitle>
         </CardHeader>
         <CardContent className="p-8">
