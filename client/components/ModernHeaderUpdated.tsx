@@ -80,7 +80,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
           : 'bg-white/95 border-gray-100'
       }`} dir="rtl">
         <div className="flex items-center justify-between h-16 px-4">
-          {/* الجانب الأيمن - القائمة والشعار */}
+          {/* ال��انب الأيمن - القائمة والشعار */}
           <div className="flex items-center gap-4">
             <button
               onClick={onMenuToggle}
@@ -130,18 +130,18 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
 
             {/* تبديل الوضع المظلم/المضيء */}
             <button
-              onClick={toggleDarkMode}
+              onClick={handleToggleDarkMode}
               className={`p-2 rounded-lg transition-all duration-200 ${
                 isDarkMode
-                  ? 'bg-yellow-100 hover:bg-yellow-200 text-yellow-600'
-                  : 'hover:bg-gray-100 text-gray-600'
+                  ? 'bg-orange-100 hover:bg-orange-200 text-orange-600 dark:bg-orange-900/20 dark:hover:bg-orange-900/30 dark:text-orange-400'
+                  : 'hover:bg-gray-100 text-gray-600 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-gray-300'
               }`}
-              title={isDarkMode ? 'التبديل للوضع المضيء' : 'التبديل للوضع المظلم'}
+              title={isDarkMode ? 'التبديل لل��ضع المضيء' : 'التبديل للوضع المظلم'}
             >
               {isDarkMode ? (
-                <Sun className="h-5 w-5 text-yellow-600" />
+                <Sun className="h-5 w-5" />
               ) : (
-                <Moon className="h-5 w-5 text-gray-600" />
+                <Moon className="h-5 w-5" />
               )}
             </button>
 
