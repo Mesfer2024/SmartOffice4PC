@@ -269,14 +269,22 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
             <div className="relative">
               <button
                 onClick={() => setUserMenuOpen(!userMenuOpen)}
-                className="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 transition-colors"
+                className={`flex items-center gap-2 p-2 rounded-lg transition-colors ${
+                  isDarkMode
+                    ? 'hover:bg-gray-700'
+                    : 'hover:bg-gray-100'
+                }`}
               >
                 <div className="h-8 w-8 bg-blue-100 rounded-full flex items-center justify-center">
                   <User className="h-5 w-5 text-blue-600" />
                 </div>
                 <div className="hidden md:block text-right">
-                  <p className="text-sm font-medium text-gray-900">مدير النظام</p>
-                  <p className="text-xs text-gray-500">متصل الآن</p>
+                  <p className={`text-sm font-medium transition-colors ${
+                    isDarkMode ? 'text-gray-100' : 'text-gray-900'
+                  }`}>مدير النظام</p>
+                  <p className={`text-xs transition-colors ${
+                    isDarkMode ? 'text-gray-400' : 'text-gray-500'
+                  }`}>متصل الآن</p>
                 </div>
               </button>
 
@@ -305,7 +313,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
         </div>
       </header>
 
-      {/* النسخة المصغرة للشاشات الصغي��ة */}
+      {/* النسخة المصغرة للشاشات الصغيرة */}
       <div className="md:hidden fixed top-16 left-0 right-0 bg-white border-b border-gray-100 z-40">
         <div className="text-center py-2">
           <h2 className="text-lg font-bold text-gray-900">المكتب الذكي ✅</h2>
