@@ -20,7 +20,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
   });
   const [notificationsList, setNotificationsList] = useState([
     { id: 1, text: 'تم إكمال تحليل النص بنجاح', time: 'منذ 5 دقائق', type: 'success' },
-    { id: 2, text: 'تحديث جديد متاح للنظام', time: 'منذ ساعة', type: 'info' },
+    { id: 2, text: 'تحديث ��ديد متاح للنظام', time: 'منذ ساعة', type: 'info' },
     { id: 3, text: 'انتهاء صلاحية الجلسة قريباً', time: 'منذ ساعتين', type: 'warning' }
   ]);
 
@@ -178,7 +178,11 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
 
               {/* قائمة الإشعارات */}
               {notificationsOpen && (
-                <div className="absolute top-full left-0 mt-2 w-80 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
+                <div className={`absolute top-full left-0 mt-2 w-80 rounded-lg shadow-lg border z-50 transition-colors ${
+                  isDarkMode
+                    ? 'bg-gray-800 border-gray-600'
+                    : 'bg-white border-gray-200'
+                }`}>
                   <div className="p-4 border-b border-gray-200">
                     <div className="flex items-center justify-between">
                       <h3 className="font-semibold text-gray-900">الإشعارات</h3>
@@ -186,7 +190,7 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
                         <button
                           onClick={handleClearNotifications}
                           className="p-1 rounded hover:bg-gray-100 transition-colors"
-                          title="مسح جميع الإشعارات"
+                          title="مسح جميع الإشعار��ت"
                         >
                           <Trash2 className="h-4 w-4 text-gray-500" />
                         </button>
