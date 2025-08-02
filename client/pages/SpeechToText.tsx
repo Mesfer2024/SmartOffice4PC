@@ -27,6 +27,7 @@ import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { InlineFavoriteButton } from '@/components/InlineFavoriteButton';
 import SpeechToTextModals from '@/components/SpeechToTextModals';
+import LLMSettingsButton from '@/components/LLMSettingsButton';
 
 // واجهات البيانات المتقدمة
 type SystemState =
@@ -345,7 +346,7 @@ export default function SpeechToText() {
   // ثوابت التسجيل المحدثة لدعم 30 دقيقة
   const MAX_RECORDING_DURATION = 1800; // 30 دقيقة للمستخدم
   const WARNING_TIME = 1740; // 29 دقيقة تحذير
-  const CHUNK_DURATION = 300; // 5 دقائق لكل قطعة للخدمة الخارجية
+  const CHUNK_DURATION = 300; // 5 دقائق لكل قطعة للخدمة الخارج��ة
   const MAX_FILE_SIZE = 100 * 1024 * 1024 * 1024; // 200 ميجابايت ل��ملف الكامل
   const CHUNK_SIZE_LIMIT = 1 * 1024 * 1024 * 1024; // 1 جيجابايت لكل قطعة
 
@@ -689,7 +690,7 @@ export default function SpeechToText() {
     // إعادة تعيين النظام
     updateSystemState('idle');
 
-    // العودة لتبويبة الرفع
+    // العو��ة لتبويبة الرفع
     setCurrentTab('upload');
 
     // رسالة تأكيد للمستخدم
@@ -1654,7 +1655,7 @@ export default function SpeechToText() {
       ];
 
       if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension || '')) {
-        handleError("نوع الملف غي�� مدعوم. الأنواع المدعومة: MP3*, WAV*, FLAC*, AAC*, M4A*, OGG, WMA, AIFF, AMR, APE, Opus, AU, MIDI (للصوت) و MP4*, AVI*, MOV*, MKV*, WMV, FLV, WebM, MPEG, 3GP, TS, VOB (للفيديو). النجمة (*) تشير للأولوية القصوى", "UNSUPPORTED_FORMAT", true);
+        handleError("نوع الملف غي�� مدعوم. الأنواع المدعومة: MP3*, WAV*, FLAC*, AAC*, M4A*, OGG, WMA, AIFF, AMR, APE, Opus, AU, MIDI (للصوت) و MP4*, AVI*, MOV*, MKV*, WMV, FLV, WebM, MPEG, 3GP, TS, VOB (للفيديو). النجمة (*) تشي�� للأولوية القصوى", "UNSUPPORTED_FORMAT", true);
         if (event.target) event.target.value = "";
         return;
       }
@@ -2016,7 +2017,7 @@ export default function SpeechToText() {
                 aria-label="فتح الإرشادات"
               >
                 <HelpCircle className="h-4 w-4" />
-                <span className="text-xs">الإرشا��ات</span>
+                <span className="text-xs">الإر��ا��ات</span>
               </Button>
 
               <Button
@@ -2235,7 +2236,7 @@ export default function SpeechToText() {
                       </div>
 
                       <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-2">
-                        ابدأ التسجيل المب��شر
+                        ا��دأ التسجيل المب��شر
                       </h3>
                       <p className="text-gray-600 dark:text-gray-400 mb-4">
                         يمكنك التسجيل لمدة تصل إلى 30 دقيقة بجودة عالية
