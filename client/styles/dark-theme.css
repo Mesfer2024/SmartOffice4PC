@@ -1,0 +1,144 @@
+/* أنماط المظهر المظلم الشامل */
+
+:root {
+  --color-bg-light: #ffffff;
+  --color-bg-dark: #1f2937;
+  --color-text-light: #111827;
+  --color-text-dark: #f9fafb;
+  --color-border-light: #e5e7eb;
+  --color-border-dark: #374151;
+}
+
+/* تطبيق المظهر المظلم على العنصر الجذر */
+.dark {
+  color-scheme: dark;
+}
+
+/* تطبيق المظهر المظلم على الجسم */
+.dark body {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-dark);
+}
+
+/* تطبيق المظهر المظلم على العناصر الرئيسية */
+.dark .main-app {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-dark);
+}
+
+.dark .layout-container {
+  background-color: var(--color-bg-dark);
+}
+
+.dark .page-container {
+  background-color: var(--color-bg-dark);
+}
+
+/* تطبيق الم��هر المظلم على البطاقات والمكونات */
+.dark .bg-white {
+  background-color: #374151 !important;
+}
+
+.dark .bg-gray-50 {
+  background-color: #4b5563 !important;
+}
+
+.dark .bg-gray-100 {
+  background-color: #6b7280 !important;
+}
+
+.dark .text-gray-900 {
+  color: #f9fafb !important;
+}
+
+.dark .text-gray-800 {
+  color: #f3f4f6 !important;
+}
+
+.dark .text-gray-700 {
+  color: #e5e7eb !important;
+}
+
+.dark .text-gray-600 {
+  color: #d1d5db !important;
+}
+
+.dark .text-gray-500 {
+  color: #9ca3af !important;
+}
+
+.dark .border-gray-200 {
+  border-color: #4b5563 !important;
+}
+
+.dark .border-gray-300 {
+  border-color: #6b7280 !important;
+}
+
+/* تحسين ظهور الظلال في المظهر المظلم */
+.dark .shadow-sm {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.dark .shadow {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.dark .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+}
+
+/* تحسين ظهور المدخلات في المظهر المظلم */
+.dark input[type="text"],
+.dark input[type="email"],
+.dark input[type="password"],
+.dark textarea,
+.dark select {
+  background-color: #374151;
+  border-color: #4b5563;
+  color: #f9fafb;
+}
+
+.dark input[type="text"]:focus,
+.dark input[type="email"]:focus,
+.dark input[type="password"]:focus,
+.dark textarea:focus,
+.dark select:focus {
+  border-color: #3b82f6;
+  background-color: #374151;
+}
+
+/* تحسين ظهور الأزرار في المظهر المظلم */
+.dark .hover\:bg-gray-50:hover {
+  background-color: #4b5563 !important;
+}
+
+.dark .hover\:bg-gray-100:hover {
+  background-color: #6b7280 !important;
+}
+
+/* انتقالات سلسة للمظهر */
+* {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* تحسين التباين للنصوص */
+.dark .text-blue-600 {
+  color: #60a5fa !important;
+}
+
+.dark .text-green-600 {
+  color: #34d399 !important;
+}
+
+.dark .text-yellow-600 {
+  color: #fbbf24 !important;
+}
+
+.dark .text-red-600 {
+  color: #f87171 !important;
+}
+
+.dark .text-purple-600 {
+  color: #a78bfa !important;
+}
