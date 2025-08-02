@@ -1,4 +1,4 @@
-// رأس الصفحة المحدث - نس��ة جديدة - محدث 2024.03.15.14:30
+// رأس الصفحة المحدث - نسخة جديدة - محدث 2024.03.15.14:30
 import React, { useState, useEffect } from 'react';
 import {
   Bell, Search, Globe, User, Settings, LogOut, Menu, Brain,
@@ -127,10 +127,18 @@ export const ModernHeaderUpdated: React.FC<ModernHeaderUpdatedProps> = ({ onMenu
             {/* تبديل الوضع المظلم/المضيء */}
             <button
               onClick={toggleDarkMode}
-              className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+              className={`p-2 rounded-lg transition-all duration-200 ${
+                isDarkMode
+                  ? 'bg-yellow-100 hover:bg-yellow-200 text-yellow-600'
+                  : 'hover:bg-gray-100 text-gray-600'
+              }`}
               title={isDarkMode ? 'التبديل للوضع المضيء' : 'التبديل للوضع المظلم'}
             >
-              <Lightbulb className={`h-5 w-5 ${isDarkMode ? 'text-yellow-500' : 'text-gray-600'}`} />
+              {isDarkMode ? (
+                <Sun className="h-5 w-5 text-yellow-600" />
+              ) : (
+                <Moon className="h-5 w-5 text-gray-600" />
+              )}
             </button>
 
             {/* الإشعارات */}
