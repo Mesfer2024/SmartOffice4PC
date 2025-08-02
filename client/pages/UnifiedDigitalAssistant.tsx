@@ -11,7 +11,7 @@ interface Assistant {
   id: string;
   name: string;
   shortName: string;
-  icon: React.ComponentType<any>;
+  icon: string;
   color: string;
   gradient: string;
   description: string;
@@ -59,7 +59,7 @@ export default function UnifiedDigitalAssistant() {
       id: 'hr',
       name: 'مساعد الموارد البشرية',
       shortName: 'الموارد البشرية',
-      icon: Users,
+      icon: 'Users',
       color: 'blue',
       gradient: 'from-blue-500 to-cyan-500',
       description: 'شؤون الموظفين والإجازات والترقيات',
@@ -69,8 +69,8 @@ export default function UnifiedDigitalAssistant() {
     {
       id: 'cybersecurity',
       name: 'مساعد الأمن السيبراني',
-      shortName: 'الأمن السيبر��ني',
-      icon: Shield,
+      shortName: 'الأمن السيبراني',
+      icon: 'Shield',
       color: 'red',
       gradient: 'from-red-500 to-pink-500',
       description: 'الحماية والأمان والتهديدات السيبرانية',
@@ -81,7 +81,7 @@ export default function UnifiedDigitalAssistant() {
       id: 'regulations',
       name: 'مساعد التعاميم والتعليمات',
       shortName: 'التعاميم واللوائح',
-      icon: FileText,
+      icon: 'FileText',
       color: 'green',
       gradient: 'from-green-500 to-emerald-500',
       description: 'اللوائح والتعاميم والقوانين التنظيمية',
@@ -90,9 +90,9 @@ export default function UnifiedDigitalAssistant() {
     },
     {
       id: 'tech-support',
-      name: 'مساعد الدعم الفني',
+      name: 'مس��عد الدعم الفني',
       shortName: 'الدعم الفني',
-      icon: Wrench,
+      icon: 'Wrench',
       color: 'purple',
       gradient: 'from-purple-500 to-violet-500',
       description: 'الصيانة والدعم التقني',
@@ -103,7 +103,7 @@ export default function UnifiedDigitalAssistant() {
       id: 'strategic-planning',
       name: 'مساعد التخطيط الاستراتيجي',
       shortName: 'التخطيط',
-      icon: BarChart3,
+      icon: 'BarChart3',
       color: 'indigo',
       gradient: 'from-indigo-500 to-blue-500',
       description: 'التخطيط والاستراتيجية والتطوير',
@@ -114,7 +114,7 @@ export default function UnifiedDigitalAssistant() {
       id: 'legal',
       name: 'مساعد الإدارة القانونية',
       shortName: 'الشؤون القانونية',
-      icon: BookOpen,
+      icon: 'BookOpen',
       color: 'amber',
       gradient: 'from-amber-500 to-orange-500',
       description: 'الشؤون القانونية والعقود',
@@ -125,7 +125,7 @@ export default function UnifiedDigitalAssistant() {
       id: 'international',
       name: 'مساعد التعاون الدولي',
       shortName: 'التعاون الدولي',
-      icon: Globe,
+      icon: 'Globe',
       color: 'emerald',
       gradient: 'from-emerald-500 to-teal-500',
       description: 'العلاقات الخارجية والتعاون الدولي',
@@ -136,7 +136,7 @@ export default function UnifiedDigitalAssistant() {
       id: 'specifications',
       name: 'مساعد المواصفات الفنية',
       shortName: 'المواصفات الفنية',
-      icon: Settings,
+      icon: 'Settings',
       color: 'slate',
       gradient: 'from-slate-500 to-gray-500',
       description: 'إعداد المواصفات الفنية والمعايير',
@@ -145,11 +145,22 @@ export default function UnifiedDigitalAssistant() {
     }
   ];
 
+  const iconMap = {
+    Users,
+    Shield,
+    FileText,
+    Wrench,
+    BarChart3,
+    BookOpen,
+    Globe,
+    Settings
+  };
+
   const welcomeMessages = {
     hr: "مرحباً! أنا مساعدك للموارد البشرية. يمكنني مساعدتك في شؤون الموظفين، الإجازات، الترقيات وكل ما يتعلق بالموارد البشرية.",
     cybersecurity: "أهلاً بك! أنا مساعد الأمن السيبراني. أساعدك في كل ما يتعلق بالحماية الرقمية والأمان السيبراني.",
     regulations: "مرحباً! أنا مساعدك للتعاميم واللوائح. يمكنني إرشادك إلى القوانين والتعليمات المناسبة.",
-    'tech-support': "أهلاً وسهلاً! أنا مساعد الدعم الفني. أقدم ��ك المساعدة في المشاكل التقنية والصيانة.",
+    'tech-support': "أهلاً وسهلاً! أنا مساعد الدعم الفني. أقدم لك المساعدة في المشاكل التقنية والصيانة.",
     'strategic-planning': "مرحباً بك! أنا مساعد التخطيط الاستراتيجي. أساعدك في وضع الخطط والاستراتيجيات.",
     legal: "أهلاً بك! أنا مساعد الشؤون القانونية. أقدم المشورة القانونية والمساعدة في العقود.",
     international: "مرحباً! أنا مساعد التعاون الدولي. أساعدك في العلاقات الخارجية والشراكات الدولية.",
@@ -164,6 +175,10 @@ export default function UnifiedDigitalAssistant() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const getIconComponent = (iconName: string) => {
+    return iconMap[iconName as keyof typeof iconMap] || MessageSquare;
+  };
+
   const handleAssistantSelect = (assistantId: string) => {
     if (activeAssistant !== assistantId) {
       setActiveAssistant(assistantId);
@@ -171,7 +186,7 @@ export default function UnifiedDigitalAssistant() {
       // Clear current messages and show welcome message
       const welcomeMessage: Message = {
         id: Date.now().toString(),
-        content: welcomeMessages[assistantId as keyof typeof welcomeMessages] || "مرحباً! كي�� يمكنني مساعدتك؟",
+        content: welcomeMessages[assistantId as keyof typeof welcomeMessages] || "مرحباً! كيف يمكنني مساعدتك؟",
         sender: 'assistant',
         assistantId,
         timestamp: new Date(),
@@ -218,14 +233,6 @@ export default function UnifiedDigitalAssistant() {
     if (!activeAssistant) return;
     
     setInputMessage(`أريد معلومات حول ${category}`);
-  };
-
-  const toggleCategory = (category: string) => {
-    setExpandedCategories(prev => 
-      prev.includes(category) 
-        ? prev.filter(c => c !== category)
-        : [...prev, category]
-    );
   };
 
   const clearChat = () => {
@@ -306,42 +313,45 @@ export default function UnifiedDigitalAssistant() {
                 assistant.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                 assistant.description.toLowerCase().includes(searchQuery.toLowerCase())
               )
-              .map((assistant) => (
-                <button
-                  key={assistant.id}
-                  onClick={() => handleAssistantSelect(assistant.id)}
-                  className={`w-full p-4 rounded-xl transition-all duration-300 text-right group ${
-                    activeAssistant === assistant.id
-                      ? `bg-gradient-to-r ${assistant.gradient} text-white shadow-lg transform scale-105`
-                      : 'bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 hover:shadow-md'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 ${
-                      activeAssistant === assistant.id 
-                        ? 'bg-white/20' 
-                        : `bg-gradient-to-r ${assistant.gradient}`
-                    }`}>
-                      <assistant.icon className={`h-6 w-6 ${
-                        activeAssistant === assistant.id ? 'text-white' : 'text-white'
-                      }`} />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-semibold text-sm truncate">{assistant.shortName}</h3>
-                      <p className={`text-xs truncate ${
+              .map((assistant) => {
+                const IconComponent = getIconComponent(assistant.icon);
+                return (
+                  <button
+                    key={assistant.id}
+                    onClick={() => handleAssistantSelect(assistant.id)}
+                    className={`w-full p-4 rounded-xl transition-all duration-300 text-right group ${
+                      activeAssistant === assistant.id
+                        ? `bg-gradient-to-r ${assistant.gradient} text-white shadow-lg transform scale-105`
+                        : 'bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 hover:shadow-md'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 ${
                         activeAssistant === assistant.id 
-                          ? 'text-white/80' 
-                          : 'text-gray-500 dark:text-gray-400'
+                          ? 'bg-white/20' 
+                          : `bg-gradient-to-r ${assistant.gradient}`
                       }`}>
-                        {assistant.description}
-                      </p>
+                        <IconComponent className={`h-6 w-6 ${
+                          activeAssistant === assistant.id ? 'text-white' : 'text-white'
+                        }`} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-semibold text-sm truncate">{assistant.shortName}</h3>
+                        <p className={`text-xs truncate ${
+                          activeAssistant === assistant.id 
+                            ? 'text-white/80' 
+                            : 'text-gray-500 dark:text-gray-400'
+                        }`}>
+                          {assistant.description}
+                        </p>
+                      </div>
+                      {assistant.isActive && (
+                        <div className="w-3 h-3 bg-green-400 rounded-full shadow-lg animate-pulse"></div>
+                      )}
                     </div>
-                    {assistant.isActive && (
-                      <div className="w-3 h-3 bg-green-400 rounded-full shadow-lg animate-pulse"></div>
-                    )}
-                  </div>
-                </button>
-              ))}
+                  </button>
+                );
+              })}
           </div>
 
           {/* المواضيع السريعة */}
@@ -373,9 +383,9 @@ export default function UnifiedDigitalAssistant() {
                 {activeAssistant ? (
                   <>
                     <div className={`w-12 h-12 bg-gradient-to-r ${getActiveAssistant()?.gradient} rounded-xl flex items-center justify-center shadow-lg`}>
-                      {getActiveAssistant()?.icon && (
-                        <getActiveAssistant().icon className="h-6 w-6 text-white" />
-                      )}
+                      {React.createElement(getIconComponent(getActiveAssistant()?.icon || 'MessageSquare'), {
+                        className: "h-6 w-6 text-white"
+                      })}
                     </div>
                     <div>
                       <h3 className="text-lg font-bold text-gray-900 dark:text-white">
@@ -469,9 +479,9 @@ export default function UnifiedDigitalAssistant() {
                   >
                     {message.sender === 'assistant' && (
                       <div className={`w-10 h-10 bg-gradient-to-r ${getActiveAssistant()?.gradient} rounded-full flex items-center justify-center flex-shrink-0 shadow-lg`}>
-                        {getActiveAssistant()?.icon && (
-                          <getActiveAssistant().icon className="h-5 w-5 text-white" />
-                        )}
+                        {React.createElement(getIconComponent(getActiveAssistant()?.icon || 'MessageSquare'), {
+                          className: "h-5 w-5 text-white"
+                        })}
                       </div>
                     )}
                     
@@ -521,9 +531,9 @@ export default function UnifiedDigitalAssistant() {
                 {isTyping && (
                   <div className="flex gap-3 justify-end">
                     <div className={`w-10 h-10 bg-gradient-to-r ${getActiveAssistant()?.gradient} rounded-full flex items-center justify-center flex-shrink-0 shadow-lg`}>
-                      {getActiveAssistant()?.icon && (
-                        <getActiveAssistant().icon className="h-5 w-5 text-white" />
-                      )}
+                      {React.createElement(getIconComponent(getActiveAssistant()?.icon || 'MessageSquare'), {
+                        className: "h-5 w-5 text-white"
+                      })}
                     </div>
                     <div className="bg-white dark:bg-gray-800 p-4 rounded-2xl rounded-bl-md shadow-lg border border-gray-200 dark:border-gray-700">
                       <div className="flex gap-1">
@@ -631,7 +641,7 @@ export default function UnifiedDigitalAssistant() {
         )}
       </div>
 
-      {/* نا��ذة إدارة قاعدة المعرفة */}
+      {/* نافذة إدارة قاعدة المعرفة */}
       {showKnowledgeBase && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
