@@ -197,6 +197,13 @@ export async function translateText(
   const validator = new InputValidator();
 
   try {
+    // Validate settings using centralized validator
+    const combinedSettings = { targetLanguage, ...options };
+    if (!validateSettings('translation', combinedSettings)) {
+      const error = new Error('Invalid settings for translation service');
+      return handleServiceError('translation', error);
+    }
+
     // Validate input
     const textValidation = validator.validateText(text, {
       minLength: 1,
@@ -205,7 +212,8 @@ export async function translateText(
     });
 
     if (!textValidation.isValid) {
-      throw new Error(`Text validation failed: ${textValidation.errors.join(', ')}`);
+      const error = new Error(`Text validation failed: ${textValidation.errors.join(', ')}`);
+      return handleServiceError('translation', error);
     }
 
     if (!targetLanguage) {
@@ -234,7 +242,10 @@ export async function translateText(
     return response;
 
   } catch (error) {
-    errorHandler.handleError(error as Error, 'translateText');
+    const result = handleServiceError('translation', error);
+    if (!result.success && result.canRetry) {
+      console.info(`💡 ${result.recoveryAction}`);
+    }
     throw error;
   }
 }
@@ -705,7 +716,7 @@ export async function chatWithAssistant(
  * 
  * // Custom categories
  * const customResult = await classifyText(documentText, {
- *   categories: ['عقود', 'فواتير', 'تقارير', 'مراسلات'],
+ *   categories: ['عقود', 'فواتير', 'تق��رير', 'مراسلات'],
  *   confidenceThreshold: 0.9,
  *   includeSubCategories: true
  * });
