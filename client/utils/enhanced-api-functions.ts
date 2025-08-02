@@ -129,7 +129,7 @@ export async function speechToText(
     const result = handleServiceError('speechToText', error);
     if (!result.success && result.canRetry) {
       // Log retry suggestion
-      console.info(`💡 ${result.recoveryAction}`);
+      console.info(`�� ${result.recoveryAction}`);
     }
     throw error;
   }
@@ -867,6 +867,13 @@ export async function extractEntities(
   const validator = new InputValidator();
 
   try {
+    // Validate settings using centralized validator
+    const analysisSettings = { analysisType: 'entities', ...options };
+    if (!validateSettings('textAnalysis', analysisSettings)) {
+      const error = new Error('Invalid settings for entity recognition service');
+      return handleServiceError('textAnalysis', error);
+    }
+
     const textValidation = validator.validateText(text, {
       minLength: 5,
       maxLength: 10000,
@@ -874,7 +881,8 @@ export async function extractEntities(
     });
 
     if (!textValidation.isValid) {
-      throw new Error(`Text validation failed: ${textValidation.errors.join(', ')}`);
+      const error = new Error(`Text validation failed: ${textValidation.errors.join(', ')}`);
+      return handleServiceError('textAnalysis', error);
     }
 
     const request: APIRequest = {
@@ -892,7 +900,10 @@ export async function extractEntities(
     return await flexibleAPI.executeRequest(request);
 
   } catch (error) {
-    errorHandler.handleError(error as Error, 'extractEntities');
+    const result = handleServiceError('textAnalysis', error);
+    if (!result.success && result.canRetry) {
+      console.info(`💡 ${result.recoveryAction}`);
+    }
     throw error;
   }
 }
