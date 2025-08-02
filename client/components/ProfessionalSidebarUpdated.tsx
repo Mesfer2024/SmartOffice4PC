@@ -1,4 +1,4 @@
-// ا��شريط الجانبي المحدث مع التبويبات - نسخة جديدة ${new Date().toISOString()}
+// الشريط الجانبي المحدث مع التبويبات - نسخة جديدة ${new Date().toISOString()}
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
@@ -33,7 +33,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
     }
   });
 
-  // حفظ الخدمات الرئيسية في localStorage
+  // ��فظ الخدمات الرئيسية في localStorage
   useEffect(() => {
     try {
       localStorage.setItem('pinnedServices', JSON.stringify(pinnedServices));
@@ -188,6 +188,112 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       path: '/support',
       description: 'تواصل مع فريق الدعم الفني',
       category: 'مساعدة'
+    },
+    // صفحات المساعد الرقمي
+    {
+      id: 'digital-assistant',
+      name: 'المساعد الرقمي',
+      icon: User,
+      path: '/digital-assistant',
+      description: 'مساعد ذكي لاحتياجاتك المتنوعة',
+      category: 'مساعدة'
+    },
+    {
+      id: 'hr-assistant',
+      name: 'مساعد الموارد البشرية',
+      icon: User,
+      path: '/digital-assistant/hr',
+      description: 'مساعد مختص في شؤون الموظفين',
+      category: 'مساعدة'
+    },
+    {
+      id: 'cybersecurity-assistant',
+      name: 'مساعد الأمن السيبراني',
+      icon: User,
+      path: '/digital-assistant/cybersecurity',
+      description: 'مساعد للأمن والحماية الرقمية',
+      category: 'مساعدة'
+    },
+    {
+      id: 'regulations-assistant',
+      name: 'مساعد الأنظمة واللوائح',
+      icon: User,
+      path: '/digital-assistant/regulations',
+      description: 'مساعد في اللوائح والقوانين',
+      category: 'مساعدة'
+    },
+    {
+      id: 'tech-support-assistant',
+      name: 'مساعد الدعم الفني',
+      icon: User,
+      path: '/digital-assistant/tech-support',
+      description: 'مساعد للمشاكل التقنية',
+      category: 'مساعدة'
+    },
+    {
+      id: 'strategic-planning-assistant',
+      name: 'مساعد التخطيط الاستراتيجي',
+      icon: User,
+      path: '/digital-assistant/strategic-planning',
+      description: 'مساعد في التخطيط والاستراتيجية',
+      category: 'م��اعدة'
+    },
+    // صفحات أخرى
+    {
+      id: 'presentation-creator',
+      name: 'منشئ العروض',
+      icon: FileText,
+      path: '/presentation-creator',
+      description: 'إنشاء عروض تقديمية احترافية',
+      category: 'إبداع'
+    },
+    {
+      id: 'meeting-management',
+      name: 'إدارة الاجتماعات',
+      icon: Clock,
+      path: '/meeting-management',
+      description: 'تنظيم وإدارة الاجتماعات',
+      category: 'إدارة'
+    },
+    {
+      id: 'committee-management',
+      name: 'إدارة اللجان',
+      icon: User,
+      path: '/committee-management',
+      description: 'تنظيم وإدارة اللجان',
+      category: 'إدارة'
+    },
+    {
+      id: 'reports',
+      name: 'التقارير',
+      icon: FileText,
+      path: '/reports',
+      description: 'إنشاء وإدارة التقارير',
+      category: 'إدارة'
+    },
+    {
+      id: 'profile-settings',
+      name: 'إعدادات الملف الشخصي',
+      icon: User,
+      path: '/profile-settings',
+      description: 'إدارة بيانات ملفك الشخصي',
+      category: 'إعدادات'
+    },
+    {
+      id: 'security-privacy',
+      name: 'الأمان والخصوصية',
+      icon: User,
+      path: '/security-privacy',
+      description: 'إعدادات الأمان والخصوصية',
+      category: 'إعدادات'
+    },
+    {
+      id: 'service-evaluation',
+      name: 'تقييم الخدمات',
+      icon: Star,
+      path: '/service-evaluation',
+      description: 'تقييم جودة الخدمات المقدمة',
+      category: 'تقييم'
     }
   ];
 
