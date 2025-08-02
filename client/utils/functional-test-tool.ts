@@ -71,7 +71,7 @@ export class FunctionalTestTool {
               };
             }
 
-            // فحص وجود أيقونة الشمس أو القمر
+            // فحص وجود أيقونة الشم�� أو القمر
             const sunIcon = button.querySelector('svg');
             if (!sunIcon) {
               return {
@@ -103,7 +103,7 @@ export class FunctionalTestTool {
           } catch (error) {
             return {
               elementId: 'theme-toggle',
-              elementName: 'أيقونة تبديل المظهر',
+              elementName: 'أيقو��ة تبديل المظهر',
               category: 'icon',
               status: 'error',
               message: `خطأ في اختبار الأيقونة: ${error}`,
@@ -137,7 +137,7 @@ export class FunctionalTestTool {
             if (!menuIcon) {
               return {
                 elementId: 'menu-toggle',
-                elementName: 'أيقو��ة تبديل القائمة',
+                elementName: 'أيقونة تبديل القائمة',
                 category: 'icon',
                 status: 'warning',
                 message: 'الزر موجود لكن لا يحتوي على أيقونة مرئية',
@@ -177,7 +177,7 @@ export class FunctionalTestTool {
         expectedBehavior: 'الانتقال للصفحة الرئيسية',
         testFunction: async () => {
           try {
-            const button = document.querySelector('button[title="��لصفحة الرئيسية"]') as HTMLButtonElement;
+            const button = document.querySelector('button[title="الصفحة الرئيسية"]') as HTMLButtonElement;
             if (!button) {
               return {
                 elementId: 'home-icon',
@@ -349,7 +349,7 @@ export class FunctionalTestTool {
       },
       {
         id: 'show-all-services',
-        name: 'زر عرض جميع الخدمات',
+        name: 'زر عرض ��ميع الخدمات',
         category: 'button',
         selector: 'button:contains("بقية الخدمات المتوفرة")',
         expectedBehavior: 'فتح مودال جميع الخدمات',
@@ -419,7 +419,7 @@ export class FunctionalTestTool {
       const favoriteButtons = document.querySelectorAll('button[title*="المفضلة"]');
       const pinButtons = document.querySelectorAll('button[title*="تثبيت"]');
 
-      // اختبار أزرار التفضيل
+      // اختبار أزرار التفض��ل
       if (favoriteButtons.length > 0) {
         const result: TestResult = {
           elementId: 'favorite-buttons',
@@ -714,6 +714,146 @@ export class FunctionalTestTool {
     return results;
   }
 
+  // اختبار القوائم المنسدلة والإعدادات
+  async testDropdownsAndSettings(): Promise<TestResult[]> {
+    const results = [];
+
+    try {
+      // اختبار القوائم المنسدلة
+      const dropdownTriggers = document.querySelectorAll('[role="combobox"], [data-testid*="select"], [class*="select"]');
+
+      if (dropdownTriggers.length > 0) {
+        for (let i = 0; i < Math.min(dropdownTriggers.length, 3); i++) {
+          const dropdown = dropdownTriggers[i] as HTMLElement;
+
+          try {
+            // محاولة فتح القائمة المنسدلة
+            dropdown.click();
+            await new Promise(resolve => setTimeout(resolve, 200));
+
+            // البحث عن خيارات القائمة
+            const options = document.querySelectorAll('[role="option"], [data-testid*="option"]');
+
+            const result: TestResult = {
+              elementId: `dropdown-${i}`,
+              elementName: `القائمة المنسدلة ${i + 1}`,
+              category: 'dropdown',
+              status: options.length > 0 ? 'success' : 'warning',
+              message: options.length > 0
+                ? `القائمة تعمل وتحتوي على ${options.length} خيار`
+                : 'القائمة موجودة لكن لا تظهر خيارات',
+              timestamp: new Date(),
+              details: { optionsCount: options.length }
+            };
+            this.logResult(result);
+            results.push(result);
+
+            // إغلاق القائمة
+            if (options.length > 0) {
+              document.body.click();
+              await new Promise(resolve => setTimeout(resolve, 100));
+            }
+          } catch (error) {
+            const result: TestResult = {
+              elementId: `dropdown-${i}`,
+              elementName: `القائمة المنسدلة ${i + 1}`,
+              category: 'dropdown',
+              status: 'error',
+              message: `خطأ في اختبار القائمة: ${error}`,
+              timestamp: new Date()
+            };
+            this.logResult(result);
+            results.push(result);
+          }
+        }
+      } else {
+        const result: TestResult = {
+          elementId: 'dropdowns',
+          elementName: 'القوائم المنسدلة',
+          category: 'dropdown',
+          status: 'warning',
+          message: 'لم يتم العثور على قوائم منسدلة',
+          timestamp: new Date()
+        };
+        this.logResult(result);
+        results.push(result);
+      }
+
+      // اختبار أزرار الإعدادات
+      const settingsButtons = Array.from(document.querySelectorAll('button, div')).filter(el =>
+        el.textContent?.includes('إعدادات') ||
+        el.getAttribute('title')?.includes('إعدادات') ||
+        el.classList.toString().includes('settings')
+      );
+
+      if (settingsButtons.length > 0) {
+        for (let i = 0; i < Math.min(settingsButtons.length, 2); i++) {
+          const settingsBtn = settingsButtons[i] as HTMLElement;
+
+          try {
+            settingsBtn.click();
+            await new Promise(resolve => setTimeout(resolve, 300));
+
+            // البحث عن مودال الإعدادات
+            const modal = document.querySelector('[class*="modal"], [class*="dialog"], .fixed[class*="inset-0"]');
+
+            const result: TestResult = {
+              elementId: `settings-${i}`,
+              elementName: `زر الإعدادات ${i + 1}`,
+              category: 'button',
+              status: modal ? 'success' : 'warning',
+              message: modal
+                ? 'زر الإعدادات يفتح المودال بنجاح'
+                : 'الزر موجود لكن المودال لا يظهر',
+              timestamp: new Date(),
+              details: { modalFound: !!modal }
+            };
+            this.logResult(result);
+            results.push(result);
+
+            // إغلاق المودال إذا كان مفتوحاً
+            if (modal) {
+              const closeButton = modal.querySelector('button[title*="إغلاق"], button[title*="إلغاء"], [class*="close"]');
+              if (closeButton) {
+                (closeButton as HTMLElement).click();
+                await new Promise(resolve => setTimeout(resolve, 200));
+              } else {
+                // النقر خارج المودال لإغلاقه
+                document.body.click();
+                await new Promise(resolve => setTimeout(resolve, 200));
+              }
+            }
+          } catch (error) {
+            const result: TestResult = {
+              elementId: `settings-${i}`,
+              elementName: `زر الإعدادات ${i + 1}`,
+              category: 'button',
+              status: 'error',
+              message: `خطأ في اختبار زر الإعدادات: ${error}`,
+              timestamp: new Date()
+            };
+            this.logResult(result);
+            results.push(result);
+          }
+        }
+      }
+
+    } catch (error) {
+      const result: TestResult = {
+        elementId: 'dropdowns-settings',
+        elementName: 'القوائم والإعدادات',
+        category: 'dropdown',
+        status: 'error',
+        message: `خطأ في اختبار القوائم والإعدادات: ${error}`,
+        timestamp: new Date()
+      };
+      this.logResult(result);
+      results.push(result);
+    }
+
+    return results;
+  }
+
   // اختبار العناصر التفاعلية المتقدمة
   async testAdvancedInteractions(): Promise<TestResult[]> {
     const results = [];
@@ -762,7 +902,7 @@ export class FunctionalTestTool {
           elementName: 'التنقل بلوحة المفاتيح',
           category: 'button',
           status: 'success',
-          message: `تم العثور على ${focusableElements.length} عنصر قابل للتركيز`,
+          message: `تم العثور على ${focusableElements.length} عنصر قابل للتر��يز`,
           timestamp: new Date(),
           details: { count: focusableElements.length }
         };
@@ -839,7 +979,7 @@ export class FunctionalTestTool {
     }
   }
 
-  // الحصول على النتائج المحفوظة
+  // الحصول على النتائج المحفو��ة
   getSavedResults(): any {
     try {
       const saved = localStorage.getItem('functionalTestReport');
