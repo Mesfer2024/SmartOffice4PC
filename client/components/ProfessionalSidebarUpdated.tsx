@@ -81,7 +81,7 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
       icon: Copy, 
       path: '/summarization',
       description: 'تلخيص النصوص الطويلة والوثائق',
-      category: 'معالجة'
+      category: 'مع��لجة'
     },
     { 
       id: 'ocr', 
@@ -292,74 +292,25 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
               </div>
               
               <div className="space-y-1">
-                {filterServices(getMainServices(), searchQuery).map((service) => (
-                  <div key={service.id} className="group relative">
-                    <Link
-                      to={service.path}
-                      className={`w-full flex items-center gap-3 p-3 rounded-lg transition-all duration-200 ${
-                        location.pathname === service.path
-                          ? 'bg-blue-50 text-blue-700 border-l-4 border-blue-500'
-                          : 'text-gray-600 hover:bg-gray-50'
-                      }`}
-                    >
-                      <service.icon className={`h-5 w-5 flex-shrink-0 ${
-                        location.pathname === service.path ? 'text-blue-600' : 'text-gray-400'
-                      }`} />
-                      <div className="flex-1 min-w-0">
-                        <p className="font-medium truncate">{service.name}</p>
-                        <p className="text-xs text-gray-500 truncate">{service.description}</p>
-                      </div>
-                      <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <button
-                          onClick={(e) => {
-                            e.preventDefault();
-                            toggleFavorite(service.id);
-                          }}
-                          className={`p-1 rounded hover:bg-gray-200 transition-colors ${
-                            isFavorite(service.id) ? 'text-yellow-500' : 'text-gray-400'
-                          }`}
-                          title={isFavorite(service.id) ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
-                        >
-                          <Star className="h-3 w-3" fill={isFavorite(service.id) ? 'currentColor' : 'none'} />
-                        </button>
-                        <button
-                          onClick={(e) => {
-                            e.preventDefault();
-                            togglePinService(service.id);
-                          }}
-                          className="p-1 rounded hover:bg-gray-200 transition-colors text-blue-500"
-                          title="إلغاء التثبيت"
-                        >
-                          <Pin className="h-3 w-3" />
-                        </button>
-                      </div>
-                    </Link>
+                {filterServices(getMainServices(), searchQuery).length === 0 ? (
+                  <div className="text-center py-8">
+                    <Search className="h-8 w-8 mx-auto mb-2 text-gray-300" />
+                    <p className="text-sm text-gray-500">لا توجد خدمات مطابقة للبحث</p>
+                    <p className="text-xs text-gray-400 mt-1">جرب مصطلحات بحث أخرى</p>
                   </div>
-                ))}
-              </div>
-              </div>
-            )}
-
-            {/* تبويب المفضلة */}
-            {activeTab === 'المفضلة' && favoriteServices.length > 0 && (
-              <div className="mb-6">
-                <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wider mb-3">المفضلة</h3>
-                <div className="space-y-1">
-                  {filterServices(
-                    allServices.filter(service => isFavorite(service.id)), 
-                    searchQuery
-                  ).map((service) => (
+                ) : (
+                  filterServices(getMainServices(), searchQuery).map((service) => (
                     <div key={service.id} className="group relative">
                       <Link
                         to={service.path}
                         className={`w-full flex items-center gap-3 p-3 rounded-lg transition-all duration-200 ${
                           location.pathname === service.path
-                            ? 'bg-yellow-50 text-yellow-700 border-l-4 border-yellow-500'
+                            ? 'bg-blue-50 text-blue-700 border-l-4 border-blue-500'
                             : 'text-gray-600 hover:bg-gray-50'
                         }`}
                       >
                         <service.icon className={`h-5 w-5 flex-shrink-0 ${
-                          location.pathname === service.path ? 'text-yellow-600' : 'text-gray-400'
+                          location.pathname === service.path ? 'text-blue-600' : 'text-gray-400'
                         }`} />
                         <div className="flex-1 min-w-0">
                           <p className="font-medium truncate">{service.name}</p>
@@ -371,27 +322,95 @@ export const ProfessionalSidebarUpdated: React.FC<ProfessionalSidebarUpdatedProp
                               e.preventDefault();
                               toggleFavorite(service.id);
                             }}
-                            className="p-1 rounded hover:bg-gray-200 transition-colors text-yellow-500"
-                            title="إزالة من المفضلة"
+                            className={`p-1 rounded hover:bg-gray-200 transition-colors ${
+                              isFavorite(service.id) ? 'text-yellow-500' : 'text-gray-400'
+                            }`}
+                            title={isFavorite(service.id) ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
                           >
-                            <Star className="h-3 w-3" fill="currentColor" />
+                            <Star className="h-3 w-3" fill={isFavorite(service.id) ? 'currentColor' : 'none'} />
                           </button>
-                          {!pinnedServices.includes(service.id) && (
-                            <button
-                              onClick={(e) => {
-                                e.preventDefault();
-                                togglePinService(service.id);
-                              }}
-                              className="p-1 rounded hover:bg-gray-200 transition-colors text-gray-400"
-                              title="تثبيت في الرئيسية"
-                            >
-                              <Pin className="h-3 w-3" />
-                            </button>
-                          )}
+                          <button
+                            onClick={(e) => {
+                              e.preventDefault();
+                              togglePinService(service.id);
+                            }}
+                            className="p-1 rounded hover:bg-gray-200 transition-colors text-blue-500"
+                            title="إلغاء التثبيت"
+                          >
+                            <Pin className="h-3 w-3" />
+                          </button>
                         </div>
                       </Link>
                     </div>
-                  ))}
+                  ))
+                )}
+              </div>
+              </div>
+            )}
+
+            {/* تبويب المفضلة */}
+            {activeTab === 'المفضلة' && favoriteServices.length > 0 && (
+              <div className="mb-6">
+                <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wider mb-3">المفضلة</h3>
+                <div className="space-y-1">
+                  {filterServices(
+                    allServices.filter(service => isFavorite(service.id)),
+                    searchQuery
+                  ).length === 0 ? (
+                    <div className="text-center py-8">
+                      <Search className="h-8 w-8 mx-auto mb-2 text-gray-300" />
+                      <p className="text-sm text-gray-500">لا توجد خدمات مفضلة مطابقة للبحث</p>
+                      <p className="text-xs text-gray-400 mt-1">جرب مصطلحات بحث أخرى</p>
+                    </div>
+                  ) : (
+                    filterServices(
+                      allServices.filter(service => isFavorite(service.id)),
+                      searchQuery
+                    ).map((service) => (
+                      <div key={service.id} className="group relative">
+                        <Link
+                          to={service.path}
+                          className={`w-full flex items-center gap-3 p-3 rounded-lg transition-all duration-200 ${
+                            location.pathname === service.path
+                              ? 'bg-yellow-50 text-yellow-700 border-l-4 border-yellow-500'
+                              : 'text-gray-600 hover:bg-gray-50'
+                          }`}
+                        >
+                          <service.icon className={`h-5 w-5 flex-shrink-0 ${
+                            location.pathname === service.path ? 'text-yellow-600' : 'text-gray-400'
+                          }`} />
+                          <div className="flex-1 min-w-0">
+                            <p className="font-medium truncate">{service.name}</p>
+                            <p className="text-xs text-gray-500 truncate">{service.description}</p>
+                          </div>
+                          <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button
+                              onClick={(e) => {
+                                e.preventDefault();
+                                toggleFavorite(service.id);
+                              }}
+                              className="p-1 rounded hover:bg-gray-200 transition-colors text-yellow-500"
+                              title="إزالة من المفضلة"
+                            >
+                              <Star className="h-3 w-3" fill="currentColor" />
+                            </button>
+                            {!pinnedServices.includes(service.id) && (
+                              <button
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  togglePinService(service.id);
+                                }}
+                                className="p-1 rounded hover:bg-gray-200 transition-colors text-gray-400"
+                                title="تثبيت في الرئيسية"
+                              >
+                                <Pin className="h-3 w-3" />
+                              </button>
+                            )}
+                          </div>
+                        </Link>
+                      </div>
+                    ))
+                  )}
                 </div>
               </div>
             )}
